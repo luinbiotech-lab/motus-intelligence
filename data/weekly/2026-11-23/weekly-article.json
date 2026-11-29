@@ -4,8 +4,62 @@
   "weekEnd": "2026-11-27",
   "title": "주간 증시 전망(11/30~12/4)｜Royal Bank Of Canada 실적 주목…지난주 나스닥 6.7% 상승·코스피 0.9% 상승",
   "subtitle": "11월 30일~12월 4일 이번 주 증시 일정·실적 발표·증권가 전망과 지난주(11월 23~27일) 결산",
-  "lead": "이번 주(11월 30일~12월 4일)에는 Royal Bank Of Canada·Toronto Dominion Bank (The) 실적 발표가 예정돼 있다. 지난주(11월 23~27일) 뉴욕증시는 S&P 500 +5.60%, 나스닥 +6.68%, 다우존스 +5.46%로 마감했다. 국내 증시는 코스피가 주간 +0.94%(4,915.68), 코스닥이 +9.81%(708.99)를 기록했다. 미국 10년물 국채금리는 4.94%로 한 주 사이 2bp 올랐다. 원·달러 환율은 1,343.53원으로 주간 0.65% 올랐다(원화 약세).",
+  "lead": "이번 주(11월 30일~12월 4일)에는 Royal Bank Of Canada·Toronto Dominion Bank (The) 실적 발표와 미국 고용보고서·ISM 지수가 예정돼 있다. 지난주(11월 23~27일) 뉴욕증시는 S&P 500 +5.60%, 나스닥 +6.68%, 다우존스 +5.46%로 마감했다. 국내 증시는 코스피가 주간 +0.94%(4,915.68), 코스닥이 +9.81%(708.99)를 기록했다. 미국 10년물 국채금리는 4.94%로 한 주 사이 2bp 올랐다. 원·달러 환율은 1,343.53원으로 주간 0.65% 올랐다(원화 약세).",
   "sections": [
+    {
+      "key": "weekly-calendar",
+      "title": "이번 주 주요 일정 (11월 30일~12월 4일)",
+      "table": {
+        "headers": [
+          "한국시간",
+          "일정",
+          "예상 / 이전"
+        ],
+        "rows": [
+          [
+            "12/2(수) 00:00",
+            "미국 ISM 제조업 PMI",
+            "55.2 / 55.5"
+          ],
+          [
+            "12/2(수) 00:00",
+            "미국 JOLTS 구인건수",
+            "7.49M / 7.52M"
+          ],
+          [
+            "12/4(금) 00:00",
+            "미국 ISM 서비스업 PMI",
+            "54.6 / 54.5"
+          ],
+          [
+            "12/4(금) 22:30",
+            "미국 평균 시간당 임금 ★",
+            "0.3% / 0.4%"
+          ],
+          [
+            "12/4(금) 22:30",
+            "미국 비농업 고용 ★",
+            "92K / 165K"
+          ],
+          [
+            "12/4(금) 22:30",
+            "미국 실업률 ★",
+            "4.1% / 4.1%"
+          ],
+          [
+            "12/5(토) 00:00",
+            "미국 미시간대 소비자심리지수(예비)",
+            "53.1 / 51.0"
+          ],
+          [
+            "12/5(토) 00:00",
+            "미국 미시간대 기대인플레이션",
+            "- / 4.3%"
+          ]
+        ],
+        "note": "★는 시장 영향이 큰 일정. 예상치는 Forex Factory 집계 기준이며, 일정은 발표 기관 사정에 따라 바뀔 수 있다."
+      }
+    },
     {
       "key": "weekly-earnings",
       "title": "이번 주 주요 실적 발표 (11월 30일~12월 4일)",
@@ -74,6 +128,18 @@
             "label": "키움증권 11/27 Weekly Macro : 양호한 경기 흐름과 금융시장 간 괴리 (11월 27일)",
             "url": "https://stock.pstatic.net/stock-research/economy/39/20261127_economy_246017000.pdf"
           }
+        }
+      ]
+    },
+    {
+      "key": "weekly-pdf",
+      "title": "PDF 리포트: 주간 시장 전략",
+      "intro": "그래프와 표로 한 주를 정리한 A4 3쪽 리포트입니다. 지수 3개월 추이, 업종별 수익률, 대형주 등락, 다음 주 일정을 담았습니다.",
+      "links": [
+        {
+          "label": "MOTUS 주간 시장 전략 (MOTUS_Weekly_2026-11-23_2026-11-27.pdf)",
+          "url": "https://drive.google.com/file/d/15uZoVRCvHVRpIrh2JmgnSezfSkeYoZ-a/view?usp=drivesdk",
+          "meta": "PDF · Google Drive에서 보기·내려받기"
         }
       ]
     },
@@ -367,12 +433,20 @@
       "url": "https://finance.yahoo.com/markets/"
     },
     {
+      "label": "Forex Factory 경제 캘린더",
+      "url": "https://www.forexfactory.com/calendar"
+    },
+    {
       "label": "Nasdaq 실적 발표 캘린더",
       "url": "https://www.nasdaq.com/market-activity/earnings"
     }
   ],
-  "readiness": "HOLD",
-  "reasons": [
-    "WEEKLY_CALENDAR_NOT_ON_NEXT_WEEK"
-  ]
+  "readiness": "READY",
+  "reasons": [],
+  "heroImage": {
+    "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/weekly/2026-11-23/hero-05a4e3572767.png",
+    "alt": "주간 증시 전망 2026년 11월 30일: 주간 증시 전망(11/30~12/4)｜Royal Bank Of Canada 실적 주목…지난주 나스닥 6.7% 상승·코스피 0.9% 상승",
+    "width": 1200,
+    "height": 630
+  }
 }
