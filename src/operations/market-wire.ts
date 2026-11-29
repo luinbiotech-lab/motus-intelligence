@@ -113,17 +113,57 @@ export function selectWireReports(reports:WireReport[],region:WireRegion,session
   return [...best.values()].filter(item=>item.sentence||CAUSAL.test(item.title)).slice(0,3);
 }
 
-export async function collectWireCloses(input:{region:WireRegion;sessionDate:string;change:number|null;fetcher:typeof fetch;now?:number}):Promise<{reports:WireReport[];audit:AttentionAudit[]}>{
-  const audit:AttentionAudit[]=[],all:WireReport[]=[];
+async function fetchWireFeeds(fetcher:typeof fetch,audit:AttentionAudit[]):Promise<WireReport[]>{
+  const all:WireReport[]=[];
   await Promise.all(WIRE_FEEDS.map(async feed=>{
     try{
-      const response=await input.fetcher(feed.url,{headers:{'user-agent':UA,accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(15000)});
+      const response=await fetcher(feed.url,{headers:{'user-agent':UA,accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw new Error('WIRE_HTTP_'+response.status);
       all.push(...parseWireFeed(await response.text(),feed));
     }catch(error){audit.push({sourceId:'wire:'+feed.url.replace(/^https:\/\//,''),url:feed.url,status:'FAILED',count:0,error:error instanceof Error&&/^WIRE_HTTP_\d{3}$/.test(error.message)?error.message:'WIRE_FETCH_FAILED'})}
   }));
+  return all;
+}
+
+export async function collectWireCloses(input:{region:WireRegion;sessionDate:string;change:number|null;fetcher:typeof fetch;now?:number}):Promise<{reports:WireReport[];events:WireReport[];audit:AttentionAudit[]}>{
+  const audit:AttentionAudit[]=[];
+  const all=await fetchWireFeeds(input.fetcher,audit);
   await fillSentencesFromArticles(all,input.region,input.sessionDate,input.change,input.now??Date.now(),input.fetcher,audit);
   const reports=selectWireReports(all,input.region,input.sessionDate,input.change,input.now??Date.now());
   for(const report of reports)audit.push({sourceId:'wire:report:'+report.url.replace(/^https:\/\//,''),url:report.url,status:'PASS',count:1,error:null});
-  return {reports,audit};
+  const events=input.region==='KOREA'?marketEventReports(all,input.sessionDate,input.now??Date.now()):[];
+  for(const report of events)audit.push({sourceId:'wire:event:'+report.url.replace(/^https:\/\//,''),url:report.url,status:'PASS',count:1,error:null});
+  return {reports,events,audit};
+}
+
+/**
+ * MO-32 (#97 11/24·11/26·11/28): the Korea close article never named a sidecar or circuit breaker even on a -6% day,
+ * while every top post put it in the title. A market-stabilisation measure is quoted only when a wire headline of the
+ * session day (KST) itself reports it as triggered ('발동'); speculation ('가능성', '우려', '임박', questions) is not a fact.
+ * One report per measure (매도/매수 사이드카, 서킷브레이커 × 코스피/코스닥), the earliest first.
+ */
+export const MARKET_EVENT=/사이드카|서킷\s?브레이커/;
+export function marketEventReports(reports:WireReport[],sessionDate:string,now:number):WireReport[]{
+  const from=Date.parse(sessionDate+'T00:00:00+09:00'),to=Math.min(from+86400000,now);
+  const byKey=new Map<string,WireReport>();
+  const ordered=[...new Map(reports.map(item=>[item.url,item])).values()].filter(item=>{
+    const at=Date.parse(item.publishedAt);
+    return at>=from&&at<=to&&MARKET_EVENT.test(item.title)&&/발동/.test(item.title)&&!/가능|우려|임박|전망|[?？]/.test(item.title)&&/코스피|코스닥|유가증권|증시/.test(item.title);
+  }).sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+  for(const item of ordered){
+    const kind=/서킷\s?브레이커/.test(item.title)?'cb':/매수\s?사이드카/.test(item.title)?'buy':/매도\s?사이드카/.test(item.title)?'sell':'sidecar';
+    const market=/코스닥/.test(item.title)&&!/코스피/.test(item.title)?'kosdaq':/코스피|유가증권/.test(item.title)&&!/코스닥/.test(item.title)?'kospi':'both';
+    if(!byKey.has(kind+':'+market))byKey.set(kind+':'+market,item);
+  }
+  return [...byKey.values()].slice(0,2);
+}
+
+/** Market-event headlines only, for runs where a broker brief already explains the session (no close-report fallback). Never throws. */
+export async function collectWireEvents(input:{sessionDate:string;fetcher:typeof fetch;now?:number}):Promise<{events:WireReport[];audit:AttentionAudit[]}>{
+  const audit:AttentionAudit[]=[];
+  try{
+    const events=marketEventReports(await fetchWireFeeds(input.fetcher,audit),input.sessionDate,input.now??Date.now());
+    for(const report of events)audit.push({sourceId:'wire:event:'+report.url.replace(/^https:\/\//,''),url:report.url,status:'PASS',count:1,error:null});
+    return {events,audit};
+  }catch{return {events:[],audit}}
 }
