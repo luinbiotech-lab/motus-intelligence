@@ -1,0 +1,115 @@
+{
+  "schema": "motus.ai-narrative/1",
+  "bundleHash": "6d85d4f7783ed348",
+  "lead": {
+    "text": "직전 미국 정규장에서 추적 대상 AI 관련 종목은 10개 가운데 10개가 올랐다. 가장 강한 종목은 팔란티어(PLTR, +5.24%), 가장 약한 종목은 마이크로소프트(MSFT, +0.60%)였다. 다올투자증권은 11월 30일 아침 리포트에서 AI 관련주 중심으로 저가 매수세가 유입됐다고 진단했다.",
+    "factIds": [
+      "F5",
+      "F16"
+    ]
+  },
+  "keyPoints": [
+    {
+      "text": "10개 종목 가운데 10개가 올랐고, 팔란티어가 +5.24%로 가장 강했다.",
+      "factIds": [
+        "F5"
+      ]
+    },
+    {
+      "text": "다올투자증권과 SK증권은 AI·반도체 관련주에 저가 매수세가 유입돼 3대 지수가 상승 마감했다고 진단했다.",
+      "factIds": [
+        "F16",
+        "F18"
+      ]
+    },
+    {
+      "text": "신한투자증권은 빅테크 CapEx가 2027년 1조달러를 돌파할 것으로 전망했다.",
+      "factIds": [
+        "F21"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "AI 관련주는 직전 정규장에서 얼마나 올랐나",
+      "paragraphs": [
+        {
+          "text": "주가는 11월 27일 미국 정규장 종가 기준이다. 팔란티어(PLTR)는 +5.24%로 가장 큰 폭으로 올랐고, AMD가 +4.56%, 아마존(AMZN)이 +3.96%, 브로드컴(AVGO)이 +3.82%로 뒤를 이었다.",
+          "factIds": [
+            "F1",
+            "F5",
+            "F6",
+            "F7",
+            "F8",
+            "F9"
+          ]
+        },
+        {
+          "text": "나머지 종목도 모두 상승했지만 폭은 작았다. TSMC(TSM)는 +3.21%, 오라클(ORCL)과 메타(META)는 각각 +3.13%였다. 엔비디아(NVDA)는 +0.80%, 알파벳(GOOGL)은 +0.68%, 마이크로소프트(MSFT)는 +0.60%를 기록했다.",
+          "factIds": [
+            "F10",
+            "F11",
+            "F12",
+            "F13",
+            "F14",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "증권사들은 반등 배경을 어떻게 봤나",
+      "paragraphs": [
+        {
+          "text": "다올투자증권은 추수감사절 휴장 사이 아시아와 유럽 증시가 반등하며 투자심리가 개선됐고, AI 관련주 중심으로 저가 매수세가 들어왔다고 진단했다. SK증권도 최근 낙폭이 컸던 반도체·AI 관련주에 저가 매수세가 유입됐다고 짚었다.",
+          "factIds": [
+            "F16",
+            "F18"
+          ]
+        },
+        {
+          "text": "신한투자증권은 여전한 반도체 수출 노이즈에도 기술주 중심으로 반발 매수세가 들어왔다며 S&P500 +1.6%, NASDAQ +2.3%, Dow +1.2%를 전했다. KB증권은 주간 기준 S&P500 +5.6%, 나스닥 +6.7%를 제시하며 수익성 우려로 조정받았던 AI주에 낙폭 과대 인식이 작용했다고 분석했다.",
+          "factIds": [
+            "F17",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "AWS는 이번 공지에서 무엇을 내놨나",
+      "paragraphs": [
+        {
+          "text": "아마존웹서비스(AWS)는 11월 29일(한국 시간) What’s New 공지에 「Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog」 발표를 게시했다. 중심 제품은 SageMaker AI이며, 신규 AI 제품·기능 공개에 관한 내용이다. 같은 날 「Amazon WorkSpaces now lets people and AI agents collaborate side by side, securely, from first login (Preview)」도 올라왔다. AI 보안·안전 강화에 관한 내용으로, 언급된 제품은 Amazon Bedrock이다.",
+          "factIds": [
+            "F2",
+            "F4"
+          ]
+        },
+        {
+          "text": "11월 30일(한국 시간)에는 「AWS Glue Data Catalog now supports built-in lineage for data and AI assets」 발표가 게시됐다. 신규 AI 제품·기능 공개에 관한 내용이며, 원문에서 언급된 제품은 SageMaker AI이다.",
+          "factIds": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "AI 투자 확대와 수익화 논의는 어떻게 이어지나",
+      "paragraphs": [
+        {
+          "text": "신한투자증권은 「AI 수익화, 진실의 순간」 리포트에서 “2027년은 카드를 뒤집을 시간이다”라고 썼다. 빅테크 CapEx는 2027년 1조달러를 돌파하고, 자본지출이 피크인 2029년에는 1조 7,660억달러로 예상되며, 3년간 연평균 성장률은 20%에 달할 전망이라고 분석했다.",
+          "factIds": [
+            "F21"
+          ]
+        },
+        {
+          "text": "대신증권은 「AI 헬스케어 Vol.1: AI 신약개발 A to Z」 리포트에서 빅파마와 빅테크 모두 신약 연구에 AI 투자를 확대하고 있다고 분석했다.",
+          "factIds": [
+            "F22"
+          ]
+        }
+      ]
+    }
+  ]
+}
