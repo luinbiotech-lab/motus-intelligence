@@ -1,0 +1,19 @@
+name: diag-price-check
+on:
+  push:
+    branches: [diag/mobile-redirect-20261108]
+    paths: [.github/workflows/diag-price-check.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    permissions: {contents: write}
+    timeout-minutes: 5
+    steps:
+      - run: |
+          set +e; mkdir out; cd out
+          for c in 005930 000660 009150 034020 005380 006400; do echo "== $c" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/price?pageSize=3&page=1" | jq -c '.[]|{localTradedAt,closePrice,compareToPreviousClosePrice,fluctuationsRatio}' >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/basic" | jq -c '{closePrice,fluctuationsRatio,marketStatus,localTradedAt,stockExchangeType:.stockExchangeType.name,over:(.overMarketPriceInfo|if .==null then null else {overMarketStatus,overPrice,tradingSessionType,localTradedAt} end)}' >> r.txt; done
+          echo "== KOSPI trend" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/index/KOSPI/trend" | jq -c . >> r.txt
+          cat r.txt
+      - run: |
+          cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
+          git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price

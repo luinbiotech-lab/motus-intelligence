@@ -1,7 +1,7 @@
 name: diag-regression-152
 # Read-only regression run for PR #152: builds the article on main and on the PR head with real public data.
 # No --execute, MOTUS_LIVE_PUBLISH_ENABLED=false, no Blogger secrets, never writes ops-data.
-on: push
+on: workflow_dispatch
 jobs:
   run:
     strategy:
