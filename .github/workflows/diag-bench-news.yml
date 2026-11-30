@@ -1,5 +1,9 @@
 name: diag-bench-news
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [diag/mobile-redirect-20261108]
+    paths: [.github/workflows/diag-bench-news.yml]
 jobs:
   shots:
     runs-on: ubuntu-24.04
