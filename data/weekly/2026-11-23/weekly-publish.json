@@ -1,9 +1,8 @@
 {
   "identity": "weekly|2026-11-23",
   "runDate": "2026-11-30",
-  "state": "REFRESHED",
+  "state": "SKIP",
+  "reason": "this week is already refreshed",
   "postId": "436293680527295070",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/11/1130124royal-bank-of-canada-67-09.html",
-  "title": "주간 증시 전망(11/30~12/4)｜Royal Bank Of Canada 실적 주목…지난주 나스닥 6.7% 상승·코스피 0.9% 상승",
-  "publishCallCount": 1
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/11/1130124royal-bank-of-canada-67-09.html"
 }
