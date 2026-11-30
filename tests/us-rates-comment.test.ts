@@ -45,12 +45,12 @@ test('a small move is not read as the driver; a wire sentence about rates is quo
 import {createFirstSplitDailyProductionRun} from '../src/intelligence/split-daily-production.js';
 import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 import {renderUSEditorialArticle} from '../src/publishers/editorial-article.js';
-test('the rate comment is printed inside the 금리·달러·변동성 section, under the tile, once', ()=>{
+test('the rate comment is printed once in the rates section, in wire wording', ()=>{
   const unit=createFirstSplitDailyProductionRun().units.find(item=>item.category==='US_MARKET')!;
   const view=structuredClone(unit.viewModel) as USMarketDailyViewModel;
   assert.ok(view.supportingMetrics.length);
   view.deepSections=[...(view.deepSections??[]),composeRatesComment({points,sessionDate:'2026-11-12',indexes,bundle})!];
-  const html=renderUSEditorialArticle(view).html,macro=html.indexOf('data-section="us-macro"'),next=html.indexOf('data-section=',macro+20);
+  const html=renderUSEditorialArticle(view).html,macro=html.indexOf('data-section="us-rates"'),next=html.indexOf('data-section=',macro+20);
   assert.ok(macro>0);
   const section=html.slice(macro,html.indexOf('</section>',macro)).replace(/<[^>]+>/g,'');
   assert.match(section,/전 거래일\(11월 11일 4\.98%\)보다/);
@@ -58,4 +58,5 @@ test('the rate comment is printed inside the 금리·달러·변동성 section, 
   assert.match(section,/가 관심사다\./);
   assert.doesNotMatch(section,/MOTUS 해석|전망 아님|확인 지점/);
   assert.equal((html.replace(/<[^>]+>/g,'').match(/5거래일 전\(11월 5일/g)??[]).length,1);
+  assert.match(section,/5거래일 전\(11월 5일 4\.84%\)보다는 26bp 높다/);assert.doesNotMatch(section,/과 비교하면|\+26bp이다/);
 });

@@ -131,8 +131,9 @@ test('official-source AI pipeline publishes a verified, evidence-bound Korean ar
     assert.ok(result.audit.some(entry=>entry.sourceId.startsWith('ai:rss-evidence:')&&entry.url==='https://openai.com/index/securing'&&entry.status==='PASS'),'403 pages fall back to recorded official RSS evidence');
     assert.ok(!links.includes('https://openai.com/index/securing'),'but a thin RSS-only item is not published');
     const quality=evaluateEditorialQuality(unit.title,unit.render.html);
-    assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=900&&quality.proseBlockCount>=4,'meets the proposed 900-char/4-block depth gate');
-    assert.match(quality.visibleText,/MOTUS 분석: /);assert.doesNotMatch(quality.visibleText,/rolling out the AI assistant|will provide 50 megawatts/);
+    // Press layout (owner card 2026-12-01): no label, no method note; the production depth gate (500 chars / 3 blocks) still applies.
+    assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=700&&quality.proseBlockCount>=4,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
+    assert.doesNotMatch(quality.visibleText,/MOTUS 분석|공식 AI 채널 \d+곳/);assert.doesNotMatch(quality.visibleText,/rolling out the AI assistant|will provide 50 megawatts/);
     assert.equal(buildProductionVerification(result.payload!,'internal',result.audit,at).verification,'VERIFIED');
   }finally{await rm(root,{recursive:true,force:true})}
 });
@@ -157,15 +158,16 @@ test('an article URL that redirects off the publisher domain is excluded',async(
   assert.equal(result.state,'SKIP');assert.ok(result.audit.some(entry=>entry.error==='AI_REDIRECT_OFF_OFFICIAL_DOMAIN'));
 });
 
-test('a single verified event still meets the 900-character / 4-block depth gate',async()=>{
+test('a single verified event still meets the production depth gate in the press layout',async()=>{
   const fetcher=(async(input:RequestInfo|URL)=>{const url=String(input);
     if(url.includes('blogs.nvidia.com/feed/'))return new Response(`<rss>${item('Kazakhstan Expands Compute for Its AI Future','https://blogs.nvidia.com/blog/kz/','Sun, 25 Oct 2026 02:00:13 +0000','x')}</rss>`);
     if(url.includes('blogs.nvidia.com/blog/kz'))return new Response(`<article><p>${kz}</p></article>`);
     return new Response('<rss></rss>');}) as typeof fetch;
   const result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
   assert.equal(result.state,'LIVE_READY');const quality=evaluateEditorialQuality(result.payload!.unit.title,result.payload!.unit.render.html);
-  assert.ok(quality.visibleText.length>=900&&quality.proseBlockCount>=4,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
-  assert.match(quality.visibleText,/공식 AI 채널 \d+곳에서 최근 4일간 게시된 AI 발표 \d+건을 확인했고, 원문 출처와 발표일이 검증된 1건/);
+  assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=500&&quality.proseBlockCount>=3,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
+  // The method note ('공식 AI 채널 N곳에서 …') is not printed (2026-11-22 owner: no 작성 방법 안내문); the catalogue lines become one sentence.
+  assert.doesNotMatch(quality.visibleText,/공식 AI 채널 \d+곳/);assert.match(quality.visibleText,/원문에는 Blackwell과 카자흐스탄이 언급됐고 GPU 2,000개, 50메가와트 등의 수치가 제시됐다\./);
 });
 
 test('RSS content that may be an excerpt cannot lead when the page is blocked',async()=>{
@@ -197,7 +199,7 @@ test('stated date comes from the page timestamp, channel from the article URL, a
   const result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
   assert.equal(result.state,'LIVE_READY',String(result.reason));
   const text=evaluateEditorialQuality(result.payload!.unit.title,result.payload!.unit.render.html).visibleText;
-  assert.match(text,/2026년 10월 22일\(한국 시간\) 공식 블로그에/);assert.doesNotMatch(text,/10월 23일\(한국 시간\)|공식 뉴스룸에/);
+  assert.match(text,/마이크로소프트는 22일\(한국 시간\) 공식 블로그에/);assert.doesNotMatch(text,/10월 23일\(한국 시간\)|공식 뉴스룸에/);
   const page=result.audit.find(entry=>entry.sourceId==='ai:page:1')!;assert.equal(page.dateField,'page.datePublished');assert.equal(page.sourceTimestamp,'2026-10-22T14:00:32.000Z');
 
   const aws=synthesizeEvidenceBoundAIEvent({topicId:'a',publisher:'Amazon AWS',sourceId:'aws-whats-new',title:'Web Search on Amazon Bedrock now supports domain filtering and user location controls',link:'https://aws.amazon.com/about-aws/whats-new/2026/10/bedrock-web-search/',publishedAt:'2026-10-23T18:00:00Z',evidence:'Web Search on Amazon Bedrock now gives you more control over the results that ground a model response. Both are configured directly on the web_search tool in your existing OpenAI Responses API request, and work with OpenAI-compatible clients.',basis:'OFFICIAL_PAGE'})!;

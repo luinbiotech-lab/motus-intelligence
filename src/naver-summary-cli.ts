@@ -7,8 +7,8 @@
 import {existsSync,readdirSync} from 'node:fs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
-import type {KoreaMarketDailyViewModel} from './intelligence/daily-masters.js';
-import {koreaPressText} from './publishers/press-article.js';
+import type {AIIntelligenceDailyViewModel,KoreaMarketDailyViewModel,USMarketDailyViewModel} from './intelligence/daily-masters.js';
+import {koreaPressText,usPressText,aiPressText} from './publishers/press-article.js';
 import {buildNaverSummary,extractArticleFacts,phoneText,selectEveningParts,type PublishedCandidate} from './reports/naver-summary.js';
 
 async function readUnit(date:string,category:'korea'|'us'|'ai'):Promise<PublishedCandidate|null>{
@@ -21,6 +21,7 @@ async function readUnit(date:string,category:'korea'|'us'|'ai'):Promise<Publishe
   // same facts come from the stored view model (identical figures, built by koreaPressText).
   let facts=extractArticleFacts(unit.render.html);const check=unit.viewModel.checkpoints?.[0];
   if(category==='korea'&&!facts.keyPoints.length&&/data-layout="press-article/.test(unit.render.html)){const view=unit.viewModel as unknown as KoreaMarketDailyViewModel,synthesis=(view.deepSections??[]).flatMap(section=>section.paragraphs.map(p=>p.text)).find(text=>text.startsWith('MOTUS 정리:'));facts={keyPoints:koreaPressText(view).keyPoints,synthesis:synthesis?synthesis.replace(/^MOTUS 정리:\s*/,'').slice(0,220):null}}
+  if(category!=='korea'&&!facts.keyPoints.length&&/data-layout="press-article/.test(unit.render.html)){const text=category==='us'?usPressText(unit.viewModel as unknown as USMarketDailyViewModel):aiPressText(unit.viewModel as unknown as AIIntelligenceDailyViewModel);facts={keyPoints:text.keyPoints,synthesis:text.paragraphs[0]?.slice(0,220)??null}}
   return {operationDate:date,registeredAt:registration?.registeredAt??'',category,title:unit.title,url,keyPoints:facts.keyPoints,synthesis:facts.synthesis,checkpoint:check?check.watchFor:null,heroImageUrl:unit.viewModel.heroImage?.url??null,topStock:category==='korea'?unit.viewModel.deepSections?.find(s=>s.key==='korea-stocks')?.bars?.[0]?.label??null:category==='ai'?unit.title.match(/^([^\s…]+?)(?:이|가|은|는|의)?(?=[\s…])/)?.[1]??null:null};
 }
 const CATEGORIES=['korea','us','ai'] as const;

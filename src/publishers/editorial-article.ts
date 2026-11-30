@@ -4,7 +4,7 @@ import {MOTUS_DISPLAY_NAME} from '../content/publisher-schema.js';
 import {renderMarketTrendSection} from './motus.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {relatedCategoryHubs} from './related-posts.js';
-import {renderKoreaPressArticle} from './press-article.js';
+import {renderKoreaPressArticle,renderUSPressArticle,renderAIPressArticle} from './press-article.js';
 
 const BODY='font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere';
 const SECTION='width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0';
@@ -79,7 +79,9 @@ export function deepSection(input:import('../intelligence/daily-masters.js').Art
   return roleSection(item.title,body,role,item.key);
 }
 
-export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
+/** AI daily in the press layout (owner decision card 2026-12-01 '시안대로 적용', 미국·AI도 같은 형식). */
+export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {return renderAIPressArticle(view)}
+export function renderAIEditorialArticleLegacy(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
   const deep=view.deepSections??[],seen=new Set<string>([normalized(view.todayCore.summary)]),parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(view.todayCore.summary)];
   const stocks=deep.find(item=>item.key==='ai-stocks'),research=deep.find(item=>item.key==='ai-broker-research'),firstCard=research?.paragraphs.find(p=>p.report?.target)?.report;
   parts.push(keyPoints([stocks?.paragraphs[0]?.text??'',view.issues.length?`공식 발표: ${view.issues.slice(0,3).map(issue=>issue.headline).join(' / ')}.`:'',firstCard?`증권가: ${firstCard.company??firstCard.title} 목표주가 ${firstCard.target}원(${firstCard.broker}${firstCard.rating?`, ${firstCard.rating}`:''}) 등 AI 수요 리포트 ${research!.paragraphs.length}건.`:'']));
@@ -100,7 +102,9 @@ export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):Dail
   parts.push(relatedPosts(view.relatedPosts,BLOGGER_EDITORIAL_CATEGORIES.AI_INTELLIGENCE.publicLabel));parts.push(sources(view.sources));return finish('ai-intelligence',view.title,BLOGGER_EDITORIAL_CATEGORIES.AI_INTELLIGENCE.publicLabel,parts.filter(Boolean),['masthead','lead','key-points','issues','watch','sources']);
 }
 
-export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {
+/** US close article in the press layout (owner decision card 2026-12-01 '시안대로 적용', 미국·AI도 같은 형식). */
+export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {return renderUSPressArticle(view)}
+export function renderUSEditorialArticleLegacy(view:USMarketDailyViewModel):DailyMasterRenderResult {
   const terms=new Set<string>();const describe=(value:string)=>explainTerms(value.replace('U.S. 10Y Treasury Yield (미국 10년물 국채금리)','미국 10년물 국채금리'),terms);
   const parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(describe([view.marketSummary,...view.marketCommentary].join(' ')))];
   const deep=(view.deepSections??[]).filter(item=>item.key!=='us-rates-comment'),place=(where:'early'|'late'|'risks')=>deep.filter(item=>(item.placement??'early')===where).map(deepSection).filter(Boolean);

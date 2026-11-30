@@ -62,3 +62,54 @@ test('a falling day reads as a fall and names the sellers first only by size',()
   assert.equal(t.paragraphs[2],'유가증권시장에서 기관과 개인은 각각 6천834억원, 3천892억원어치를 순매수했다. 외국인은 1조5천516억원어치를 순매도했다.');
   assert.equal(t.closing,'다음 거래일에는 외국인 매도세가 이어질지가 관심이다.');
 });
+
+import {readFileSync} from 'node:fs';
+import {usPressText,renderUSPressArticle,pressRateFact} from '../src/publishers/press-article.js';
+import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
+// The 2026-11-26 US close article as published (ops-data data/operations/2026-11-26/us/published-unit.json viewModel).
+const us=():USMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests/fixtures/us-20261126-view.json',import.meta.url),'utf8'));
+
+test('US close reads as a wire close report built only from the published figures',()=>{
+  const t=usPressText(us());
+  assert.deepEqual(t.dek,['3대 지수 혼조…나스닥 0.62% 하락','오라클 5% 넘게 급락, 10년물 금리 4.85%로 하락']);
+  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. 업종별로는 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
+  assert.equal(t.paragraphs[1],'뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.33% 오른 50,182.95에, S&P 500지수는 0.25% 내린 7,182.78에, 기술주 중심의 나스닥 종합지수는 0.62% 내린 23,585.80에 장을 마쳤다.');
+  assert.equal(t.paragraphs[2],'S&P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 8.14% 낮은 수준이다.');
+  assert.match(t.sectorParagraphs[1]!,/^시가총액 상위 종목 가운데 오라클\(ORCL\)은 5\.13% 내린 103\.88달러에 마감했다\./);
+  assert.match(t.rateParagraph!,/^미국 10년물 국채금리는 11월 25일 4\.85%로 전 거래일\(11월 24일 4\.91%\)보다 6bp 내렸다\. 5거래일 전\(11월 18일 5\.07%\)보다는 22bp 낮다\./);
+  // Older runs stored labelled reading/forecast lines; they never reach the article.
+  assert.doesNotMatch(t.rateParagraph!,/MOTUS|해석|전망 아님|확인 지점|관전 포인트/);
+});
+
+test('US press article has no labels, boxes or method notes and ends with the sources section',()=>{
+  const html=renderUSPressArticle(us()).html,text=html.replace(/<[^>]+>/g,' ');
+  assert.match(html,/data-product="motus-us-market" data-layout="press-article-1" data-history-status="verified"/);
+  assert.doesNotMatch(text,/MOTUS 분석|MOTUS 해석|MOTUS 정리|관전 포인트|전망 아님|확인 대상|확인점|원인 미확인|추정\)|핵심 요약|앞으로 확인할 것/);
+  assert.match(text,/자료: 야후 파이낸스·세인트루이스 연방준비은행\(FRED\)·미국 재무부/);
+  assert.ok(html.lastIndexOf('data-section="sources"')>html.lastIndexOf('data-section="related"'));
+  assert.equal(pressRateFact('5거래일 전(11월 5일 4.84%)과 비교하면 +26bp이다. 최근 20거래일 범위 4.79%~5.10%에서 최고치다. 5거래일 연속 상승이다.'),'5거래일 전(11월 5일 4.84%)보다는 26bp 높다. 최근 20거래일 범위(4.79~5.10%)의 최고치다. 닷새 연속 상승이다.');
+});
+
+import {aiPressText,renderAIPressArticle} from '../src/publishers/press-article.js';
+import type {AIIntelligenceDailyViewModel} from '../src/intelligence/daily-masters.js';
+// The 2026-11-26 AI article as published (ops-data data/operations/2026-11-26/ai/published-unit.json viewModel).
+const ai=():AIIntelligenceDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests/fixtures/ai-20261126-view.json',import.meta.url),'utf8'));
+
+test('AI daily reads as a news report: stock moves, broker quotes, then the official announcements as facts',()=>{
+  const t=aiPressText(ai());
+  assert.equal(t.dek[0],'AI 대표 종목 10개 중 8개 하락…오라클 5.13%·엔비디아 3.91% 약세');
+  assert.equal(t.paragraphs[0],'25일(현지시간) 미국 증시에서 AI 대표 종목 10개 가운데 8개가 내렸다. 오라클이 5.13%, 엔비디아가 3.91% 내렸고 메타는 3.40% 올랐다.');
+  assert.ok(t.paragraphs.includes('SK증권은 26일 아침 보고서에서 "AI 회의론 속 저가 매수 유입에 혼조 마감"이라고 진단했다.'));
+  assert.ok(t.paragraphs.some(p=>p.includes('iM증권은 LG유플러스와 SK텔레콤 목표주가를 각각 1만9천500원, 11만2천원으로 제시했다.')));
+  assert.match(t.newsParagraphs[0]!,/^오픈AI는 24일\(한국 시간\) 공식 블로그에 「GPT-6 models demonstrate intrinsic protein-design capabilities」 제목의 글을 올렸다\./);
+  // Market issue day: the template readings of each announcement are not printed.
+  assert.ok(!t.newsParagraphs.some(p=>/과금 구조|매출로 이어지지는/.test(p)));
+});
+
+test('AI press article has no labels, boxes, method notes or forward-check lines',()=>{
+  const html=renderAIPressArticle(ai()).html,text=html.replace(/<[^>]+>/g,' ');
+  assert.match(html,/data-product="motus-ai-intelligence" data-layout="press-article-1"/);
+  assert.doesNotMatch(text,/MOTUS 분석|MOTUS 정리|MOTUS 해석|공식 AI 채널 \d+곳|확인 지점|확인할 필요|관전 포인트|앞으로 확인할 것|오늘의 AI 발표|요약문 없이/);
+  assert.equal((html.match(/<img/g)??[]).length,1,'one picture: the stock chart');
+  assert.ok(html.lastIndexOf('data-section="sources"')>html.lastIndexOf('data-section="related"'));
+});
