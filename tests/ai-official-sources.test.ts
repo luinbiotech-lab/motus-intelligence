@@ -203,3 +203,18 @@ test('stated date comes from the page timestamp, channel from the article URL, a
   const aws=synthesizeEvidenceBoundAIEvent({topicId:'a',publisher:'Amazon AWS',sourceId:'aws-whats-new',title:'Web Search on Amazon Bedrock now supports domain filtering and user location controls',link:'https://aws.amazon.com/about-aws/whats-new/2026/10/bedrock-web-search/',publishedAt:'2026-10-23T18:00:00Z',evidence:'Web Search on Amazon Bedrock now gives you more control over the results that ground a model response. Both are configured directly on the web_search tool in your existing OpenAI Responses API request, and work with OpenAI-compatible clients.',basis:'OFFICIAL_PAGE'})!;
   assert.doesNotMatch(aws.facts.join(' '),/오픈AI/);assert.match(aws.facts[0]!,/공식 What’s New 공지에/);
 });
+
+test('screen diagnostics count why each publisher’s feed items were dropped before page fetch (MOT-057)',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'motus-ai-screen-'));const original=console.error,lines:string[]=[];
+  try{
+    const covered=join(root,'2026-10-24','ai');await mkdir(covered,{recursive:true});
+    await writeFile(join(covered,'publish-ledger.jsonl'),JSON.stringify({event:'PUBLISHED',category:'AI_INTELLIGENCE',fingerprint:'sha256:published',sourceUrls:['https://blogs.nvidia.com/blog/covered/']})+'\n','utf8');
+    console.error=(...args:unknown[])=>{lines.push(args.map(String).join(' '))};
+    await new RepositoryInternalDailyBuilder(fetcherFor(),{},undefined,undefined,undefined,root).build('AI_INTELLIGENCE',at);
+  }finally{console.error=original;await rm(root,{recursive:true,force:true})}
+  const line=lines.find(value=>value.startsWith('AI_SCREEN '));assert.ok(line,'AI_SCREEN line is logged');
+  const log=JSON.parse(line!.slice('AI_SCREEN '.length)) as Record<string,Record<string,number>>;
+  assert.equal(log['NVIDIA']!['ALREADY_PUBLISHED'],1);assert.equal(log['Microsoft']!['OFF_DOMAIN'],1);
+  assert.ok((log['NVIDIA']!['KEPT']??0)>=1&&(log['Microsoft']!['KEPT']??0)>=1);
+  assert.deepEqual(log['Meta'],{},'a publisher with no feed items is listed with no counts, so silence is visible');
+});

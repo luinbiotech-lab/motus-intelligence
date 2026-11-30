@@ -112,12 +112,18 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     if(source.kind==='rss'){const xml=await this.text(source.url,'AI_INTELLIGENCE',source.id,at,audit);for(const item of parseFeed(xml).slice(0,40))pool.push({source,item})}
     else{const html=await this.text(source.url,'AI_INTELLIGENCE',source.id,at,audit);for(const link of parseAnthropicIndex(html).slice(0,4))pool.push({source,item:{title:'',link,publishedAt:'',summary:'',fullText:''}})}
    }catch{}}
+   // Diagnostics (MOT-057): per-publisher counts of why feed items were screened out before any page fetch; logged, never gated on.
+   const screenLog:Record<string,Record<string,number>>={},note=(publisher:string,reason:string)=>{const row=screenLog[publisher]??={};row[reason]=(row[reason]??0)+1};
+   for(const source of OFFICIAL_AI_SOURCES)screenLog[source.publisher]??={};
    const seenTitles=new Set<string>(),seenLinks=new Set<string>(),screened=pool.filter(({source,item})=>{
-    const link=canonical(item.link);
-    if(!isOfficialLink(item.link,source.domains)||alreadyCovered.has(link)||seenLinks.has(link))return false;
+    const link=canonical(item.link),publisher=source.publisher;
+    if(!isOfficialLink(item.link,source.domains)){note(publisher,'OFF_DOMAIN');return false}
+    if(alreadyCovered.has(link)){note(publisher,'ALREADY_PUBLISHED');return false}
+    if(seenLinks.has(link)){note(publisher,'DUPLICATE_LINK');return false}
     seenLinks.add(link);
-    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)||!isNewsLike(item.title))return false;if(source.aiFilter&&!isAIHeadline(item.title))return false;seenTitles.add(key)}
-    return !item.publishedAt||withinWindow(item.publishedAt);
+    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){note(publisher,'NOT_NEWS_LIKE');return false}if(source.aiFilter&&!isAIHeadline(item.title)){note(publisher,'NOT_AI_HEADLINE');return false}seenTitles.add(key)}
+    if(item.publishedAt&&!withinWindow(item.publishedAt)){note(publisher,'OUTSIDE_WINDOW');return false}
+    note(publisher,'KEPT');return true;
    }).sort((a,b)=>(Date.parse(b.item.publishedAt)||0)-(Date.parse(a.item.publishedAt)||0));
    // Round-robin across publishers so one prolific channel cannot crowd out the others.
    const byPublisher=new Map<string,typeof screened>();for(const entry of screened){const list=byPublisher.get(entry.source.publisher)??[];list.push(entry);byPublisher.set(entry.source.publisher,list)}
@@ -153,6 +159,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     if(event)events.push(event);
     candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:event?`EVENT:${event.eventType}`:'SYNTHESIS_NULL',title,evidenceChars:evidence.length,classified:classifyAIEvent(title,evidence,item.link)?.type??null});
    }
+   console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
    const synthesized=selectAIEvents(events);if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
    const corroboratingSources:NewsletterSourceLink[]=[];if(synthesized.some(item=>/베라 루빈/.test(item.topic))){try{const html=await this.text(AI_CORROBORATION.veraRubinGoogleCloud,'AI_INTELLIGENCE','ai:corroboration:google-cloud-vera-rubin',at,audit),plain=clean(html),lower=plain.toLowerCase();if(/vera\s+rubin/.test(lower)&&/a5x/.test(lower)){corroboratingSources.push(source('구글 클라우드 A5X·Vera Rubin 공식 발표',AI_CORROBORATION.veraRubinGoogleCloud,'Google Cloud'))}else throw new Error('AI_CORROBORATION_CONTENT_MISMATCH')}catch{}}
