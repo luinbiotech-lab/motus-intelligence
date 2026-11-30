@@ -176,16 +176,44 @@ export function kstDateLabel(iso:string):string {
   return `${get('year')}년 ${get('month')}월 ${get('day')}일`;
 }
 
-export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
-  // Entities and figures are read from the title and the opening of the official body only, so page
-  // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
+/**
+ * Entities and figures are read from the title and the opening of the official body only, so page
+ * chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
+ * Shared by the synthesis and by the MO-33 diagnostics so both always apply the same rule.
+ */
+function evidenceSignals(input:EvidenceBoundAIInput) {
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
-  if(!classified)return null;
-  const company=companyKorean(input.publisher),type=TYPE_KO[classified.type];
+  const company=companyKorean(input.publisher);
   const places=findAll(text,PLACES),orgs=findAll(withoutApiMentions(text),COMPANIES).filter(name=>name!==company&&!company.startsWith(name)&&!name.startsWith(company));
   const product=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
   const place=places[0]??null,org=orgs[0]??null;
   const productInTitle=Boolean(product&&input.title.includes(product));
+  const richness=(productInTitle?1:product?0.5:0)+(place?1:0)+(org?1:0)+Math.min(figures.length,2);
+  return {text,classified,company,places,orgs,product,figures,place,org,productInTitle,richness};
+}
+
+/** Minimum official text before an evidence-bound item is attempted (internal-live-daily applies the same numbers). */
+export function evidenceBoundMinimumChars(basis:AIEvidenceBasis):number {return basis==='OFFICIAL_PAGE'?200:100}
+
+export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
+/**
+ * MO-33 (2026-11-30): why an official candidate did not become an event. Diagnostics only — the run log records
+ * it so a Monday/holiday HOLD can be traced to type rules vs. thin detail vs. short text. It never changes a gate.
+ * EVIDENCE_SHORT: official text below the minimum; NO_TYPE: no event type from title/body/product name;
+ * NO_DETAIL: typed, but no product, place, partner or figure to state beyond the headline (richness 0).
+ */
+export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisNullReason|null {
+  if(input.evidence.length<evidenceBoundMinimumChars(input.basis))return 'EVIDENCE_SHORT';
+  const signals=evidenceSignals(input);
+  if(!signals.classified)return 'NO_TYPE';
+  if(signals.richness===0)return 'NO_DETAIL';
+  return null;
+}
+
+export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
+  const {text,classified,company,places,orgs,product,figures,place,org,productInTitle,richness:detailRichness}=evidenceSignals(input);
+  if(!classified)return null;
+  const type=TYPE_KO[classified.type];
   const newProduct=productInTitle&&/^(?:introducing|meet|announcing|launching)\b/i.test(input.title);
   const topic=classified.type==='launch'&&productInTitle?(newProduct?`${product}`:`${product} 신규 기능`)
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
@@ -202,7 +230,7 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   if(figures.length)facts.push(`원문은 ${figures.join(', ')} 등의 수치를 명시했다.`);
   if(input.basis==='OFFICIAL_PAGE_SUMMARY')facts.push(`원문 페이지에서 기사 본문을 추출하지 못해 이 항목은 ${company} 공식 페이지의 요약 설명을 근거로 정리했다.`);
   else if(input.basis!=='OFFICIAL_PAGE')facts.push(`${input.fallbackReason==='PAGE_TEXT_INSUFFICIENT'?'원문 페이지에서 본문을 충분히 추출하지 못해':'원문 페이지가 자동 수집을 허용하지 않아'} 이 항목은 ${company} 공식 RSS에 게시된 ${input.basis==='OFFICIAL_RSS_FULLTEXT'?'본문':'요약'}을 근거로 정리했으며, 발표일은 공식 RSS 기록으로 확인했다.`);
-  const richness=(productInTitle?1:product?0.5:0)+(place?1:0)+(org?1:0)+Math.min(figures.length,2);
+  const richness=detailRichness;
   // Short product-update notices (e.g. AWS What's New) rank below announcements from blogs and newsrooms.
   const priority=input.sourceId==='aws-whats-new'?-2:0;
   // Too little first-party detail to state anything beyond the headline: not an article item.
