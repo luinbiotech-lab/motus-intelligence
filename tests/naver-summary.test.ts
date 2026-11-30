@@ -61,3 +61,12 @@ test('the evening post is the newest Korea close plus the U.S./AI articles alrea
   assert.ok(text.startsWith('[제목]\n11월 12일 증시 브리핑')&&text.includes('\n[태그]\n#오늘의증시')&&text.includes('\n[본문]\n11월 12일'));
   assert.equal(selectEveningParts(units.filter(part=>part.category!=='korea')),null);
 });
+test('a Korea-only post does not promise U.S. or AI coverage in the intro or tags (MOT-058)', ()=>{
+  const s=buildNaverSummary('2026-11-30',[{category:'korea',title:'11월 30일 코스피 마감, 6.21% 급등해 5,221.17',url:'https://motusnova.blogspot.com/2026/11/k.html',keyPoints:['지수: KOSPI 5,221.17.'],topStock:'삼성전자',heroImageUrl:null}]);
+  const intro=s.body.split('\n')[0]!;
+  assert.match(intro,/국내 증시 흐름을/);assert.doesNotMatch(intro,/미국|AI|항목마다/);
+  for(const tag of ['뉴욕증시','나스닥','미국증시','AI주'])assert.ok(!s.tags.includes(tag),tag);
+  assert.ok(['코스피마감','코스닥','환율','삼성전자'].every(tag=>s.tags.includes(tag)));
+  const ai=buildNaverSummary('2026-11-30',[{category:'korea',title:'11월 30일 코스피 마감, 상승',url:'https://x/k.html',keyPoints:['지수: KOSPI 1.'],heroImageUrl:null},{category:'ai',title:'AI 소식',url:'https://x/a.html',keyPoints:['핵심: 발표.'],heroImageUrl:null}]);
+  assert.match(ai.body.split('\n')[0]!,/국내 증시와 AI 관련 흐름을/);assert.ok(ai.tags.includes('AI주')&&!ai.tags.includes('나스닥'));
+});

@@ -45,7 +45,12 @@ export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSum
   const order=['korea','us','ai'] as const,list=order.map(key=>parts.find(part=>part.category===key)).filter((part):part is NaverSummaryPart=>Boolean(part&&part.url&&part.keyPoints.length));
   if(!list.length)throw new Error('no published category with key points');
   const day=sessionLabel(list,date),title=`${day} 증시 브리핑: ${list.slice(0,2).map(headline).map(text=>text.trim()).join(', ')}`.slice(0,80);
-  const usDay=sessionOf(list.find(part=>part.category==='us')),lines:string[]=[`${usDay&&usDay!==day?`${day} 국내 장 마감과 직전 뉴욕증시(${usDay} 마감), AI 관련 흐름을`:`${day} 장 마감 기준으로 국내·미국 증시와 AI 관련 흐름을`} 숫자 중심으로 짧게 정리했다. 항목마다 핵심 수치와 다음에 확인할 점을 적었고, 차트와 증권사 리포트 인용이 들어간 전체 분석은 각 항목 끝 링크에 있다.`,''];
+  // 2026-11-30 (MOT-058): the intro and tags name only the categories actually in the post; held categories are not promised.
+  const has=(key:NaverSummaryPart['category'])=>list.some(part=>part.category===key),usDay=sessionOf(list.find(part=>part.category==='us'));
+  const markets=has('korea')&&has('us')?'국내·미국 증시':has('korea')?'국내 증시':has('us')?'미국 증시':'',scope=[markets,has('ai')?'AI 관련':''].filter(Boolean).join('와 ')+' 흐름을';
+  const opening=has('korea')&&has('us')&&usDay&&usDay!==day?`${day} 국내 장 마감과 직전 뉴욕증시(${usDay} 마감)${has('ai')?', AI 관련':''} 흐름을`:`${day} 장 마감 기준으로 ${scope}`;
+  const guide=list.length>1?'항목마다 핵심 수치와 다음에 확인할 점을 적었고, 차트와 증권사 리포트 인용이 들어간 전체 분석은 각 항목 끝 링크에 있다.':'핵심 수치와 다음에 확인할 점을 적었고, 차트와 증권사 리포트 인용이 들어간 전체 분석은 끝 링크에 있다.';
+  const lines:string[]=[`${opening} 숫자 중심으로 짧게 정리했다. ${guide}`,''];
   list.forEach((part,index)=>{
     const session=sessionOf(part);lines.push(`${index+1}. ${NAME[part.category]}${session&&session!==day?`(${session} 마감)`:''} — ${headline(part).trim()}`);
     for(const point of part.keyPoints.filter(plain))lines.push(`· ${point}`);
@@ -56,7 +61,7 @@ export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSum
   lines.push('※ 공개된 시세와 증권사 리포트를 정리한 정보이며 투자 권유가 아니다. 투자 판단과 책임은 투자자 본인에게 있다.');
   const body=lines.join('\n');
   const polite=politeEndings(body);if(polite.length)throw new Error('NAVER_SUMMARY_MIXED_STYLE:'+polite.join(','));
-  const tags=[...new Set(['오늘의증시','증시브리핑','코스피마감','코스닥','뉴욕증시','나스닥','미국증시','AI주','환율','MOTUS',...list.map(part=>part.topStock??'').filter(Boolean).map(name=>name.replace(/\s+/g,''))])].slice(0,15);
+  const tags=[...new Set(['오늘의증시','증시브리핑',...(has('korea')?['코스피마감','코스닥']:[]),...(has('us')?['뉴욕증시','나스닥','미국증시']:[]),...(has('ai')?['AI주']:[]),...(has('korea')?['환율']:[]),'MOTUS',...list.map(part=>part.topStock??'').filter(Boolean).map(name=>name.replace(/\s+/g,''))])].slice(0,15);
   const imageUrl=list.find(part=>part.heroImageUrl)?.heroImageUrl??null;
   const markdown=[`# 네이버 블로그 올리기 — ${date}`,'',`**제목** (복사)`,'',title,'',`**카테고리**: ${NAVER_CATEGORY}`,'',`**태그** (복사)`,'',tags.map(tag=>'#'+tag).join(' '),'',imageUrl?`**대표 이미지** (저장 후 첨부): ${imageUrl}`:'**대표 이미지**: 없음','','**본문** (아래 전체 복사)','','```text',body,'```',''].join('\n');
   return {date,title,body,tags,category:NAVER_CATEGORY,imageUrl,markdown};
