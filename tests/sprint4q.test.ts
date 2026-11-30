@@ -27,7 +27,8 @@ test('next live cycle creates review-ready AI, US and verified Korea units witho
     assert.equal(unit.humanReviewState,'APPROVAL_REQUIRED');
     assert.match(unit.canonicalLabel,/^(?:ai-intelligence|us-market|korea-market)$/);
     assert.match(unit.label,/^(?:AI 인텔리전스|미국증시|국내증시)$/);
-    assert.match(unit.render.html,/data-layout="editorial-article-4q"/);
+    // Korea uses the press layout since the 2026-12-01 owner card; US and AI keep the 4Q editorial layout.
+    assert.match(unit.render.html,unit.category==='KOREA_MARKET'?/data-layout="press-article-1"/:/data-layout="editorial-article-4q"/);
     assert.doesNotMatch(unit.render.html,/>왜 중요한가<|>무슨 일이 있었나<|>산업 연결<|>시장 연결<|>핵심 내용</);
     assert.doesNotMatch(unit.render.html,/fixture|sample marker|affiliate|commerce/i);
   }
@@ -68,12 +69,13 @@ test('Korea 2026-10-07 uses cross-verified market facts and omits unavailable re
   assert.ok(korea.warnings.includes('BROKERAGE_RESEARCH_SECTION_OMITTED'));
 });
 
-test('Korea editorial renderer is prose-first with one optional flow visual',()=>{
+test('Korea editorial renderer is prose-first in the press layout (owner card 2026-12-01)',()=>{
   const korea=createLiveEditorialCycle().units.find(unit=>unit.category==='KOREA_MARKET')!;
   const rendered=renderKoreaEditorialArticle(korea.viewModel as KoreaMarketDailyViewModel);
-  assert.match(rendered.html,/data-layout="editorial-article-4q"/);
-  assert.equal((rendered.html.match(/data-visualization="korea-investor-flow"/g)??[]).length,1);
+  assert.match(rendered.html,/data-layout="press-article-1"/);
   assert.ok((rendered.html.match(/<p\b/g)??[]).length>=5);
+  // No card-layout devices: numbered key-point box, analysis box, role labels.
+  assert.doesNotMatch(rendered.html,/data-section="key-points"|data-visualization="motus-analysis"|MOTUS 분석|해석\(추정\)|관전 포인트/);
   assert.doesNotMatch(rendered.html,/data-layout="responsive-indicator-cards"|Market Dashboard|dashboard card/i);
 });
 

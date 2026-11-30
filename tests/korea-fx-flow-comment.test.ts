@@ -26,7 +26,8 @@ test('a wire sentence about the won is quoted; an opposite move is read as anoth
 
 import {createFirstSplitDailyProductionRun} from '../src/intelligence/split-daily-production.js';
 import type {KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
-import {renderKoreaEditorialArticle} from '../src/publishers/editorial-article.js';
+// These check the 2026-11 card layout's section placement; the press layout (2026-12-01) prints neither section.
+import {renderKoreaEditorialArticleLegacy as renderKoreaEditorialArticle} from '../src/publishers/editorial-article.js';
 test('the FX reading prints under the index/FX tiles and the flow reading under the flow chart, once each', ()=>{
   const unit=createFirstSplitDailyProductionRun().units.find(item=>item.category==='KOREA_MARKET')!;
   const view=structuredClone(unit.viewModel) as KoreaMarketDailyViewModel;

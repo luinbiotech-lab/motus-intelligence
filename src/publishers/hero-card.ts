@@ -23,7 +23,6 @@ export interface HeroImage {url:string;alt:string;width:number;height:number}
 const esc=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const dateKo=(iso:string)=>`${Number(iso.slice(0,4))}년 ${Number(iso.slice(5,7))}월 ${Number(iso.slice(8,10))}일`;
 const pct=(value:number)=>`${value>0?'+':value<0?'−':''}${Math.abs(value).toFixed(2)}%`;
-const ACCENT:Record<HeroCategory,string>={us:'#5fa8ff',korea:'#ff8a65',ai:'#b39dff',weekly:'#ffd54f'};
 
 /** The largest moves among the article's charted rows (at most three, biggest absolute change first). */
 export function heroMoves(rows:Array<{label:string;value:number}>|undefined):Array<{label:string;value:number}> {
@@ -32,22 +31,22 @@ export function heroMoves(rows:Array<{label:string;value:number}>|undefined):Arr
 
 /** Self-contained card markup. Deterministic: the same input always yields the same bytes of HTML. */
 export function heroCardHtml(input:HeroInput):string {
-  const accent=ACCENT[input.category],titleSize=input.title.length>34?52:input.title.length>24?60:68;
-  const tiles=input.moves.map(move=>`<div class="tile"><div class="tl">${esc(move.label.length>14?move.label.slice(0,13)+'…':move.label)}</div><div class="tv" style="color:${move.value>0?'#ff6b6b':move.value<0?'#6aa8ff':'#c7d2de'}">${pct(move.value)}</div></div>`).join('');
+  // 2026-12-01 owner (press design, "AI가 작성한 것처럼 보이는 편집디자인"): a light newspaper-style card — no dark
+  // panel, English slogan or coloured label chip. Category, date, title and the largest moves in plain type.
+  const titleSize=input.title.length>34?50:input.title.length>24?58:64;
+  const tiles=input.moves.map(move=>`<div class="tile"><div class="tl">${esc(move.label.length>14?move.label.slice(0,13)+'…':move.label)}</div><div class="tv" style="color:${move.value>0?'#d22':move.value<0?'#1a5fd1':'#777'}">${pct(move.value)}</div></div>`).join('');
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}html,body{width:${HERO_WIDTH}px;height:${HERO_HEIGHT}px}
-body{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;background:#03162e;color:#fff;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-body:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:${accent}}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#c7d8ea;letter-spacing:.02em}
-.brand{font-size:30px;font-weight:900;color:#fff;letter-spacing:.06em}.brand span{color:${accent}}
-.label{display:inline-block;padding:6px 16px;border:2px solid ${accent};color:${accent};font-size:24px;font-weight:800;margin-bottom:22px}
-h1{font-size:${titleSize}px;line-height:1.28;font-weight:900;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;max-height:${titleSize*1.28*3}px;overflow:hidden}
-.tiles{display:flex;gap:18px}.tile{flex:1;background:rgba(255,255,255,.07);border-top:3px solid ${accent};padding:16px 20px}
-.mt{font-size:20px;color:#8fa6bf;font-weight:700;margin-bottom:10px}
-.tl{font-size:22px;color:#c7d8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv{font-size:40px;font-weight:900;margin-top:4px}
-</style></head><body><div class="top"><div class="brand">MOTUS <span>·</span> What Moves the World</div><div>${esc(dateKo(input.issueDate))}</div></div>
-<div><div class="label">${esc(HERO_LABEL[input.category])}</div><h1>${esc(input.title)}</h1></div>
-${input.moves.length&&input.movesTitle?`<div><div class="mt">${esc(input.movesTitle)}</div><div class="tiles">${tiles}</div></div>`:`<div class="tiles">${tiles}</div>`}</body></html>`;
+body{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;background:#fff;color:#1a1a1a;padding:52px 64px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;color:#777;border-bottom:3px solid #1a1a1a;padding-bottom:14px}
+.top b{color:#0b5cad;font-weight:700}
+h1{font-family:'Noto Serif CJK KR','Noto Serif KR',serif;font-size:${titleSize}px;line-height:1.3;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;max-height:${titleSize*1.3*3}px;overflow:hidden}
+.tiles{display:flex;border-top:1px solid #ddd}.tile{flex:1;padding:16px 4px 0}.tile+.tile{border-left:1px solid #ddd;padding-left:22px}
+.mt{font-size:20px;color:#777;margin-bottom:6px}
+.tl{font-size:24px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv{font-size:40px;font-weight:700;margin-top:2px}
+</style></head><body><div class="top"><b>MOTUS · ${esc(HERO_LABEL[input.category])}</b><span>${esc(dateKo(input.issueDate))}</span></div>
+<h1>${esc(input.title)}</h1>
+${input.moves.length&&input.movesTitle?`<div><div class="mt">${esc(chartTitle(input.movesTitle))}</div><div class="tiles">${tiles}</div></div>`:`<div class="tiles">${tiles}</div>`}</body></html>`;
 }
 
 export function heroFileName(input:HeroInput):string {
@@ -95,21 +94,25 @@ export async function prepareHeroImage(input:HeroInput,options:{root?:string;ena
  */
 export interface ChartImageInput {category:HeroCategory;issueDate:string;storeDate:string;title:string;rows:Array<{label:string;value:number}>}
 export function chartCardHtml(input:ChartImageInput):string {
-  const accent=ACCENT[input.category],rows=input.rows.filter(row=>Number.isFinite(row.value)).slice(0,12);
-  const max=Math.max(0.01,...rows.map(row=>Math.abs(row.value))),barH=Math.min(40,Math.floor(420/Math.max(rows.length,1))-6);
-  const bars=rows.map(row=>{const width=Math.round(Math.abs(row.value)/max*300),color=row.value>0?'#ff6b6b':row.value<0?'#6aa8ff':'#c7d2de';
+  const rows=input.rows.filter(row=>Number.isFinite(row.value)).slice(0,12);
+  const max=Math.max(0.01,...rows.map(row=>Math.abs(row.value))),barH=Math.min(64,Math.floor(400/Math.max(rows.length,1))-8);
+  const bars=rows.map(row=>{const width=Math.round(Math.abs(row.value)/max*260),color=row.value>0?'#d64545':row.value<0?'#2f63c4':'#999';
     return `<div class="r" style="height:${barH}px"><div class="l">${esc(row.label.length>18?row.label.slice(0,17)+'…':row.label)}</div><div class="c"><div class="neg">${row.value<0?`<i style="width:${width}px;background:${color}"></i>`:''}</div><div class="pos">${row.value>0?`<i style="width:${width}px;background:${color}"></i>`:''}</div></div><div class="v" style="color:${color}">${pct(row.value)}</div></div>`}).join('');
+  // 2026-12-01 owner (press design): a light newspaper graphic — rule, title, bars, source line; no dark card.
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}html,body{width:${HERO_WIDTH}px;height:${HERO_HEIGHT}px}
-body{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;background:#03162e;color:#fff;padding:40px 56px;position:relative;overflow:hidden}
-body:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:${accent}}
-.top{display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:#c7d8ea;margin-bottom:10px}.top b{color:#fff;letter-spacing:.06em}
-h1{font-size:36px;font-weight:900;margin-bottom:24px;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r{display:flex;align-items:center;margin-bottom:6px}.l{width:250px;font-size:22px;color:#dbe6f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c{flex:none;width:640px;display:flex;height:100%;margin:0 auto}.neg,.pos{flex:none;width:320px;display:flex;align-items:center}.neg{justify-content:flex-end;border-right:2px solid #5d7590}
-.neg i,.pos i{display:block;height:70%}.v{width:140px;text-align:right;font-size:24px;font-weight:900}
-</style></head><body><div class="top"><b>MOTUS · ${esc(HERO_LABEL[input.category])}</b><span>${esc(dateKo(input.issueDate))}</span></div><h1>${esc(input.title)}</h1>${bars}</body></html>`;
+body{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;background:#fff;color:#1a1a1a;padding:36px 60px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #1a1a1a;padding-bottom:12px;margin-bottom:20px}
+h1{font-size:46px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:760px}.d{font-size:28px;color:#777}
+.r{display:flex;align-items:center;margin-bottom:8px}.l{width:330px;font-size:40px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c{flex:none;width:540px;display:flex;height:100%;margin:0 auto}.neg,.pos{flex:none;width:270px;display:flex;align-items:center}.neg{justify-content:flex-end;border-right:2px solid #999}
+.neg i,.pos i{display:block;height:72%}.v{width:200px;text-align:right;font-size:42px;font-weight:700}
+.src{position:absolute;left:60px;right:60px;bottom:26px;display:flex;justify-content:space-between;font-size:24px;color:#888;border-top:1px solid #ddd;padding-top:12px}
+</style></head><body><div class="top"><h1>${esc(chartTitle(input.title))}</h1><span class="d">${esc(dateKo(input.issueDate))}, %</span></div>${bars}<div class="src"><span>자료: ${esc(CHART_SOURCE[input.category])}</span><span>MOTUS</span></div></body></html>`;
 }
+const CHART_SOURCE:Record<HeroCategory,string>={korea:'네이버페이 증권',us:'Yahoo Finance',ai:'Yahoo Finance',weekly:'네이버페이 증권·Yahoo Finance'};
+/** Section titles carry a 'topic: detail' form for the page; the graphic names only what is plotted. */
+export function chartTitle(title:string):string {return /투자자 검색 상위/.test(title)?'검색 상위 종목 등락률':title.replace(/^[^:]{1,12}:\s*/,'')}
 export function chartFileName(input:ChartImageInput):string {return `chart-${createHash('sha256').update(chartCardHtml(input)).digest('hex').slice(0,12)}.png`}
 
 /** Adds an image to at most three charted sections (three rows or more). Off unless MOTUS_HERO_IMAGE=on; never throws. */

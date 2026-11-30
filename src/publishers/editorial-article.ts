@@ -4,6 +4,7 @@ import {MOTUS_DISPLAY_NAME} from '../content/publisher-schema.js';
 import {renderMarketTrendSection} from './motus.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {relatedCategoryHubs} from './related-posts.js';
+import {renderKoreaPressArticle} from './press-article.js';
 
 const BODY='font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere';
 const SECTION='width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0';
@@ -125,7 +126,10 @@ export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMaste
 }
 
 const metricValue=(value:string)=>{const number=Number(value.replace(/[^0-9.+\-−]/g,'').replace('−','-'));return Number.isFinite(number)?number:Number.NaN};
-export function renderKoreaEditorialArticle(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {
+/** Korea close article in the press layout (owner decision card 2026-12-01 '시안대로 적용'). */
+export function renderKoreaEditorialArticle(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {return renderKoreaPressArticle(view)}
+/** The 2026-11-04 card layout, kept only for reference and old-unit comparisons; no longer used for new articles. */
+export function renderKoreaEditorialArticleLegacy(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {
   const parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(view.marketSummary)];
   // 2026-11-13 owner: the FX and flow readings sit inside their data sections, under the figures.
   const inline=new Set(['korea-fx-comment','korea-flow-comment','korea-movers-comment']),commentOf=(key:string)=>(view.deepSections??[]).find(item=>item.key===key)?.paragraphs.map(p=>`<p style="margin:0 0 13px">${emph(p.text)}${sourceLink(p.source)}</p>`).join('')??'';

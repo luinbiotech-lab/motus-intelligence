@@ -4,7 +4,8 @@ import {composeKoreaMoverComment} from '../src/operations/market-deep-sections.j
 import type {BrokerResearchBundle} from '../src/operations/broker-briefs.js';
 import {createFirstSplitDailyProductionRun} from '../src/intelligence/split-daily-production.js';
 import type {KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
-import {renderKoreaEditorialArticle} from '../src/publishers/editorial-article.js';
+// These check the 2026-11 card layout's section placement; the press layout (2026-12-01) prints neither section.
+import {renderKoreaEditorialArticleLegacy as renderKoreaEditorialArticle} from '../src/publishers/editorial-article.js';
 
 // MO-22 (#97 11/18·11/19·11/23·11/24): '주요 종목 흐름' printed +30% movers with no reason.
 // The broker line is the 11/23 유진투자증권 comment as the 11/24 AI article quoted it.
