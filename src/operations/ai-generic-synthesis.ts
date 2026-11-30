@@ -219,6 +219,23 @@ export function kstDateLabel(iso:string):string {
   return `${get('year')}년 ${get('month')}월 ${get('day')}일`;
 }
 
+/** Minimum official text before an evidence-bound item is attempted (internal-live-daily uses the same numbers). */
+export function evidenceBoundMinimumChars(basis:AIEvidenceBasis):number {return basis==='OFFICIAL_PAGE'?200:100}
+
+export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
+/**
+ * MO-33 (2026-11-30, re-ported 2026-12-07 after #169): why an official candidate did not become an event. Diagnostics
+ * only, written to the run log so a Monday/holiday HOLD can be traced; it never changes a gate. It calls the synthesis
+ * itself, so the reason can never disagree with the real result.
+ * EVIDENCE_SHORT: official text below the minimum; NO_TYPE: no event type from title/body/product name;
+ * NO_DETAIL: typed, but nothing to state beyond the headline.
+ */
+export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisNullReason|null {
+  if(input.evidence.length<evidenceBoundMinimumChars(input.basis))return 'EVIDENCE_SHORT';
+  if(synthesizeEvidenceBoundAIEvent(input))return null;
+  return (classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input))?'NO_DETAIL':'NO_TYPE';
+}
+
 export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
