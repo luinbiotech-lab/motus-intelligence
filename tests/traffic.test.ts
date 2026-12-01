@@ -74,3 +74,31 @@ test('SmartEditor headings are quotation components and large-font paragraphs (M
   assert.equal(contentFeatures('<article><h2>a</h2><h3>b</h3><p>c</p></article>').headingCount,2);
   assert.equal(headingCount('<div class="se-component se-text"><p class="se-text-paragraph"><span class="se-fs-fs16">x</span></p></div>'),0);
 });
+
+test('MO-37: a redirect to google.com/sorry is RATE_LIMITED (not measured), not a Blogger chain result', async()=>{
+  const {chainMeasurement,isGoogleBotCheck}=await import('../src/operations/traffic.js');
+  const start='https://motusnova.blogspot.com/2026/11/sample.html';
+  // 11/26 shape: 302 to the bot-check page, which answers 429.
+  assert.deepEqual(chainMeasurement([{status:302,location:'https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/sample.html'}],start),{measurement:'RATE_LIMITED',reason:'GOOGLE_SORRY_REDIRECT'});
+  assert.deepEqual(chainMeasurement([{status:302,location:'https://www.google.com/sorry/index?continue=x'},{status:429,location:null}],start),{measurement:'RATE_LIMITED',reason:'GOOGLE_SORRY_REDIRECT'});
+  assert.equal(isGoogleBotCheck('https://www.google.co.kr/sorry/index?q=1'),true);
+  assert.equal(isGoogleBotCheck('/sorry/index','https://www.google.com/search'),true);
+});
+
+test('MO-37: the normal Blogger chains stay MEASURED (desktop 200, smartphone 302 → ?m=1 → 200, ?m=1 503)', async()=>{
+  const {chainMeasurement,isGoogleBotCheck}=await import('../src/operations/traffic.js');
+  const start='https://motusnova.blogspot.com/2026/11/sample.html';
+  assert.deepEqual(chainMeasurement([{status:200,location:null}],start),{measurement:'MEASURED'});
+  assert.deepEqual(chainMeasurement([{status:302,location:start+'?m=1'},{status:200,location:null}],start),{measurement:'MEASURED'});
+  // A Blogger 503 is a real answer from the blog, not a Google bot check: kept as measured (judged in the report).
+  assert.deepEqual(chainMeasurement([{status:302,location:start+'?m=1'},{status:503,location:null}],start),{measurement:'MEASURED'});
+  // A page whose own path is /sorry on the blog is not Google's bot check.
+  assert.equal(isGoogleBotCheck('https://motusnova.blogspot.com/sorry/index'),false);
+  assert.equal(isGoogleBotCheck(null),false);
+});
+
+test('MO-37: a 429 from the blog itself is RATE_LIMITED and the summary counts measured vs not measured', async()=>{
+  const {chainMeasurement,chainSummary}=await import('../src/operations/traffic.js');
+  assert.deepEqual(chainMeasurement([{status:429,location:null}],'https://motusnova.blogspot.com/'),{measurement:'RATE_LIMITED',reason:'HTTP_429'});
+  assert.deepEqual(chainSummary([{measurement:'MEASURED'},{measurement:'RATE_LIMITED'},{measurement:'RATE_LIMITED'},{error:'timeout'}]),{total:4,measured:1,rateLimited:2,errors:1});
+});

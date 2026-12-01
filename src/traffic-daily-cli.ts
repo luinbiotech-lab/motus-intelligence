@@ -16,7 +16,7 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {articleKeywords,contentFeatures,type ContentFeatures} from './operations/traffic.js';
+import {articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,type ChainMeasurement,type ContentFeatures} from './operations/traffic.js';
 
 const args=process.argv.slice(2),value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'';
@@ -111,15 +111,19 @@ try{
   }
   const indexed=inspections.filter(item=>'verdict' in item&&item.verdict==='PASS').length;
   // Redirect chain of each fixed URL as a desktop browser and as Googlebot smartphone (public pages, read-only).
-  const chains=[];
+  // MO-37: a hop to Google's bot-check page (google.com/sorry → 429) blocks the collector, not Googlebot. The chain is
+  // recorded as RATE_LIMITED (not measured), the sorry page is not followed, and no canonical is read from it.
+  const chains:Array<Record<string,unknown>&{measurement?:ChainMeasurement;error?:string}>=[];
   for(const url of fixed)for(const [agent,ua] of [['desktop',DESKTOP_UA],['googlebot-smartphone',GOOGLEBOT_SMARTPHONE_UA]] as const){
     try{const hops:Array<{status:number;location:string|null}>=[];let next=url;
       for(let i=0;i<5;i++){const response=await fetch(next,{redirect:'manual',headers:{'user-agent':ua},signal:timeout(20000)});const location=response.headers.get('location');hops.push({status:response.status,location});
-        if(response.status>=300&&response.status<400&&location){next=new URL(location,next).href;continue}
-        const html=response.status===200?await response.text():'';chains.push({url,agent,hops,finalUrl:next,canonical:html.match(/<link[^>]+rel=['"]canonical['"][^>]*href=['"]([^'"]+)/i)?.[1]??null});break}
+        if(response.status>=300&&response.status<400&&location&&!isGoogleBotCheck(location,next)){next=new URL(location,next).href;continue}
+        const measured=chainMeasurement(hops,url);
+        const html=response.status===200&&measured.measurement==='MEASURED'?await response.text():'';
+        chains.push({url,agent,hops,finalUrl:next,...measured,canonical:measured.measurement==='MEASURED'?html.match(/<link[^>]+rel=['"]canonical['"][^>]*href=['"]([^'"]+)/i)?.[1]??null:null});break}
     }catch(error){chains.push({url,agent,error:error instanceof Error?error.message:String(error)})}
   }
-  result.indexStatus={state:'PASS',sitemaps,inspected:inspections.length,indexed,inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains}};
+  result.indexStatus={state:'PASS',sitemaps,inspected:inspections.length,indexed,inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
 }catch(error){result.indexStatus={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 4) Naver DataLab interest (relative, last 14 days) for each article's keywords.
