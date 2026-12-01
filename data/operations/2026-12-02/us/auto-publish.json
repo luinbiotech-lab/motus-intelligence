@@ -1,0 +1,15 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
+  "reasonCodes": [
+    "ALREADY_PUBLISHED_SAME_SESSION"
+  ],
+  "identity": "2026-12-02|US_MARKET",
+  "sessionDate": "2026-11-30",
+  "previousOperationDate": "2026-12-01",
+  "postId": "5231923168124658086",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html",
+  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
