@@ -1,0 +1,15 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
+  "reasonCodes": [
+    "ALREADY_PUBLISHED_SAME_SESSION"
+  ],
+  "identity": "2026-12-02|AI_INTELLIGENCE",
+  "sessionDate": "2026-12-01",
+  "previousOperationDate": "2026-12-01",
+  "postId": "460320865943794662",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/38-ai.html",
+  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
