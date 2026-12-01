@@ -1,0 +1,16 @@
+{
+  "collectedAt": "2026-12-01T03:34:57.978Z",
+  "signalDate": "2026-11-30",
+  "provider": "NAVER_DATALAB",
+  "freshness": "PREVIOUS_DAY_NAVER_SIGNAL",
+  "fallbackReason": null,
+  "warnings": [],
+  "orderedTopicIds": [
+    "ai:7",
+    "ai:1",
+    "ai:3"
+  ],
+  "selectedSecondaryTopicId": "ai:1",
+  "factsChanged": false,
+  "gateOverride": false
+}
