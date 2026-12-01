@@ -1,0 +1,74 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-01T08:12:47.065Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-02:korea",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html",
+    "registeredAt": "2026-12-01T17:12:52+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-02:korea",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-02:korea|https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-02:korea"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-02:korea:sha256:1a5316a51756a306d930f870f7278be152a0383123b07ce0b87bc49a0f04e0f6",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-01T08:12:47.065Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-01T08:12:47.065Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-01T08:12:47.065Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-01T17:12:52+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "7401184318070717539",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html",
+  "publishedAt": "2026-12-01T17:12:52+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}
