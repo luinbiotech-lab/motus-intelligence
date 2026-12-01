@@ -1,10 +1,10 @@
 # MOTUS 일일 상태 2026-12-02
 
-갱신: 2026-12-01T21:51:23.334Z
+갱신: 2026-12-01T23:42:59.532Z
 
 | 카테고리 | 상태 | 사유 | 글 | 실행 수 | 첫 실행 지연 |
 | --- | --- | --- | --- | --- | --- |
-| 미국증시 | SKIP | ALREADY_PUBLISHED_SAME_SESSION |  | 1 | 983분 |
+| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html) | 2 | 983분 |
 | AI 인텔리전스 | SKIP | ALREADY_PUBLISHED_SAME_SESSION |  | 1 | 1096분 |
 | 국내증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html) | 4 | 758분 |
 
