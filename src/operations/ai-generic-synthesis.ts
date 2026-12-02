@@ -244,3 +244,5 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   const interpretation=type.analysis({place,product,orgs:orgs.slice(0,2).join('·')||null});
   return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation,watch:type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
+/** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */
+export const AI_EVENT_TEMPLATES:Readonly<typeof TYPE_KO>=TYPE_KO;

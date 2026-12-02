@@ -39,7 +39,9 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   // The truncated Yonhap quote ('4..') is skipped; the complete Infomax quote is used.
   assert.equal(t.paragraphs[3],'연합인포맥스는 "코스피가 증권시장안정펀드(증안펀드) 확대 가동 기대감에 힘입어 \'5천피\'를 훌쩍 웃돈 채 마감했다"고 전했다.');
   assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 6종목 모두 올라');
-  assert.match(t.stockParagraphs.join(' '),/삼성전기가 11\.57% 오른 91만6천원, SK하이닉스가 11\.53% 오른 123만8천원에 마감했다/);
+  // MOT-060 / Luin 2026-12-01: Naver's daily row moves with after-hours trading, so no won price is printed as a close.
+  assert.match(t.stockParagraphs.join(' '),/기사 작성 시점 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
+  assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
   assert.match(t.stockParagraphs.join(' '),/iM증권은 지난 27일 낸 현대차 보고서에서 투자의견 '매수'와 목표주가 60만원을 제시했다\./);
   assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다. 외국인 순매수와 원화 강세가 같은 날 나타났다.');
   assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%.']);
@@ -72,7 +74,7 @@ const us=():USMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests
 test('US close reads as a wire close report built only from the published figures',()=>{
   const t=usPressText(us());
   assert.deepEqual(t.dek,['3대 지수 혼조…나스닥 0.62% 하락','오라클 5% 넘게 급락, 10년물 금리 4.85%로 하락']);
-  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. 업종별로는 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
+  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. S&P 500 업종 ETF 11종 가운데 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
   assert.equal(t.paragraphs[1],'뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.33% 오른 50,182.95에, S&P 500지수는 0.25% 내린 7,182.78에, 기술주 중심의 나스닥 종합지수는 0.62% 내린 23,585.80에 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'S&P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 8.14% 낮은 수준이다.');
   assert.match(t.sectorParagraphs[1]!,/^시가총액 상위 종목 가운데 오라클\(ORCL\)은 5\.13% 내린 103\.88달러에 마감했다\./);
@@ -112,4 +114,31 @@ test('AI press article has no labels, boxes, method notes or forward-check lines
   assert.doesNotMatch(text,/MOTUS 분석|MOTUS 정리|MOTUS 해석|공식 AI 채널 \d+곳|확인 지점|확인할 필요|관전 포인트|앞으로 확인할 것|오늘의 AI 발표|요약문 없이/);
   assert.equal((html.match(/<img/g)??[]).length,1,'one picture: the stock chart');
   assert.ok(html.lastIndexOf('data-section="sources"')>html.lastIndexOf('data-section="related"'));
+});
+
+import {hedge,watchLine} from '../src/publishers/press-article.js';
+import {AI_EVENT_TEMPLATES} from '../src/operations/ai-generic-synthesis.js';
+/** Every “…” quote in the article must appear verbatim inside a “…” quote of the view's attributed paragraphs. */
+function quotesFromView(view:{deepSections?:Array<{paragraphs:Array<{text:string}>}>}):string[] {return (view.deepSections??[]).flatMap(section=>section.paragraphs.flatMap(p=>[...p.text.matchAll(/“([^”]+)”/g)].map(m=>m[1]!)))}
+function printedQuotes(html:string):string[] {return [...html.replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').matchAll(/["“]([^"”]{8,})["”]/g)].map(m=>m[1]!)}
+
+test('Luin 2026-12-01: every quote printed in the US and AI articles is verbatim from an attributed source quote; summaries are not quoted',()=>{
+  for(const [view,html] of [[us(),renderUSPressArticle(us()).html],[ai(),renderAIPressArticle(ai()).html]] as const){
+    const source=quotesFromView(view as never),printed=printedQuotes(html);
+    assert.ok(printed.length>=2,'quotes are printed');
+    for(const quote of printed)assert.ok(source.some(original=>original.replace(/\.$/,'')===quote||original.startsWith(quote)),`not verbatim: ${quote}`);
+  }
+  const text=renderUSPressArticle(us()).html;
+  assert.doesNotMatch(text,/10월 PCE 물가는 전월대비 0\.3%/,'the iM증권 요약 line is not turned into a direct quote');
+});
+
+test('Luin 2026-12-01: every AI reading template is printed only with an interpretive or modal ending, and every watch item becomes an indicator line',()=>{
+  const ctx={place:'카자흐스탄',product:'Amazon Bedrock',orgs:'폭스바겐·마이크로소프트'};
+  for(const [type,template] of Object.entries(AI_EVENT_TEMPLATES)){
+    const sentences=template.analysis(ctx as never).split(/(?<=다\.)\s+/).filter(text=>!/다음 확인|확인해야|지켜봐야|확인 지점/.test(text));
+    const kept=sentences.map(hedge).filter((text):text is string=>Boolean(text));
+    assert.ok(kept.length>=1,`${type}: a reading survives`);
+    for(const text of kept)assert.match(text,/(?:풀이된다|보인다|수 있다|어렵다|봐야 한다|여지가 있다)\.$/,`${type}: ${text}`);
+    assert.match(watchLine(template.watch)??'',/^앞으로는 .+(?:이|가) 관심이다\.$/,`${type} watch`);
+  }
 });

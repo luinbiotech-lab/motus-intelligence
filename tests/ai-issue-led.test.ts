@@ -48,6 +48,7 @@ test('an issue-led AI article reports official announcements as facts, without t
   assert.doesNotMatch(led,/MOTUS 분석:|판단해야 한다|확인할 필요가 있다|과금 구조/);
   // Press layout (owner card 2026-12-01): no section labels; the reading is kept without the 'MOTUS 분석:' label on plain days.
   const plain=renderAIEditorialArticle(base).html;
-  assert.match(plain,/AI 교육 프로그램은 당장의 매출보다 장기 투자에 가깝다/,'without a market issue the official-announcement article keeps its reading');
+  // The reading stays, told apart from fact by its interpretive ending (Luin 2026-12-01, owner rule 2026-11-22).
+  assert.match(plain,/AI 교육 프로그램은 당장의 매출보다 장기 투자에 가까운 것으로 풀이된다/,'without a market issue the official-announcement article keeps its reading');
   assert.doesNotMatch(plain,/MOTUS 분석/);
 });
