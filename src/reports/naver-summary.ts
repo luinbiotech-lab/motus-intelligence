@@ -5,6 +5,7 @@
  * similar-document filter could demote): an own intro, the key facts, one check point per category, and a link to
  * the full MOTUS article. Deterministic, no AI call. Facts come only from the published units.
  */
+import {aiTonePhrasesIn} from '../quality/ai-tone.js';
 export interface NaverSummaryPart {category:'korea'|'us'|'ai';title:string;url:string;keyPoints:string[];synthesis?:string|null;checkpoint?:string|null;heroImageUrl?:string|null;topStock?:string|null}
 export interface NaverSummary {date:string;title:string;body:string;tags:string[];category:string;imageUrl:string|null;markdown:string}
 
@@ -50,16 +51,19 @@ export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSum
   const markets=has('korea')&&has('us')?'국내·미국 증시':has('korea')?'국내 증시':has('us')?'미국 증시':'',scope=[markets,has('ai')?'AI 관련':''].filter(Boolean).join('와 ')+' 흐름을';
   const opening=has('korea')&&has('us')&&usDay&&usDay!==day?`${day} 국내 장 마감과 직전 뉴욕증시(${usDay} 마감)${has('ai')?', AI 관련':''} 흐름을`:`${day} 장 마감 기준으로 ${scope}`;
   const guide=list.length>1?'항목마다 핵심 수치와 다음에 확인할 점을 적었고, 차트와 증권사 리포트 인용이 들어간 전체 분석은 각 항목 끝 링크에 있다.':'핵심 수치와 다음에 확인할 점을 적었고, 차트와 증권사 리포트 인용이 들어간 전체 분석은 끝 링크에 있다.';
-  const lines:string[]=[`${opening} 숫자 중심으로 짧게 정리했다. ${guide}`,''];
+  // Clark M7 (2026-12-02): the original article link sits at the top, before the reader scrolls, not only under each item.
+  const lines:string[]=[`${opening} 숫자 중심으로 짧게 정리했다. ${guide}`,`원문 기사: ${list[0]!.url}`,''];
   list.forEach((part,index)=>{
     const session=sessionOf(part);lines.push(`${index+1}. ${NAME[part.category]}${session&&session!==day?`(${session} 마감)`:''} — ${headline(part).trim()}`);
     for(const point of part.keyPoints.filter(plain))lines.push(`· ${point}`);
-    if(part.synthesis&&plain(part.synthesis))lines.push(`· ${/증권사|증권가|리포트/.test(part.synthesis)?'증권가 공통 시각':'MOTUS 정리'}: ${part.synthesis}`);
+    // Clark M4: no 'MOTUS 정리:' label; the sentence stands on its own.
+    if(part.synthesis&&plain(part.synthesis))lines.push(`· ${/증권사|증권가|리포트/.test(part.synthesis)?'증권가 공통 시각: ':''}${part.synthesis}`);
     if(part.checkpoint&&plain(part.checkpoint))lines.push(`· 다음에 볼 것: ${part.checkpoint}`);
     lines.push(`→ 전체 분석: ${part.url}`,'');
   });
   lines.push('※ 공개된 시세와 증권사 리포트를 정리한 정보이며 투자 권유가 아니다. 투자 판단과 책임은 투자자 본인에게 있다.');
   const body=lines.join('\n');
+  const tone=aiTonePhrasesIn(`<p>${body}</p>`);if(tone.length)throw new Error('NAVER_SUMMARY_AI_TONE:'+tone.join(','));
   const polite=politeEndings(body);if(polite.length)throw new Error('NAVER_SUMMARY_MIXED_STYLE:'+polite.join(','));
   const tags=[...new Set(['오늘의증시','증시브리핑',...(has('korea')?['코스피마감','코스닥']:[]),...(has('us')?['뉴욕증시','나스닥','미국증시']:[]),...(has('ai')?['AI주']:[]),...(has('korea')?['환율']:[]),'MOTUS',...list.map(part=>part.topStock??'').filter(Boolean).map(name=>name.replace(/\s+/g,''))])].slice(0,15);
   const imageUrl=list.find(part=>part.heroImageUrl)?.heroImageUrl??null;

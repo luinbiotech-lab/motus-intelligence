@@ -105,6 +105,12 @@ function basisPhrase(rows:Stock[]):string {
   const at=rows.map(row=>row.observedAt).find(Boolean),hm=at?.match(/T(\d{2}):(\d{2})/);
   return hm?`넥스트레이드 시간외 거래를 포함한 ${Number(hm[1])}시 ${Number(hm[2])}분 시세 기준으로`:'기사 작성 시점 기준으로';
 }
+/** Owner 2026-12-02: every Korean stock figure says what time it is from; nothing waits for after-hours trading. */
+function timeNote(row:Stock):string {
+  if(row.basis==='KRX_REGULAR_CLOSE')return '(15시 30분 정규장 마감)';
+  const hm=row.observedAt?.match(/T(\d{2}):(\d{2})/);
+  return hm?`(${Number(hm[1])}시 ${Number(hm[2])}분 시세, 넥스트레이드 포함)`:'';
+}
 function basisCaption(rows:Stock[]):string {
   if(rows.length&&rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'))return '한국거래소 정규장 15시 30분 마감 종가 기준';
   const at=rows.map(row=>row.observedAt).find(Boolean),hm=at?.match(/T(\d{2}):(\d{2})/);
@@ -184,7 +190,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   const foreign=flow.find(item=>/외국인/.test(item.actor));
   const closing=foreign&&lead&&lead.actor===foreign.actor?`다음 거래일에는 외국인 ${foreign.eok>0?'매수세':'매도세'}가 이어질지가 관심이다.`:null;
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
-  const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%.`:''].filter(Boolean);
+  const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
 }
 
