@@ -15,6 +15,7 @@ import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
+import {assertNoAiTone} from '../quality/ai-tone.js';
 import {validateMarketHistory} from './motus.js';
 
 const INK='#1a1a1a',MUTED='#777',RULE='#e3e3e3',UP='#d22',DOWN='#1a5fd1';
@@ -241,7 +242,7 @@ function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크'):string
 }
 function wrap(product:string,title:string,parts:string[],status?:'verified'|'fallback'):string {
   const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body><article data-product="motus-${product}" data-layout="${PRESS_LAYOUT}"${status?` data-history-status="${status}"`:''} style="font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:${INK};width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere">${parts.filter(Boolean).join('\n')}</article></body></html>`;
-  assertNewsletterPublicHtmlSafe(html);return html;
+  assertNewsletterPublicHtmlSafe(html);assertNoAiTone(html);return html;
 }
 function table(rows:Array<{name:string;level:string;change:string;up:boolean|null}>,source:string):string {
   const td='padding:9px 6px;border-bottom:1px solid #e6e6e6',th=`padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px`;

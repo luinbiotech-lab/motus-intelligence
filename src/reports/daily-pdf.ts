@@ -5,6 +5,7 @@
  * cards and quotes exactly as composed for the article, and the article's own checkpoints. Figures in 루인's design
  * image were placeholders; nothing here is invented, and a box without real data is left out.
  */
+import {aiTonePhrasesIn,assertNoAiTone} from '../quality/ai-tone.js';
 import type {AIIntelligenceDailyViewModel,ArticleDeepSection,ArticleReportCard,KoreaMarketDailyViewModel,USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {barChart,lineChart} from './weekly-pdf.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
@@ -74,7 +75,7 @@ export function buildDailyPdfHtml(view:View,category:'AI_INTELLIGENCE'|'US_MARKE
   // flows (유가증권시장, 억원) and the article's FX/flow readings fill it; nothing new is computed.
   const flows=category==='KOREA_MARKET'?(view as KoreaMarketDailyViewModel).investorFlows.map(item=>({label:item.label,value:Number(item.displayValue.replace(/[^0-9.\-+]/g,''))})).filter(item=>Number.isFinite(item.value)&&item.label):[];
   const flowBox=flows.length>=2?box('투자자별 순매수 (유가증권시장, 억원)',barChart(flows.map(item=>[item.label,item.value] as [string,number]),300,Math.max(90,flows.length*24+10),value=>`${value>0?'+':''}${num(value,0)}`)):'';
-  const readings=category==='KOREA_MARKET'?deep.filter(section=>/korea-(fx|flow)-comment/.test(section.key)).flatMap(section=>section.paragraphs.map(p=>p.text)).filter(text=>!/^MOTUS 정리/.test(text)).slice(0,4):[];
+  const readings=category==='KOREA_MARKET'?deep.filter(section=>/korea-(fx|flow)-comment/.test(section.key)).flatMap(section=>section.paragraphs.map(p=>ownSentences(p.text))).filter(text=>text&&!/^MOTUS 정리/.test(text)).slice(0,4):[];
   const readingBox=readings.length?box('환율·수급 해설',readings.map(text=>`<div class=issue><div class=ib>${esc(clip(text,170))}</div></div>`).join('')):'';
   const trend=lead&&lead.closes.length>=5?box(`${lead.key==='nasdaq'?'나스닥':lead.label} 지수 추이 (최근 ${Math.min(20,lead.closes.length)}거래일)`,lineChart(lead.dates.slice(-20).map((date,index)=>({date,close:lead.closes.slice(-20)[index]!})),lead.dates.slice(-1)[0]!,NAVY2,value=>num(value,0),300,130)):'';
   // Box 5: today's issues (official announcements for AI; broker comments for the markets).
@@ -111,13 +112,18 @@ h1{font-size:19pt;line-height:1.3;margin:0 0 6px;font-weight:900;word-break:keep
   const side=trend||flowBox||issueBox;
   const p1=`<div class=page>${header}<div class=in><div class=grid2>${glance}${barsBox}</div><div class=grid2>${table}${side}</div>${side!==issueBox&&issueBox?`<div style="margin-top:4mm">${issueBox}</div>`:''}${motus}</div><div class=foot>MOTUS Market Intelligence · ${esc(sessionLabel)} · 공개 자료 기반 참고 자료이며 투자 권유가 아닙니다.</div></div>`;
   const p2=`<div class=page><div class=in style="padding-top:8mm">${reportBox}${quoteBox?`<div style="margin-top:4mm">${quoteBox}</div>`:''}${readingBox?`<div style="margin-top:4mm">${readingBox}</div>`:''}<div class=grid2>${compare||''}${watchBox}</div><div style="margin-top:4mm;font-size:7.4pt;color:${GRAY}"><b>자료</b> ${sources}</div><div style="margin-top:3mm;font-size:7.2pt;color:${GRAY};border:1px solid ${LINE};padding:5px 7px"><b>Compliance Notice</b> 본 자료는 MOTUS가 공개된 시장 데이터와 증권사 공개 리포트를 바탕으로 작성한 참고 자료로, 특정 종목의 매수·매도를 권유하지 않습니다. 증권사 문장은 원문 그대로 인용했으며 저작권은 해당 증권사에 있습니다.</div></div><div class=foot>MOTUS Market Intelligence · 2/2</div></div>`;
-  return {html:`<!doctype html><html lang=ko><head><meta charset=utf-8><title>${esc(view.title)}</title><style>${css}</style></head><body>${p1}${p2}</body></html>`,fileName:`MOTUS_${category==='AI_INTELLIGENCE'?'AI':category==='US_MARKET'?'US':'Korea'}_Daily_${view.issueDate}.pdf`};
+  const pdfHtml=`<!doctype html><html lang=ko><head><meta charset=utf-8><title>${esc(view.title)}</title><style>${css}</style></head><body>${p1}${p2}</body></html>`;assertNoAiTone(pdfHtml);
+  return {html:pdfHtml,fileName:`MOTUS_${category==='AI_INTELLIGENCE'?'AI':category==='US_MARKET'?'US':'Korea'}_Daily_${view.issueDate}.pdf`};
 }
 /** '11월 26일 마감' (Korea/US session) or the issue date for AI, so the cover's report date and the page dates do not read as a conflict. */
 function sessionClose(view:View,category:DailyCategory):string {const date=(view as KoreaMarketDailyViewModel).sessionDate??view.issueDate;return category==='AI_INTELLIGENCE'?`${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일`:`${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일 마감`}
 function box(title:string,body:string,tone?:'gold'|'red'){return `<div class=box><div class="bh${tone?' '+tone:''}">${esc(title)}</div><div class=bb>${body}</div></div>`}
 function clip(value:string,max:number){const text=value.replace(/\s+/g,' ').trim();return text.length>max?text.slice(0,max-1)+'…':text}
 function leadOf(view:View){const text=(view as AIIntelligenceDailyViewModel).todayCore?.summary??(view as USMarketDailyViewModel).marketSummary??'';return clip(text.split(/(?<=다\.)\s/).slice(0,2).join(' '),170)}
+/** Units composed before the 11/22 owner rule carry labelled sentences ('MOTUS 해석(추정):', '(원인 미확인)'); keep only plain ones (Clark M4). */
+export function ownSentences(text:string):string {
+  return text.split(/(?<=\.)\s+/).filter(sentence=>!aiTonePhrasesIn(`<p>${sentence}</p>`).length&&!/^[^.]{0,12}:\s/.test(sentence)&&!/해석\(추정\)/.test(sentence)).join(' ').trim();
+}
 export function plainCheckpoint(text:string):string {
   return text.replace(/^(?:변동성 점검|확인 지점|관전 포인트|MOTUS 정리):\s*/,'').replace(/(?:이|가) (?:함께 )?확인 대상이다\./g,m=>`${m.startsWith('이')?'이':'가'} 관심이다.`).replace(/확인 대상이다\./g,'관심이다.').replace(/직전 정규장/g,'전 거래일');
 }
@@ -180,7 +186,7 @@ export function sessionWord(date:string,category:DailyCategory):string {const m=
 export function dailyReportSection(input:{key:string;title:string;view:View;link:{label:string;url:string;meta:string}}):import('../operations/weekly-review.js').WeeklySection {
   const rows=[...stockRows(input.view)].sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,6),quotes=brokerQuotes(input.view).slice(0,2),checks=checkpoints(input.view).slice(0,2);
   const pctText=(value:number)=>`${value>0?'+':value<0?'-':''}${Math.abs(value).toFixed(2)}%`;
-  const paragraphs=[...quotes.map(p=>({text:p.text,...(p.source?{source:{label:p.source.label,url:p.source.url}}:{})})),...checks.map(text=>({text:`다음 확인: ${text.replace(/^다음 확인:\s*/,'')}`}))];
+  const paragraphs=[...quotes.map(p=>({text:p.text,...(p.source?{source:{label:p.source.label,url:p.source.url}}:{})})),...checks.map(text=>({text:text.replace(/^다음 확인:\s*/,'')}))];
   return {key:input.key,title:input.title,intro:leadOf(input.view),
     // MOT-060: a close column only when every close is verified; otherwise the change with the time it was read.
     ...(rows.length?rows.some(row=>row.close)?{table:{headers:['종목','종가','등락'],rows:rows.map(row=>[row.name,row.close??'-',pctText(row.change)]),note:rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')?'한국거래소 정규장 15시 30분 마감 종가':'기사에 실린 종가·등락 그대로'}}:{table:{headers:['종목','등락'],rows:rows.map(row=>[row.name,pctText(row.change)]),note:'기사 작성 시점 등락률(종가 아님)'}}:{}),

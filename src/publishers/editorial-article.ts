@@ -3,6 +3,7 @@ import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {MOTUS_DISPLAY_NAME} from '../content/publisher-schema.js';
 import {renderMarketTrendSection} from './motus.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
+import {assertNoAiTone} from '../quality/ai-tone.js';
 import {relatedCategoryHubs} from './related-posts.js';
 import {renderKoreaPressArticle,renderUSPressArticle,renderAIPressArticle} from './press-article.js';
 
@@ -226,7 +227,8 @@ export const DAILY_REPORT_LABEL='리포트';
 export function renderDailyReportArticle(view:{date:string;title:string;subtitle:string;lead:string;sections:import('../operations/weekly-review.js').WeeklySection[];sources:Array<{label:string;url:string}>;heroImage?:{url:string;alt:string;width:number;height:number}}):DailyMasterRenderResult {
   const parts=[masthead(view.title,view.subtitle,DAILY_REPORT_LABEL,view.date)+heroFigure(view.heroImage),lead(view.lead).replace('<p data-section="editorial-lead"',`<p data-section="editorial-lead" data-daily-report="${attr(view.date)}"`),...view.sections.map(renderWeeklySection)];
   parts.push(sources(view.sources.map(item=>({...item,publisher:''}))));
-  return finish('daily-report',view.title,DAILY_REPORT_LABEL,parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
+  const result=finish('daily-report',view.title,DAILY_REPORT_LABEL,parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
+  assertNoAiTone(result.html);return result;
 }
 /** Weekly review: the same editorial masthead and sections as the daily articles, with tables for the numbers and the calendar. */
 export function renderWeeklyEditorialArticle(view:import('../operations/weekly-review.js').WeeklyArticle):DailyMasterRenderResult {

@@ -44,7 +44,8 @@ test('daily report section carries the stock table (largest moves first), broker
   assert.deepEqual(section.table!.rows,[['한진칼','+12.77%'],['삼성전자','+5.00%'],['카카오','-1.00%']]);
   assert.deepEqual(section.table!.headers,['종목','등락']);
   assert.equal(section.paragraphs!.length,2);
-  assert.match(section.paragraphs![1]!.text,/^다음 확인: 환율/);
+  assert.equal(section.paragraphs![1]!.text,'환율이 관심이다.');
   const html=renderDailyReportArticle({date:'2026-11-11',title:'[데일리 리포트] 2026년 11월 11일 국내 증시 핵심 정리',subtitle:'s',lead:'리포트입니다.',sections:[section],sources:[]}).html;
   assert.match(html,/한진칼[\s\S]*\+12\.77%/);
+  assert.doesNotMatch(html,/다음 확인|확인 대상|세션/);
 });
