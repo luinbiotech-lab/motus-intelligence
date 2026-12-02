@@ -11,19 +11,10 @@ jobs:
     steps:
       - run: |
           set +e; mkdir out; cd out
-          # Luin BLOCKING 2 round 2: DeepMind page text (all text nodes) and meta description
-          u=https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0)' "$u" > page.html; echo "== bytes $(wc -c < page.html)" >> r.txt
-          python3 -c "
-          import re,html
-          t=open('page.html',encoding='utf-8',errors='ignore').read()
-          for m in re.finditer(r'<meta[^>]+(?:description|og:description)[^>]*>',t):print('META',m.group(0)[:600])
-          t=re.sub(r'<(script|style|svg)[^>]*>.*?</\\1>','',t,flags=re.S)
-          x=html.unescape(re.sub(r'<[^>]+>','\\n',t))
-          for line in x.split('\\n'):
-            line=line.strip()
-            if len(line)>40:print('T |',line[:700])
-          " >> r.txt
+          # Luin BLOCKING 2 round 3: raw official HTML for local re-extraction (before/after evidence)
+          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)' https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/ > nvidia.html
+          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)' https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/ > deepmind.html
+          wc -c nvidia.html deepmind.html > r.txt
           cat r.txt
       - run: |
           cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
