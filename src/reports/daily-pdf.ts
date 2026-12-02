@@ -63,7 +63,7 @@ export function buildDailyPdfHtml(view:View,category:'AI_INTELLIGENCE'|'US_MARKE
   const barsBox=bars.length>=2?box(barTitle,barChart(bars.map(bar=>[bar.label.length>9?bar.label.slice(0,9)+'…':bar.label,bar.value] as [string,number]),300,Math.max(120,bars.length*19+10))):'';
   // Box 3: stock table; box 4: index trend (US/Korea history).
   const krRegular=rows.length>0&&rows.some(row=>row.basis==='KRX_REGULAR_CLOSE')&&(rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')||category==='KOREA_MARKET'),krAt=rows.map(row=>row.observedAt).find(Boolean)?.match(/T(\d{2}):(\d{2})/);
-  const tableTitle=category!=='KOREA_MARKET'?'주요 종목 동향 (종가 기준)':krRegular?'주요 종목 동향 (한국거래소 정규장 종가)':`검색 상위 종목 등락률 (${krAt?`${Number(krAt[1])}시 ${Number(krAt[2])}분 시세, 넥스트레이드 포함`:'기사 작성 시점, 종가 아님'})`;
+  const tableTitle=category!=='KOREA_MARKET'?'주요 종목 동향 (종가 기준)':krRegular?'주요 종목 동향 (한국거래소 정규장 15시 30분 마감 종가)':`검색 상위 종목 등락률 (${krAt?`${Number(krAt[1])}시 ${Number(krAt[2])}분 시세, 넥스트레이드 포함`:'기사 작성 시점, 종가 아님'})`;
   // Luin DISAGREE 2026-12-02: stocks without a proven KRX close leave the close table and are listed apart with their time.
   const mixed=category==='KOREA_MARKET'&&rows.some(row=>row.basis==='KRX_REGULAR_CLOSE')&&rows.some(row=>row.basis!=='KRX_REGULAR_CLOSE');
   const tableRows=mixed?rows.filter(row=>row.basis==='KRX_REGULAR_CLOSE'):rows;
@@ -183,7 +183,7 @@ export function dailyReportSection(input:{key:string;title:string;view:View;link
   const paragraphs=[...quotes.map(p=>({text:p.text,...(p.source?{source:{label:p.source.label,url:p.source.url}}:{})})),...checks.map(text=>({text:`다음 확인: ${text.replace(/^다음 확인:\s*/,'')}`}))];
   return {key:input.key,title:input.title,intro:leadOf(input.view),
     // MOT-060: a close column only when every close is verified; otherwise the change with the time it was read.
-    ...(rows.length?rows.some(row=>row.close)?{table:{headers:['종목','종가','등락'],rows:rows.map(row=>[row.name,row.close??'-',pctText(row.change)]),note:rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')?'한국거래소 정규장 종가':'기사에 실린 종가·등락 그대로'}}:{table:{headers:['종목','등락'],rows:rows.map(row=>[row.name,pctText(row.change)]),note:'기사 작성 시점 등락률(종가 아님)'}}:{}),
+    ...(rows.length?rows.some(row=>row.close)?{table:{headers:['종목','종가','등락'],rows:rows.map(row=>[row.name,row.close??'-',pctText(row.change)]),note:rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')?'한국거래소 정규장 15시 30분 마감 종가':'기사에 실린 종가·등락 그대로'}}:{table:{headers:['종목','등락'],rows:rows.map(row=>[row.name,pctText(row.change)]),note:'기사 작성 시점 등락률(종가 아님)'}}:{}),
     links:[input.link],...(paragraphs.length?{paragraphs}:{})};
 }
 /** Categories a daily report waits for (owner decision 2026-11-04): Monday Korea + AI, Tuesday-Friday all three. */

@@ -105,7 +105,7 @@ function basisPhrase(rows:Stock[]):string {
   return hm?`넥스트레이드 시간외 거래를 포함한 ${Number(hm[1])}시 ${Number(hm[2])}분 시세 기준으로`:'기사 작성 시점 기준으로';
 }
 function basisCaption(rows:Stock[]):string {
-  if(rows.length&&rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'))return '한국거래소 정규장 종가 기준';
+  if(rows.length&&rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'))return '한국거래소 정규장 15시 30분 마감 종가 기준';
   const at=rows.map(row=>row.observedAt).find(Boolean),hm=at?.match(/T(\d{2}):(\d{2})/);
   return hm?`${Number(hm[1])}시 ${Number(hm[2])}분 시세, 넥스트레이드 시간외 거래 포함`:'기사 작성 시점 일별 시세 기준';
 }
@@ -166,7 +166,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     if(first.length){
       const verb=index>=0?'오른':'내린';
       tail.push(regular
-        ?`정규장에서 ${first.map(row=>`${josa(row.name,'이','가')} ${pct2(row.change)}% ${verb} ${wonPrice(row.price!)}`).join(', ')}에 거래를 마쳤다.`
+        ?`15시 30분 정규장 마감 기준으로 ${first.map(row=>`${josa(row.name,'이','가')} ${pct2(row.change)}% ${verb} ${wonPrice(row.price!)}`).join(', ')}에 거래를 마쳤다.`
         :`${basisPhrase(rows)} ${first.map(row=>`${josa(row.name,'이','가')} ${pct2(row.change)}%`).join(', ')} ${index>=0?'올랐다':'내렸다'}.`);
     }
     for(const [items,verb] of groups)if(items.length){const text=list(items);tail.push(`${text}${verb.startsWith('@')?josa(text,'은','는').slice(-1)+verb.slice(1):verb}.`)}

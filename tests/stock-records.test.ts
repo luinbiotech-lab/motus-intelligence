@@ -77,15 +77,15 @@ test('a mixed up/down day keeps every sign and gives each group its own verb (�
 test('KRX regular closes are printed with the price, and the caption names the basis',()=>{
   const v=view([rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('삼성전자','005930',193200,0.78,'KRX_REGULAR_CLOSE')]);
   const body=koreaPressText(v).stockParagraphs.join(' ');
-  assert.match(body,/^정규장에서 SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
+  assert.match(body,/^15시 30분 정규장 마감 기준으로 SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
   assert.match(body,/삼성전자\(\+0\.78%\)는 지수 상승률에는 못 미쳤다\./);
   const html=renderKoreaPressArticle(v).html;
-  assert.match(html,/한국거래소 정규장 종가 기준/);
+  assert.match(html,/한국거래소 정규장 15시 30분 마감 종가 기준/);
 });
 test('the PDF table shows a close only for KRX records and never parses closes out of article text',()=>{
   const regular=view([rec('삼성전자','005930',193200,0.78,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE')]);
   assert.deepEqual(stockRows(regular).map(r=>[r.name,r.close,r.change]),[['삼성전자','193,200원',0.78],['SK하이닉스','1,260,000원',1.86]]);
-  assert.match(buildDailyPdfHtml(regular,'KOREA_MARKET','s').html,/주요 종목 동향 \(한국거래소 정규장 종가\)/);
+  assert.match(buildDailyPdfHtml(regular,'KOREA_MARKET','s').html,/주요 종목 동향 \(한국거래소 정규장 15시 30분 마감 종가\)/);
   const writing=view([rec('삼성전자','005930',193100,0.73,'INTEGRATED_DAILY'),rec('현대차','005380',279000,-1.06,'INTEGRATED_DAILY')]);
   writing.deepSections![0]!.paragraphs=[{text:'이 밖의 검색 상위 종목: 삼성전자(1위, 193,100원, +0.73%), 현대차(5위, 279,000원, -1.06%).'}];
   assert.deepEqual(stockRows(writing).map(r=>[r.name,r.close]),[['삼성전자',null],['현대차',null]]);
@@ -117,7 +117,7 @@ test('12/1: the lead says the index gave back its intraday gain and KOSDAQ turne
 test('a mixed day: KRX closes stay in the close table, the rest are listed apart with their time and no price',()=>{
   const v=view([rec('삼성전자','005930',193200,0.78,'KRX_REGULAR_CLOSE'),rec('두산에너빌리티','034020',48650,3.95,'INTEGRATED_DAILY')]);
   const html=buildDailyPdfHtml(v,'KOREA_MARKET','s').html;
-  assert.match(html,/주요 종목 동향 \(한국거래소 정규장 종가\)/);assert.match(html,/193,200원/);
+  assert.match(html,/주요 종목 동향 \(한국거래소 정규장 15시 30분 마감 종가\)/);assert.match(html,/193,200원/);
   assert.match(html,/작성 시점 등락률\(17시 10분, 넥스트레이드 포함, 종가 아님\): 두산에너빌리티 \+3\.95%/);
   assert.doesNotMatch(html,/48,650/);
   assert.doesNotMatch(koreaPressText(v).stockParagraphs.join(' '),/\d+만[\d천]*원/,'the article states no price unless every row is a KRX close');
@@ -126,7 +126,7 @@ test('a mixed day: KRX closes stay in the close table, the rest are listed apart
 test('12/1 re-collected: proven KRX closes are written with prices, the unproven stock is named apart with its time',()=>{
   const v=view([rec('삼성전기','009150',941000,2.84,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('현대차','005380',280000,-0.71,'KRX_REGULAR_CLOSE'),{...rec('삼성SDI','006400',474500,0.85,'INTEGRATED_DAILY'),observedAt:'2026-12-01T17:12:00+09:00'}]);
   const body=koreaPressText(v).stockParagraphs.join(' ');
-  assert.match(body,/^정규장에서 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
+  assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
   assert.match(body,/삼성SDI\(\+0\.85%\)는 정규장 종가를 확인하지 못해 넥스트레이드 시간외 거래를 포함한 17시 12분 시세 기준 수치다\./);
   assert.doesNotMatch(body,/47만4천500원/);
 });
