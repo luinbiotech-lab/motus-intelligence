@@ -142,3 +142,12 @@ test('Luin 2026-12-01: every AI reading template is printed only with an interpr
     assert.match(watchLine(template.watch)??'',/^앞으로는 .+(?:이|가) 관심이다\.$/,`${type} watch`);
   }
 });
+
+test('Luin L2 2026-12-02: one reading paragraph never repeats the same interpretive ending',async()=>{
+  const {renderAIPressArticle:render}=await import('../src/publishers/press-article.js');
+  for(const [type,template] of Object.entries(AI_EVENT_TEMPLATES)){
+    const issue={headline:'엔비디아, 발표',whatHappened:['엔비디아는 2026년 11월 24일(한국 시간) 공식 블로그에 「T」 제목의 발표를 게시했다.'],coreContent:'',whyItMatters:'MOTUS 분석: '+template.analysis({place:'카자흐스탄',product:'Amazon Bedrock',orgs:'폭스바겐·마이크로소프트'} as never),relatedCompaniesIndustries:[],marketConnection:null,institutionView:null,evidenceRefs:[]};
+    const html=render({...ai(),deepSections:[],issues:[issue],whatToWatch:[{headline:'엔비디아 발표',watchFor:template.watch,validityHorizon:'NEXT_30_DAYS'}]} as never).html;
+    for(const p of html.match(/<p\b[^>]*>[^<]*<\/p>/g)??[])assert.ok((p.match(/풀이된다/g)??[]).length<=1,`${type}: ${p}`);
+  }
+});

@@ -401,7 +401,8 @@ function announcement(issue:AIIntelligenceDailyViewModel['issues'][number],withR
   const product=raw.map(text=>text.match(/^원문에서 언급된 제품·플랫폼은 (.+?)이다\.$/)?.[1]).find(Boolean),party=raw.map(text=>text.match(/^원문에서 함께 언급된 국가·기업은 (.+?)이다\.$/)?.[1]).find(Boolean),figures=raw.map(text=>text.match(/^원문은 (.+?) 등의 수치를 명시했다\.$/)?.[1]).find(Boolean);
   const named=[product,party].filter((value):value is string=>Boolean(value)),catalogue=named.length||figures?`원문에는 ${named.length?`${named.length===2?`${josa(named[0]!,'과','와')} ${named[1]}`:named[0]}${josa(named.at(-1)!,'이','가').slice(-1)} 언급됐${figures?'고':'다.'}`:''}${figures?`${named.length?' ':''}${figures} 등의 수치가 제시됐다.`:''}`:'';
   const facts=[...raw.filter(text=>!/^원문에서 언급된 제품·플랫폼은|^원문에서 함께 언급된 국가·기업은|^원문은 .+ 등의 수치를 명시했다/.test(text)).map(factLine),...(catalogue?[catalogue]:[])];
-  const reading=!withReading?[]:splitSentences((issue.whyItMatters??'').replace(/^MOTUS 분석:\s*/,'')).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)&&!/다음 확인|확인해야|지켜봐야/.test(text)).map(hedge).filter((text):text is string=>Boolean(text));
+  const reading=!withReading?[]:splitSentences((issue.whyItMatters??'').replace(/^MOTUS 분석:\s*/,'')).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)&&!/다음 확인|확인해야|지켜봐야/.test(text)).map(hedge).filter((text):text is string=>Boolean(text)).map((text,i,all)=>i>0&&/풀이된다\.$/.test(all[i-1]!)&&/풀이된다\.$/.test(text)?text.replace(/풀이된다\.$/,'보인다.'):text);
+  // Two interpretive endings in a row read machine-made (Luin L2, 2026-12-02): the second one becomes '보인다'.
   const out:string[]=[];
   if(m){
     const product=rest.match(/발표의 중심 제품·플랫폼은 (.+?)(?:이다|다)\./)?.[1],topic=rest.match(/(?:원문 본문은|발표 제목과 본문은) (.+?)에 관한 내용을 다룬다/)?.[1];
