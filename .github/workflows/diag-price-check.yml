@@ -9,19 +9,16 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # MOT-060 round 4: run the PR head's collectors (Yahoo KRX close) against live sources for the 12/2 session.
-      - uses: actions/checkout@v4
-        with: {ref: 1c8bb4780e41c572a1eb773f330b69287816b58a, path: app}
+      # Clark M2 (12/2): sitemap content, status codes and lastmod vs the latest posts.
       - run: |
-          set +e; mkdir out
-          cd app && npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1; npx tsc -p . || true
-          cat > /tmp/run.mjs <<'JS'
-          const a=await import(process.cwd()+'/dist/src/operations/market-attention.js');
-          const top=await a.collectKoreaSearchTop('2026-12-02');
-          const idx=await a.collectKoreaIndexSessions('2026-12-02');
-          console.log(JSON.stringify({runAt:new Date().toISOString(),stocks:top.stocks,audit:top.audit,index:idx},null,1));
-          JS
-          node /tmp/run.mjs > ../out/r.txt 2>&1; head -c 3000 ../out/r.txt
+          set +e; mkdir out; cd out
+          for u in robots.txt sitemap.xml "sitemap.xml?page=1" "sitemap.xml?page=2" "feeds/posts/default?alt=json&max-results=5"; do
+            echo "== $u"; curl -sS -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o body -D hdr -w "code=%{http_code} redirect=%{redirect_url}\n" "https://motusnova.blogspot.com/$u"
+            grep -i -E "^(content-type|last-modified|location|x-robots)" hdr; head -c 1500 body | sed 's/<url>/\n<url>/g' | head -20; echo
+            if [ "$u" = "sitemap.xml?page=1" ]; then echo "urls=$(grep -o '<loc>' body | wc -l)"; grep -o '<loc>[^<]*</loc><lastmod>[^<]*' body | head -8; fi
+          done > r.txt 2>&1
+          for p in 2026/12/ai.html 2026/12/2026-12-2-ai.html; do echo "== $p" >> r.txt; curl -sS -A 'Mozilla/5.0 (compatible; Googlebot/2.1)' -o /dev/null -w "code=%{http_code} redirect=%{redirect_url}\n" "https://motusnova.blogspot.com/$p" >> r.txt; done
+          cat r.txt | head -c 6000
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
+          cd out && rm -f body hdr && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm sitemap
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
