@@ -11,13 +11,13 @@ jobs:
     steps:
       - run: |
           set +e; mkdir out; cd out
-          # MOT-060 round 2 (2026-12-02): where is the KRX regular-session close (vs NXT after-market)?
-          echo "== naver basic full" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/005930/basic" | jq -c . | head -c 4000 >> r.txt; echo >> r.txt
-          echo "== naver integration full" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/005930/integration" | jq -c '{totalInfos,dealTrendInfos:(.dealTrendInfos[0:3])}' | head -c 4000 >> r.txt; echo >> r.txt
-          echo "== naver price full rows" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/005930/price?pageSize=3&page=1" | jq -c '.[0:3]' >> r.txt
-          echo "== KRX MDCSTAT01701" >> r.txt; curl -sS -A 'Mozilla/5.0' -e 'https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020103' --data 'bld=dbms/MDC/STAT/standard/MDCSTAT01701&locale=ko_KR&isuCd=KR7005930003&isuCd2=005930&strtDd=20261126&endDd=20261201&adjStkPrc_check=&adjStkPrc=1&share=1&money=1&csvxls_isNo=false' https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd | head -c 3000 >> r.txt; echo >> r.txt
-          echo "== KRX MDCSTAT01501 20261130" >> r.txt; curl -sS -A 'Mozilla/5.0' -e 'https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020101' --data 'bld=dbms/MDC/STAT/standard/MDCSTAT01501&locale=ko_KR&mktId=STK&trdDd=20261130&share=1&money=1&csvxls_isNo=false' https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd | jq -c '[.OutBlock_1[]?|select(.ISU_SRT_CD=="005930" or .ISU_SRT_CD=="000660")]' 2>&1 | head -c 2000 >> r.txt; echo >> r.txt
-          echo "== daum days" >> r.txt; curl -sS -A 'Mozilla/5.0' -e 'https://finance.daum.net/quotes/A005930' "https://finance.daum.net/api/quote/A005930/days?symbolCode=A005930&page=1&perPage=3&pagination=true" | head -c 2000 >> r.txt; echo >> r.txt
+          # MOT-060 round 3 (2026-12-02 21:00 KST): separate KRX regular close from NXT after-market
+          for c in 005930 000660 009150 005380; do
+          echo "== $c basic" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/basic" | jq -c '{closePrice,compareToPreviousClosePrice,fluctuationsRatio,marketStatus,localTradedAt,over:.overMarketPriceInfo,nxt:(to_entries|map(select(.key|test("nxt|NXT|over|krx|KRX")))|from_entries)}' >> r.txt
+          echo "== $c polling" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://polling.finance.naver.com/api/realtime/domestic/stock/$c" | jq -c '.datas[0]' | head -c 2500 >> r.txt; echo >> r.txt
+          echo "== $c price rows" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/price?pageSize=2&page=1" | jq -c '.[0:2]' >> r.txt
+          echo "== $c integration totalInfos" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/integration" | jq -c '[.totalInfos[]|select(.code=="lastClosePrice" or .code=="openPrice")]' >> r.txt
+          done
           cat r.txt
       - run: |
           cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
