@@ -448,5 +448,11 @@
     "publicationId": "motus-live-2026-12-03:korea",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
     "publishedAt": "2026-12-02T17:31:54+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-02:us|https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+    "publicationId": "motus-live-2026-12-02:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+    "publishedAt": "2026-12-03T08:22:30+09:00"
   }
 ]

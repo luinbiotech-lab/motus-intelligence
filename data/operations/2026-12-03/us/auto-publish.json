@@ -1,15 +1,74 @@
 {
-  "state": "SKIP",
-  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
-  "reasonCodes": [
-    "ALREADY_PUBLISHED_SAME_SESSION"
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-02T23:22:25.728Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-02:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+    "registeredAt": "2026-12-03T08:22:30+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-02:us",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-02:us|https://motusnova.blogspot.com/2026/12/12-2-3-32.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-02:us"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-02:us:sha256:2c6039985c814f5076c6d12fa306ce2d6106b1f3c9c402bb815ba528121ab5a9",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-02T23:22:25.728Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-02T23:22:25.728Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-02T23:22:25.728Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-03T08:22:30+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "identity": "2026-12-03|US_MARKET",
-  "sessionDate": "2026-12-01",
-  "previousOperationDate": "2026-12-02",
-  "postId": "235453649604586839",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
-  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "453464787009066269",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+  "publishedAt": "2026-12-03T08:22:30+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }

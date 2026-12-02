@@ -1,14 +1,14 @@
 {
-  "collectedAt": "2026-12-02T18:32:02.641Z",
+  "collectedAt": "2026-12-02T23:21:46.452Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
   "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
   "warnings": [],
   "orderedTopicIds": [
-    "us:index:nasdaq",
-    "us:index:sp500",
     "us:index:dow-jones",
+    "us:index:sp500",
+    "us:index:nasdaq",
     "us:10y"
   ],
   "selectedSecondaryTopicId": null,

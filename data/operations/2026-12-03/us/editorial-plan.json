@@ -1,10 +1,10 @@
 {
   "category": "US_MARKET",
   "operationDate": "2026-12-03",
-  "observedDate": "2026-12-01",
+  "observedDate": "2026-12-02",
   "state": "AUTO_POLICY_CANDIDATE",
   "searchDemandMayOverride": false,
-  "articleFingerprint": "sha256:55d79622e751da53cfec4cc25caa987805ee5b9cbaae78ffad9f36b35219a4bc",
+  "articleFingerprint": "sha256:2c6039985c814f5076c6d12fa306ce2d6106b1f3c9c402bb815ba528121ab5a9",
   "commerce": {
     "enabled": false
   }
