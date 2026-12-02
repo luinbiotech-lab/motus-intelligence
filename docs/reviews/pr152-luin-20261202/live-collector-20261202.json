@@ -1,0 +1,182 @@
+{
+ "runAt": "2026-12-02T12:26:11.854Z",
+ "stocks": [
+  {
+   "rank": 1,
+   "name": "삼성전자",
+   "code": "005930",
+   "close": 195500,
+   "changePct": 1.19,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:10+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  },
+  {
+   "rank": 2,
+   "name": "SK하이닉스",
+   "code": "000660",
+   "close": 1291000,
+   "changePct": 2.46,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:10+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  },
+  {
+   "rank": 3,
+   "name": "삼성전기",
+   "code": "009150",
+   "close": 995000,
+   "changePct": 5.74,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/009150.KS?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:10+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  },
+  {
+   "rank": 4,
+   "name": "두산에너빌리티",
+   "code": "034020",
+   "close": 48700,
+   "changePct": 0.41,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/034020.KS?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:10+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  },
+  {
+   "rank": 5,
+   "name": "성호전자",
+   "code": "043260",
+   "close": 21850,
+   "changePct": -15.31,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/043260.KQ?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:11+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  },
+  {
+   "rank": 6,
+   "name": "현대차",
+   "code": "005380",
+   "close": 273500,
+   "changePct": -2.32,
+   "date": "2026-12-02",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d",
+   "basis": "KRX_REGULAR_CLOSE",
+   "exchange": "KRX",
+   "observedAt": "2026-12-02T21:26:11+09:00",
+   "sourceName": "야후 파이낸스 일별 종가(한국거래소 정규장)"
+  }
+ ],
+ "audit": [
+  {
+   "sourceId": "naver:search-top",
+   "url": "https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20",
+   "status": "PASS",
+   "count": 19,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:005930.KS",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:000660.KS",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:009150.KS",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/009150.KS?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:034020.KS",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/034020.KS?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:043260.KQ",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/043260.KQ?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  },
+  {
+   "sourceId": "yahoo:krx-close:005380.KS",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d",
+   "status": "PASS",
+   "count": 1,
+   "error": null
+  }
+ ],
+ "index": {
+  "rows": [
+   {
+    "index": "KOSPI",
+    "tradeDate": "2026-12-02",
+    "open": 5383.17,
+    "high": 5461.1,
+    "low": 5307.91,
+    "close": 5348.86,
+    "changePct": 1.22,
+    "prevChangePct": 1.21,
+    "source": {
+     "name": "네이버페이 증권 코스피 일별 시세",
+     "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1"
+    }
+   },
+   {
+    "index": "KOSDAQ",
+    "tradeDate": "2026-12-02",
+    "open": 740.56,
+    "high": 749.84,
+    "low": 729.75,
+    "close": 732.2,
+    "changePct": 0.07,
+    "prevChangePct": -0.66,
+    "source": {
+     "name": "네이버페이 증권 코스닥 일별 시세",
+     "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=3&page=1"
+    }
+   }
+  ],
+  "audit": [
+   {
+    "sourceId": "naver:index-day:KOSPI",
+    "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1",
+    "status": "PASS",
+    "count": 1,
+    "error": null
+   },
+   {
+    "sourceId": "naver:index-day:KOSDAQ",
+    "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=3&page=1",
+    "status": "PASS",
+    "count": 1,
+    "error": null
+   }
+  ]
+ }
+}
