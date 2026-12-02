@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-01T09:35:18.870Z",
+  "updatedAt": "2026-12-02T16:25:16.744Z",
   "items": [
     {
-      "postId": "4913827455367412996",
-      "url": "https://motusnova.blogspot.com/2026/11/2026-11-20-ai.html",
-      "title": "[데일리 리포트] 2026년 11월 20일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "469502872869357997",
+      "url": "https://motusnova.blogspot.com/2026/11/2026-11-25-ai.html",
+      "title": "[데일리 리포트] 2026년 11월 25일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:498a777aa66b454de820f068228b3ebcb1572d5f7fd21728d1d721ad3dbed4f1",
-      "proposedSha256": "sha256:c8da9c5e341289c23810e10f982b829d3dd03624ca3be79361d2167b11e5421e",
+      "originalSha256": "sha256:f78775a3d63494962318da5c81b2031e4d9529b5171c336a01f458905db14a65",
+      "proposedSha256": "sha256:826860c363ce2a446edc0c1d537a55a7ef5cae870a15930befeed6825b888393",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "1054499696680483812",
-      "url": "https://motusnova.blogspot.com/2026/11/11231127-pce-gdp-100-79.html",
-      "title": "주간 증시 전망(11/23~11/27)｜델 실적·PCE 물가·GDP 주목…지난주 나스닥 10.0% 하락·코스피 7.9% 하락",
+      "postId": "6231152568283187271",
+      "url": "https://motusnova.blogspot.com/2026/11/2026-11-26-ai.html",
+      "title": "[데일리 리포트] 2026년 11월 26일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
-        "주간 증시"
+        "리포트"
       ],
-      "originalSha256": "sha256:2e1320b12be0534c1bc8cb8db7b63784a5d4678a28c6819faa96ecb2c28f52b1",
-      "proposedSha256": "sha256:9b38a9d8c663b93c5dda1e38f951de9172b8537871c8916771db4c5d91c0e662",
+      "originalSha256": "sha256:5d8434c1ac0d13224fc084217c04c036f3cf77d84084bd315e30522de2d2123e",
+      "proposedSha256": "sha256:d5715bea925418ed43e14edb4e469e7e6acb80030ae2a6bc0876271be08d60d8",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "2971290043656106887",
-      "url": "https://motusnova.blogspot.com/2026/11/2026-11-24-ai.html",
-      "title": "[데일리 리포트] 2026년 11월 24일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "399284994165584622",
+      "url": "https://motusnova.blogspot.com/2026/11/2026-11-27.html",
+      "title": "[데일리 리포트] 2026년 11월 27일 국내 증시 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:d6e5aa452330db94929ecdac2ce98799dc771698e1e9186960b004878e395c50",
-      "proposedSha256": "sha256:e6c3270bddc88ace80e9325cccd6be682429fb74acf131f2090e9ed92cffa9c0",
+      "originalSha256": "sha256:0406c3a0eef25370ea8b69511cab77f003386df8ee6eb59d9d1279b3c1d95a45",
+      "proposedSha256": "sha256:45e8b55a69e9bd0bf5cf87bfc8b4ee7f8ae1e417cebc98e694e5bb25368a6922",
       "image": null,
       "relatedCount": 6
     }
