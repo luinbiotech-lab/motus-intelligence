@@ -1,7 +1,7 @@
 /** Collection wrapper that turns broker research and attention signals into audited deep sections. */
 import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
-import {collectAIBellwethers,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
+import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses} from './market-wire.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -87,6 +87,12 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     const composition=composeKoreaDeepSections({bundle,searchTop:search?.stocks??[],wire:wire?.reports??[],kospiChangePct:input.kospiChangePct,checkpoint:input.evening?'다음 거래일에는 외국인과 기관의 매매가 이어질지, 원·달러 환율과 이날 강했던 업종의 흐름이 관심사다.':'오늘 장에서는 외국인과 기관의 매매가 이어질지, 원·달러 환율과 전날 강했던 업종의 흐름이 관심사다.'});
     // 2026-11-13 owner: the FX tile and the investor flows are read, not only listed.
     for(const section of composeKoreaFxFlowComment({fx:input.fx??null,flows:input.flows??[],kospiChangePct:input.kospiChangePct,bundle,wire:wire?.reports??[]})){composition.sections.push(section);for(const p of section.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
+    // Luin MINOR 2026-12-02: where the session turned (intraday high/low) for the lead. Used only when Naver's KOSPI close
+    // equals the verified close; otherwise nothing is said about the intraday path.
+    const sessions=await collectKoreaIndexSessions(input.sessionDate,input.fetcher).catch(()=>null);
+    if(sessions){record(input.audit,sessions.audit,'KOREA_MARKET',input.at,input.sessionDate);const kospi=sessions.rows.find(row=>row.index==='KOSPI');
+      if(kospi&&Math.abs(kospi.close-input.kospiClose)<0.005){const fmt=(v:number)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+        composition.sections.push({key:'korea-intraday',placement:'early',role:'data',title:'장중 흐름',intraday:sessions.rows,paragraphs:[{text:`코스피는 장중 ${fmt(kospi.low)}~${fmt(kospi.high)} 사이에서 움직였고 ${fmt(kospi.close)}로 마감했다.`,source:{label:kospi.source.name,url:kospi.source.url}}]})}}
     // MO-22 (#97): the movers chart gets the collected sentence that names each stock; others are left out.
     const moverComment=composeKoreaMoverComment({movers:input.movers??[],bundle,wire:wire?.reports??[]});
     if(moverComment){composition.sections.push(moverComment);for(const p of moverComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}

@@ -9,6 +9,7 @@
  */
 import type {KoreanAIEvent} from './ai-editorial-synthesis.js';
 import type {AIEvidenceBasis} from './ai-sources.js';
+import {summarizeAnnouncement} from './ai-announcement.js';
 
 export interface EvidenceBoundAIInput {
   topicId:string;publisher:string;sourceId:string;title:string;link:string;publishedAt:string;
@@ -240,8 +241,19 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   // Short product-update notices (e.g. AWS What's New) rank below announcements from blogs and newsrooms.
   const priority=input.sourceId==='aws-whats-new'?-2:0;
   // Too little first-party detail to state anything beyond the headline: not an article item.
-  if(richness===0)return null;
+  const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
+  if(richness===0&&!announced)return null;
   const interpretation=type.analysis({place,product,orgs:orgs.slice(0,2).join('·')||null});
+  // Luin DISAGREE 2026-12-02 (BLOCKING 2): when the official text says what was announced, that is the headline and the
+  // facts; the keyword type ('AI 컴퓨팅 인프라 확충' from background figures) is no longer the news.
+  if(announced){
+    const launch=TYPE_KO.launch,lead=announced.items[0]?.name??product;
+    // Figures are kept unless an announcement sentence exists: then they are usually background ($600 billion invested).
+    const notes=facts.slice(2).filter(text=>!announced.what.length||!/^원문은 .+ 등의 수치를 명시했다\.$/.test(text));
+    return {topicId:input.topicId,publisher:input.publisher,company,topic:announced.headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${announced.headline}`,
+      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
+      link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
+  }
   return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation,watch:type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
 /** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */

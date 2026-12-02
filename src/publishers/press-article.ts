@@ -12,6 +12,7 @@ import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDail
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {josa} from '../operations/ai-generic-synthesis.js';
 import {quotative} from '../operations/market-narrative.js';
+import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {validateMarketHistory} from './motus.js';
@@ -118,7 +119,13 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const up=kospi.change>=0,abs=Math.abs(kospi.change),word=abs>=1&&abs-Math.floor(abs)>=0.1?`${Math.floor(abs)}% 넘게`:`${pct2(abs)}%`;
     const level=num(kospi.level),band=level>=1000?`${(Math.floor(level/10)*10).toLocaleString('en-US')}선`:kospi.level;
     const who=lead?`${josa(lead.actor,'이','가')} ${leadAmount(lead.eok)} ${lead.eok>=0?'사들인':'판'} 가운데 `:'';
-    paragraphs.push(`${who}코스피가 ${word} ${up?'올라':'내려'} ${band}에서 장을 마쳤다.`);
+    // Luin MINOR 2026-12-02: when the index gave back 1% or more of its intraday move, the lead says so
+    // ('코스피가 나흘째 올랐지만 장중 5,393.06에서 5,284.58로 밀렸고, 코스닥은 하락 전환했다').
+    const day2=(view.deepSections??[]).find(item=>item.key==='korea-intraday')?.intraday??[],ki=day2.find(row=>row.index==='KOSPI'),kqi=day2.find(row=>row.index==='KOSDAQ');
+    const f2=(v:number)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),runWord=s&&s.up===up&&s.days>=2?`${s.days<=5?({2:'이틀',3:'사흘',4:'나흘',5:'닷새'} as Record<number,string>)[s.days]:`${s.days}거래일`}째 `:'';
+    const turned=ki&&Math.abs(ki.close-num(kospi.level))<0.005?(up&&(ki.high-ki.close)/ki.close>=0.01?`${runWord||`${word} `}올랐지만 장중 ${f2(ki.high)}에서 ${f2(ki.close)}로 밀렸`:!up&&(ki.close-ki.low)/ki.close>=0.01?`${runWord||`${word} `}내렸지만 장중 ${f2(ki.low)}에서 ${f2(ki.close)}로 낙폭을 줄였`:null):null;
+    const kqTurn=kqi&&kqi.prevChangePct!==null&&kqi.changePct!==0&&Math.sign(kqi.changePct)!==Math.sign(kqi.prevChangePct)?`코스닥은 ${kqi.changePct<0?'하락':'상승'} 전환했다`:kosdaq&&kosdaq.change!==null&&(kosdaq.change>=0)!==up?`코스닥은 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'올랐다':'내렸다'}`:null;
+    paragraphs.push(turned?`${who}코스피가 ${turned}${kqTurn?`고, ${kqTurn}`:'다'}.`:`${who}코스피가 ${word} ${up?'올라':'내려'} ${band}에서 장을 마쳤다.`);
     const run=s&&s.up===up&&s.days>=2?`${s.days}거래일 연속 ${s.up?'상승':'하락'}`:'',ten=high&&((high.mark==='높')===up)?`최근 ${high.days}거래일 종가 가운데 가장 ${high.mark}다`:'';
     const extra=run&&ten?` ${run}으로, ${ten}.`:run?` ${run}이다.`:ten?` ${ten}.`:'';
     const kq=kosdaq&&kosdaq.change!==null?` 코스닥지수는 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'오른':'내린'} ${ro(kosdaq.level)} 거래를 마쳤다.`:'';
@@ -190,7 +197,13 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   parts.push(head(text.dek,view.issueDate));
   // The first body paragraph keeps the 'editorial-lead' marker: the daily-PDF and weekly tools insert after it.
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
-  if(rows.length>=2){
+  // Luin MINOR 2026-12-02: one chart that explains the session. Investor flows come first; the search-top chart is used
+  // only when no flows were collected.
+  const flowRows=flows(view);
+  if(flowRows.length>=2){
+    const graphic=divergingSvg(flowRows.map(item=>({label:item.actor,value:item.eok})),'유가증권시장 투자자별 순매수',`${dateLabel}, 억원`,value=>Math.abs(Math.round(value)).toLocaleString('en-US'));
+    parts.push(`<figure data-section="korea-flows-figure" style="margin:6px 0 26px">${graphic}<figcaption style="font-size:13px;color:${MUTED};line-height:1.5;margin-top:8px">${esc(`${dateLabel} 유가증권시장 투자자별 순매수 금액(장 마감 직후 잠정치). 자료: 네이버페이 증권`)}</figcaption></figure>`);
+  }else if(rows.length>=2){
     const image=section?.image,index=kospi?.change??null;
     const caption=`네이버페이 증권 검색 상위 ${rows.length}개 종목(ETF 제외)의 ${dateLabel} 등락률(${basisCaption(rows)}).${index!==null?` 같은 날 코스피는 ${pct2(index)}% ${index>=0?'올랐다':'내렸다'}.`:''} 자료: 네이버페이 증권`;
     const graphic=image&&/^https:\/\/raw\.githubusercontent\.com\/luinbiotech-lab\/motus-intelligence\/ops-data\//.test(image.url)?`<img src="${attr(image.url)}" alt="${attr(image.alt)}" width="${image.width}" height="${image.height}" style="display:block;width:100%;height:auto;border:0">`:chartSvg(rows,index,dateLabel);
@@ -263,7 +276,7 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
     // A broker 'summary' (요약: …) has no verbatim provenance, so it is never turned into a direct quote (Luin DISAGREE 2026-12-01).
     if(/요약:/.test(p.text))continue;
     const direct=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 (아침 )?(?:리포트|보고서) 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚)했다\.$/);
-    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));}
+    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));}
   }
   return [...new Set(out)].slice(0,2);
 }
@@ -330,16 +343,18 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     const comment=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs.map(p=>p.text)??[];
     // The composer's own sentences are kept; labelled or forecast-styled lines from older runs are dropped (2026-11-22 owner).
     const fact=comment[0]?pressRateFact(comment[0]):`미국 10년물 국채금리는 ${rate.level}%로 ${rate.bp}bp ${rate.down?'내렸다':'올랐다'}.`;
-    const rest=comment.slice(1).map(text=>text.replace(/^금리 관련 증권가 시각:\s*/,'')).filter(text=>!/MOTUS|해석|전망 아님|관전 포인트|확인 지점|확인 대상|확인점|원인 미확인/.test(text));
+    const rest=comment.slice(1).map(text=>text.replace(/^금리 관련 증권가 시각:\s*/,'')).filter(text=>!/MOTUS|해석|전망 아님|관전 포인트|확인 지점|확인 대상|확인점|원인 미확인/.test(text))
+      // Luin DISAGREE 2026-12-02: a quote cut off mid-sentence ('…11.1bp 상승한') is dropped, not printed.
+      .filter(text=>!(text.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
     rateParagraph=[fact,...rest].join(' ');
   }
   const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.down?'-':'+'}${rate.bp}bp).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,keyPoints};
 }
 
-function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:string):string {
+function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:string,format:(value:number)=>string=pct2):string {
   const sorted=rows.slice().sort((a,b)=>b.value-a.value),W=360,mid=200,max=Math.max(0.01,...sorted.map(row=>Math.abs(row.value))),scale=120/max;
-  const g=sorted.map((row,i)=>{const y=38+i*26,w=Math.max(1,Math.abs(row.value)*scale),x=row.value>=0?mid:mid-w;return `<text x="0" y="${y+12}">${esc(row.label)}</text><rect x="${x.toFixed(0)}" y="${y}" width="${w.toFixed(0)}" height="15" fill="${row.value>=0?'#d64545':'#3f6fd1'}"/><text x="${(row.value>=0?mid+w+4:mid-w-4).toFixed(0)}" y="${y+12}" text-anchor="${row.value>=0?'start':'end'}" fill="${row.value>=0?'#c62828':'#1a4fb5'}">${row.value>=0?'+':'-'}${pct2(row.value)}</text>`}).join('');
+  const g=sorted.map((row,i)=>{const y=38+i*26,w=Math.max(1,Math.abs(row.value)*scale),x=row.value>=0?mid:mid-w;return `<text x="0" y="${y+12}">${esc(row.label)}</text><rect x="${x.toFixed(0)}" y="${y}" width="${w.toFixed(0)}" height="15" fill="${row.value>=0?'#d64545':'#3f6fd1'}"/><text x="${(row.value>=0?mid+w+4:mid-w-4).toFixed(0)}" y="${y+12}" text-anchor="${row.value>=0?'start':'end'}" fill="${row.value>=0?'#c62828':'#1a4fb5'}">${row.value>=0?'+':'-'}${format(row.value)}</text>`}).join('');
   const h=38+sorted.length*26+6;
   return `<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="${attr(title)}" style="display:block;max-width:460px;font-family:'Noto Sans KR',sans-serif"><text x="0" y="14" font-size="14" font-weight="700" fill="${INK}">${esc(title)}</text><text x="${W}" y="14" font-size="11" fill="#888" text-anchor="end">${esc(note)}</text><line x1="0" y1="24" x2="${W}" y2="24" stroke="${INK}" stroke-width="1.2"/><line x1="${mid}" y1="32" x2="${mid}" y2="${h}" stroke="#bbb"/><g font-size="12" fill="#333">${g}</g></svg>`;
 }

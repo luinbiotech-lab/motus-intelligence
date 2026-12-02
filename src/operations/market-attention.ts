@@ -86,6 +86,25 @@ export async function collectKoreaSearchTop(sessionDate:string,fetcher:typeof fe
   return {stocks,audit};
 }
 
+export const naverIndexPriceUrl=(index:'KOSPI'|'KOSDAQ')=>`https://m.stock.naver.com/api/index/${index}/price?pageSize=3&page=1`;
+/** Open, high, low and close of each index on `sessionDate`, with the previous session's change (for '하락 전환'). */
+export async function collectKoreaIndexSessions(sessionDate:string,fetcher:typeof fetch=fetch):Promise<{rows:import('../intelligence/daily-masters.js').IndexSessionRecord[];audit:AttentionAudit[]}>{
+  const rows:import('../intelligence/daily-masters.js').IndexSessionRecord[]=[],audit:AttentionAudit[]=[];
+  for(const index of ['KOSPI','KOSDAQ'] as const){
+    const url=naverIndexPriceUrl(index);
+    try{
+      const list=await json<Array<{localTradedAt?:string;closePrice?:string;openPrice?:string;highPrice?:string;lowPrice?:string;fluctuationsRatio?:string}>>(fetcher,url);
+      const at=list.findIndex(row=>row.localTradedAt===sessionDate),row=list[at],prev=at>=0?list[at+1]:undefined;
+      const [open,high,low,close,change]=[row?.openPrice,row?.highPrice,row?.lowPrice,row?.closePrice,row?.fluctuationsRatio].map(num);
+      if(!row||![open,high,low,close,change].every(Number.isFinite)||!(high!>=close!&&low!<=close!&&low!>0))throw new Error('ATTENTION_SESSION_ROW_MISSING');
+      const prevChange=num(prev?.fluctuationsRatio);
+      rows.push({index,tradeDate:sessionDate,open:open!,high:high!,low:low!,close:close!,changePct:change!,prevChangePct:Number.isFinite(prevChange)?prevChange:null,source:{name:`네이버페이 증권 ${index==='KOSPI'?'코스피':'코스닥'} 일별 시세`,url}});
+      audit.push({sourceId:'naver:index-day:'+index,url,status:'PASS',count:1,error:null});
+    }catch(error){audit.push({sourceId:'naver:index-day:'+index,url,status:'FAILED',count:0,error:error instanceof Error&&error.message==='ATTENTION_SESSION_ROW_MISSING'?error.message:errorCode(error)})}
+  }
+  return {rows,audit};
+}
+
 interface SparkResponse {spark?:{result?:Array<{symbol:string;response?:Array<{meta?:{shortName?:string;longName?:string;exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}>}}
 function nyDate(seconds:number,zone='America/New_York'){return new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000))}
 

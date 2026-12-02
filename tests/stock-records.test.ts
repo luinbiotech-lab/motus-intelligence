@@ -88,3 +88,23 @@ test('the PDF table shows a close only for KRX records and never parses closes o
   assert.doesNotMatch(html,/193,100원|279,000원/);
   assert.match(html,/검색 상위 종목 등락률 \(17시 10분 시세, 넥스트레이드 포함\)/);
 });
+
+// The 12/1 close article as published (ops-data data/operations/2026-12-02/korea/published-unit.json viewModel) plus the
+// Naver index rows for 12/1 read on 2026-12-02 21:17 KST (KOSPI 5,275.40/5,393.06/5,220.55/5,284.58; KOSDAQ prev +3.89%).
+import {readFileSync} from 'node:fs';
+const k1201=():KoreaMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-20261201-view.json',import.meta.url),'utf8'));
+const naverIndex='https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1';
+test('12/1: the lead says the index gave back its intraday gain and KOSDAQ turned down (Luin MINOR)',()=>{
+  const v=k1201();
+  v.deepSections!.push({key:'korea-intraday',title:'장중 흐름',role:'data',paragraphs:[{text:'x'}],intraday:[
+    {index:'KOSPI',tradeDate:'2026-12-01',open:5275.40,high:5393.06,low:5220.55,close:5284.58,changePct:1.21,prevChangePct:6.21,source:{name:'n',url:naverIndex}},
+    {index:'KOSDAQ',tradeDate:'2026-12-01',open:736.12,high:747.55,low:730.91,close:731.72,changePct:-0.66,prevChangePct:3.89,source:{name:'n',url:naverIndex}}]});
+  const t=koreaPressText(v);
+  assert.equal(t.paragraphs[0],'개인이 1조3천억원 넘게 판 가운데 코스피가 나흘째 올랐지만 장중 5,393.06에서 5,284.58로 밀렸고, 코스닥은 하락 전환했다.');
+  const html=renderKoreaPressArticle(v).html;
+  assert.match(html,/data-section="korea-flows-figure"/);assert.doesNotMatch(html,/data-section="korea-stocks-figure"/,'one chart only');
+  assert.match(html,/유가증권시장 투자자별 순매수/);assert.match(html,/9,522/);
+  // An intraday row whose close is not the verified close is ignored.
+  v.deepSections!.at(-1)!.intraday![0]!.close=5284.00;
+  assert.match(koreaPressText(v).paragraphs[0]!,/1% 넘게 올라 5,280선에서 장을 마쳤다\.$/);
+});

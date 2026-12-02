@@ -142,7 +142,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
      const fromPage=Boolean(pageDateDetail&&(pageDateDetail.structured||!item.publishedAt));if(fromPage)publishedAt=pageDate!;
      if(entry&&publishedAt){entry.observedDate=publishedAt.slice(0,10);entry.sourceTimestamp=publishedAt;entry.dateField=fromPage?'page.datePublished':'rss.pubDate'}
      // Lead-grade evidence needs real article paragraphs; a meta description alone (e.g. a JS-rendered shell) is summary-grade.
-     const meta=extractPageEvidence(html),paragraphs=pageBodyText(html);if(paragraphs.length>=200){evidence=[meta,paragraphs].filter(Boolean).join(' ');basis='OFFICIAL_PAGE'}else if(meta.length>=80){evidence=[meta,paragraphs].filter(Boolean).join(' ');basis='OFFICIAL_PAGE_SUMMARY'}else fallbackReason='PAGE_TEXT_INSUFFICIENT'
+     const meta=extractPageEvidence(html).replace(/([^.!?…])$/,'$1.'),paragraphs=pageBodyText(html);if(paragraphs.length>=200){evidence=[meta,paragraphs].filter(Boolean).join(' ');basis='OFFICIAL_PAGE'}else if(meta.length>=80){evidence=[meta,paragraphs].filter(Boolean).join(' ');basis='OFFICIAL_PAGE_SUMMARY'}else fallbackReason='PAGE_TEXT_INSUFFICIENT'
     }catch(error){if(message(error)==='AI_REDIRECT_OFF_OFFICIAL_DOMAIN'){candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,result:'REDIRECT_OFF_DOMAIN'});continue}}
     if(!basis){
      // Feed bodies (content:encoded, Atom content) may be excerpts; without the page they are never treated as
@@ -301,7 +301,20 @@ function basisPoints(latest:number,previous:number){const bp=Math.round((latest-
 function repeatedAnalysis(items:ReadonlyArray<{eventType?:string;interpretation:string}>,index:number){const current=items[index]!;if(!current.eventType)return false;const head=(value:string)=>value.split('. ')[0];return items.slice(0,index).some(item=>item.eventType===current.eventType&&head(item.interpretation)===head(current.interpretation))}
 function format(value:number){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value)}
 function clean(value:string){return value.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(entity,digits:string)=>{const code=digits[0]!.toLowerCase()==='x'?parseInt(digits.slice(1),16):Number(digits);return code>0&&code<=0x10ffff?String.fromCodePoint(code):entity}).replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/\s+/g,' ').trim()}
-function extractPageEvidence(html:string):string {const descriptions=[...html.matchAll(/<meta\b[^>]*(?:name|property)=["'](?:description|og:description)["'][^>]*content=["']([^"']+)["'][^>]*>/gi)].map(match=>clean(match[1]!)),paragraphs=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(match=>clean(match[1]!)).filter(value=>value.length>=60);return [...descriptions,...paragraphs].find(value=>value.length>=80)?.slice(0,700)??''}
+/**
+ * Meta descriptions in either attribute order, quoted or not. DeepMind writes
+ * '<meta content="Learn how …" name=description>', which the name-first pattern missed (Luin DISAGREE 2026-12-02).
+ */
+export function metaDescriptions(html:string):string[] {
+  const out:string[]=[];
+  for(const tag of html.match(/<meta\b[^>]*>/gi)??[]){
+    if(!/\b(?:name|property)\s*=\s*["']?(?:description|og:description)["']?(?=[\s>\/])/i.test(tag))continue;
+    const content=tag.match(/\bcontent\s*=\s*"([^"]*)"/i)?.[1]??tag.match(/\bcontent\s*=\s*'([^']*)'/i)?.[1];
+    if(content)out.push(clean(content));
+  }
+  return [...new Set(out)];
+}
+export function extractPageEvidence(html:string):string {const descriptions=metaDescriptions(html),paragraphs=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(match=>clean(match[1]!)).filter(value=>value.length>=60);return [...descriptions,...paragraphs].find(value=>value.length>=80)?.slice(0,700)??''}
 function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글',NVIDIA:'엔비디아',Microsoft:'마이크로소프트'} as Record<string,string>)[value]??value}
 function canonical(value:string){try{const url=new URL(value);url.hash='';for(const key of [...url.searchParams.keys()])if(/^utm_/i.test(key))url.searchParams.delete(key);return url.toString()}catch{return value.trim().toLowerCase()}}
 function message(error:unknown){return error instanceof Error?error.message:String(error)}

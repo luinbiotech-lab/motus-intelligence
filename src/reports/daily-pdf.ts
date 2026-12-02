@@ -7,6 +7,7 @@
  */
 import type {AIIntelligenceDailyViewModel,ArticleDeepSection,ArticleReportCard,KoreaMarketDailyViewModel,USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {barChart,lineChart} from './weekly-pdf.js';
+import {truncatedClause} from '../operations/broker-briefs.js';
 
 type View=AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel;
 const NAVY='#0b1f3f',NAVY2='#13305e',GOLD='#f2c14e',RED='#d1242f',BLUE='#1f5fbf',GRAY='#5d6b7c',LINE='#d9e0e8',SOFT='#f3f6fa';
@@ -43,7 +44,8 @@ export function stockRows(view:View):DailyRow[] {
   return rows;
 }
 const reportCards=(view:View)=>(view.deepSections??[]).flatMap(section=>section.paragraphs.filter(p=>p.report).map(p=>({card:p.report!,text:p.text})));
-const brokerQuotes=(view:View)=>(view.deepSections??[]).filter(section=>section.role==='broker'||/causes|issue|broker/.test(section.key)).flatMap(section=>section.paragraphs.filter(p=>!p.report&&/“/.test(p.text)&&!/^MOTUS 정리/.test(p.text)));
+// A quote cut off mid-sentence ('…11.1bp 상승한') is not shown (Luin DISAGREE 2026-12-02).
+const brokerQuotes=(view:View)=>(view.deepSections??[]).filter(section=>section.role==='broker'||/causes|issue|broker/.test(section.key)).flatMap(section=>section.paragraphs.filter(p=>!p.report&&/“/.test(p.text)&&!/^MOTUS 정리/.test(p.text)&&!(p.text.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1)))));
 
 export interface DailyPdf {html:string;fileName:string}
 export function buildDailyPdfHtml(view:View,category:'AI_INTELLIGENCE'|'US_MARKET'|'KOREA_MARKET',sessionLabel:string):DailyPdf {

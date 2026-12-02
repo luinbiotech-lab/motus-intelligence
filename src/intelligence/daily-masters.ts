@@ -40,7 +40,9 @@ export interface ArticleDeepParagraph {text:string;source?:{label:string;url:str
  *   observed time, not a close, and is never printed in a close column.
  */
 export interface StockQuoteRecord {name:string;code:string;rank:number;tradeDate:string;exchange:'KRX'|'KRX+NXT';basis:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY';price:number;changePct:number;observedAt:string;source:{name:string;url:string};nxtPrice?:number|null}
-export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;records?:StockQuoteRecord[];image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
+/** One index's session from Naver's daily index rows (Luin MINOR 2026-12-02: the lead says where the session turned). */
+export interface IndexSessionRecord {index:'KOSPI'|'KOSDAQ';tradeDate:string;open:number;high:number;low:number;close:number;changePct:number;prevChangePct:number|null;source:{name:string;url:string}}
+export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;records?:StockQuoteRecord[];intraday?:IndexSessionRecord[];image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
 export interface AIIntelligenceIssue {
   headline:string;whatHappened:string[];coreContent:string;whyItMatters:string|null;
   relatedCompaniesIndustries:string[];marketConnection:string|null;institutionView:string|null;evidenceRefs:string[];

@@ -2,7 +2,8 @@ import type {PreRenderSearchContext} from '../search/editorial-demand.js';
 import {josa} from './ai-generic-synthesis.js';
 
 export interface VerifiedAIEventInput {topicId:string;publisher:string;title:string;pageEvidence:string;link:string;publishedAt:string}
-export interface KoreanAIEvent {topicId:string;publisher:string;company:string;topic:string;headline:string;facts:string[];interpretation:string;watch:string;link:string;publishedAt:string;evidenceBound?:boolean}
+/** `announced`: the headline names what the official text announced (ai-announcement.ts), so it is used as the title. */
+export interface KoreanAIEvent {topicId:string;publisher:string;company:string;topic:string;headline:string;facts:string[];interpretation:string;watch:string;link:string;publishedAt:string;evidenceBound?:boolean;announced?:{sources:string[]}}
 export interface AIEditorialDecision {ordered:KoreanAIEvent[];title:string;lead:string;depthByTopic:Record<string,number>;searchEffects:Array<'TITLE'|'LEAD'|'ORDERING'|'DEPTH'>}
 
 export function synthesizeKoreanAIEvent(input:VerifiedAIEventInput):KoreanAIEvent|null {
@@ -23,7 +24,9 @@ export function buildAIEditorialDecision(events:KoreanAIEvent[],search:PreRender
   const major=ordered[0]!,selected=search.selectedSecondaryTopicId?byId.get(search.selectedSecondaryTopicId):undefined,effects:Array<'TITLE'|'LEAD'|'ORDERING'|'DEPTH'>=[];
   const original=events.map(item=>item.topicId).join('|');if(ordered.map(item=>item.topicId).join('|')!==original)effects.push('ORDERING');
   const second=selected&&selected.topicId!==major.topicId?selected:undefined;
-  const title=second?`${josa(major.company,'이','가')} 공개한 ${major.topic}, ${second.company} 움직임까지 읽기`:aiHeadline(major);
+  // Luin DISAGREE 2026-12-02: when the official text says what was announced, the title says it too ('엔비디아, … 발표…
+  // Agile ONE SN 2027년 초 예정'), instead of a type label such as 'AI 컴퓨팅 인프라 확충'.
+  const title=major.announced?major.headline:second?`${josa(major.company,'이','가')} 공개한 ${major.topic}, ${second.company} 움직임까지 읽기`:aiHeadline(major);
   const lead=second?`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
   const depthByTopic=Object.fromEntries(ordered.map((event,index)=>[event.topicId,index===0||event.topicId===search.selectedSecondaryTopicId?2:1]));
   if(selected){effects.push('TITLE','LEAD','DEPTH')}
