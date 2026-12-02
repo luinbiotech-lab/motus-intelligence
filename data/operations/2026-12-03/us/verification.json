@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:8f92dd4de86c11f6971e5d21bdc5adbdc1b437b92aefe52f164c68ba465a8b0e",
+  "articleFingerprint": "sha256:55d79622e751da53cfec4cc25caa987805ee5b9cbaae78ffad9f36b35219a4bc",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-02T17:02:44.890Z",
-  "expiresAt": "2026-12-02T18:32:44.890Z",
+  "verifiedAt": "2026-12-02T18:32:02.641Z",
+  "expiresAt": "2026-12-02T20:02:02.641Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -42,7 +42,6 @@
     "deep:yahoo:spark:megacaps",
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
-    "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
@@ -53,12 +52,12 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-02/us-money-market-assets-rise-to-record-8-52-trillion-crane-says",
-    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-02/gitlab-rises-on-earnings-okta-falls-on-outlook-video",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-01/stock-market-today-dow-s-p-live-updates",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss",
     "market-research:article:https://www.cnbc.com/2026/12/01/comeback-quandary-why-this-market-bounce-may-have-trouble-keeping-momentum.html",
     "market-research:article:https://www.cnbc.com/2026/12/02/blackrock-exchange-traded-interval-fund.html"
   ],
-  "sourceAuditFingerprint": "sha256:b225c799b594b91b4c3e4eaa69ee9adfa60b03c03db8ab10cd9bfb77bc34e80e",
+  "sourceAuditFingerprint": "sha256:38f5b03cf95cabbea05e02ba0957ea41c193ab5857cf82caadc85b919b76314a",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
