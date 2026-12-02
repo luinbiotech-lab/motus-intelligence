@@ -122,3 +122,11 @@ test('a mixed day: KRX closes stay in the close table, the rest are listed apart
   assert.doesNotMatch(html,/48,650/);
   assert.doesNotMatch(koreaPressText(v).stockParagraphs.join(' '),/\d+만[\d천]*원/,'the article states no price unless every row is a KRX close');
 });
+
+test('12/1 re-collected: proven KRX closes are written with prices, the unproven stock is named apart with its time',()=>{
+  const v=view([rec('삼성전기','009150',941000,2.84,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('현대차','005380',280000,-0.71,'KRX_REGULAR_CLOSE'),{...rec('삼성SDI','006400',474500,0.85,'INTEGRATED_DAILY'),observedAt:'2026-12-01T17:12:00+09:00'}]);
+  const body=koreaPressText(v).stockParagraphs.join(' ');
+  assert.match(body,/^정규장에서 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
+  assert.match(body,/삼성SDI\(\+0\.85%\)는 정규장 종가를 확인하지 못해 넥스트레이드 시간외 거래를 포함한 17시 12분 시세 기준 수치다\./);
+  assert.doesNotMatch(body,/47만4천500원/);
+});

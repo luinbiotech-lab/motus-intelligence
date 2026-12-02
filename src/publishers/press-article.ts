@@ -147,7 +147,11 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…검색 상위 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
     // MOT-060 (Luin DISAGREE 2026-12-01): Naver's daily row keeps moving with after-hours trading after 15:30, so the
     // price is not a verified regular-session close. No won price is printed; changes are stated at writing time.
-const beat=sorted.filter(row=>row.change>index),lag=sorted.filter(row=>row.change<=index);
+    // Luin 2026-12-02: when some stocks have a proven KRX close and others do not, the proven ones are written as closes
+    // with prices and the others are named apart with the time their figure was read.
+    const provenRows=rows.filter(row=>row.basis==='KRX_REGULAR_CLOSE'&&typeof row.price==='number'),otherRows=rows.filter(row=>!provenRows.includes(row));
+    const body=provenRows.length>=2&&otherRows.length?provenRows:rows,bodySorted=body.slice().sort((a,b)=>b.change-a.change);
+    const beat=bodySorted.filter(row=>row.change>index),lag=bodySorted.filter(row=>row.change<=index);
     const first=index>=0?beat.slice(0,2):lag.slice(-2).reverse();
     // Signed changes (Luin 2026-12-02: '현대차(1.06%)' lost its minus sign on a mixed day). Each group gets a verb that
     // matches its own direction, not only its position against the index.
@@ -158,7 +162,7 @@ const beat=sorted.filter(row=>row.change>index),lag=sorted.filter(row=>row.chang
       ?[[restBeat,'도 지수보다 많이 올랐다'],[restLag.filter(row=>row.change>0),'@ 지수 상승률에는 못 미쳤다'],[restLag.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restLag.filter(row=>row.change<0),'@ 내렸다']]
       :[[restBeat.filter(row=>row.change<0),'@ 지수보다 덜 내렸다'],[restBeat.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restBeat.filter(row=>row.change>0),'@ 올랐다'],[restLag,'도 지수보다 많이 내렸다']];
     const tail:string[]=[];
-    const regular=rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'&&typeof row.price==='number');
+    const regular=body.every(row=>row.basis==='KRX_REGULAR_CLOSE'&&typeof row.price==='number');
     if(first.length){
       const verb=index>=0?'오른':'내린';
       tail.push(regular
@@ -166,6 +170,7 @@ const beat=sorted.filter(row=>row.change>index),lag=sorted.filter(row=>row.chang
         :`${basisPhrase(rows)} ${first.map(row=>`${josa(row.name,'이','가')} ${pct2(row.change)}%`).join(', ')} ${index>=0?'올랐다':'내렸다'}.`);
     }
     for(const [items,verb] of groups)if(items.length){const text=list(items);tail.push(`${text}${verb.startsWith('@')?josa(text,'은','는').slice(-1)+verb.slice(1):verb}.`)}
+    if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가를 확인하지 못해 ${basisPhrase(otherRows).replace(/으로$/,'')} 수치다.`)}
     const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
   }
