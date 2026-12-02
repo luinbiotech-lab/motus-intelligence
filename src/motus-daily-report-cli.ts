@@ -23,7 +23,7 @@ import {appendFile,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import type {SplitPublicationUnit} from './intelligence/split-daily-production.js';
-import {DAILY_REPORT_ORDER,buildCombinedDailyPdfHtml,dailyKind,dailyLead,dailyReportSection,expectedCategories,type DailyCategory,type DailyReportPart} from './reports/daily-pdf.js';
+import {DAILY_REPORT_ORDER,buildCombinedDailyPdfHtml,dailyKind,dailyLead,dailyReportSection,expectedCategories,sessionWord,type DailyCategory,type DailyReportPart} from './reports/daily-pdf.js';
 import {checkPdf,renderPdf} from './reports/pdf-render.js';
 import {DAILY_REPORT_LABEL,renderDailyReportArticle} from './publishers/editorial-article.js';
 import {DRIVE_ROOT_FOLDER,GoogleDriveClient,driveCredentialsFromEnvironment} from './services/google-drive.js';
@@ -66,7 +66,7 @@ try{
     // Provisional until the execute step compares it with the stored post (verifiedCandidate).
     const unit=plan.candidates[0]?.unit;
     links.push({category,url:plan.published.url,title:unit?.title??`${dailyKind(category)} 기사`,sessionDate:plan.published.sessionDate});
-    if(unit)parts.push({category,view:unit.viewModel as DailyReportPart['view'],sessionLabel:`${unit.observedDate} 세션`,url:plan.published.url,title:unit.title});else noData.push(folders[category]);
+    if(unit)parts.push({category,view:unit.viewModel as DailyReportPart['view'],sessionLabel:sessionWord(unit.observedDate,category),url:plan.published.url,title:unit.title});else noData.push(folders[category]);
   }
   if(!links.length)await done({state:'HOLD',reasons:['NO_PUBLISHED_ARTICLE'],missing,publishCallCount:0});
   if(missing.length&&!allowPartial)await done({state:'HOLD',reasons:missing.map(name=>`WAITING_FOR_${name.toUpperCase()}`),missing,publishCallCount:0});
@@ -80,7 +80,7 @@ try{
   const article=(link:{url:string;fileName:string}|null)=>{
     const sections:WeeklySection[]=[];
     if(link)sections.push({key:'daily-report-pdf',title:'PDF 리포트: 오늘의 시장 브리핑',intro:parts.length>1?`표지에 ${parts.length}개 분야의 핵심 수치를 모으고, 분야마다 지수·종목·증권가 리포트를 두 쪽에 담은 A4 ${pdf.pages}쪽 리포트입니다.`:`지수·종목·수급·증권가 리포트를 두 쪽에 담은 A4 ${pdf.pages}쪽 리포트입니다.`,links:[{label:`MOTUS 데일리 리포트 (${link.fileName})`,url:link.url,meta:'PDF · Google Drive에서 보기·내려받기'}]});
-    for(const link of links){const part=parts.find(item=>item.category===link.category),key=`daily-report-${folders[link.category]}`,title=`${dailyKind(link.category)}: ${link.title}`,articleLink={label:link.title,url:link.url,meta:`${dailyKind(link.category)} 기사 전문${link.sessionDate?` · ${link.sessionDate} 세션`:''}`};sections.push(part?dailyReportSection({key,title,view:part.view,link:articleLink}):{key,title,links:[articleLink]})}
+    for(const link of links){const part=parts.find(item=>item.category===link.category),key=`daily-report-${folders[link.category]}`,title=`${dailyKind(link.category)}: ${link.title}`,articleLink={label:link.title,url:link.url,meta:`${dailyKind(link.category)} 기사 전문${link.sessionDate?` · ${sessionWord(link.sessionDate,link.category)}`:''}`};sections.push(part?dailyReportSection({key,title,view:part.view,link:articleLink}):{key,title,links:[articleLink]})}
     const kindOf=(name:string)=>dailyKind(DAILY_REPORT_ORDER.find(c=>folders[c]===name)!);
     const lead=`${month}월 ${day}일 MOTUS 데일리 리포트입니다. 오늘 발행한 ${parts.map(part=>dailyKind(part.category)).join('·')} 기사의 핵심 수치와 차트, 증권가 리포트를 PDF 한 편으로 묶었습니다.${weekday===1?' 월요일은 주말 동안 미국 정규장이 열리지 않아 국내 증시와 AI 산업만 다룹니다.':''}${missing.length?` ${missing.map(kindOf).join('·')} 기사는 이날 발행되지 않아 이번 리포트에서 빠졌습니다.`:''}${noData.length?` ${noData.map(kindOf).join('·')} 기사는 링크로만 소개합니다.`:''}`;
     const heroImage=parts.map(part=>(part.view as {heroImage?:{url:string;alt:string;width:number;height:number}}).heroImage).find(Boolean);
@@ -114,7 +114,7 @@ try{
     const checked=verifiedCandidate(plan,post);
     if('reason' in checked){noData.push(name);verification[name]=checked.reason;continue}
     link.title=post.title;verification[name]=`VERIFIED_${checked.candidate.source}`;
-    parts.push({category:link.category,view:checked.candidate.unit.viewModel as DailyReportPart['view'],sessionLabel:`${checked.candidate.unit.observedDate} 세션`,url:link.url,title:post.title});
+    parts.push({category:link.category,view:checked.candidate.unit.viewModel as DailyReportPart['view'],sessionLabel:sessionWord(checked.candidate.unit.observedDate,link.category),url:link.url,title:post.title});
   }
   console.log(JSON.stringify({verification}));
   if(noData.length&&!allowPartial)await done({state:'HOLD',reasons:noData.map(name=>`UNVERIFIED_DATA_FOR_${name.toUpperCase()}`),verification,publishCallCount:0});

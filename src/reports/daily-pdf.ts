@@ -62,9 +62,13 @@ export function buildDailyPdfHtml(view:View,category:'AI_INTELLIGENCE'|'US_MARKE
   const bars=deep.find(section=>section.bars?.length)?.bars??(category==='AI_INTELLIGENCE'?rows.map(row=>({label:row.name,value:row.change})):[]),barTitle=category==='US_MARKET'?'업종별 등락률 (SPDR 섹터 ETF)':category==='KOREA_MARKET'?'검색 상위 종목 등락률':'AI 대표 종목 등락률';
   const barsBox=bars.length>=2?box(barTitle,barChart(bars.map(bar=>[bar.label.length>9?bar.label.slice(0,9)+'…':bar.label,bar.value] as [string,number]),300,Math.max(120,bars.length*19+10))):'';
   // Box 3: stock table; box 4: index trend (US/Korea history).
-  const krRegular=rows.length>0&&rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'),krAt=rows.map(row=>row.observedAt).find(Boolean)?.match(/T(\d{2}):(\d{2})/);
+  const krRegular=rows.length>0&&rows.some(row=>row.basis==='KRX_REGULAR_CLOSE')&&(rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')||category==='KOREA_MARKET'),krAt=rows.map(row=>row.observedAt).find(Boolean)?.match(/T(\d{2}):(\d{2})/);
   const tableTitle=category!=='KOREA_MARKET'?'주요 종목 동향 (종가 기준)':krRegular?'주요 종목 동향 (한국거래소 정규장 종가)':`검색 상위 종목 등락률 (${krAt?`${Number(krAt[1])}시 ${Number(krAt[2])}분 시세, 넥스트레이드 포함`:'기사 작성 시점, 종가 아님'})`;
-  const table=rows.length?box(tableTitle,`<table class=t><thead><tr><th>종목</th>${rows.some(row=>row.close)?'<th class=r>종가</th>':''}<th class=r>등락률</th></tr></thead><tbody>${rows.slice(0,7).map(row=>`<tr><td>${esc(row.name)}</td>${rows.some(item=>item.close)?`<td class=r>${esc(row.close??'-')}</td>`:''}<td class=r style="color:${col(row.change)};font-weight:800">${signed(row.change)}</td></tr>`).join('')}</tbody></table>`):'';
+  // Luin DISAGREE 2026-12-02: stocks without a proven KRX close leave the close table and are listed apart with their time.
+  const mixed=category==='KOREA_MARKET'&&rows.some(row=>row.basis==='KRX_REGULAR_CLOSE')&&rows.some(row=>row.basis!=='KRX_REGULAR_CLOSE');
+  const tableRows=mixed?rows.filter(row=>row.basis==='KRX_REGULAR_CLOSE'):rows;
+  const atWriting=mixed?`<p style="margin:4px 0 0;font-size:8pt;color:${GRAY}">작성 시점 등락률${krAt?`(${Number(krAt[1])}시 ${Number(krAt[2])}분, 넥스트레이드 포함, 종가 아님)`:'(종가 아님)'}: ${esc(rows.filter(row=>row.basis!=='KRX_REGULAR_CLOSE').map(row=>`${row.name} ${row.change>0?'+':row.change<0?'-':''}${Math.abs(row.change).toFixed(2)}%`).join(', '))}</p>`:'';
+  const table=tableRows.length?box(tableTitle,`<table class=t><thead><tr><th>종목</th>${tableRows.some(row=>row.close)?'<th class=r>종가</th>':''}<th class=r>등락률</th></tr></thead><tbody>${tableRows.slice(0,7).map(row=>`<tr><td>${esc(row.name)}</td>${tableRows.some(item=>item.close)?`<td class=r>${esc(row.close??'-')}</td>`:''}<td class=r style="color:${col(row.change)};font-weight:800">${signed(row.change)}</td></tr>`).join('')}</tbody></table>${atWriting}`):'';
   const history=(view as USMarketDailyViewModel).marketHistory,lead=history?.series?.[category==='US_MARKET'?1:0];
   // 2026-11-28 owner: the Korea page had no index history, so half the page was empty. The session's investor
   // flows (유가증권시장, 억원) and the article's FX/flow readings fill it; nothing new is computed.
@@ -114,9 +118,13 @@ function sessionClose(view:View,category:DailyCategory):string {const date=(view
 function box(title:string,body:string,tone?:'gold'|'red'){return `<div class=box><div class="bh${tone?' '+tone:''}">${esc(title)}</div><div class=bb>${body}</div></div>`}
 function clip(value:string,max:number){const text=value.replace(/\s+/g,' ').trim();return text.length>max?text.slice(0,max-1)+'…':text}
 function leadOf(view:View){const text=(view as AIIntelligenceDailyViewModel).todayCore?.summary??(view as USMarketDailyViewModel).marketSummary??'';return clip(text.split(/(?<=다\.)\s/).slice(0,2).join(' '),170)}
+export function plainCheckpoint(text:string):string {
+  return text.replace(/^(?:변동성 점검|확인 지점|관전 포인트|MOTUS 정리):\s*/,'').replace(/(?:이|가) (?:함께 )?확인 대상이다\./g,m=>`${m.startsWith('이')?'이':'가'} 관심이다.`).replace(/확인 대상이다\./g,'관심이다.').replace(/직전 정규장/g,'전 거래일');
+}
 function checkpoints(view:View):string[] {
   const risks=(view.deepSections??[]).find((section:ArticleDeepSection)=>section.role==='watch'||/risks/.test(section.key));
-  if(risks)return risks.paragraphs.map(p=>p.text);
+  // Clark OS check 2026-12-02 M4: units composed before the 11/22 owner rule still carry '확인 대상' and '변동성 점검:'.
+  if(risks)return risks.paragraphs.map(p=>plainCheckpoint(p.text));
   const watch=(view as AIIntelligenceDailyViewModel).whatToWatch??(view as USMarketDailyViewModel).checkpoints??[];
   return watch.map(item=>`${item.headline}: ${item.watchFor}`);
 }
@@ -158,6 +166,11 @@ export function buildCombinedDailyPdfHtml(parts:DailyReportPart[],date:string):D
   return {html:`<!doctype html><html lang=ko><head><meta charset=utf-8><title>MOTUS 데일리 리포트 ${esc(date)}</title><style>${css}</style></head><body>${cover}${bodies.join('')}</body></html>`,fileName:`MOTUS_Daily_Report_${date}.pdf`,pages:1+2*ordered.length};
 }
 export {leadOf as dailyLead};
+/**
+ * The date label shown next to each market (Clark OS check 2026-12-02 M4: '2026-12-01 세션' is a banned machine word since
+ * the 11/22 owner rule). Markets read '12월 1일 마감', AI reads '12월 2일 발표'.
+ */
+export function sessionWord(date:string,category:DailyCategory):string {const m=Number(date.slice(5,7)),d=Number(date.slice(8,10));return `${m}월 ${d}일 ${category==='AI_INTELLIGENCE'?'발표':'마감'}`}
 
 /**
  * The daily report post's section for one category (owner 2026-11-11: the post was 947 characters, a link list).

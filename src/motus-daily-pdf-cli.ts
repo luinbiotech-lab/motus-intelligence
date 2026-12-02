@@ -13,7 +13,7 @@ import {existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import type {SplitPublicationUnit} from './intelligence/split-daily-production.js';
 import type {AIIntelligenceDailyViewModel,KoreaMarketDailyViewModel,USMarketDailyViewModel} from './intelligence/daily-masters.js';
-import {buildDailyPdfHtml,publishedByRun} from './reports/daily-pdf.js';
+import {buildDailyPdfHtml,publishedByRun,sessionWord} from './reports/daily-pdf.js';
 import {checkPdf,renderPdf} from './reports/pdf-render.js';
 import {renderWeeklySection} from './publishers/editorial-article.js';
 import {DRIVE_ROOT_FOLDER,GoogleDriveClient,driveCredentialsFromEnvironment} from './services/google-drive.js';
@@ -39,7 +39,7 @@ try{
   if(!publishedByRun(ledger,process.env.GITHUB_RUN_ID,publication.draftPostId!))await done({state:'SKIP',reason:'article was not published by this run'});
   const unit=JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit;
   const category=unit.category as 'AI_INTELLIGENCE'|'US_MARKET'|'KOREA_MARKET';
-  const pdf=buildDailyPdfHtml(unit.viewModel as AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,category,`${unit.observedDate} 세션`);
+  const pdf=buildDailyPdfHtml(unit.viewModel as AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,category,sessionWord(unit.observedDate,category));
   await writeFile(join(root,'pdf-report.html'),pdf.html,'utf8');
   if(!execute||process.env.MOTUS_LIVE_PUBLISH_ENABLED!=='true')await done({state:'SIMULATED',fileName:pdf.fileName});
   const credentials=driveCredentialsFromEnvironment();if(!credentials)await done({state:'SKIP',reason:'DRIVE_NOT_CONFIGURED'});

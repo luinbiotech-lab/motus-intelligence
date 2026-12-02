@@ -254,7 +254,7 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
     }
     const breadth=breadthParagraph(input.searchTop.map(stock=>({label:stock.name,changePct:stock.changePct})),'투자자 검색 상위',kospi===null?null:{label:'코스피',changePct:kospi});
     if(breadth)paragraphs.unshift(breadth);
-    const records:StockQuoteRecord[]=input.searchTop.filter(item=>item.basis&&item.observedAt).map(item=>({name:item.name,code:item.code,rank:item.rank,tradeDate:item.date,exchange:item.exchange??(item.basis==='KRX_REGULAR_CLOSE'?'KRX':'KRX+NXT'),basis:item.basis!,price:item.close,changePct:item.changePct,observedAt:item.observedAt!,source:{name:item.sourceName??'네이버페이 증권',url:item.url},...(item.nxtPrice!==undefined?{nxtPrice:item.nxtPrice}:{})}));
+    const records:StockQuoteRecord[]=input.searchTop.filter(item=>item.basis&&item.observedAt).map(item=>({name:item.name,code:item.code,rank:item.rank,tradeDate:item.date,exchange:item.exchange??(item.basis==='KRX_REGULAR_CLOSE'?'KRX':'KRX+NXT'),basis:item.basis!,price:item.close,changePct:item.changePct,observedAt:item.observedAt!,source:{name:item.sourceName??'네이버페이 증권 일별 시세',url:item.url},...(item.nxtPrice!==undefined?{nxtPrice:item.nxtPrice}:{})}));
     sections.push({key:'korea-stocks',placement:'early',role:'data',bars:input.searchTop.map(item=>({label:item.name,value:item.changePct})),...(records.length===input.searchTop.length?{records}:{}),title:'업종과 종목: 투자자 검색 상위',intro:'네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.',paragraphs});
     const top=input.searchTop[0]!;titleFocus=`검색 ${top.rank}위 ${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
   }

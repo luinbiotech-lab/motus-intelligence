@@ -18,8 +18,6 @@ export interface AttentionAudit {sourceId:string;url:string;status:'PASS'|'FAILE
 const UA='Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)';
 export const NAVER_SEARCH_TOP='https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20';
 export const naverStockPriceUrl=(code:string)=>`https://m.stock.naver.com/api/stock/${code}/price?pageSize=5&page=1`;
-/** Real-time quote: top-level close/ratio are KRX regular-session values; `overMarketPriceInfo` is Nextrade (NXT). */
-export const naverRealtimeUrl=(code:string)=>`https://polling.finance.naver.com/api/realtime/domestic/stock/${code}`;
 export const YAHOO_TRENDING='https://query1.finance.yahoo.com/v1/finance/trending/US?count=20';
 export const YAHOO_MOST_ACTIVE='https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=25';
 export const yahooSparkUrl=(symbols:string[])=>`https://query1.finance.yahoo.com/v7/finance/spark?symbols=${symbols.map(encodeURIComponent).join(',')}&range=5d&interval=1d`;
@@ -36,24 +34,27 @@ const errorCode=(error:unknown)=>error instanceof Error&&/^ATTENTION_HTTP_\d{3}$
 /** Missing, null or blank provider fields are not numbers (Number('') would silently become 0). */
 const num=(value:unknown)=>value===null||value===undefined||String(value).trim()===''?Number.NaN:Number(String(value).replace(/,/g,''));
 
-interface NaverRealtime {datas?:Array<{closePriceRaw?:string;fluctuationsRatioRaw?:string;marketStatus?:string;localTradedAt?:string;stockExchangeType?:{code?:string};overMarketPriceInfo?:{overPrice?:string}|null}>}
 /**
- * The KRX regular-session close for `sessionDate`, or null when it cannot be proven: the KRX session must be CLOSE and
- * the quote must belong to `sessionDate` (after 08:00 the next day Nextrade pre-market moves the quote date on).
+ * MOT-060 round 4 (2026-12-02 21:40 KST, CORRECTS round 3): Naver's realtime top-level price is NOT the KRX regular close
+ * after 16:00 (Samsung showed 192,000 at 21:22 while the wire close was 195,500). Yahoo Finance's daily row for
+ * '<code>.KS'/'.KQ' matched the wire closes on 12/1 (193,200 · 1,260,000, Yonhap) and 12/2 (195,500 · 1,291,000 ·
+ * 995,000 · 48,700 · 273,500, Etoday/Wikitree). The change is computed from that row and the previous daily row.
  */
-export function krxRegularClose(body:NaverRealtime,sessionDate:string):{close:number;changePct:number;nxtPrice:number|null}|null{
-  const quote=body.datas?.[0];if(!quote)return null;
-  const close=num(quote.closePriceRaw),change=num(quote.fluctuationsRatioRaw);
-  if(quote.marketStatus!=='CLOSE'||(quote.localTradedAt??'').slice(0,10)!==sessionDate)return null;
-  if(!Number.isFinite(close)||close<=0||!Number.isFinite(change)||Math.abs(change)>30)return null;
-  const nxt=num(quote.overMarketPriceInfo?.overPrice);
-  return {close,changePct:change,nxtPrice:Number.isFinite(nxt)&&nxt>0?nxt:null};
+export const yahooKrxDailyUrl=(symbol:string)=>`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=5d&interval=1d`;
+interface YahooDaily {chart?:{result?:Array<{meta?:{exchangeTimezoneName?:string};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}}
+export function krxRegularClose(body:YahooDaily,sessionDate:string):{close:number;changePct:number}|null{
+  const result=body.chart?.result?.[0];if(!result||result.meta?.exchangeTimezoneName!=='Asia/Seoul')return null;
+  const dates=(result.timestamp??[]).map(value=>nyDate(value,'Asia/Seoul')),closes=result.indicators?.quote?.[0]?.close??[];
+  const at=dates.indexOf(sessionDate),close=at>=0?closes[at]:null,prev=at>0?closes[at-1]:null;
+  if(typeof close!=='number'||!(close>0)||typeof prev!=='number'||!(prev>0))return null;
+  const changePct=Math.round((close/prev-1)*10000)/100;
+  return Math.abs(changePct)<=30.5?{close,changePct}:null;
 }
 const kstStamp=(date:Date)=>new Date(date.getTime()+9*3600e3).toISOString().replace(/\.\d{3}Z$/,'+09:00');
 
 /**
  * Most-searched Korean stocks, each priced on the covered session. The KRX regular close is used when it can be proven
- * (MOT-060); otherwise the stock's own daily row is used and marked INTEGRATED_DAILY with the time it was read.
+ * from Yahoo's daily row (MOT-060 round 4); otherwise the stock's own Naver daily row is used and marked INTEGRATED_DAILY with the time it was read.
  */
 export async function collectKoreaSearchTop(sessionDate:string,fetcher:typeof fetch=fetch,limit=6,now:()=>Date=()=>new Date()):Promise<{stocks:KoreaSearchStock[];audit:AttentionAudit[]}>{
   const audit:AttentionAudit[]=[],stocks:KoreaSearchStock[]=[];
@@ -63,16 +64,17 @@ export async function collectKoreaSearchTop(sessionDate:string,fetcher:typeof fe
     audit.push({sourceId:'naver:search-top',url:NAVER_SEARCH_TOP,status:'PASS',count:ranked.length,error:null});
     for(const [index,item] of ranked.slice(0,limit+2).entries()){
       if(stocks.length>=limit)break;
-      const realtime=naverRealtimeUrl(item.itemCode!);
-      try{
-        const krx=krxRegularClose(await json<NaverRealtime>(fetcher,realtime),sessionDate);
-        if(krx){
-          stocks.push({rank:index+1,name:item.stockName!,code:item.itemCode!,close:krx.close,changePct:krx.changePct,date:sessionDate,url:realtime,basis:'KRX_REGULAR_CLOSE',exchange:'KRX',observedAt:kstStamp(now()),sourceName:'네이버페이 증권 실시간 시세(KRX 정규장)',nxtPrice:krx.nxtPrice});
-          audit.push({sourceId:'naver:krx-close:'+item.itemCode,url:realtime,status:'PASS',count:1,error:null});
-          continue;
-        }
-        audit.push({sourceId:'naver:krx-close:'+item.itemCode,url:realtime,status:'FAILED',count:0,error:'KRX_CLOSE_NOT_PROVEN'});
-      }catch(error){audit.push({sourceId:'naver:krx-close:'+item.itemCode,url:realtime,status:'FAILED',count:0,error:errorCode(error)})}
+      let proven=false;
+      for(const symbol of [`${item.itemCode}.KS`,`${item.itemCode}.KQ`]){
+        const yahoo=yahooKrxDailyUrl(symbol);
+        try{
+          const krx=krxRegularClose(await json<YahooDaily>(fetcher,yahoo),sessionDate);if(!krx)continue;
+          stocks.push({rank:index+1,name:item.stockName!,code:item.itemCode!,close:krx.close,changePct:krx.changePct,date:sessionDate,url:yahoo,basis:'KRX_REGULAR_CLOSE',exchange:'KRX',observedAt:kstStamp(now()),sourceName:'야후 파이낸스 일별 종가(한국거래소 정규장)'});
+          audit.push({sourceId:'yahoo:krx-close:'+symbol,url:yahoo,status:'PASS',count:1,error:null});proven=true;break;
+        }catch{/* the other suffix or the daily row below */}
+      }
+      if(proven)continue;
+      audit.push({sourceId:'yahoo:krx-close:'+item.itemCode,url:yahooKrxDailyUrl(item.itemCode+'.KS'),status:'FAILED',count:0,error:'KRX_CLOSE_NOT_PROVEN'});
       const url=naverStockPriceUrl(item.itemCode!);
       try{
         const rows=await json<Array<{localTradedAt?:string;closePrice?:string;fluctuationsRatio?:string}>>(fetcher,url);

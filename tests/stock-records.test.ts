@@ -9,36 +9,37 @@ import {koreaPressText,renderKoreaPressArticle} from '../src/publishers/press-ar
 import {stockRows,buildDailyPdfHtml} from '../src/reports/daily-pdf.js';
 import type {KoreaMarketDailyViewModel,StockQuoteRecord} from '../src/intelligence/daily-masters.js';
 
-// Shape of polling.finance.naver.com/api/realtime/domestic/stock/000660 read at 2026-12-02 20:20 KST (diag run, MOT-060):
-// the top level is the KRX regular close, overMarketPriceInfo the Nextrade after-market price.
-const hynix=(over:Record<string,unknown>={})=>({datas:[{closePriceRaw:'1265000',fluctuationsRatioRaw:'0.40',marketStatus:'CLOSE',localTradedAt:'2026-12-02T20:00:00+09:00',overMarketPriceInfo:{overPrice:'1,266,000'},...over}]});
+// Shape of query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d read 2026-12-02 21:40 KST (diag run,
+// MOT-060 round 4): the 12/1 and 12/2 rows (1,260,000 and 1,291,000) equal the wire closes (Yonhap, Etoday, Wikitree).
+// Naver's realtime top-level showed 1,265,000 at 21:22, which is NOT the regular close.
+const ts=[1795651200,1795737600,1795996800,1796083200,1796169600];
+const hynix=(close:Array<number|null>=[1053000,1110000,1237000,1260000,1291000],tz='Asia/Seoul')=>({chart:{result:[{meta:{exchangeTimezoneName:tz},timestamp:ts,indicators:{quote:[{close}]}}]}});
 
-test('the KRX regular close is taken only after the session closed and only for the covered date',()=>{
-  assert.deepEqual(krxRegularClose(hynix(),'2026-12-02'),{close:1265000,changePct:0.4,nxtPrice:1266000});
-  assert.equal(krxRegularClose(hynix({marketStatus:'OPEN'}),'2026-12-02'),null,'during the session the quote is not a close');
-  assert.equal(krxRegularClose(hynix({localTradedAt:'2026-12-03T08:01:00+09:00'}),'2026-12-02'),null,'next-day pre-market quote is not the covered close');
-  assert.equal(krxRegularClose(hynix({fluctuationsRatioRaw:''}),'2026-12-02'),null,'a blank ratio is not 0%');
-  assert.equal(krxRegularClose({datas:[]},'2026-12-02'),null);
+test('the KRX regular close is the Yahoo daily row of the covered date, with the change from the previous row',()=>{
+  assert.deepEqual(krxRegularClose(hynix(),'2026-12-02'),{close:1291000,changePct:2.46});
+  assert.deepEqual(krxRegularClose(hynix(),'2026-12-01'),{close:1260000,changePct:1.86},'12/1 matches Newsis +1.86% and Yonhap 1,260,000');
+  assert.equal(krxRegularClose(hynix(),'2026-12-03'),null,'no row for the date: not proven');
+  assert.equal(krxRegularClose(hynix([1053000,1110000,1237000,1260000,null]),'2026-12-02'),null,'an empty row is not a close');
+  assert.equal(krxRegularClose(hynix(undefined,'America/New_York'),'2026-12-02'),null);
 });
 
 const searchTop={stocks:[{stockName:'삼성전자',itemCode:'005930',stockEndType:'stock'},{stockName:'SK하이닉스',itemCode:'000660',stockEndType:'stock'}]};
 test('the collector marks each stock with its basis, time and source, and falls back to the daily row only as at-writing figures',async()=>{
   const fetcher=(async(input:RequestInfo|URL)=>{const url=String(input);
     if(url.includes('searchTop'))return Response.json(searchTop);
-    if(url.includes('realtime/domestic/stock/000660'))return Response.json(hynix());
-    if(url.includes('realtime/domestic/stock/005930'))return Response.json({datas:[{closePriceRaw:'192000',fluctuationsRatioRaw:'-0.62',marketStatus:'OPEN',localTradedAt:'2026-12-02T14:00:00+09:00'}]});
-    if(url.includes('/stock/005930/price'))return Response.json([{localTradedAt:'2026-12-02',closePrice:'192,100',fluctuationsRatio:'-0.57'}]);
+    if(url.includes('chart/000660.KS'))return Response.json(hynix());
+    if(url.includes('chart/005930'))return Response.json({chart:{result:[]}});
+    if(url.includes('/stock/005930/price'))return Response.json([{localTradedAt:'2026-12-02',closePrice:'194,800',fluctuationsRatio:'0.83'}]);
     return new Response('x',{status:404});
   }) as typeof fetch;
   const {stocks,audit}=await collectKoreaSearchTop('2026-12-02',fetcher,6,()=>new Date('2026-12-02T08:10:00Z'));
   assert.deepEqual(stocks.map(s=>[s.name,s.basis,s.exchange,s.close,s.changePct,s.observedAt]),[
-    ['삼성전자','INTEGRATED_DAILY','KRX+NXT',192100,-0.57,'2026-12-02T17:10:00+09:00'],
-    ['SK하이닉스','KRX_REGULAR_CLOSE','KRX',1265000,0.4,'2026-12-02T17:10:00+09:00']]);
-  assert.equal(stocks[1]!.nxtPrice,1266000,'the NXT price is kept for audit, never printed as the close');
-  assert.ok(audit.some(a=>a.sourceId==='naver:krx-close:005930'&&a.error==='KRX_CLOSE_NOT_PROVEN'));
+    ['삼성전자','INTEGRATED_DAILY','KRX+NXT',194800,0.83,'2026-12-02T17:10:00+09:00'],
+    ['SK하이닉스','KRX_REGULAR_CLOSE','KRX',1291000,2.46,'2026-12-02T17:10:00+09:00']]);
+  assert.ok(audit.some(a=>a.sourceId==='yahoo:krx-close:005930'&&a.error==='KRX_CLOSE_NOT_PROVEN'));
 });
 
-const stock=(rank:number,name:string,code:string,close:number,changePct:number,basis:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY')=>({rank,name,code,close,changePct,date:'2026-12-01',url:'https://polling.finance.naver.com/api/realtime/domestic/stock/'+code,basis,exchange:basis==='KRX_REGULAR_CLOSE'?'KRX' as const:'KRX+NXT' as const,observedAt:'2026-12-01T17:10:00+09:00'});
+const stock=(rank:number,name:string,code:string,close:number,changePct:number,basis:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY')=>({rank,name,code,close,changePct,date:'2026-12-01',url:'https://query1.finance.yahoo.com/v8/finance/chart/'+code+'.KS?range=5d&interval=1d',basis,exchange:basis==='KRX_REGULAR_CLOSE'?'KRX' as const:'KRX+NXT' as const,observedAt:'2026-12-01T17:10:00+09:00'});
 test('the deep section carries the records and prints a won price only for a KRX close',()=>{
   const krx=composeKoreaDeepSections({bundle:null,searchTop:[stock(1,'삼성전자','005930',193200,0.78,'KRX_REGULAR_CLOSE'),stock(2,'SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE')],kospiChangePct:1.21});
   const section=krx.sections.find(s=>s.key==='korea-stocks')!;
@@ -51,7 +52,7 @@ test('the deep section carries the records and prints a won price only for a KRX
 });
 
 const src={label:'네이버',url:'https://m.stock.naver.com/api/index/KOSPI/trend'};
-const rec=(name:string,code:string,price:number,changePct:number,basis:StockQuoteRecord['basis']):StockQuoteRecord=>({name,code,rank:1,tradeDate:'2026-12-01',exchange:basis==='KRX_REGULAR_CLOSE'?'KRX':'KRX+NXT',basis,price,changePct,observedAt:'2026-12-01T17:10:00+09:00',source:{name:'네이버페이 증권',url:'https://polling.finance.naver.com/api/realtime/domestic/stock/'+code}});
+const rec=(name:string,code:string,price:number,changePct:number,basis:StockQuoteRecord['basis']):StockQuoteRecord=>({name,code,rank:1,tradeDate:'2026-12-01',exchange:basis==='KRX_REGULAR_CLOSE'?'KRX':'KRX+NXT',basis,price,changePct,observedAt:'2026-12-01T17:10:00+09:00',source:{name:'네이버페이 증권',url:'https://query1.finance.yahoo.com/v8/finance/chart/'+code+'.KS?range=5d&interval=1d'}});
 function view(records:StockQuoteRecord[]):KoreaMarketDailyViewModel {
   return {publicationId:'t',issueDate:'2026-12-01',issueNumber:1,sessionDate:'2026-12-01',edition:'SAME_DAY_CLOSE',title:'t',subtitle:'',category:'KOREA_MARKET',canonicalLabel:'korea-market',displayLabel:'국내증시',marketSummary:'',
     indexMetrics:[{factId:'i',group:'INDEX',label:'KOSPI',displayValue:'5,284.58',direction:'UP',source:src}],fxAndSupporting:[],investorFlows:[],sectors:[],movers:[],research:[],marketCommentary:[],checkpoints:[],sources:[],
@@ -107,4 +108,13 @@ test('12/1: the lead says the index gave back its intraday gain and KOSDAQ turne
   // An intraday row whose close is not the verified close is ignored.
   v.deepSections!.at(-1)!.intraday![0]!.close=5284.00;
   assert.match(koreaPressText(v).paragraphs[0]!,/1% 넘게 올라 5,280선에서 장을 마쳤다\.$/);
+});
+
+test('a mixed day: KRX closes stay in the close table, the rest are listed apart with their time and no price',()=>{
+  const v=view([rec('삼성전자','005930',193200,0.78,'KRX_REGULAR_CLOSE'),rec('두산에너빌리티','034020',48650,3.95,'INTEGRATED_DAILY')]);
+  const html=buildDailyPdfHtml(v,'KOREA_MARKET','s').html;
+  assert.match(html,/주요 종목 동향 \(한국거래소 정규장 종가\)/);assert.match(html,/193,200원/);
+  assert.match(html,/작성 시점 등락률\(17시 10분, 넥스트레이드 포함, 종가 아님\): 두산에너빌리티 \+3\.95%/);
+  assert.doesNotMatch(html,/48,650/);
+  assert.doesNotMatch(koreaPressText(v).stockParagraphs.join(' '),/\d+만[\d천]*원/,'the article states no price unless every row is a KRX close');
 });
