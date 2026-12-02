@@ -7,17 +7,21 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     permissions: {contents: write}
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
+      # MOT-060 / Luin DISAGREE 7344697837: run the PR head's own collectors against live Naver for the 12/2 session.
+      - uses: actions/checkout@v4
+        with: {ref: 30bbe86, path: app}
       - run: |
-          set +e; mkdir out; cd out
-          # Luin MINOR (2026-12-02): KOSPI/KOSDAQ intraday high fields
-          for i in KOSPI KOSDAQ; do
-          echo "== $i basic" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/index/$i/basic" | head -c 2500 >> r.txt; echo >> r.txt
-          echo "== $i price" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/index/$i/price?pageSize=3&page=1" | head -c 1500 >> r.txt; echo >> r.txt
-          echo "== $i polling" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://polling.finance.naver.com/api/realtime/domestic/index/$i" | head -c 2500 >> r.txt; echo >> r.txt
-          done
-          cat r.txt
+          set +e; mkdir out
+          cd app && npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1; npx tsc -p . || true
+          cat > /tmp/run.mjs <<'JS'
+          const a=await import(process.cwd()+'/dist/src/operations/market-attention.js');
+          const top=await a.collectKoreaSearchTop('2026-12-02');
+          const idx=await a.collectKoreaIndexSessions('2026-12-02');
+          console.log(JSON.stringify({runAt:new Date().toISOString(),stocks:top.stocks,audit:top.audit,index:idx},null,1));
+          JS
+          node /tmp/run.mjs > ../out/r.txt 2>&1; cat ../out/r.txt | head -c 6000
       - run: |
           cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
