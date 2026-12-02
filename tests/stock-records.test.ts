@@ -21,6 +21,10 @@ test('the KRX regular close is the Yahoo daily row of the covered date, with the
   assert.equal(krxRegularClose(hynix(),'2026-12-03'),null,'no row for the date: not proven');
   assert.equal(krxRegularClose(hynix([1053000,1110000,1237000,1260000,null]),'2026-12-02'),null,'an empty row is not a close');
   assert.equal(krxRegularClose(hynix(undefined,'America/New_York'),'2026-12-02'),null);
+  // An empty latest row: the quote price counts only once its time is past 15:30 KST on the covered date (rmt 1796193020 = 12/2 15:30:20 KST).
+  const empty=hynix([1053000,1110000,1237000,1260000,null]);(empty.chart.result[0]!.meta as Record<string,unknown>).regularMarketPrice=1291000;
+  (empty.chart.result[0]!.meta as Record<string,unknown>).regularMarketTime=1796193020;assert.deepEqual(krxRegularClose(empty,'2026-12-02'),{close:1291000,changePct:2.46});
+  (empty.chart.result[0]!.meta as Record<string,unknown>).regularMarketTime=1796189400;assert.equal(krxRegularClose(empty,'2026-12-02'),null,'14:30 KST is not a close');
 });
 
 const searchTop={stocks:[{stockName:'삼성전자',itemCode:'005930',stockEndType:'stock'},{stockName:'SK하이닉스',itemCode:'000660',stockEndType:'stock'}]};

@@ -41,11 +41,16 @@ const num=(value:unknown)=>value===null||value===undefined||String(value).trim()
  * 995,000 · 48,700 · 273,500, Etoday/Wikitree). The change is computed from that row and the previous daily row.
  */
 export const yahooKrxDailyUrl=(symbol:string)=>`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=5d&interval=1d`;
-interface YahooDaily {chart?:{result?:Array<{meta?:{exchangeTimezoneName?:string};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}}
+interface YahooDaily {chart?:{result?:Array<{meta?:{exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}}
 export function krxRegularClose(body:YahooDaily,sessionDate:string):{close:number;changePct:number}|null{
   const result=body.chart?.result?.[0];if(!result||result.meta?.exchangeTimezoneName!=='Asia/Seoul')return null;
   const dates=(result.timestamp??[]).map(value=>nyDate(value,'Asia/Seoul')),closes=result.indicators?.quote?.[0]?.close??[];
-  const at=dates.indexOf(sessionDate),close=at>=0?closes[at]:null,prev=at>0?closes[at-1]:null;
+  const at=dates.indexOf(sessionDate);
+  // Yahoo can leave the latest daily row empty for a while; the quote price counts only when its time is the covered
+  // date at or after the 15:30 KST close (the rule korea-official.ts uses for the indexes).
+  const rmt=result.meta?.regularMarketTime,afterClose=typeof rmt==='number'&&nyDate(rmt,'Asia/Seoul')===sessionDate&&(rmt+9*3600)%86400>=15.5*3600;
+  const rowClose=at>=0?closes[at]:null,close=typeof rowClose==='number'?rowClose:afterClose?result.meta?.regularMarketPrice??null:null;
+  const prevIndex=at>=0?at-1:dates.filter(date=>date<sessionDate).length-1,prev=prevIndex>=0?closes[prevIndex]:null;
   if(typeof close!=='number'||!(close>0)||typeof prev!=='number'||!(prev>0))return null;
   const changePct=Math.round((close/prev-1)*10000)/100;
   return Math.abs(changePct)<=30.5?{close,changePct}:null;
