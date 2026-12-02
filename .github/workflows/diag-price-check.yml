@@ -11,10 +11,12 @@ jobs:
     steps:
       - run: |
           set +e; mkdir out; cd out
-          # Luin BLOCKING 2 round 3: raw official HTML for local re-extraction (before/after evidence)
-          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)' https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/ > nvidia.html
-          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)' https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/ > deepmind.html
-          wc -c nvidia.html deepmind.html > r.txt
+          # Luin MINOR (2026-12-02): KOSPI/KOSDAQ intraday high fields
+          for i in KOSPI KOSDAQ; do
+          echo "== $i basic" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/index/$i/basic" | head -c 2500 >> r.txt; echo >> r.txt
+          echo "== $i price" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/index/$i/price?pageSize=3&page=1" | head -c 1500 >> r.txt; echo >> r.txt
+          echo "== $i polling" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://polling.finance.naver.com/api/realtime/domestic/index/$i" | head -c 2500 >> r.txt; echo >> r.txt
+          done
           cat r.txt
       - run: |
           cd out && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm price
