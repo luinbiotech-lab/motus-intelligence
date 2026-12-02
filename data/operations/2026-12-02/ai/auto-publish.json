@@ -1,15 +1,74 @@
 {
-  "state": "SKIP",
-  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
-  "reasonCodes": [
-    "ALREADY_PUBLISHED_SAME_SESSION"
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-02T03:34:41.354Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-02:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai.html",
+    "registeredAt": "2026-12-02T12:34:44+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-02:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-02:ai|https://motusnova.blogspot.com/2026/12/ai.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-02:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-02:ai:sha256:24eee9e1c6554bf4796d4fc5bab79583ff574dd294cc6e8cb0f845d34820aee4",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-02T03:34:41.354Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-02T03:34:41.354Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-02T03:34:41.354Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-02T12:34:44+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "identity": "2026-12-02|AI_INTELLIGENCE",
-  "sessionDate": "2026-12-01",
-  "previousOperationDate": "2026-12-01",
-  "postId": "460320865943794662",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/38-ai.html",
-  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "3730889676795171689",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai.html",
+  "publishedAt": "2026-12-02T12:34:44+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }

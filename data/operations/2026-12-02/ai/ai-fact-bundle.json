@@ -1,35 +1,35 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "4a78fead10f0641b",
-  "operationDate": "2026-12-01",
+  "bundleHash": "99521e9ee182b8f8",
+  "operationDate": "2026-12-02",
   "sessionDate": "2026-12-01",
   "facts": [
     {
       "id": "F1",
       "kind": "calendar",
-      "text": "기사 발행일은 2026-12-01이다. 주가는 직전 미국 정규장(2026-12-01, 12월 1일) 종가 기준이다.",
-      "date": "2026-12-01"
+      "text": "기사 발행일은 2026-12-02이다. 주가는 직전 미국 정규장(2026-12-01, 12월 1일) 종가 기준이다.",
+      "date": "2026-12-02"
     },
     {
       "id": "F2",
       "kind": "official",
-      "text": "엔비디아는 2026년 12월 02일(한국 시간) 공식 블로그에 「NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Vera Rubin이다. 원문에서 함께 언급된 국가·기업은 아마존웹서비스(AWS), 아마존이다. 원문은 GPU 200만개 등의 수치를 명시했다.",
+      "text": "엔비디아는 2026년 12월 02일(한국 시간) 공식 블로그에 「NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines」 제목의 발표를 게시했다. 원문 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 CUDA이다. 원문에서 함께 언급된 국가·기업은 미국이다. 원문은 6000억 달러 등의 수치를 명시했다.",
       "publisher": "엔비디아",
-      "sourceUrl": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 02일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock AgentCore harness now supports Amazon Ergo」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock AgentCore이다.",
-      "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/"
+      "text": "구글 딥마인드는 2026년 12월 02일(한국 시간) 공식 블로그에 「Accurate scientific data curation and citation verification with Google Antigravity」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Google Antigravity이다.",
+      "publisher": "구글 딥마인드",
+      "sourceUrl": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
     },
     {
       "id": "F4",
       "kind": "official",
-      "text": "구글 딥마인드는 2026년 12월 02일(한국 시간) 공식 블로그에 「Accurate scientific data curation and citation verification with Google Antigravity」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Google Antigravity이다.",
-      "publisher": "구글 딥마인드",
-      "sourceUrl": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+      "text": "아마존웹서비스(AWS)는 2026년 12월 02일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock AgentCore harness now supports Amazon Ergo」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock AgentCore이다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/"
     },
     {
       "id": "F5",
@@ -100,9 +100,65 @@
     {
       "id": "F16",
       "kind": "broker",
-      "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 삼현(IBK투자증권, 11월 30일, 매수, 목표주가 75,000원), 아모텍(iM증권, 11월 30일, Buy, 목표주가 20,000원), NHN(대신증권, 11월 30일, Buy, 목표주가 85,000원), LG씨엔에스(SK증권, 11월 27일, 매수, 목표주가 91,000원).",
-      "publisher": "IBK투자증권",
-      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654664"
+      "text": "유안타증권은 12월 2일 마감 코멘트 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」에서 “10년물 금리가 다시 5%를 넘고 유가가 4.8% 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”라고 진단했다.",
+      "publisher": "유안타증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf"
+    },
+    {
+      "id": "F17",
+      "kind": "broker",
+      "text": "다올투자증권은 12월 2일 아침 리포트 「Daily Morning Brief(2026.12.02)」에서 “미국증시, 10년물 금리가 5.0%를 넘어셨음에도 미국 정부의 엔비디아 지분 취득 가능성이 부각되자 AI 관련주 중심으로 매수세 유입되며 상승 마감. 한편 미 의회 비공개 청문회에 출석한 젠슨 황 CEO는 진술”이라고 진단했다.",
+      "publisher": "다올투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/76/20261202_market_661817000.pdf"
+    },
+    {
+      "id": "F18",
+      "kind": "broker",
+      "text": "신한투자증권은 12월 2일 아침 리포트 「Daily Market Digest (12월 2일)」에서 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세. S&P500 +0.8%, NASDAQ +1.3%, Dow +0.2%, SOX +4.7%”라고 진단했다.",
+      "publisher": "신한투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf"
+    },
+    {
+      "id": "F19",
+      "kind": "broker",
+      "text": "SK증권은 12월 2일 아침 리포트 「SK증권 아침에 슥_2026.12.02」에서 “엔비디아 성장계획 유지와 세레브라스 협력 발표에 반도체주 강세, 전력 인프라주로 매수 확산”이라고 진단했다.",
+      "publisher": "SK증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261202_market_783402000.pdf"
+    },
+    {
+      "id": "F20",
+      "kind": "broker",
+      "text": "경계 요인도 제시됐다. 신한투자증권은 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세”라고 짚었다.",
+      "publisher": "신한투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf"
+    },
+    {
+      "id": "F21",
+      "kind": "broker",
+      "text": "유진투자증권은 「필라델피아 반도체 +4.7% & 美 10년물 5% 재돌파」에서 “세마포, 백악관 관계자 인용해 트럼프 대통령이 정부의 엔비디아 지분 취득을 검토 중이라고 보도(엔비디아 +2.7%). 작년 인텔 지분 인수에 이은 정부 개입 확대 가능성. 젠슨 황 CEO는 이날 하원 비공개 조사에 출석, 4일 상원 은행위원회 공개 청문회에서 증언 예정. 중국 사업·수출통제 준수 여부가 쟁점”, “매크로 지표는 예상 상회. 11월 ISM 제조업지수 55.4(전월 55.5·예상 55.0)로 11개월 연속 확장. 생산지수는 4.2p 하락했으나 신규주문·고용은 전월 대비 개선. 10월 JOLTS 구인건수 773.9만 건(예상 744만 건)”, “미 국채금리 급등 마감. 10년물 5.08%(+12.6bp), 2년물 4.85%(+9.5bp), 30년물 5.42%(+8.0bp). 국제유가는 호르무즈 해협 유조선 공격 우려에 급등(WTI 연결물 +4.8%, $86.33)”라고 밝혔다.",
+      "publisher": "유진투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf"
+    },
+    {
+      "id": "F22",
+      "kind": "broker",
+      "text": "유진투자증권은 「반도체 대형주로 향한 외국인 매수, 코스피 +1.2% vs 코스닥 -0.7%」에서 “2)코스닥 시총 상위 부진 & 중소형주 강세. 코스닥 대형주(-1.6%), 중소형주 약보합(중형 +0.1%, 소형 +0.5%). 시총 비중 큰 2차전지(에코프로비엠 -1.9%)·바이오(알테오젠 -1.6%·HLB -1.2%)·소부장(주성엔지니어링 -1.8%·리노공업 -1.3%) 부진한 가운데 보안·팹리스 중심 상승”, “코스피 외국인(+9,571억원) vs 개인(-1조3,921억원)·기관(-4,366억원), 코스닥 외국인(+1,485억원) vs 기관(-965억원)·개인(-425억원). 여타 아시아 증시는 대만 가권(+1.0%, 미디어텍 +4.1%)·닛케이225(+0.5%)·홍콩 항셍(-0.4%) 혼조”라고 밝혔다.",
+      "publisher": "유진투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf"
+    },
+    {
+      "id": "F23",
+      "kind": "broker",
+      "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: GS건설(iM증권, 12월 2일, Buy, 목표주가 42,000원), 매드업(0039P0) 돈 잘 버는 AI(SK증권, 12월 2일, 매수, 목표주가 14,500원), 삼현(IBK투자증권, 11월 30일, 매수, 목표주가 75,000원), 아모텍(iM증권, 11월 30일, Buy, 목표주가 20,000원).",
+      "publisher": "iM증권",
+      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654716"
+    },
+    {
+      "id": "F24",
+      "kind": "broker",
+      "text": "대신증권은 12월 2일 「AI 서비스 경쟁에서 누가 이익을 남기는가」 산업 리포트에서 “플랫폼의 투자 부담은 인프라 공급자의 사업기회가 된다”라고 분석했다.",
+      "publisher": "대신증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/industry/15/20261202_industry_323646000.pdf"
     }
   ]
 }

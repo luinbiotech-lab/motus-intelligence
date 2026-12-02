@@ -436,5 +436,11 @@
     "publicationId": "motus-live-2026-12-01:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
     "publishedAt": "2026-12-02T08:42:30+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-02:ai|https://motusnova.blogspot.com/2026/12/ai.html",
+    "publicationId": "motus-live-2026-12-02:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai.html",
+    "publishedAt": "2026-12-02T12:34:44+09:00"
   }
 ]
