@@ -32,7 +32,15 @@ export interface ArticleDeepParagraph {text:string;source?:{label:string;url:str
  * data (charted figures), news (official or wire reports), broker (securities research, highlighted panel),
  * analysis (MOTUS reading, kept apart from facts) and watch (checkpoints).
  */
-export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
+/**
+ * One stock quote with its provenance (Luin DISAGREE 2026-12-02 on PR #152): the article sentence, chart, title and PDF
+ * table are all built from these records, never parsed back out of article text.
+ * - KRX_REGULAR_CLOSE: the Korea Exchange regular-session close (15:30), read after the session closed.
+ * - INTEGRATED_DAILY: Naver's daily row, which keeps moving with Nextrade (NXT) after-hours trading; it is a figure at the
+ *   observed time, not a close, and is never printed in a close column.
+ */
+export interface StockQuoteRecord {name:string;code:string;rank:number;tradeDate:string;exchange:'KRX'|'KRX+NXT';basis:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY';price:number;changePct:number;observedAt:string;source:{name:string;url:string};nxtPrice?:number|null}
+export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;records?:StockQuoteRecord[];image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
 export interface AIIntelligenceIssue {
   headline:string;whatHappened:string[];coreContent:string;whyItMatters:string|null;
   relatedCompaniesIndustries:string[];marketConnection:string|null;institutionView:string|null;evidenceRefs:string[];

@@ -95,7 +95,9 @@ test('daily PDF (11/27 report): bare-list closes, investor flows, no repeated qu
     {key:'korea-causes',placement:'early',role:'broker',title:'요인',paragraphs:[{text:'연합뉴스는 “코스피가 반등했다”고 전했다.'},{text:'KB증권은 “반도체가 올랐다”고 진단했다.'}]}] as never;
   view.investorFlows=[{factId:'f0',group:'FLOW',label:'개인',displayValue:'-10,698억원',direction:'DOWN',source:{label:'n',url:'https://x'}},{factId:'f1',group:'FLOW',label:'기관',displayValue:'+7,530억원',direction:'UP',source:{label:'n',url:'https://x'}}] as never;
   const rows=stockRows(view);
-  assert.deepEqual(rows.map(row=>[row.name,row.close]),[['삼성전자','171,500원'],['삼성전기','785,000원'],['안랩','98,700원']]);
+  // Luin DISAGREE 2026-12-02: closes are no longer parsed from article text (they were Naver's after-hours-moved daily
+  // row, e.g. 193,100원 against the KRX close 193,200원). Without structured records no close is shown.
+  assert.deepEqual(rows.map(row=>[row.name,row.close]),[['삼성전자',null],['삼성전기',null],['안랩',null]]);
   const html=buildDailyPdfHtml(view,'KOREA_MARKET','s').html;
   assert.match(html,/투자자별 순매수/);assert.match(html,/-10,698/);
   assert.equal((html.match(/코스피가 반등했다/g)??[]).length,1,'a quote shown in the issue box is not repeated on page 2');

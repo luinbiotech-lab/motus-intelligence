@@ -9,7 +9,7 @@ import {displayName,moveWord,signedPct,absPct,type KoreaSearchStock,type SectorM
 import type {WireReport} from './market-wire.js';
 import {pressEok,pressFlow,quotative} from './market-narrative.js';
 
-import type {ArticleDeepParagraph,ArticleDeepSection,ArticleReportCard} from '../intelligence/daily-masters.js';
+import type {ArticleDeepParagraph,ArticleDeepSection,ArticleReportCard,StockQuoteRecord} from '../intelligence/daily-masters.js';
 export type DeepParagraph=ArticleDeepParagraph;
 export type DeepSection=ArticleDeepSection;
 /** The card fields of a report, exactly as the broker published them. */
@@ -229,9 +229,13 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
     // 2026-11-11 owner: one-line number paragraphs read as an empty article. A stock with neither a broker comment
     // nor a report is no longer printed alone; such stocks are read together in one MOTUS paragraph below.
     const bare:KoreaSearchStock[]=[];
+    // MOT-060 (Luin 2026-12-02): a won price is printed only when it is the KRX regular close. Naver's daily row moves
+    // with Nextrade after-hours trading, so for it only the change at the time it was read is stated.
+    const priced=(stock:KoreaSearchStock)=>stock.basis!=='INTEGRATED_DAILY';
+    const headOf=(stock:KoreaSearchStock)=>priced(stock)?`검색 ${stock.rank}위 ${josa(stock.name,'은','는')} ${won(stock.close)}원으로 ${absPct(stock.changePct)} ${moveWord(stock.changePct)}했다${vsKospi(stock.changePct)}.`:`검색 ${stock.rank}위 ${josa(stock.name,'은','는')} 기사 작성 시점 ${absPct(stock.changePct)} ${moveWord(stock.changePct)}한 상태였다${vsKospi(stock.changePct)}.`;
     const paragraphs:DeepParagraph[]=input.searchTop.flatMap(stock=>{
       const report=companyReports.find(item=>item.stockCode===stock.code),digest=companyDigest(stock.name),reason=why(stock.name);
-      const head=`검색 ${stock.rank}위 ${josa(stock.name,'은','는')} ${won(stock.close)}원으로 ${absPct(stock.changePct)} ${moveWord(stock.changePct)}했다${vsKospi(stock.changePct)}.`;
+      const head=headOf(stock);
       const out:DeepParagraph[]=[];
       if(reason)out.push({text:reason.repeated?`${head} 앞서 인용한 ${reason.brief.report.broker} 「${reason.brief.report.title}」에서도 이 종목이 거론됐다.`:`${head} ${josa(reason.brief.report.broker,'은','는')} ${koreanDateLabel(reason.brief.report.date)} 「${reason.brief.report.title}」에서 ${said([quote(reason.item.text)])} 짚었다.`,source:reportSource(reason.brief.report)});
       const research=report?{text:ratingSentence(report),source:reportSource(report),report:reportCard(report)}:digest&&!reason?{text:digestParagraph(digest.item,digest.brief,2).text,source:reportSource(digest.brief.report)}:null;
@@ -240,17 +244,18 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
       else if(research)out.push(research);
       return out;
     });
-    if(bare.length===1&&!paragraphs.length)paragraphs.push({text:`검색 ${bare[0]!.rank}위 ${josa(bare[0]!.name,'은','는')} ${won(bare[0]!.close)}원으로 ${absPct(bare[0]!.changePct)} ${moveWord(bare[0]!.changePct)}했다${vsKospi(bare[0]!.changePct)}.`});
+    if(bare.length===1&&!paragraphs.length)paragraphs.push({text:headOf(bare[0]!)});
     else if(bare.length){
-      const list=bare.map(stock=>`${stock.name} ${won(stock.close)}원(${signedPct(stock.changePct)})`).join(', ');
+      const list=bare.map(stock=>priced(stock)?`${stock.name} ${won(stock.close)}원(${signedPct(stock.changePct)})`:`${stock.name}(${signedPct(stock.changePct)})`).join(', ');
       const stronger=kospi===null?[]:bare.filter(stock=>stock.changePct>kospi),weaker=kospi===null?[]:bare.filter(stock=>stock.changePct<=kospi);
       const relative=kospi===null?'':` 코스피(${signedPct(kospi)})와 비교하면 ${stronger.length?`${stronger.map(stock=>stock.name).join('·')}${josa(stronger.at(-1)!.name,'이','가').slice(-1)} 지수보다 강했고`:'지수보다 강한 종목은 없었고'}${weaker.length?` ${weaker.map(stock=>stock.name).join('·')}${josa(weaker.at(-1)!.name,'은','는').slice(-1)} 지수를 밑돌았다`:' 지수를 밑돈 종목은 없었다'}.`;
       void relative;
-      paragraphs.push({text:`${paragraphs.length?'나머지 검색 상위 종목은':'검색 상위 종목은'} ${list}에 거래를 마쳤다.`});
+      paragraphs.push({text:bare.every(priced)?`${paragraphs.length?'나머지 검색 상위 종목은':'검색 상위 종목은'} ${list}에 거래를 마쳤다.`:`${paragraphs.length?'나머지 검색 상위 종목의':'검색 상위 종목의'} 기사 작성 시점 등락률은 ${list}이다.`});
     }
     const breadth=breadthParagraph(input.searchTop.map(stock=>({label:stock.name,changePct:stock.changePct})),'투자자 검색 상위',kospi===null?null:{label:'코스피',changePct:kospi});
     if(breadth)paragraphs.unshift(breadth);
-    sections.push({key:'korea-stocks',placement:'early',role:'data',bars:input.searchTop.map(item=>({label:item.name,value:item.changePct})),title:'업종과 종목: 투자자 검색 상위',intro:'네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.',paragraphs});
+    const records:StockQuoteRecord[]=input.searchTop.filter(item=>item.basis&&item.observedAt).map(item=>({name:item.name,code:item.code,rank:item.rank,tradeDate:item.date,exchange:item.exchange??(item.basis==='KRX_REGULAR_CLOSE'?'KRX':'KRX+NXT'),basis:item.basis!,price:item.close,changePct:item.changePct,observedAt:item.observedAt!,source:{name:item.sourceName??'네이버페이 증권',url:item.url},...(item.nxtPrice!==undefined?{nxtPrice:item.nxtPrice}:{})}));
+    sections.push({key:'korea-stocks',placement:'early',role:'data',bars:input.searchTop.map(item=>({label:item.name,value:item.changePct})),...(records.length===input.searchTop.length?{records}:{}),title:'업종과 종목: 투자자 검색 상위',intro:'네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.',paragraphs});
     const top=input.searchTop[0]!;titleFocus=`검색 ${top.rank}위 ${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
   }
   const shown=new Set(input.searchTop.map(item=>item.code));

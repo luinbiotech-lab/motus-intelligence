@@ -16,10 +16,15 @@ const signed=(value:number)=>{const r=Number(value.toFixed(2));return `${r>0?'�
 const col=(value:number)=>{const r=Number(value.toFixed(2));return r>0?RED:r<0?BLUE:'#333'};
 const day=(date:string)=>`${Number(date.slice(5,7))}/${Number(date.slice(8,10))}`;
 
-export interface DailyRow {name:string;close:string|null;change:number}
+export interface DailyRow {name:string;close:string|null;change:number;basis?:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY'|'UNKNOWN';observedAt?:string}
 /** Stock rows from the article's composed stock paragraphs ('X(SYM)은 251.20달러로 11.15% 급락했다', '검색 1위 X는 222,000원으로 3.06% 하락했다'). */
 export function stockRows(view:View):DailyRow[] {
   const deep=view.deepSections??[],rows:DailyRow[]=[];
+  // Luin DISAGREE 2026-12-02 (MOT-060): Korea rows come only from the section's structured records. A won close is
+  // shown only for a KRX regular-session close; nothing is parsed back out of article text for Korea any more.
+  const korea=deep.find(item=>item.key==='korea-stocks');
+  if(korea?.records?.length)return korea.records.map(r=>({name:r.name,close:r.basis==='KRX_REGULAR_CLOSE'?`${new Intl.NumberFormat('en-US').format(r.price)}원`:null,change:r.changePct,basis:r.basis,observedAt:r.observedAt}));
+  if(korea?.bars?.length)return korea.bars.filter(bar=>Number.isFinite(bar.value)).map(bar=>({name:bar.label,close:null,change:bar.value,basis:'UNKNOWN' as const}));
   for(const section of deep.filter(item=>/stocks/.test(item.key)))for(const p of section.paragraphs){
     const us=p.text.match(/^(.+?)\(([A-Z.]+)\)[은는] ([\d,.]+)달러로 ([\d.]+)% (상승|하락|급등|급락|보합)/),kr=p.text.match(/^검색 \d+위 (.+?)[은는] ([\d,]+)원으로 ([\d.]+)% (상승|하락|급등|급락|보합)/);
     if(us)rows.push({name:`${us[1]}(${us[2]})`,close:`$${us[3]}`,change:(/하락|급락/.test(us[5]!)?-1:1)*Number(us[4])});
@@ -55,7 +60,9 @@ export function buildDailyPdfHtml(view:View,category:'AI_INTELLIGENCE'|'US_MARKE
   const bars=deep.find(section=>section.bars?.length)?.bars??(category==='AI_INTELLIGENCE'?rows.map(row=>({label:row.name,value:row.change})):[]),barTitle=category==='US_MARKET'?'업종별 등락률 (SPDR 섹터 ETF)':category==='KOREA_MARKET'?'검색 상위 종목 등락률':'AI 대표 종목 등락률';
   const barsBox=bars.length>=2?box(barTitle,barChart(bars.map(bar=>[bar.label.length>9?bar.label.slice(0,9)+'…':bar.label,bar.value] as [string,number]),300,Math.max(120,bars.length*19+10))):'';
   // Box 3: stock table; box 4: index trend (US/Korea history).
-  const table=rows.length?box('주요 종목 동향 (종가 기준)',`<table class=t><thead><tr><th>종목</th>${rows.some(row=>row.close)?'<th class=r>종가</th>':''}<th class=r>등락률</th></tr></thead><tbody>${rows.slice(0,7).map(row=>`<tr><td>${esc(row.name)}</td>${rows.some(item=>item.close)?`<td class=r>${esc(row.close??'-')}</td>`:''}<td class=r style="color:${col(row.change)};font-weight:800">${signed(row.change)}</td></tr>`).join('')}</tbody></table>`):'';
+  const krRegular=rows.length>0&&rows.every(row=>row.basis==='KRX_REGULAR_CLOSE'),krAt=rows.map(row=>row.observedAt).find(Boolean)?.match(/T(\d{2}):(\d{2})/);
+  const tableTitle=category!=='KOREA_MARKET'?'주요 종목 동향 (종가 기준)':krRegular?'주요 종목 동향 (한국거래소 정규장 종가)':`검색 상위 종목 등락률 (${krAt?`${Number(krAt[1])}시 ${Number(krAt[2])}분 시세, 넥스트레이드 포함`:'기사 작성 시점, 종가 아님'})`;
+  const table=rows.length?box(tableTitle,`<table class=t><thead><tr><th>종목</th>${rows.some(row=>row.close)?'<th class=r>종가</th>':''}<th class=r>등락률</th></tr></thead><tbody>${rows.slice(0,7).map(row=>`<tr><td>${esc(row.name)}</td>${rows.some(item=>item.close)?`<td class=r>${esc(row.close??'-')}</td>`:''}<td class=r style="color:${col(row.change)};font-weight:800">${signed(row.change)}</td></tr>`).join('')}</tbody></table>`):'';
   const history=(view as USMarketDailyViewModel).marketHistory,lead=history?.series?.[category==='US_MARKET'?1:0];
   // 2026-11-28 owner: the Korea page had no index history, so half the page was empty. The session's investor
   // flows (유가증권시장, 억원) and the article's FX/flow readings fill it; nothing new is computed.
@@ -160,7 +167,8 @@ export function dailyReportSection(input:{key:string;title:string;view:View;link
   const pctText=(value:number)=>`${value>0?'+':value<0?'-':''}${Math.abs(value).toFixed(2)}%`;
   const paragraphs=[...quotes.map(p=>({text:p.text,...(p.source?{source:{label:p.source.label,url:p.source.url}}:{})})),...checks.map(text=>({text:`다음 확인: ${text.replace(/^다음 확인:\s*/,'')}`}))];
   return {key:input.key,title:input.title,intro:leadOf(input.view),
-    ...(rows.length?{table:{headers:['종목','종가','등락'],rows:rows.map(row=>[row.name,row.close??'-',pctText(row.change)]),note:'기사에 실린 종가·등락 그대로'}}:{}),
+    // MOT-060: a close column only when every close is verified; otherwise the change with the time it was read.
+    ...(rows.length?rows.some(row=>row.close)?{table:{headers:['종목','종가','등락'],rows:rows.map(row=>[row.name,row.close??'-',pctText(row.change)]),note:rows.every(row=>row.basis==='KRX_REGULAR_CLOSE')?'한국거래소 정규장 종가':'기사에 실린 종가·등락 그대로'}}:{table:{headers:['종목','등락'],rows:rows.map(row=>[row.name,pctText(row.change)]),note:'기사 작성 시점 등락률(종가 아님)'}}:{}),
     links:[input.link],...(paragraphs.length?{paragraphs}:{})};
 }
 /** Categories a daily report waits for (owner decision 2026-11-04): Monday Korea + AI, Tuesday-Friday all three. */
