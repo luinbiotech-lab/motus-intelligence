@@ -11,12 +11,16 @@ jobs:
     steps:
       - run: |
           set +e; mkdir out; cd out
-          # MOT-060 round 3 (2026-12-02 21:00 KST): separate KRX regular close from NXT after-market
-          for c in 005930 000660 009150 005380; do
-          echo "== $c basic" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/basic" | jq -c '{closePrice,compareToPreviousClosePrice,fluctuationsRatio,marketStatus,localTradedAt,over:.overMarketPriceInfo,nxt:(to_entries|map(select(.key|test("nxt|NXT|over|krx|KRX")))|from_entries)}' >> r.txt
-          echo "== $c polling" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://polling.finance.naver.com/api/realtime/domestic/stock/$c" | jq -c '.datas[0]' | head -c 2500 >> r.txt; echo >> r.txt
-          echo "== $c price rows" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/price?pageSize=2&page=1" | jq -c '.[0:2]' >> r.txt
-          echo "== $c integration totalInfos" >> r.txt; curl -sS -A 'Mozilla/5.0' "https://m.stock.naver.com/api/stock/$c/integration" | jq -c '[.totalInfos[]|select(.code=="lastClosePrice" or .code=="openPrice")]' >> r.txt
+          # Luin BLOCKING 2 (2026-12-02 21:20 KST): official announcement text as the collector sees it
+          for u in https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/ https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/; do
+          echo "== $u" >> r.txt
+          curl -sSL -A 'Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0)' "$u" | python3 -c "
+          import sys,re,html
+          t=sys.stdin.read();t=re.sub(r'<(script|style)[^>]*>.*?</\\1>','',t,flags=re.S)
+          for m in re.finditer(r'<(p|h[1-4]|li)[^>]*>(.*?)</\\1>',t,flags=re.S):
+            x=html.unescape(re.sub(r'<[^>]+>','',m.group(2))).strip()
+            if len(x)>25:print(m.group(1),'|',x)
+          " >> r.txt
           done
           cat r.txt
       - run: |
