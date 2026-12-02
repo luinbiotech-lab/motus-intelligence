@@ -1,0 +1,15 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
+  "reasonCodes": [
+    "ALREADY_PUBLISHED_SAME_SESSION"
+  ],
+  "identity": "2026-12-03|US_MARKET",
+  "sessionDate": "2026-12-01",
+  "previousOperationDate": "2026-12-02",
+  "postId": "235453649604586839",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
+  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}

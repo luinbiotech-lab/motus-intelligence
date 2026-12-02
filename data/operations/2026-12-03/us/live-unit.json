@@ -1,0 +1,2424 @@
+{
+  "publicationId": "motus-live-2026-12-01:us",
+  "category": "US_MARKET",
+  "observedDate": "2026-12-01",
+  "title": "12월 1일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.3% 상승…AMD 8.4% 급등",
+  "label": "미국증시",
+  "sourceCount": 22,
+  "itemCount": 3,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "8f92dd4de86c11f6971e5d21bdc5adbdc1b437b92aefe52f164c68ba465a8b0e",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>12월 1일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.3% 상승…AMD 8.4% 급등</title></head><body><article data-product=\"motus-us-market\" data-layout=\"editorial-article-4q\" style=\"font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"masthead\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:0 0 16px\"><p style=\"margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;color:#a8822e\">MOTUS · 미국증시 · 2026-12-01</p><p style=\"margin:6px 0 0;font-size:15px;color:#566476\">증권가 분석과 투자자 관심 종목으로 읽는 미국 정규장 마감</p></header><figure data-section=\"hero-image\" style=\"margin:0 0 18px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-03/us/hero-cbff0f9736f2.png\" alt=\"미국증시 2026년 12월 1일: 12월 1일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.3% 상승…AMD 8.4% 급등\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0;border-radius:14px\"></figure>\n<p data-section=\"editorial-lead\" style=\"margin:0 0 24px;font-size:18px;line-height:1.82;color:#172033\">2026-12-01 미국 정규장에서 S&amp;P 500 7,404.20(0.81% 상승), 나스닥 24,800.05(1.31% 상승), 다우존스 50,935.33(0.22% 상승)로 마감했다.</p>\n<div data-section=\"key-points\" style=\"background:#f7f9fc;border:1px solid #e3e8ef;border-radius:14px;padding:16px 18px 8px;margin:0 0 8px\"><div style=\"font-size:12px;font-weight:800;color:#a8822e;letter-spacing:.12em;margin:0 0 10px\">오늘의 핵심</div><p style=\"margin:0 0 10px;font-size:16px;line-height:1.65;display:flex;gap:10px\"><span style=\"flex:0 0 22px;height:22px;border-radius:50%;background:#0b2545;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px\">1</span><span>지수: S&amp;P 500 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.81%</b>, 나스닥 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+1.31%</b>, 다우존스 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.22%</b>.</span></p><p style=\"margin:0 0 10px;font-size:16px;line-height:1.65;display:flex;gap:10px\"><span style=\"flex:0 0 22px;height:22px;border-radius:50%;background:#0b2545;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px\">2</span><span>미국 10년물 국채금리 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.93%</b>(<b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-1bp</b>).</span></p><p style=\"margin:0 0 10px;font-size:16px;line-height:1.65;display:flex;gap:10px\"><span style=\"flex:0 0 22px;height:22px;border-radius:50%;background:#0b2545;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px\">3</span><span>업종: 기술 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+2.28%</b>로 가장 강했고 헬스케어 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-1.37%</b>로 가장 약했다.</span></p></div>\n<section data-section=\"us-analysis\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#a8822e;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">MOTUS 분석</h2></div><div data-visualization=\"motus-analysis\" style=\"background:#fbf8f1;border:1px solid #e6d2a0;border-top:3px solid #a8822e;border-radius:14px;padding:18px 18px 6px;overflow:hidden\"><p style=\"margin:0 0 13px\">S&amp;P 500은 3거래일 연속 상승했다. 최근 63거래일 고점보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.30%</b> 낮다.</p><p style=\"margin:0 0 13px\">기술주 비중이 큰 나스닥 종합지수가 다우존스 산업평균지수보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">1.09%p</b> 더 올랐다.</p><p style=\"margin:0 0 13px\">원인으로는 유안타증권이 “10년물 금리가 다시 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5%</b>를 넘고 유가가 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">4.8%</b> 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”고 짚었다.</p></div></section>\n<section data-section=\"us-causes\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#a8822e;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">상승·하락 요인과 반대 시각</h2></div><div style=\"background:#fbf5e6;border:1px solid #e6d2a0;padding:12px 12px 2px\"><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">MOTUS 정리: 증권사 5곳의 리포트를 대조하면 AI 투자(유안타증권·다올투자증권·신한투자증권·SK증권), FOMC·통화정책(유안타증권·다올투자증권·신한투자증권·KB증권)이 공통으로 꼽힌 배경이다.</div><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">유안타증권은 12월 2일 마감 코멘트 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」에서 “10년물 금리가 다시 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5%</b>를 넘고 유가가 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">4.8%</b> 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”라고 진단했다. <a href=\"https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">신한투자증권은 12월 2일 아침 리포트 「Daily Market Digest (12월 2일)」에서 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세. S&amp;P500 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.8%</b>, NASDAQ <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+1.3%</b>, Dow <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.2%</b>, SOX <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+4.7%</b>”라고 진단했다. <a href=\"https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">KB증권은 12월 2일 아침 리포트 「12/2 KB 리서치 모닝코멘트」에서 “경제지표 호조에 따른 금리인상 전망 강화에도 기술주 투자심리 회복되며 나스닥 중심의 강세 흐름 연장”이라고 진단했다. <a href=\"https://stock.pstatic.net/stock-research/market/58/20261202_market_593602000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">SK증권은 12월 2일 아침 리포트 「SK증권 아침에 슥_2026.12.02」에서 “엔비디아 성장계획 유지와 세레브라스 협력 발표에 반도체주 강세, 전력 인프라주로 매수 확산”이라고 진단했다. <a href=\"https://stock.pstatic.net/stock-research/market/64/20261202_market_783402000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">경계 요인도 제시됐다. 신한투자증권은 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세”라고 짚었다. <a href=\"https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div></div></section>\n<section data-section=\"us-sectors-stocks\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">업종과 종목</h2></div><p style=\"margin:0 0 12px;color:#566476;font-size:15px\">종목 순위는 투자자 관심도를 보여 줄 뿐 주가 변동의 원인을 뜻하지 않는다. 등락은 해당 거래일 종가 기준이다.</p><div data-visualization=\"change-bars\" style=\"border:1px solid #dbe2ea;padding:10px 10px 4px;margin:0 0 12px\"><svg viewBox=\"0 0 360 248\" width=\"100%\" style=\"display:block;max-width:100%\" role=\"img\"><line x1=\"244\" x2=\"244\" y1=\"2\" y2=\"246\" stroke=\"#9aa6b2\" stroke-width=\"1\"></line><text x=\"122\" y=\"19\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">기술</text><rect x=\"244.0\" y=\"8\" width=\"62.0\" height=\"14\" fill=\"#c62828\"></rect><text x=\"310.0\" y=\"19\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+2.28%</text><text x=\"122\" y=\"43\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">산업재</text><rect x=\"244.0\" y=\"32\" width=\"50.0\" height=\"14\" fill=\"#c62828\"></rect><text x=\"298.0\" y=\"43\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+1.84%</text><text x=\"122\" y=\"67\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">커뮤니케이션</text><rect x=\"244.0\" y=\"56\" width=\"40.6\" height=\"14\" fill=\"#c62828\"></rect><text x=\"288.6\" y=\"67\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+1.49%</text><text x=\"122\" y=\"91\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">에너지</text><rect x=\"244.0\" y=\"80\" width=\"38.0\" height=\"14\" fill=\"#c62828\"></rect><text x=\"286.0\" y=\"91\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+1.40%</text><text x=\"122\" y=\"115\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">경기소비재</text><rect x=\"244.0\" y=\"104\" width=\"25.3\" height=\"14\" fill=\"#c62828\"></rect><text x=\"273.3\" y=\"115\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+0.93%</text><text x=\"122\" y=\"139\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">유틸리티</text><rect x=\"244.0\" y=\"128\" width=\"20.6\" height=\"14\" fill=\"#c62828\"></rect><text x=\"268.6\" y=\"139\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"start\" fill=\"#c62828\">+0.76%</text><text x=\"122\" y=\"163\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">금융</text><rect x=\"242.6\" y=\"152\" width=\"1.4\" height=\"14\" fill=\"#1f5fbf\"></rect><text x=\"238.6\" y=\"163\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#1f5fbf\">-0.05%</text><text x=\"122\" y=\"187\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">부동산</text><rect x=\"235.9\" y=\"176\" width=\"8.1\" height=\"14\" fill=\"#1f5fbf\"></rect><text x=\"231.9\" y=\"187\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#1f5fbf\">-0.30%</text><text x=\"122\" y=\"211\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">필수소비재</text><rect x=\"223.4\" y=\"200\" width=\"20.6\" height=\"14\" fill=\"#1f5fbf\"></rect><text x=\"219.4\" y=\"211\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#1f5fbf\">-0.76%</text><text x=\"122\" y=\"235\" font-size=\"12\" text-anchor=\"end\" fill=\"#16202e\">헬스케어</text><rect x=\"206.8\" y=\"224\" width=\"37.2\" height=\"14\" fill=\"#1f5fbf\"></rect><text x=\"202.8\" y=\"235\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#1f5fbf\">-1.37%</text></svg></div><p style=\"margin:0 0 13px\">S&amp;P 500 업종을 추종하는 SPDR 업종 ETF 11종 중 종가가 확인된 10종 가운데 6종이 올랐다. 기술(XLK) <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+2.28%</b>가 가장 강했고 헬스케어(XLV) <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-1.37%</b>가 가장 약했다(확인된 업종 기준). 업종별 등락: 기술 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+2.28%</b>, 산업재 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+1.84%</b>, 커뮤니케이션 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+1.49%</b>, 에너지 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+1.40%</b>, 경기소비재 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.93%</b>, 유틸리티 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+0.76%</b>, 금융 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-0.05%</b>, 부동산 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-0.30%</b>, 필수소비재 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-0.76%</b>, 헬스케어 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">-1.37%</b>.</p><p style=\"margin:0 0 13px\">AMD(AMD)는 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">463.70달러</b>로 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">8.40%</b> 급등했다(시가총액 상위 종목).</p><p style=\"margin:0 0 13px\">브로드컴(AVGO)은 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">341.86달러</b>로 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">5.41%</b> 급등했다(시가총액 상위 종목).</p><p style=\"margin:0 0 13px\">TSMC(TSM)는 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">378.32달러</b>로 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">3.54%</b> 상승했다(시가총액 상위 종목).</p><p style=\"margin:0 0 13px\">Berkshire Hathaway Inc. New(BRK-B)는 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">573.72달러</b>로 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">0.07%</b> 하락했다(야후 파이낸스 검색 1위).</p><p style=\"margin:0 0 13px\">MongoDB(MDB)는 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">336.00달러</b>로 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">2.47%</b> 상승했다(야후 파이낸스 검색 2위).</p><p style=\"margin:0 0 13px\">Berkshire Hathaway(BRK-A)는 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">859,800.00달러</b>로 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">0.12%</b> 하락했다(야후 파이낸스 검색 3위).</p></section>\n<section class=\"editorial-block block-major-index-trend\" data-section=\"major-index-trend\" data-chart-status=\"rendered\" data-session-count=\"63\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:22px 0 0\"><h2 style=\"background:#17283d;color:#ffffff;border:1px solid #0b1522;padding:13px 16px;font-size:clamp(18px,4.8vw,20px);font-weight:800;line-height:1.35;margin:0;width:100%;max-width:100%;box-sizing:border-box;word-break:keep-all;overflow-wrap:normal\">미국 주요지수 3개월 흐름</h2><div class=\"editorial-content chart-content\" style=\"border:1px solid #aebed2;padding:21px 22px;background:#ffffff;margin:0 0 22px;width:100%;max-width:100%;box-sizing:border-box;background:#f7f9fc;padding:14px;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden\"><div class=\"index-trend-grid\" data-layout=\"responsive-two-by-two\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;overflow:hidden\"><div class=\"index-trend-cell\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><div class=\"index-trend-card\" data-index=\"sp500\" data-values=\"7666.6,7747.71,7718.6,7673.52,7636.36,7591.7,7656.98,7619.98,7585.73,7551.81,7637.76,7650.5,7764.7,7764.64,7706.03,7704.13,7743.41,7683.69,7670.84,7651.54,7666.45,7722.72,7773.95,7818.93,7801.77,7765.36,7811.54,7807.24,7805.45,7718.94,7744.06,7659.44,7690.73,7712.57,7757.17,7663.43,7623.68,7676.77,7722.6,7743.98,7720.39,7580.07,7541.4,7568.92,7688.62,7353.73,7376.86,7549.94,7520.93,7619.38,7592.4,7561.67,7416.59,7340.53,7323.63,7175.83,6910.39,7237.17,7201.09,7182.78,7297.49,7344.73,7404.2\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fbfcfe;border:1px solid #c4cfdb;margin:0;overflow:hidden\"><h3 style=\"margin:0;padding:8px;background:#203a57;color:#ffffff;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;word-break:keep-all;overflow-wrap:normal\">S&amp;P 500</h3><div style=\"padding:8px;width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><svg class=\"index-line-chart\" data-index=\"sp500\" width=\"100%\" viewBox=\"0 0 240 112\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"S&amp;P 500 최근 63거래일 종가 추이\" style=\"display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box;overflow:hidden\"><title>S&amp;P 500 최근 63거래일 종가</title><desc>2026-09-02 7666.60, 2026-09-03 7747.71, 2026-09-04 7718.60, 2026-09-08 7673.52, 2026-09-09 7636.36, 2026-09-10 7591.70, 2026-09-11 7656.98, 2026-09-14 7619.98, 2026-09-15 7585.73, 2026-09-16 7551.81, 2026-09-17 7637.76, 2026-09-18 7650.50, 2026-09-21 7764.70, 2026-09-22 7764.64, 2026-09-23 7706.03, 2026-09-24 7704.13, 2026-09-25 7743.41, 2026-09-28 7683.69, 2026-09-29 7670.84, 2026-09-30 7651.54, 2026-10-01 7666.45, 2026-10-02 7722.72, 2026-10-05 7773.95, 2026-10-06 7818.93, 2026-10-07 7801.77, 2026-10-08 7765.36, 2026-10-09 7811.54, 2026-10-12 7807.24, 2026-10-13 7805.45, 2026-10-14 7718.94, 2026-10-15 7744.06, 2026-10-16 7659.44, 2026-10-19 7690.73, 2026-10-20 7712.57, 2026-10-21 7757.17, 2026-10-22 7663.43, 2026-10-23 7623.68, 2026-10-26 7676.77, 2026-10-27 7722.60, 2026-10-28 7743.98, 2026-10-29 7720.39, 2026-10-30 7580.07, 2026-11-02 7541.40, 2026-11-03 7568.92, 2026-11-04 7688.62, 2026-11-05 7353.73, 2026-11-06 7376.86, 2026-11-09 7549.94, 2026-11-10 7520.93, 2026-11-11 7619.38, 2026-11-12 7592.40, 2026-11-13 7561.67, 2026-11-16 7416.59, 2026-11-17 7340.53, 2026-11-18 7323.63, 2026-11-19 7175.83, 2026-11-20 6910.39, 2026-11-23 7237.17, 2026-11-24 7201.09, 2026-11-25 7182.78, 2026-11-27 7297.49, 2026-11-30 7344.73, 2026-12-01 7404.20</desc><line x1=\"18\" y1=\"26\" x2=\"222\" y2=\"26\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"56\" x2=\"222\" y2=\"56\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"86\" x2=\"222\" y2=\"86\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><polyline points=\"18,36 21.29032258064516,31 24.580645161290324,33 27.870967741935484,36 31.161290322580648,38 34.45161290322581,41 37.74193548387097,37 41.03225806451613,39 44.322580645161295,41 47.61290322580645,44 50.903225806451616,38 54.193548387096776,37 57.483870967741936,30 60.774193548387096,30 64.06451612903226,33 67.35483870967742,34 70.64516129032259,31 73.93548387096774,35 77.2258064516129,36 80.51612903225808,37 83.80645161290323,36 87.09677419354838,32 90.38709677419355,29 93.67741935483872,26 96.96774193548387,27 100.25806451612904,30 103.54838709677419,26 106.83870967741936,27 110.12903225806453,27 113.41935483870968,33 116.70967741935485,31 120,37 123.29032258064517,34 126.58064516129033,33 129.8709677419355,30 133.16129032258067,36 136.4516129032258,39 139.74193548387098,35 143.03225806451616,32 146.3225806451613,31 149.61290322580646,33 152.90322580645162,42 156.19354838709677,44 159.48387096774195,43 162.7741935483871,35 166.06451612903226,57 169.35483870967744,55 172.6451612903226,44 175.93548387096774,46 179.22580645161293,39 182.51612903225808,41 185.80645161290323,43 189.09677419354838,53 192.38709677419357,58 195.67741935483872,59 198.96774193548387,68 202.25806451612905,86 205.5483870967742,64 208.83870967741936,67 212.12903225806454,68 215.4193548387097,60 218.70967741935485,57 222,53\" fill=\"none\" stroke=\"#456b91\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline><circle cx=\"18\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"21.29032258064516\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"24.580645161290324\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"27.870967741935484\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"31.161290322580648\" cy=\"38\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"34.45161290322581\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"37.74193548387097\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"41.03225806451613\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"44.322580645161295\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"47.61290322580645\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"50.903225806451616\" cy=\"38\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"54.193548387096776\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"57.483870967741936\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"60.774193548387096\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"64.06451612903226\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"67.35483870967742\" cy=\"34\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"70.64516129032259\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"73.93548387096774\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"77.2258064516129\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"80.51612903225808\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"83.80645161290323\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"87.09677419354838\" cy=\"32\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"90.38709677419355\" cy=\"29\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"93.67741935483872\" cy=\"26\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"96.96774193548387\" cy=\"27\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"100.25806451612904\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"103.54838709677419\" cy=\"26\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"106.83870967741936\" cy=\"27\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"110.12903225806453\" cy=\"27\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"113.41935483870968\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"116.70967741935485\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"120\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"123.29032258064517\" cy=\"34\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"126.58064516129033\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"129.8709677419355\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"133.16129032258067\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"136.4516129032258\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"139.74193548387098\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"143.03225806451616\" cy=\"32\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"146.3225806451613\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"149.61290322580646\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"152.90322580645162\" cy=\"42\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"156.19354838709677\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"159.48387096774195\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"162.7741935483871\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"166.06451612903226\" cy=\"57\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"169.35483870967744\" cy=\"55\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"172.6451612903226\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"175.93548387096774\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"179.22580645161293\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"182.51612903225808\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"185.80645161290323\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"189.09677419354838\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"192.38709677419357\" cy=\"58\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"195.67741935483872\" cy=\"59\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"198.96774193548387\" cy=\"68\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"202.25806451612905\" cy=\"86\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"205.5483870967742\" cy=\"64\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"208.83870967741936\" cy=\"67\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"212.12903225806454\" cy=\"68\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"215.4193548387097\" cy=\"60\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"218.70967741935485\" cy=\"57\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"222\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><text x=\"18\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"start\">09/02</text><text x=\"70.64516129032259\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">09/25</text><text x=\"120\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">10/16</text><text x=\"172.6451612903226\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">11/09</text><text x=\"222\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"end\">12/01</text></svg><div style=\"display:flex;justify-content:space-between;gap:4px;align-items:baseline;margin-top:3px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:nowrap\"><strong style=\"color:#172033;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap\">7,404.20</strong><span style=\"color:#c62828;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap\">+0.81%</span></div></div></div></div><div class=\"index-trend-cell\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><div class=\"index-trend-card\" data-index=\"nasdaq\" data-values=\"26217.83,26584.06,26506.99,26421.41,26253.34,26081.72,26333.04,26186.41,25981.57,25978.42,26418.3,26522.55,27122.09,27244.28,26936.04,26939.37,27068.72,26820.38,26797.54,26861.06,26871.6,27190.86,27477.31,27599.89,27538.69,27193.34,27366.17,27245.9,27204.38,26692.87,26713.03,26140.03,26430.89,26424.82,26702.86,26008.86,25955.34,26169.38,26477.81,26549.85,26184.72,25437,25164.36,25372.01,25736.51,24315,24579.42,25253.14,25065.87,25466.19,25366.09,25136.27,24509.76,24328.38,24429.88,23879.2,22617.73,24089.56,23733.54,23585.8,24129.5,24479.21,24800.05\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fbfcfe;border:1px solid #c4cfdb;margin:0;overflow:hidden\"><h3 style=\"margin:0;padding:8px;background:#203a57;color:#ffffff;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;word-break:keep-all;overflow-wrap:normal\">나스닥</h3><div style=\"padding:8px;width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><svg class=\"index-line-chart\" data-index=\"nasdaq\" width=\"100%\" viewBox=\"0 0 240 112\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"나스닥 최근 63거래일 종가 추이\" style=\"display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box;overflow:hidden\"><title>나스닥 최근 63거래일 종가</title><desc>2026-09-02 26217.83, 2026-09-03 26584.06, 2026-09-04 26506.99, 2026-09-08 26421.41, 2026-09-09 26253.34, 2026-09-10 26081.72, 2026-09-11 26333.04, 2026-09-14 26186.41, 2026-09-15 25981.57, 2026-09-16 25978.42, 2026-09-17 26418.30, 2026-09-18 26522.55, 2026-09-21 27122.09, 2026-09-22 27244.28, 2026-09-23 26936.04, 2026-09-24 26939.37, 2026-09-25 27068.72, 2026-09-28 26820.38, 2026-09-29 26797.54, 2026-09-30 26861.06, 2026-10-01 26871.60, 2026-10-02 27190.86, 2026-10-05 27477.31, 2026-10-06 27599.89, 2026-10-07 27538.69, 2026-10-08 27193.34, 2026-10-09 27366.17, 2026-10-12 27245.90, 2026-10-13 27204.38, 2026-10-14 26692.87, 2026-10-15 26713.03, 2026-10-16 26140.03, 2026-10-19 26430.89, 2026-10-20 26424.82, 2026-10-21 26702.86, 2026-10-22 26008.86, 2026-10-23 25955.34, 2026-10-26 26169.38, 2026-10-27 26477.81, 2026-10-28 26549.85, 2026-10-29 26184.72, 2026-10-30 25437.00, 2026-11-02 25164.36, 2026-11-03 25372.01, 2026-11-04 25736.51, 2026-11-05 24315.00, 2026-11-06 24579.42, 2026-11-09 25253.14, 2026-11-10 25065.87, 2026-11-11 25466.19, 2026-11-12 25366.09, 2026-11-13 25136.27, 2026-11-16 24509.76, 2026-11-17 24328.38, 2026-11-18 24429.88, 2026-11-19 23879.20, 2026-11-20 22617.73, 2026-11-23 24089.56, 2026-11-24 23733.54, 2026-11-25 23585.80, 2026-11-27 24129.50, 2026-11-30 24479.21, 2026-12-01 24800.05</desc><line x1=\"18\" y1=\"26\" x2=\"222\" y2=\"26\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"56\" x2=\"222\" y2=\"56\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"86\" x2=\"222\" y2=\"86\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><polyline points=\"18,43 21.29032258064516,38 24.580645161290324,39 27.870967741935484,40 31.161290322580648,42 34.45161290322581,44 37.74193548387097,41 41.03225806451613,43 44.322580645161295,45 47.61290322580645,46 50.903225806451616,40 54.193548387096776,39 57.483870967741936,32 60.774193548387096,30 64.06451612903226,34 67.35483870967742,34 70.64516129032259,32 73.93548387096774,35 77.2258064516129,36 80.51612903225808,35 83.80645161290323,35 87.09677419354838,31 90.38709677419355,27 93.67741935483872,26 96.96774193548387,27 100.25806451612904,31 103.54838709677419,29 106.83870967741936,30 110.12903225806453,31 113.41935483870968,37 116.70967741935485,37 120,44 123.29032258064517,40 126.58064516129033,40 129.8709677419355,37 133.16129032258067,45 136.4516129032258,46 139.74193548387098,43 143.03225806451616,40 146.3225806451613,39 149.61290322580646,43 152.90322580645162,52 156.19354838709677,55 159.48387096774195,53 162.7741935483871,48 166.06451612903226,66 169.35483870967744,62 172.6451612903226,54 175.93548387096774,57 179.22580645161293,52 182.51612903225808,53 185.80645161290323,56 189.09677419354838,63 192.38709677419357,65 195.67741935483872,64 198.96774193548387,71 202.25806451612905,86 205.5483870967742,68 208.83870967741936,73 212.12903225806454,74 215.4193548387097,68 218.70967741935485,64 222,60\" fill=\"none\" stroke=\"#456b91\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline><circle cx=\"18\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"21.29032258064516\" cy=\"38\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"24.580645161290324\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"27.870967741935484\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"31.161290322580648\" cy=\"42\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"34.45161290322581\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"37.74193548387097\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"41.03225806451613\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"44.322580645161295\" cy=\"45\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"47.61290322580645\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"50.903225806451616\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"54.193548387096776\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"57.483870967741936\" cy=\"32\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"60.774193548387096\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"64.06451612903226\" cy=\"34\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"67.35483870967742\" cy=\"34\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"70.64516129032259\" cy=\"32\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"73.93548387096774\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"77.2258064516129\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"80.51612903225808\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"83.80645161290323\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"87.09677419354838\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"90.38709677419355\" cy=\"27\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"93.67741935483872\" cy=\"26\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"96.96774193548387\" cy=\"27\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"100.25806451612904\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"103.54838709677419\" cy=\"29\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"106.83870967741936\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"110.12903225806453\" cy=\"31\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"113.41935483870968\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"116.70967741935485\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"120\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"123.29032258064517\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"126.58064516129033\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"129.8709677419355\" cy=\"37\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"133.16129032258067\" cy=\"45\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"136.4516129032258\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"139.74193548387098\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"143.03225806451616\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"146.3225806451613\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"149.61290322580646\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"152.90322580645162\" cy=\"52\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"156.19354838709677\" cy=\"55\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"159.48387096774195\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"162.7741935483871\" cy=\"48\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"166.06451612903226\" cy=\"66\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"169.35483870967744\" cy=\"62\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"172.6451612903226\" cy=\"54\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"175.93548387096774\" cy=\"57\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"179.22580645161293\" cy=\"52\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"182.51612903225808\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"185.80645161290323\" cy=\"56\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"189.09677419354838\" cy=\"63\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"192.38709677419357\" cy=\"65\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"195.67741935483872\" cy=\"64\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"198.96774193548387\" cy=\"71\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"202.25806451612905\" cy=\"86\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"205.5483870967742\" cy=\"68\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"208.83870967741936\" cy=\"73\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"212.12903225806454\" cy=\"74\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"215.4193548387097\" cy=\"68\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"218.70967741935485\" cy=\"64\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"222\" cy=\"60\" r=\"1.4\" fill=\"#173a63\"></circle><text x=\"18\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"start\">09/02</text><text x=\"70.64516129032259\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">09/25</text><text x=\"120\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">10/16</text><text x=\"172.6451612903226\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">11/09</text><text x=\"222\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"end\">12/01</text></svg><div style=\"display:flex;justify-content:space-between;gap:4px;align-items:baseline;margin-top:3px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:nowrap\"><strong style=\"color:#172033;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap\">24,800.05</strong><span style=\"color:#c62828;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap\">+1.31%</span></div></div></div></div><div class=\"index-trend-cell\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><div class=\"index-trend-card\" data-index=\"dow-jones\" data-values=\"53061.95,53686.11,53414.25,52786.07,52380.66,52064.1,52573.29,52421.2,52093.11,51461.9,51778.04,51682.64,52048.83,51863.69,51511.59,51349.98,51828.62,51481.51,51349.92,50906.05,50926.56,51176.96,51267.9,51521.28,51179.87,51231.64,51654.95,51850.55,51670.1,51621.48,52177.69,52002.41,51966.03,52495.88,52856.09,52867.98,52215.16,52361.58,52377.57,52475.1,52342.56,51770.31,51983.98,51786.72,53356.12,51523.06,51285.73,52389.75,52231.89,52486.49,52297.09,52347.55,51608.17,50759.42,50198.17,49097.06,48147.33,49595.31,50018.7,50182.95,50774.94,50823.73,50935.33\" style=\"width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fbfcfe;border:1px solid #c4cfdb;margin:0;overflow:hidden\"><h3 style=\"margin:0;padding:8px;background:#203a57;color:#ffffff;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;word-break:keep-all;overflow-wrap:normal\">다우존스</h3><div style=\"padding:8px;width:100%;max-width:100%;min-width:0;box-sizing:border-box\"><svg class=\"index-line-chart\" data-index=\"dow-jones\" width=\"100%\" viewBox=\"0 0 240 112\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"다우존스 최근 63거래일 종가 추이\" style=\"display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box;overflow:hidden\"><title>다우존스 최근 63거래일 종가</title><desc>2026-09-02 53061.95, 2026-09-03 53686.11, 2026-09-04 53414.25, 2026-09-08 52786.07, 2026-09-09 52380.66, 2026-09-10 52064.10, 2026-09-11 52573.29, 2026-09-14 52421.20, 2026-09-15 52093.11, 2026-09-16 51461.90, 2026-09-17 51778.04, 2026-09-18 51682.64, 2026-09-21 52048.83, 2026-09-22 51863.69, 2026-09-23 51511.59, 2026-09-24 51349.98, 2026-09-25 51828.62, 2026-09-28 51481.51, 2026-09-29 51349.92, 2026-09-30 50906.05, 2026-10-01 50926.56, 2026-10-02 51176.96, 2026-10-05 51267.90, 2026-10-06 51521.28, 2026-10-07 51179.87, 2026-10-08 51231.64, 2026-10-09 51654.95, 2026-10-12 51850.55, 2026-10-13 51670.10, 2026-10-14 51621.48, 2026-10-15 52177.69, 2026-10-16 52002.41, 2026-10-19 51966.03, 2026-10-20 52495.88, 2026-10-21 52856.09, 2026-10-22 52867.98, 2026-10-23 52215.16, 2026-10-26 52361.58, 2026-10-27 52377.57, 2026-10-28 52475.10, 2026-10-29 52342.56, 2026-10-30 51770.31, 2026-11-02 51983.98, 2026-11-03 51786.72, 2026-11-04 53356.12, 2026-11-05 51523.06, 2026-11-06 51285.73, 2026-11-09 52389.75, 2026-11-10 52231.89, 2026-11-11 52486.49, 2026-11-12 52297.09, 2026-11-13 52347.55, 2026-11-16 51608.17, 2026-11-17 50759.42, 2026-11-18 50198.17, 2026-11-19 49097.06, 2026-11-20 48147.33, 2026-11-23 49595.31, 2026-11-24 50018.70, 2026-11-25 50182.95, 2026-11-27 50774.94, 2026-11-30 50823.73, 2026-12-01 50935.33</desc><line x1=\"18\" y1=\"26\" x2=\"222\" y2=\"26\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"56\" x2=\"222\" y2=\"56\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><line x1=\"18\" y1=\"86\" x2=\"222\" y2=\"86\" stroke=\"#dce3eb\" stroke-width=\"1\"></line><polyline points=\"18,33 21.29032258064516,26 24.580645161290324,29 27.870967741935484,36 31.161290322580648,40 34.45161290322581,44 37.74193548387097,38 41.03225806451613,40 44.322580645161295,43 47.61290322580645,50 50.903225806451616,47 54.193548387096776,48 57.483870967741936,44 60.774193548387096,46 64.06451612903226,50 67.35483870967742,51 70.64516129032259,46 73.93548387096774,50 77.2258064516129,51 80.51612903225808,56 83.80645161290323,56 87.09677419354838,53 90.38709677419355,52 93.67741935483872,49 96.96774193548387,53 100.25806451612904,53 103.54838709677419,48 106.83870967741936,46 110.12903225806453,48 113.41935483870968,48 116.70967741935485,42 120,44 123.29032258064517,45 126.58064516129033,39 129.8709677419355,35 133.16129032258067,35 136.4516129032258,42 139.74193548387098,40 143.03225806451616,40 146.3225806451613,39 149.61290322580646,41 152.90322580645162,47 156.19354838709677,44 159.48387096774195,47 162.7741935483871,30 166.06451612903226,49 169.35483870967744,52 172.6451612903226,40 175.93548387096774,42 179.22580645161293,39 182.51612903225808,41 185.80645161290323,41 189.09677419354838,49 192.38709677419357,58 195.67741935483872,64 198.96774193548387,76 202.25806451612905,86 205.5483870967742,70 208.83870967741936,66 212.12903225806454,64 215.4193548387097,58 218.70967741935485,57 222,56\" fill=\"none\" stroke=\"#456b91\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline><circle cx=\"18\" cy=\"33\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"21.29032258064516\" cy=\"26\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"24.580645161290324\" cy=\"29\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"27.870967741935484\" cy=\"36\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"31.161290322580648\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"34.45161290322581\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"37.74193548387097\" cy=\"38\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"41.03225806451613\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"44.322580645161295\" cy=\"43\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"47.61290322580645\" cy=\"50\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"50.903225806451616\" cy=\"47\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"54.193548387096776\" cy=\"48\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"57.483870967741936\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"60.774193548387096\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"64.06451612903226\" cy=\"50\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"67.35483870967742\" cy=\"51\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"70.64516129032259\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"73.93548387096774\" cy=\"50\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"77.2258064516129\" cy=\"51\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"80.51612903225808\" cy=\"56\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"83.80645161290323\" cy=\"56\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"87.09677419354838\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"90.38709677419355\" cy=\"52\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"93.67741935483872\" cy=\"49\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"96.96774193548387\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"100.25806451612904\" cy=\"53\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"103.54838709677419\" cy=\"48\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"106.83870967741936\" cy=\"46\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"110.12903225806453\" cy=\"48\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"113.41935483870968\" cy=\"48\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"116.70967741935485\" cy=\"42\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"120\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"123.29032258064517\" cy=\"45\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"126.58064516129033\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"129.8709677419355\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"133.16129032258067\" cy=\"35\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"136.4516129032258\" cy=\"42\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"139.74193548387098\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"143.03225806451616\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"146.3225806451613\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"149.61290322580646\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"152.90322580645162\" cy=\"47\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"156.19354838709677\" cy=\"44\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"159.48387096774195\" cy=\"47\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"162.7741935483871\" cy=\"30\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"166.06451612903226\" cy=\"49\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"169.35483870967744\" cy=\"52\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"172.6451612903226\" cy=\"40\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"175.93548387096774\" cy=\"42\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"179.22580645161293\" cy=\"39\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"182.51612903225808\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"185.80645161290323\" cy=\"41\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"189.09677419354838\" cy=\"49\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"192.38709677419357\" cy=\"58\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"195.67741935483872\" cy=\"64\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"198.96774193548387\" cy=\"76\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"202.25806451612905\" cy=\"86\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"205.5483870967742\" cy=\"70\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"208.83870967741936\" cy=\"66\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"212.12903225806454\" cy=\"64\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"215.4193548387097\" cy=\"58\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"218.70967741935485\" cy=\"57\" r=\"1.4\" fill=\"#173a63\"></circle><circle cx=\"222\" cy=\"56\" r=\"1.4\" fill=\"#173a63\"></circle><text x=\"18\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"start\">09/02</text><text x=\"70.64516129032259\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">09/25</text><text x=\"120\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">10/16</text><text x=\"172.6451612903226\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"middle\">11/09</text><text x=\"222\" y=\"105\" fill=\"#65758a\" font-size=\"8\" text-anchor=\"end\">12/01</text></svg><div style=\"display:flex;justify-content:space-between;gap:4px;align-items:baseline;margin-top:3px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:nowrap\"><strong style=\"color:#172033;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap\">50,935.33</strong><span style=\"color:#c62828;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap\">+0.22%</span></div></div></div></div></div><p style=\"margin:11px 2px 0;color:#59697d;font-size:12px;line-height:1.5\">2026년 9월 2일~12월 1일 정규장 종가 · <a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;font-weight:600;overflow-wrap:anywhere\">FRED</a> · <a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;font-weight:600;overflow-wrap:anywhere\">FRED</a> · <a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;font-weight:600;overflow-wrap:anywhere\">FRED</a></p></div></section>\n<section data-section=\"us-macro\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">금리·달러·변동성</h2></div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin:0 0 12px\"><div style=\"background:#f7f9fc;border:1px solid #e3e8ef;border-radius:12px;padding:11px 12px;min-width:0\"><div style=\"font-size:12px;color:#566476;word-break:keep-all;line-height:1.4\">미국 10년물 국채금리 (2026-11-30 기준)</div><div style=\"font-size:clamp(17px,4.6vw,22px);font-weight:800;color:#16202e;white-space:nowrap;letter-spacing:-.02em;margin:2px 0 6px\">4.93%</div><span style=\"display:inline-block;font-size:13px;font-weight:800;color:#1f5fbf;background:#e9f0fb;border-radius:999px;padding:2px 9px;white-space:nowrap\">-1bp</span></div><div style=\"background:#f7f9fc;border:1px solid #e3e8ef;border-radius:12px;padding:11px 12px;min-width:0\"><div style=\"font-size:12px;color:#566476;word-break:keep-all;line-height:1.4\">VIX (변동성지수)</div><div style=\"font-size:clamp(17px,4.6vw,22px);font-weight:800;color:#16202e;white-space:nowrap;letter-spacing:-.02em;margin:2px 0 6px\">19.26</div><span style=\"display:inline-block;font-size:13px;font-weight:800;color:#1f5fbf;background:#e9f0fb;border-radius:999px;padding:2px 9px;white-space:nowrap\">-12.30%</span></div></div><p style=\"margin:0 0 13px\">미국 10년물 국채금리는 11월 30일 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.93%</b>로 전 거래일(11월 27일 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.94%</b>)보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">1bp</b> 내렸다. 이 값은 11월 30일 고시분으로, 12월 1일 정규장 값은 아직 고시되지 않았다. 5거래일 전(11월 20일 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.92%</b>)과 비교하면 +1bp이다. 최근 20거래일 범위 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.84%</b>~5.15%에서 중간이다.</p><p style=\"margin:0 0 13px\">금리 관련 증권가 시각: 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」에서 “10년물 금리가 다시 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5%</b>를 넘고 유가가 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">4.8%</b> 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”라고 짚었다. <a href=\"https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></p><p style=\"margin:0 0 13px\">금리 관련 증권가 시각: 다올투자증권은 「Daily Morning Brief(2026.12.02)」에서 “미국증시, 10년물 금리가 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.0%</b>를 넘어섰음에도 미국 정부의 엔비디아 지분 취득 가능성이 부각되자 AI 관련주 중심으로 매수세 유입되며 상승 마감. 한편 미 의회 비공개 청문회에 출석한 젠슨 황 CEO는 진술서를 통해 ‘기밀 정보를 앨리스 황에게 제공한 적 없다’고 주장”이라고 짚었다. <a href=\"https://stock.pstatic.net/stock-research/market/76/20261202_market_661817000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></p><p style=\"margin:0 0 13px\">다음 거래일 관전 포인트(전망 아님): 10년물이 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.00%</b>를 넘어서는지(<b style=\"color:#16202e;font-weight:800;white-space:nowrap\">7bp</b> 위), <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.75%</b> 아래로 되돌아오는지(<b style=\"color:#16202e;font-weight:800;white-space:nowrap\">18bp</b> 아래)가 1차 확인 지점이다.</p></section>\n<section data-section=\"us-index-facts\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">지수별 흐름과 위치</h2></div><p style=\"margin:0 0 13px\">S&amp;P 500은 7,404.20으로 마감해 전 거래일보다 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">0.81%</b> 상승했다. 최근 5거래일 기준으로는 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">2.31%</b> 상승, 20거래일 기준으로는 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">1.82%</b> 하락했다. 최근 63거래일 종가 고점(7,818.93, 2026-10-06)보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.30%</b> 낮다.</p><p style=\"margin:0 0 13px\">나스닥 종합지수는 24,800.05로 마감해 전 거래일보다 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">1.31%</b> 상승했다. 최근 5거래일 기준으로는 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">2.95%</b> 상승, 20거래일 기준으로는 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">1.45%</b> 하락했다. 최근 63거래일 종가 고점(27,599.89, 2026-10-06)보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">10.14%</b> 낮다.</p><p style=\"margin:0 0 13px\">다우존스 산업평균지수는 50,935.33으로 마감해 전 거래일보다 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">0.22%</b> 상승했다. 최근 5거래일 기준으로는 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">2.70%</b> 상승, 20거래일 기준으로는 <b style=\"color:#1f5fbf;font-weight:800;white-space:nowrap\">2.02%</b> 하락했다. 최근 63거래일 종가 고점(53,686.11, 2026-09-03)보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.12%</b> 낮다.</p><p style=\"margin:0 0 13px\">미국 10년물 국채금리는 2026-11-30 기준 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.93%</b>로 직전 관측치보다 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">1bp</b> 내렸다.</p></section>\n<section data-section=\"us-broker-analysis\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#a8822e;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">증권사별 분석: 금리와 통화정책</h2></div><div style=\"background:#fbf5e6;border:1px solid #e6d2a0;padding:12px 12px 2px\"><div style=\"background:#fff;border:1px solid #e6d2a0;border-left:4px solid #a8822e;padding:11px 14px;margin:0 0 10px;font-size:16px\">유진투자증권은 「필라델피아 반도체 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+4.7%</b> &amp; 美 10년물 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5%</b> 재돌파」에서 “세마포, 백악관 관계자 인용해 트럼프 대통령이 정부의 엔비디아 지분 취득을 검토 중이라고 보도(엔비디아 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+2.7%</b>). 작년 인텔 지분 인수에 이은 정부 개입 확대 가능성. 젠슨 황 CEO는 이날 하원 비공개 조사에 출석, 4일 상원 은행위원회 공개 청문회에서 증언 예정. 중국 사업·수출통제 준수 여부가 쟁점”, “매크로 지표는 예상 상회. 11월 ISM 제조업지수 55.4(전월 55.5·예상 55.0)로 11개월 연속 확장. 생산지수는 4.2p 하락했으나 신규주문·고용은 전월 대비 개선. 10월 JOLTS 구인건수 773.9만 건(예상 744만 건)”, “미 국채금리 급등 마감. 10년물 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.08%</b>(<b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+12.6bp</b>), 2년물 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">4.85%</b>(<b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+9.5bp</b>), 30년물 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5.42%</b>(<b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+8.0bp</b>). 국제유가는 호르무즈 해협 유조선 공격 우려에 급등(WTI 연결물 <b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+4.8%</b>, $86.33)”라고 밝혔다. <a href=\"https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div><div style=\"background:#fff;border:1px solid #e6d2a0;padding:12px 14px;margin:0 0 10px\"><div style=\"display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline\"><b style=\"font-size:18px;color:#16202e\">11월 한국 수출: 1조 달러 조기달성</b><span style=\"font-size:13px;color:#566476\">한화투자증권 · 12월 2일</span></div><div style=\"border-left:3px solid #a8822e;padding:1px 0 1px 10px;font-size:15.5px;color:#2b2a26\">“20대 품목 중 생활유아용품, 바이오헬스, 자동차 등을 제외한 16개 품목 일평균 수출이 전년동월대비 증가. 직전 3개월 대비 흐름이 양호한 품목은 2차전지, 반도체, 자동차. 지역별로는 미국 및 중국과 중동 수출이 최근 추세 대비 강했음”.</div> <a href=\"https://stock.pstatic.net/stock-research/economy/16/20261202_economy_361835000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere;font-size:14px\">[리포트 원문]</a></div></div></section>\n<section style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#3b5b7a;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">금융 전문 언론 원문</h2></div><p style=\"margin:0 0 12px\">해외·국내 금융 매체가 같은 시기에 보도한 시장 기사다. 해외 기사는 원문 제목을 그대로 적었다.</p><ul style=\"margin:0;padding:0;list-style:none;border-top:1px solid #dbe2ea\"><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#566476;font-size:12px;font-weight:700;margin:0 0 3px\">CNBC Investing · 2026-12-01</span><div><a href=\"https://www.cnbc.com/2026/12/01/comeback-quandary-why-this-market-bounce-may-have-trouble-keeping-momentum.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">Comeback quandary: Why this market bounce may have trouble keeping momentum ↗</a></div></li></ul></section>\n<section data-section=\"us-risks\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">위험 요인과 다음 확인 지표</h2></div><div style=\"display:grid;gap:10px\"><p style=\"margin:0;display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border-radius:10px;padding:10px 12px\"><span style=\"flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid #0b2545;color:#0b2545;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:3px\">1</span><span>다음 정규장에서는 미국 10년물 금리 방향과 함께, 증권사들이 짚은 경계 요인이 주요 지수와 업종 등락에 실제로 반영되는지가 확인 대상이다.</span></p><p style=\"margin:0;display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border-radius:10px;padding:10px 12px\"><span style=\"flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid #0b2545;color:#0b2545;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:3px\">2</span><span><b style=\"color:#0b2545\">변동성 점검:</b> 직전 정규장 관심 종목 가운데 <b style=\"color:#16202e;font-weight:800;white-space:nowrap\">5%</b> 넘게 움직인 AMD(<b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+8.40%</b>)·브로드컴(<b style=\"color:#c62828;font-weight:800;white-space:nowrap\">+5.41%</b>)은 등락이 이어지는지가 함께 확인 대상이다.</span></p></div></section>\n<section data-section=\"related-posts\" style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">MOTUS 최근 기사</h2></div><p style=\"margin:0 0 12px;color:#4a5a6e;font-size:15px\">최근 발행한 시장·AI 브리핑이다.</p><ul style=\"margin:0;padding:0;list-style:none;border-top:1px solid #dbe2ea\"><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">국내증시 · 2026-12-02</span><a href=\"https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">12월 2일 코스피 마감, 1.22% 올라 5,348.86…검색 1위 삼성전자 0.8% 상승</a></li><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">리포트 · 2026-12-02</span><a href=\"https://motusnova.blogspot.com/2026/12/2026-12-2-ai.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">[데일리 리포트] 2026년 12월 2일 국내 증시·미국 증시·AI 핵심 정리</a></li><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">AI 인텔리전스 · 2026-12-02</span><a href=\"https://motusnova.blogspot.com/2026/12/ai.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">엔비디아가 공개한 미국 AI 컴퓨팅 인프라 확충, 구글 딥마인드 움직임까지 읽기</a></li><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">미국증시 · 2026-11-26</span><a href=\"https://motusnova.blogspot.com/2026/11/11-25-3-51.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">11월 25일 뉴욕증시 마감, 3대 지수 혼조…오라클 5.1% 급락</a></li><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">미국증시 · 2026-11-25</span><a href=\"https://motusnova.blogspot.com/2026/11/11-24-3-amd-89.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">11월 24일 뉴욕증시 마감, 3대 지수 혼조…AMD 8.9% 급락</a></li><li style=\"margin:0;padding:12px 2px;border-bottom:1px solid #dbe2ea\"><span style=\"display:block;color:#a8822e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px\">AI 인텔리전스 · 2026-11-18</span><a href=\"https://motusnova.blogspot.com/2026/11/copilot.html\" style=\"color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere\">마이크로소프트가 공개한 Copilot 신규 기능, 엔비디아 움직임까지 읽기</a></li></ul><p data-section=\"category-hubs\" style=\"margin:4px 0 0;font-size:15px\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">미국증시 전체 보기</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">국내증시 전체 보기</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">AI 인텔리전스 전체 보기</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">리포트 전체 보기</a></p></section>\n<section style=\"width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0\"><div style=\"margin:0 0 14px\"><span style=\"display:block;width:28px;height:3px;background:#0b2545;margin:0 0 9px;border-radius:2px\"></span><h2 style=\"margin:0;font-size:clamp(19px,4.8vw,22px);line-height:1.35;font-weight:800;color:#0b2545;letter-spacing:-.01em;word-break:keep-all\">자료</h2></div><details style=\"border:1px solid #dbe2ea;border-radius:12px;padding:10px 14px\"><summary style=\"cursor:pointer;font-weight:800;color:#0b2545;font-size:15px\">출처 22건 보기</summary><ul style=\"margin:10px 0 0;padding-left:20px;font-size:14px\"><li style=\"margin:5px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">FRED S&amp;P 500</a></li><li style=\"margin:5px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">FRED Nasdaq</a></li><li style=\"margin:5px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-13\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">FRED Dow Jones</a></li><li style=\"margin:5px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&amp;cosd=2026-01-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">FRED U.S. 10Y Treasury Yield (미국 10년물 국채금리)</a></li><li style=\"margin:5px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&amp;cosd=2026-01-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">FRED VIX (변동성지수)</a></li><li style=\"margin:5px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">유진투자증권 「Eugene Daily Snapshot - 이번 주 이틀간 외국인 순매수 80%는 삼전기로」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">신한투자증권 「Daily Market Digest (12월 2일)」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261202_market_593602000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">KB증권 「12/2 KB 리서치 모닝코멘트」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261202_market_783402000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">SK증권 「SK증권 아침에 슥_2026.12.02」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/16/20261202_economy_361835000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">한화투자증권 「11월 한국 수출: 1조 달러 조기달성」 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/76/20261202_market_661817000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">다올투자증권 Daily Morning Brief(2026.12.02) (12월 2일)</a></li><li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 검색 상위 종목</a></li><li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=BRK-B,MDB,BRK-A,GTLB,ALAB,MRVL,M,MRNA,NWL,ARGX,USAR,OKTA,NVDA,ANT,SNDK,RKT,INTC,AMZN,F,CRWV&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 종목 일별 종가</a></li><li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPCX&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 종목 일별 종가</a></li><li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 미국 시가총액 상위 종목 일별 종가</a></li><li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance SPDR 업종 ETF 일별 종가</a></li><li style=\"margin:5px 0\"><a href=\"https://www.cnbc.com/2026/12/02/blackrock-exchange-traded-interval-fund.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">CNBC Investing 공개 시장기사 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://www.cnbc.com/2026/12/01/comeback-quandary-why-this-market-bounce-may-have-trouble-keeping-momentum.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">CNBC Investing 공개 시장기사 (2026-12-01)</a></li><li style=\"margin:5px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-02/us-money-market-assets-rise-to-record-8-52-trillion-crane-says\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Bloomberg Markets 공개 시장기사 (2026-12-02)</a></li><li style=\"margin:5px 0\"><a href=\"https://www.bloomberg.com/news/videos/2026-12-02/gitlab-rises-on-earnings-okta-falls-on-outlook-video\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Bloomberg Markets 공개 시장기사 (2026-12-02)</a></li></ul></details></section></article></body></html>",
+    "renderedSections": [
+      "masthead",
+      "lead",
+      "key-points",
+      "charts",
+      "macro",
+      "companies",
+      "research",
+      "watch",
+      "sources"
+    ],
+    "label": "미국증시"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-01:us",
+    "issueDate": "2026-12-01",
+    "issueNumber": 20261201,
+    "title": "12월 1일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.3% 상승…AMD 8.4% 급등",
+    "subtitle": "증권가 분석과 투자자 관심 종목으로 읽는 미국 정규장 마감",
+    "category": "US_MARKET",
+    "canonicalLabel": "U.S. Market",
+    "displayLabel": "미국증시 (U.S. Market)",
+    "marketSummary": "2026-12-01 미국 정규장에서 S&P 500 7,404.20(0.81% 상승), 나스닥 24,800.05(1.31% 상승), 다우존스 50,935.33(0.22% 상승)로 마감했다.",
+    "marketHistory": {
+      "asOf": "2026-12-01",
+      "sessionCount": 63,
+      "series": [
+        {
+          "key": "sp500",
+          "label": "S&P 500",
+          "dates": [
+            "2026-09-02",
+            "2026-09-03",
+            "2026-09-04",
+            "2026-09-08",
+            "2026-09-09",
+            "2026-09-10",
+            "2026-09-11",
+            "2026-09-14",
+            "2026-09-15",
+            "2026-09-16",
+            "2026-09-17",
+            "2026-09-18",
+            "2026-09-21",
+            "2026-09-22",
+            "2026-09-23",
+            "2026-09-24",
+            "2026-09-25",
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01"
+          ],
+          "closes": [
+            7666.6,
+            7747.71,
+            7718.6,
+            7673.52,
+            7636.36,
+            7591.7,
+            7656.98,
+            7619.98,
+            7585.73,
+            7551.81,
+            7637.76,
+            7650.5,
+            7764.7,
+            7764.64,
+            7706.03,
+            7704.13,
+            7743.41,
+            7683.69,
+            7670.84,
+            7651.54,
+            7666.45,
+            7722.72,
+            7773.95,
+            7818.93,
+            7801.77,
+            7765.36,
+            7811.54,
+            7807.24,
+            7805.45,
+            7718.94,
+            7744.06,
+            7659.44,
+            7690.73,
+            7712.57,
+            7757.17,
+            7663.43,
+            7623.68,
+            7676.77,
+            7722.6,
+            7743.98,
+            7720.39,
+            7580.07,
+            7541.4,
+            7568.92,
+            7688.62,
+            7353.73,
+            7376.86,
+            7549.94,
+            7520.93,
+            7619.38,
+            7592.4,
+            7561.67,
+            7416.59,
+            7340.53,
+            7323.63,
+            7175.83,
+            6910.39,
+            7237.17,
+            7201.09,
+            7182.78,
+            7297.49,
+            7344.73,
+            7404.2
+          ],
+          "latestClose": 7404.2,
+          "latestChangePct": 0.8096962039448728,
+          "sourceLabel": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+          "provenance": [
+            {
+              "date": "2026-09-02",
+              "inputDate": "2026-09-02",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-03",
+              "inputDate": "2026-09-03",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-04",
+              "inputDate": "2026-09-04",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-08",
+              "inputDate": "2026-09-08",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-09",
+              "inputDate": "2026-09-09",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-10",
+              "inputDate": "2026-09-10",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-11",
+              "inputDate": "2026-09-11",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-14",
+              "inputDate": "2026-09-14",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-15",
+              "inputDate": "2026-09-15",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-16",
+              "inputDate": "2026-09-16",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-17",
+              "inputDate": "2026-09-17",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-18",
+              "inputDate": "2026-09-18",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-21",
+              "inputDate": "2026-09-21",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-22",
+              "inputDate": "2026-09-22",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-23",
+              "inputDate": "2026-09-23",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-24",
+              "inputDate": "2026-09-24",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-25",
+              "inputDate": "2026-09-25",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "FRED:SP500",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+              "collectionMode": "API"
+            }
+          ]
+        },
+        {
+          "key": "nasdaq",
+          "label": "Nasdaq",
+          "dates": [
+            "2026-09-02",
+            "2026-09-03",
+            "2026-09-04",
+            "2026-09-08",
+            "2026-09-09",
+            "2026-09-10",
+            "2026-09-11",
+            "2026-09-14",
+            "2026-09-15",
+            "2026-09-16",
+            "2026-09-17",
+            "2026-09-18",
+            "2026-09-21",
+            "2026-09-22",
+            "2026-09-23",
+            "2026-09-24",
+            "2026-09-25",
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01"
+          ],
+          "closes": [
+            26217.83,
+            26584.06,
+            26506.99,
+            26421.41,
+            26253.34,
+            26081.72,
+            26333.04,
+            26186.41,
+            25981.57,
+            25978.42,
+            26418.3,
+            26522.55,
+            27122.09,
+            27244.28,
+            26936.04,
+            26939.37,
+            27068.72,
+            26820.38,
+            26797.54,
+            26861.06,
+            26871.6,
+            27190.86,
+            27477.31,
+            27599.89,
+            27538.69,
+            27193.34,
+            27366.17,
+            27245.9,
+            27204.38,
+            26692.87,
+            26713.03,
+            26140.03,
+            26430.89,
+            26424.82,
+            26702.86,
+            26008.86,
+            25955.34,
+            26169.38,
+            26477.81,
+            26549.85,
+            26184.72,
+            25437,
+            25164.36,
+            25372.01,
+            25736.51,
+            24315,
+            24579.42,
+            25253.14,
+            25065.87,
+            25466.19,
+            25366.09,
+            25136.27,
+            24509.76,
+            24328.38,
+            24429.88,
+            23879.2,
+            22617.73,
+            24089.56,
+            23733.54,
+            23585.8,
+            24129.5,
+            24479.21,
+            24800.05
+          ],
+          "latestClose": 24800.05,
+          "latestChangePct": 1.3106632117621448,
+          "sourceLabel": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+          "provenance": [
+            {
+              "date": "2026-09-02",
+              "inputDate": "2026-09-02",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-03",
+              "inputDate": "2026-09-03",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-04",
+              "inputDate": "2026-09-04",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-08",
+              "inputDate": "2026-09-08",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-09",
+              "inputDate": "2026-09-09",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-10",
+              "inputDate": "2026-09-10",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-11",
+              "inputDate": "2026-09-11",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-14",
+              "inputDate": "2026-09-14",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-15",
+              "inputDate": "2026-09-15",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-16",
+              "inputDate": "2026-09-16",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-17",
+              "inputDate": "2026-09-17",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-18",
+              "inputDate": "2026-09-18",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-21",
+              "inputDate": "2026-09-21",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-22",
+              "inputDate": "2026-09-22",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-23",
+              "inputDate": "2026-09-23",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-24",
+              "inputDate": "2026-09-24",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-25",
+              "inputDate": "2026-09-25",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "FRED:NASDAQCOM",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+              "collectionMode": "API"
+            }
+          ]
+        },
+        {
+          "key": "dow-jones",
+          "label": "Dow Jones",
+          "dates": [
+            "2026-09-02",
+            "2026-09-03",
+            "2026-09-04",
+            "2026-09-08",
+            "2026-09-09",
+            "2026-09-10",
+            "2026-09-11",
+            "2026-09-14",
+            "2026-09-15",
+            "2026-09-16",
+            "2026-09-17",
+            "2026-09-18",
+            "2026-09-21",
+            "2026-09-22",
+            "2026-09-23",
+            "2026-09-24",
+            "2026-09-25",
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01"
+          ],
+          "closes": [
+            53061.95,
+            53686.11,
+            53414.25,
+            52786.07,
+            52380.66,
+            52064.1,
+            52573.29,
+            52421.2,
+            52093.11,
+            51461.9,
+            51778.04,
+            51682.64,
+            52048.83,
+            51863.69,
+            51511.59,
+            51349.98,
+            51828.62,
+            51481.51,
+            51349.92,
+            50906.05,
+            50926.56,
+            51176.96,
+            51267.9,
+            51521.28,
+            51179.87,
+            51231.64,
+            51654.95,
+            51850.55,
+            51670.1,
+            51621.48,
+            52177.69,
+            52002.41,
+            51966.03,
+            52495.88,
+            52856.09,
+            52867.98,
+            52215.16,
+            52361.58,
+            52377.57,
+            52475.1,
+            52342.56,
+            51770.31,
+            51983.98,
+            51786.72,
+            53356.12,
+            51523.06,
+            51285.73,
+            52389.75,
+            52231.89,
+            52486.49,
+            52297.09,
+            52347.55,
+            51608.17,
+            50759.42,
+            50198.17,
+            49097.06,
+            48147.33,
+            49595.31,
+            50018.7,
+            50182.95,
+            50774.94,
+            50823.73,
+            50935.33
+          ],
+          "latestClose": 50935.33,
+          "latestChangePct": 0.21958246669419684,
+          "sourceLabel": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+          "provenance": [
+            {
+              "date": "2026-09-02",
+              "inputDate": "2026-09-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-03",
+              "inputDate": "2026-09-03",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-04",
+              "inputDate": "2026-09-04",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-08",
+              "inputDate": "2026-09-08",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-09",
+              "inputDate": "2026-09-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-10",
+              "inputDate": "2026-09-10",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-11",
+              "inputDate": "2026-09-11",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-14",
+              "inputDate": "2026-09-14",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-15",
+              "inputDate": "2026-09-15",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-16",
+              "inputDate": "2026-09-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-17",
+              "inputDate": "2026-09-17",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-18",
+              "inputDate": "2026-09-18",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-21",
+              "inputDate": "2026-09-21",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-22",
+              "inputDate": "2026-09-22",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-23",
+              "inputDate": "2026-09-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-24",
+              "inputDate": "2026-09-24",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-25",
+              "inputDate": "2026-09-25",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+              "collectionMode": "API"
+            }
+          ]
+        }
+      ]
+    },
+    "deepSections": [
+      {
+        "key": "us-causes",
+        "placement": "early",
+        "role": "broker",
+        "title": "상승·하락 요인과 반대 시각",
+        "paragraphs": [
+          {
+            "text": "MOTUS 정리: 증권사 5곳의 리포트를 대조하면 AI 투자(유안타증권·다올투자증권·신한투자증권·SK증권), FOMC·통화정책(유안타증권·다올투자증권·신한투자증권·KB증권)이 공통으로 꼽힌 배경이다."
+          },
+          {
+            "text": "유안타증권은 12월 2일 마감 코멘트 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」에서 “10년물 금리가 다시 5%를 넘고 유가가 4.8% 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”라고 진단했다.",
+            "source": {
+              "label": "유안타증권 유안타 AI 미국 주식시장 마감 시황 (26.12.02) (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf"
+            }
+          },
+          {
+            "text": "신한투자증권은 12월 2일 아침 리포트 「Daily Market Digest (12월 2일)」에서 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세. S&P500 +0.8%, NASDAQ +1.3%, Dow +0.2%, SOX +4.7%”라고 진단했다.",
+            "source": {
+              "label": "신한투자증권 Daily Market Digest (12월 2일) (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 12월 2일 아침 리포트 「12/2 KB 리서치 모닝코멘트」에서 “경제지표 호조에 따른 금리인상 전망 강화에도 기술주 투자심리 회복되며 나스닥 중심의 강세 흐름 연장”이라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/2 KB 리서치 모닝코멘트 (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261202_market_593602000.pdf"
+            }
+          },
+          {
+            "text": "SK증권은 12월 2일 아침 리포트 「SK증권 아침에 슥_2026.12.02」에서 “엔비디아 성장계획 유지와 세레브라스 협력 발표에 반도체주 강세, 전력 인프라주로 매수 확산”이라고 진단했다.",
+            "source": {
+              "label": "SK증권 SK증권 아침에 슥_2026.12.02 (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/64/20261202_market_783402000.pdf"
+            }
+          },
+          {
+            "text": "경계 요인도 제시됐다. 신한투자증권은 “미국 시장은 유가·금리 등 Macro 부담에도 Nvidia 이슈 소화하며 반도체 강세”라고 짚었다.",
+            "source": {
+              "label": "신한투자증권 Daily Market Digest (12월 2일) (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "key": "us-sectors-stocks",
+        "placement": "early",
+        "role": "data",
+        "bars": [
+          {
+            "label": "기술",
+            "value": 2.279888785912881
+          },
+          {
+            "label": "산업재",
+            "value": 1.8388739143456254
+          },
+          {
+            "label": "커뮤니케이션",
+            "value": 1.4918542925132667
+          },
+          {
+            "label": "에너지",
+            "value": 1.398264223722283
+          },
+          {
+            "label": "경기소비재",
+            "value": 0.9310832155623828
+          },
+          {
+            "label": "유틸리티",
+            "value": 0.7575757575757536
+          },
+          {
+            "label": "금융",
+            "value": -0.052751890276057735
+          },
+          {
+            "label": "부동산",
+            "value": -0.29755092698556984
+          },
+          {
+            "label": "필수소비재",
+            "value": -0.7564959982458039
+          },
+          {
+            "label": "헬스케어",
+            "value": -1.3693398799781884
+          }
+        ],
+        "title": "업종과 종목",
+        "intro": "종목 순위는 투자자 관심도를 보여 줄 뿐 주가 변동의 원인을 뜻하지 않는다. 등락은 해당 거래일 종가 기준이다.",
+        "paragraphs": [
+          {
+            "text": "S&P 500 업종을 추종하는 SPDR 업종 ETF 11종 중 종가가 확인된 10종 가운데 6종이 올랐다. 기술(XLK) +2.28%가 가장 강했고 헬스케어(XLV) -1.37%가 가장 약했다(확인된 업종 기준). 업종별 등락: 기술 +2.28%, 산업재 +1.84%, 커뮤니케이션 +1.49%, 에너지 +1.40%, 경기소비재 +0.93%, 유틸리티 +0.76%, 금융 -0.05%, 부동산 -0.30%, 필수소비재 -0.76%, 헬스케어 -1.37%."
+          },
+          {
+            "text": "AMD(AMD)는 463.70달러로 8.40% 급등했다(시가총액 상위 종목)."
+          },
+          {
+            "text": "브로드컴(AVGO)은 341.86달러로 5.41% 급등했다(시가총액 상위 종목)."
+          },
+          {
+            "text": "TSMC(TSM)는 378.32달러로 3.54% 상승했다(시가총액 상위 종목)."
+          },
+          {
+            "text": "Berkshire Hathaway Inc. New(BRK-B)는 573.72달러로 0.07% 하락했다(야후 파이낸스 검색 1위)."
+          },
+          {
+            "text": "MongoDB(MDB)는 336.00달러로 2.47% 상승했다(야후 파이낸스 검색 2위)."
+          },
+          {
+            "text": "Berkshire Hathaway(BRK-A)는 859,800.00달러로 0.12% 하락했다(야후 파이낸스 검색 3위)."
+          }
+        ],
+        "image": {
+          "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-03/us/chart-be1f5c01ad4f.png",
+          "alt": "미국증시 2026년 12월 1일 업종과 종목: 기술 +2.28%, 산업재 +1.84%, 커뮤니케이션 +1.49%, 에너지 +1.40%",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "key": "us-broker-analysis",
+        "placement": "late",
+        "role": "broker",
+        "title": "증권사별 분석: 금리와 통화정책",
+        "paragraphs": [
+          {
+            "text": "유진투자증권은 「필라델피아 반도체 +4.7% & 美 10년물 5% 재돌파」에서 “세마포, 백악관 관계자 인용해 트럼프 대통령이 정부의 엔비디아 지분 취득을 검토 중이라고 보도(엔비디아 +2.7%). 작년 인텔 지분 인수에 이은 정부 개입 확대 가능성. 젠슨 황 CEO는 이날 하원 비공개 조사에 출석, 4일 상원 은행위원회 공개 청문회에서 증언 예정. 중국 사업·수출통제 준수 여부가 쟁점”, “매크로 지표는 예상 상회. 11월 ISM 제조업지수 55.4(전월 55.5·예상 55.0)로 11개월 연속 확장. 생산지수는 4.2p 하락했으나 신규주문·고용은 전월 대비 개선. 10월 JOLTS 구인건수 773.9만 건(예상 744만 건)”, “미 국채금리 급등 마감. 10년물 5.08%(+12.6bp), 2년물 4.85%(+9.5bp), 30년물 5.42%(+8.0bp). 국제유가는 호르무즈 해협 유조선 공격 우려에 급등(WTI 연결물 +4.8%, $86.33)”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 이번 주 이틀간 외국인 순매수 80%는 삼전기로 (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf"
+            }
+          },
+          {
+            "text": "한화투자증권은 12월 2일 「11월 한국 수출: 1조 달러 조기달성」 리포트에서 관련 분석을 내놨다. 요약: “20대 품목 중 생활유아용품, 바이오헬스, 자동차 등을 제외한 16개 품목 일평균 수출이 전년동월대비 증가. 직전 3개월 대비 흐름이 양호한 품목은 2차전지, 반도체, 자동차. 지역별로는 미국 및 중국과 중동 수출이 최근 추세 대비 강했음”.",
+            "source": {
+              "label": "한화투자증권 11월 한국 수출: 1조 달러 조기달성 (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/economy/16/20261202_economy_361835000.pdf"
+            },
+            "report": {
+              "company": null,
+              "broker": "한화투자증권",
+              "analysts": "",
+              "date": "2026-12-02",
+              "title": "11월 한국 수출: 1조 달러 조기달성",
+              "rating": null,
+              "target": null
+            }
+          }
+        ]
+      },
+      {
+        "key": "us-risks",
+        "placement": "risks",
+        "role": "watch",
+        "title": "위험 요인과 다음 확인 지표",
+        "paragraphs": [
+          {
+            "text": "다음 정규장에서는 미국 10년물 금리 방향과 함께, 증권사들이 짚은 경계 요인이 주요 지수와 업종 등락에 실제로 반영되는지가 확인 대상이다."
+          },
+          {
+            "text": "변동성 점검: 직전 정규장 관심 종목 가운데 5% 넘게 움직인 AMD(+8.40%)·브로드컴(+5.41%)은 등락이 이어지는지가 함께 확인 대상이다."
+          }
+        ]
+      },
+      {
+        "key": "us-rates-comment",
+        "placement": "early",
+        "role": "analysis",
+        "title": "금리 해설",
+        "paragraphs": [
+          {
+            "text": "미국 10년물 국채금리는 11월 30일 4.93%로 전 거래일(11월 27일 4.94%)보다 1bp 내렸다. 이 값은 11월 30일 고시분으로, 12월 1일 정규장 값은 아직 고시되지 않았다. 5거래일 전(11월 20일 4.92%)과 비교하면 +1bp이다. 최근 20거래일 범위 4.84%~5.15%에서 중간이다."
+          },
+          {
+            "text": "금리 관련 증권가 시각: 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」에서 “10년물 금리가 다시 5%를 넘고 유가가 4.8% 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”라고 짚었다.",
+            "source": {
+              "label": "유안타증권 유안타 AI 미국 주식시장 마감 시황 (26.12.02) (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf"
+            }
+          },
+          {
+            "text": "금리 관련 증권가 시각: 다올투자증권은 「Daily Morning Brief(2026.12.02)」에서 “미국증시, 10년물 금리가 5.0%를 넘어섰음에도 미국 정부의 엔비디아 지분 취득 가능성이 부각되자 AI 관련주 중심으로 매수세 유입되며 상승 마감. 한편 미 의회 비공개 청문회에 출석한 젠슨 황 CEO는 진술서를 통해 ‘기밀 정보를 앨리스 황에게 제공한 적 없다’고 주장”이라고 짚었다.",
+            "source": {
+              "label": "다올투자증권 Daily Morning Brief(2026.12.02) (12월 2일)",
+              "url": "https://stock.pstatic.net/stock-research/market/76/20261202_market_661817000.pdf"
+            }
+          },
+          {
+            "text": "다음 거래일 관전 포인트(전망 아님): 10년물이 5.00%를 넘어서는지(7bp 위), 4.75% 아래로 되돌아오는지(18bp 아래)가 1차 확인 지점이다."
+          }
+        ]
+      }
+    ],
+    "supportingMetrics": [
+      {
+        "label": "U.S. 10Y Treasury Yield (미국 10년물 국채금리) (2026-11-30 기준)",
+        "value": "4.93%",
+        "change": "-1bp",
+        "direction": "DOWN"
+      },
+      {
+        "label": "VIX (변동성지수)",
+        "value": "19.26",
+        "change": "-12.30%",
+        "direction": "DOWN"
+      }
+    ],
+    "marketCommentary": [],
+    "sectorsCompanies": [],
+    "wallStreetResearch": [],
+    "marketResearch": [
+      {
+        "publisher": "CNBC Investing",
+        "headline": "BlackRock unveils hybrid ETFs to expand access to private markets",
+        "url": "https://www.cnbc.com/2026/12/02/blackrock-exchange-traded-interval-fund.html",
+        "publishedAt": "2026-12-02T15:07:06.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://www.cnbc.com/id/15839069/device/rss/rss.html"
+      },
+      {
+        "publisher": "CNBC Investing",
+        "headline": "Comeback quandary: Why this market bounce may have trouble keeping momentum",
+        "url": "https://www.cnbc.com/2026/12/01/comeback-quandary-why-this-market-bounce-may-have-trouble-keeping-momentum.html",
+        "publishedAt": "2026-12-01T13:19:09.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://www.cnbc.com/id/15839069/device/rss/rss.html"
+      },
+      {
+        "publisher": "Bloomberg Markets",
+        "headline": "Money-Market Assets Rise to Record $8.5 Trillion, Crane Says",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-02/us-money-market-assets-rise-to-record-8-52-trillion-crane-says",
+        "publishedAt": "2026-12-02T15:30:34.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+      },
+      {
+        "publisher": "Bloomberg Markets",
+        "headline": "Gitlab Rises on Earnings; Okta Falls on Outlook | Stock Movers",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-02/gitlab-rises-on-earnings-okta-falls-on-outlook-video",
+        "publishedAt": "2026-12-02T16:47:09.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+      }
+    ],
+    "checkpoints": [
+      {
+        "headline": "다음 정규장 확인사항",
+        "watchFor": "미국 10년물 금리가 주요 지수 방향을 확인하는지 점검",
+        "validityHorizon": "NEXT_SESSION"
+      }
+    ],
+    "sources": [
+      {
+        "label": "FRED S&P 500",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-13",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "FRED Nasdaq",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-13",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "FRED Dow Jones",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-13",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "FRED U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-01-26",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "FRED VIX (변동성지수)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-01-26",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "NYSE 공식 거래일 캘린더",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "publisher": "New York Stock Exchange"
+      },
+      {
+        "label": "유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.02)」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/market/18/20261202_market_588909000.pdf",
+        "publisher": "유안타증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「Eugene Daily Snapshot - 이번 주 이틀간 외국인 순매수 80%는 삼전기로」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/market/63/20261202_market_192480000.pdf",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "신한투자증권 「Daily Market Digest (12월 2일)」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/market/21/20261202_market_805155000.pdf",
+        "publisher": "신한투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "KB증권 「12/2 KB 리서치 모닝코멘트」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261202_market_593602000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "SK증권 「SK증권 아침에 슥_2026.12.02」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/market/64/20261202_market_783402000.pdf",
+        "publisher": "SK증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "한화투자증권 「11월 한국 수출: 1조 달러 조기달성」 (2026-12-02)",
+        "url": "https://stock.pstatic.net/stock-research/economy/16/20261202_economy_361835000.pdf",
+        "publisher": "한화투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "다올투자증권 Daily Morning Brief(2026.12.02) (12월 2일)",
+        "url": "https://stock.pstatic.net/stock-research/market/76/20261202_market_661817000.pdf",
+        "publisher": "다올투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance 검색 상위 종목",
+        "url": "https://query1.finance.yahoo.com/v1/finance/trending/US?count=20",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=BRK-B,MDB,BRK-A,GTLB,ALAB,MRVL,M,MRNA,NWL,ARGX,USAR,OKTA,NVDA,ANT,SNDK,RKT,INTC,AMZN,F,CRWV&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPCX&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance 미국 시가총액 상위 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance SPDR 업종 ETF 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "CNBC Investing 공개 시장기사 (2026-12-02)",
+        "url": "https://www.cnbc.com/2026/12/02/blackrock-exchange-traded-interval-fund.html",
+        "publisher": "CNBC Investing"
+      },
+      {
+        "label": "CNBC Investing 공개 시장기사 (2026-12-01)",
+        "url": "https://www.cnbc.com/2026/12/01/comeback-quandary-why-this-market-bounce-may-have-trouble-keeping-momentum.html",
+        "publisher": "CNBC Investing"
+      },
+      {
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-02)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-02/us-money-market-assets-rise-to-record-8-52-trillion-crane-says",
+        "publisher": "Bloomberg Markets"
+      },
+      {
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-02)",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-02/gitlab-rises-on-earnings-okta-falls-on-outlook-video",
+        "publisher": "Bloomberg Markets"
+      }
+    ],
+    "narrative": {
+      "facts": [
+        "S&P 500은 7,404.20으로 마감해 전 거래일보다 0.81% 상승했다. 최근 5거래일 기준으로는 2.31% 상승, 20거래일 기준으로는 1.82% 하락했다. 최근 63거래일 종가 고점(7,818.93, 2026-10-06)보다 5.30% 낮다.",
+        "나스닥 종합지수는 24,800.05로 마감해 전 거래일보다 1.31% 상승했다. 최근 5거래일 기준으로는 2.95% 상승, 20거래일 기준으로는 1.45% 하락했다. 최근 63거래일 종가 고점(27,599.89, 2026-10-06)보다 10.14% 낮다.",
+        "다우존스 산업평균지수는 50,935.33으로 마감해 전 거래일보다 0.22% 상승했다. 최근 5거래일 기준으로는 2.70% 상승, 20거래일 기준으로는 2.02% 하락했다. 최근 63거래일 종가 고점(53,686.11, 2026-09-03)보다 5.12% 낮다.",
+        "미국 10년물 국채금리는 2026-11-30 기준 4.93%로 직전 관측치보다 1bp 내렸다."
+      ],
+      "analysis": [
+        "S&P 500은 3거래일 연속 상승했다. 최근 63거래일 고점보다 5.30% 낮다.",
+        "기술주 비중이 큰 나스닥 종합지수가 다우존스 산업평균지수보다 1.09%p 더 올랐다.",
+        "원인으로는 유안타증권이 “10년물 금리가 다시 5%를 넘고 유가가 4.8% 급등했음에도, 트럼프 행정부의 엔비디아 지분 검토 보도에 불붙은 AI·반도체 매수세가 나스닥을 끌어올린 하루였습니다”고 짚었다."
+      ]
+    },
+    "relatedPosts": [
+      {
+        "title": "12월 2일 코스피 마감, 1.22% 올라 5,348.86…검색 1위 삼성전자 0.8% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
+        "label": "국내증시",
+        "published": "2026-12-02"
+      },
+      {
+        "title": "[데일리 리포트] 2026년 12월 2일 국내 증시·미국 증시·AI 핵심 정리",
+        "url": "https://motusnova.blogspot.com/2026/12/2026-12-2-ai.html",
+        "label": "리포트",
+        "published": "2026-12-02"
+      },
+      {
+        "title": "엔비디아가 공개한 미국 AI 컴퓨팅 인프라 확충, 구글 딥마인드 움직임까지 읽기",
+        "url": "https://motusnova.blogspot.com/2026/12/ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-02"
+      },
+      {
+        "title": "11월 25일 뉴욕증시 마감, 3대 지수 혼조…오라클 5.1% 급락",
+        "url": "https://motusnova.blogspot.com/2026/11/11-25-3-51.html",
+        "label": "미국증시",
+        "published": "2026-11-26"
+      },
+      {
+        "title": "11월 24일 뉴욕증시 마감, 3대 지수 혼조…AMD 8.9% 급락",
+        "url": "https://motusnova.blogspot.com/2026/11/11-24-3-amd-89.html",
+        "label": "미국증시",
+        "published": "2026-11-25"
+      },
+      {
+        "title": "마이크로소프트가 공개한 Copilot 신규 기능, 엔비디아 움직임까지 읽기",
+        "url": "https://motusnova.blogspot.com/2026/11/copilot.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-11-18"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-03/us/hero-cbff0f9736f2.png",
+      "alt": "미국증시 2026년 12월 1일: 12월 1일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.3% 상승…AMD 8.4% 급등",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}
