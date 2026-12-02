@@ -11,7 +11,7 @@ jobs:
     steps:
       # MOT-060 / Luin DISAGREE 7344697837: run the PR head's own collectors against live Naver for the 12/2 session.
       - uses: actions/checkout@v4
-        with: {ref: 30bbe86, path: app}
+        with: {ref: 30bbe8673f777d4a0c30c037cb08a935e6df6703, path: app}
       - run: |
           set +e; mkdir out
           cd app && npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1; npx tsc -p . || true
