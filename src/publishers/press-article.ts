@@ -274,12 +274,13 @@ function usMovers(view:USMarketDailyViewModel):UsMover[] {
   return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+)\))?\.?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??''}));
 }
 function usSectors(view:USMarketDailyViewModel):Array<{label:string;value:number}> {return ((view.deepSections??[]).find(item=>item.key==='us-sectors-stocks')?.bars??[]).filter(bar=>Number.isFinite(bar.value))}
-function usRate(view:USMarketDailyViewModel):{level:string;prev:string|null;bp:number;down:boolean;run:number|null;range:{lo:string;hi:string;where:string}|null}|null {
+const mdOf=(iso:string)=>`${Number(iso.slice(5,7))}월 ${Number(iso.slice(8,10))}일`;
+function usRate(view:USMarketDailyViewModel):{level:string;prev:string|null;bp:number;down:boolean;run:number|null;range:{lo:string;hi:string;where:string}|null;asOf:string|null}|null {
   const text=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs[0]?.text??'';
-  const m=text.match(/미국 10년물 국채금리는 [^ ]+ [^ ]+ ([\d.]+)%로 전 거래일\((?:[^)]*?)([\d.]+)%\)보다 (\d+)bp (내렸|올랐)/);
-  if(!m){const metric=view.supportingMetrics.find(item=>/10년물|10Y/.test(item.label));const bp=metric?.change?.match(/([+\-−]?)(\d+)bp/);return metric&&bp?{level:metric.value.replace('%',''),prev:null,bp:Number(bp[2]),down:bp[1]==='-'||bp[1]==='−',run:null,range:null}:null}
+  const m=text.match(/미국 10년물 국채금리는 ([^ ]+ [^ ]+) ([\d.]+)%로 전 거래일\((?:[^)]*?)([\d.]+)%\)보다 (\d+)bp (내렸|올랐)/);
+  if(!m){const metric=view.supportingMetrics.find(item=>/10년물|10Y/.test(item.label));const bp=metric?.change?.match(/([+\-−]?)(\d+)bp/);const iso=metric?.label.match(/(\d{4})-(\d{2})-(\d{2}) 기준/);return metric&&bp?{level:metric.value.replace('%',''),prev:null,bp:Number(bp[2]),down:bp[1]==='-'||bp[1]==='−',run:null,range:null,asOf:iso?`${Number(iso[2])}월 ${Number(iso[3])}일`:null}:null}
   const run=text.match(/(\d+)거래일 연속 (상승|하락)/),range=text.match(/최근 (\d+)거래일 범위 ([\d.]+)%~([\d.]+)%에서 (하단|상단|중간)/);
-  return {level:m[1]!,prev:m[2]!,bp:Number(m[3]),down:m[4]==='내렸',run:run&&((run[2]==='하락')===(m[4]==='내렸'))?Number(run[1]):null,range:range?{lo:range[2]!,hi:range[3]!,where:`최근 ${range[1]}거래일 범위(${range[2]}~${range[3]}%)의 ${range[4]}`}:null};
+  return {asOf:m[1]!,level:m[2]!,prev:m[3]!,bp:Number(m[4]),down:m[5]==='내렸',run:run&&((run[2]==='하락')===(m[5]==='내렸'))?Number(run[1]):null,range:range?{lo:range[2]!,hi:range[3]!,where:`최근 ${range[1]}거래일 범위(${range[2]}~${range[3]}%)의 ${range[4]}`}:null};
 }
 /** Attributed broker/press quotes, complete sentences only, in wire form ('A는 …에서 "…"라고 진단했다'). */
 function usQuotes(view:USMarketDailyViewModel):string[] {
@@ -304,7 +305,7 @@ export function pressRateFact(text:string):string {
     .replace(/최근 (\d+)거래일 범위 ([\d.]+)%~([\d.]+)%에서 /,'최근 $1거래일 범위($2~$3%)의 ').replace(/(\d+)거래일 연속 (상승|하락)이다/,(_,days,dir)=>`${dayWord(Number(days))} 연속 ${dir}이다`);
 }
 export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraphs:string[];sectorHead:string|null;sectorParagraphs:string[];rateHead:string|null;rateParagraph:string|null;keyPoints:string[]} {
-  const idx=usIndexes(view),movers=usMovers(view),sectors=usSectors(view).slice().sort((a,b)=>b.value-a.value),rate=usRate(view),quotes=usQuotes(view),streakS=sinceStreak(view),peak=fromPeak(view);
+  const idx=usIndexes(view),movers=usMovers(view),sectors=usSectors(view).slice().sort((a,b)=>b.value-a.value),rate=usRate(view),staleRate=Boolean(rate?.asOf&&rate.asOf!==mdOf(view.issueDate)),quotes=usQuotes(view),streakS=sinceStreak(view),peak=fromPeak(view);
   const day=Number(usSessionDate(view).slice(8,10)),main=idx.filter(item=>item.key!=='russell-2000');
   const ups=main.filter(item=>item.change>0).length,downs=main.filter(item=>item.change<0).length,trio=main.length===3?'3대 지수':'주요 지수';
   const mood=ups===main.length?'일제히 올랐다':downs===main.length?'일제히 내렸다':'혼조세로 마감했다';
@@ -315,7 +316,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   if(!main.length&&view.marketSummary)paragraphs.push(view.marketSummary);
   if(main.length){
     dek.push(`${main.length===3?'3대 지수':'주요 지수'} ${ups===main.length?'동반 상승':downs===main.length?'동반 하락':'혼조'}…${(nas??main[0])!.short} ${usPct((nas??main[0])!.change)}% ${usUpDown((nas??main[0])!.change,'상승')}`);
-    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate?`10년물 금리 ${rate.level}%로 ${rate.down?'하락':'상승'}`:''].filter(Boolean);
+    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%로 ${rate.down?'하락':'상승'}`:''].filter(Boolean);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     paragraphs.push(`${day}일(현지시간) 뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
@@ -350,8 +351,9 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     }
   }
   let rateHead:string|null=null,rateParagraph:string|null=null;
+    // MOT-063: FRED DGS10 is published a day late, so the 'latest' 10Y value can be the previous session's; say which day.
   if(rate){
-    rateHead=`10년물 국채금리 ${rate.bp}bp ${rate.down?'하락':'상승'}`;
+    rateHead=`${staleRate?`${rate.asOf} `:''}10년물 국채금리 ${rate.bp}bp ${rate.down?'하락':'상승'}`;
     const comment=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs.map(p=>p.text)??[];
     // The composer's own sentences are kept; labelled or forecast-styled lines from older runs are dropped (2026-11-22 owner).
     const fact=comment[0]?pressRateFact(comment[0]):`미국 10년물 국채금리는 ${rate.level}%로 ${rate.bp}bp ${rate.down?'내렸다':'올랐다'}.`;
@@ -360,7 +362,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       .filter(text=>!(text.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
     rateParagraph=[fact,...rest].join(' ');
   }
-  const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.down?'-':'+'}${rate.bp}bp).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
+  const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.down?'-':'+'}${rate.bp}bp${staleRate?`, ${rate.asOf} 고시분`:''}).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,keyPoints};
 }
 
