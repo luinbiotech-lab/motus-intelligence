@@ -9,29 +9,17 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # Clark daily check 12/3 (Luin 7363731362): M6 top-3 search blogs vs MOTUS; M3 public URLs.
+      # 12/3 Korea HOLD YAHOO_FINANCE_KOSDAQ_ROW_MISSING: is the ^KQ11 12/3 row (or post-close quote) there now?
       - run: |
           set +e; mkdir out; cd out
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('뉴욕증시 마감'))")
-          curl -sS -A "$UA" "https://search.naver.com/search.naver?ssc=tab.blog.all&query=$q&sm=tab_opt&nso=so%3Ar%2Cp%3A1d" -o s.html -w "search=%{http_code}\n" > r.txt
-          grep -oE 'https://blog\.naver\.com/[A-Za-z0-9_]+/[0-9]+' s.html | awk '!s[$0]++' | head -3 > top.txt
-          cat top.txt >> r.txt
-          while read u; do id=${u#https://blog.naver.com/}; echo "== $u" >> r.txt
-            curl -sS -A "$UA" "https://m.blog.naver.com/$id" -o p.html
-            python3 - >> r.txt <<'PY'
-          import re,html
-          t=open('p.html',encoding='utf-8',errors='ignore').read()
-          title=re.search(r'<meta property="og:title" content="([^"]*)"',t)
-          print('title:',html.unescape(title.group(1)) if title else '?')
-          body=re.findall(r'<div class="se-module se-module-text[^"]*">([\s\S]*?)</div>',t)
-          txt=html.unescape(re.sub(r'<[^>]+>',' ',' '.join(body)));txt=re.sub(r'\s+',' ',txt)
-          print(txt[:2500])
-          PY
-          done < top.txt
-          for p in 2026/12/12-2-3-32.html 2026/12/12-2-122-534886-1-08.html 2026/12/ai.html; do echo "== motus $p $(curl -sS -A "$UA" -o m.html -w '%{http_code}' https://motusnova.blogspot.com/$p) $(grep -o '<title>[^<]*' m.html | head -1)" >> r.txt; done
-          curl -sS -A "$UA" "https://motusnova.blogspot.com/feeds/posts/default?alt=json&max-results=6" | python3 -c "import json,sys;[print('feed',e['published']['\$t'],[l['href'] for l in e['link'] if l['rel']=='alternate'][0],e['title']['\$t']) for e in json.load(sys.stdin)['feed']['entry']]" >> r.txt
-          cat r.txt | head -c 9000
+          for s in %5EKS11 %5EKQ11; do for h in query1 query2; do
+            curl -sS -A 'MOTUS-Internal-Collector/1.0' "https://$h.finance.yahoo.com/v8/finance/chart/$s?range=5d&interval=1d" | python3 -c "
+          import json,sys,datetime as d
+          r=json.load(sys.stdin)['chart']['result'][0];m=r['meta'];tz=d.timezone(d.timedelta(hours=9))
+          print('$s','$h','now',d.datetime.now(tz).strftime('%m-%d %H:%M'),'rmt',d.datetime.fromtimestamp(m.get('regularMarketTime',0),tz).strftime('%m-%d %H:%M'),'rmp',m.get('regularMarketPrice'))
+          for t,c in zip(r['timestamp'],r['indicators']['quote'][0]['close']):print('  ',d.datetime.fromtimestamp(t,tz).strftime('%m-%d %H:%M'),c)
+          " >> r.txt 2>&1; done; done
+          cat r.txt
       - run: |
-          cd out && rm -f *.html && git init -q && git checkout -q -b diag-price && git add r.txt top.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm m6
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm kq
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
