@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "c3345473b4867f9e",
+  "bundleHash": "c5fd1fb21c9fb7d3",
   "operationDate": "2026-12-03",
   "sessionDate": "2026-12-02",
   "facts": [
@@ -13,23 +13,23 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "엔비디아는 2026년 12월 03일(한국 시간) 공식 블로그에 「‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year」 제목의 발표를 게시했다. 원문 본문은 공공·주권 AI 협력에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 미국이다. 원문은 25억 달러, 10억 달러, 파트너 70곳 등의 수치를 명시했다.",
+      "text": "엔비디아는 2026년 12월 02일(한국 시간) 공식 블로그에 「NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’」 제목의 발표를 게시했다. 원문 본문은 AI 보안·안전 강화에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 CUDA이다. 원문에서 함께 언급된 국가·기업은 허깅페이스이다.",
       "publisher": "엔비디아",
-      "sourceUrl": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/"
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "마이크로소프트는 2026년 12월 01일(한국 시간) 공식 뉴스룸에 「Designing tomorrow’s airport journeys with the help of Microsoft Copilot」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Copilot이다. 원문 페이지에서 기사 본문을 추출하지 못해 이 항목은 마이크로소프트 공식 페이지의 요약 설명을 근거로 정리했다.",
-      "publisher": "마이크로소프트",
-      "sourceUrl": "https://news.microsoft.com/source/emea/features/designing-tomorrows-airport-journeys-with-the-help-of-microsoft-copilot/"
+      "text": "엔비디아는 2026년 12월 02일(한국 시간) 공식 블로그에 「NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 보안·안전 강화에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Claude이다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/"
     },
     {
       "id": "F4",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 02일(한국 시간) 공식 What’s New 공지에 「AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Claude이다. 원문에서 함께 언급된 국가·기업은 앤트로픽, 오픈AI, 엔비디아이다.",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 02일(한국 시간) 공식 What’s New 공지에 「Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Amazon Bedrock AgentCore이다.",
       "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/"
     },
     {
       "id": "F5",
