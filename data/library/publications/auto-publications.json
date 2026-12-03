@@ -454,5 +454,11 @@
     "publicationId": "motus-live-2026-12-02:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
     "publishedAt": "2026-12-03T08:22:30+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-03:ai|https://motusnova.blogspot.com/2026/12/32-ai.html",
+    "publicationId": "motus-live-2026-12-03:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/32-ai.html",
+    "publishedAt": "2026-12-03T11:53:45+09:00"
   }
 ]
