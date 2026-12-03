@@ -9,11 +9,24 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/3 Korea re-publish check.
+      # 12/4 daily check M5/M6: Naver top-3 blogs for the 12/3 Korea close vs MOTUS; feed state.
       - run: |
           set +e; mkdir out; cd out
-          curl -sS -A 'Mozilla/5.0' -o m.html -w "code=%{http_code}\n" https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html > r.txt
-          grep -o '<title>[^<]*' m.html | head -1 >> r.txt; rm -f m.html; cat r.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('12월 3일 코스피 마감'))")
+          curl -sS -A "$UA" "https://search.naver.com/search.naver?ssc=tab.blog.all&query=$q&nso=so%3Ar%2Cp%3A1d" -o s.html -w "search=%{http_code}\n" > r.txt
+          grep -oE 'https://blog\.naver\.com/[A-Za-z0-9_]+/[0-9]+' s.html | awk '!s[$0]++' | head -3 > top.txt; cat top.txt >> r.txt
+          while read u; do id=${u#https://blog.naver.com/}; echo "== $u" >> r.txt
+            curl -sS -A "$UA" "https://m.blog.naver.com/$id" -o p.html
+            python3 -c "
+          import re,html
+          t=open('p.html',encoding='utf-8',errors='ignore').read()
+          m=re.search(r'<meta property=\"og:title\" content=\"([^\"]*)\"',t);print('title:',html.unescape(m.group(1)) if m else '?')
+          b=re.findall(r'<div class=\"se-module se-module-text[^\"]*\">([\s\S]*?)</div>',t)
+          x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',' '.join(b))));print(x[:2200])" >> r.txt
+          done < top.txt
+          curl -sS -A "$UA" "https://motusnova.blogspot.com/feeds/posts/default?alt=json&max-results=5" | python3 -c "import json,sys;[print('feed',e['published']['\$t'],[l['href'] for l in e['link'] if l['rel']=='alternate'][0],e['title']['\$t']) for e in json.load(sys.stdin)['feed']['entry']]" >> r.txt
+          rm -f *.html; head -c 3000 r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm pub
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt top.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm m6b
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
