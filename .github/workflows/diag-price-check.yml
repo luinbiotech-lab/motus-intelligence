@@ -9,17 +9,11 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/3 Korea HOLD YAHOO_FINANCE_KOSDAQ_ROW_MISSING: is the ^KQ11 12/3 row (or post-close quote) there now?
+      # 12/3 Korea re-publish check.
       - run: |
           set +e; mkdir out; cd out
-          for s in %5EKS11 %5EKQ11; do for h in query1 query2; do
-            curl -sS -A 'MOTUS-Internal-Collector/1.0' "https://$h.finance.yahoo.com/v8/finance/chart/$s?range=5d&interval=1d" | python3 -c "
-          import json,sys,datetime as d
-          r=json.load(sys.stdin)['chart']['result'][0];m=r['meta'];tz=d.timezone(d.timedelta(hours=9))
-          print('$s','$h','now',d.datetime.now(tz).strftime('%m-%d %H:%M'),'rmt',d.datetime.fromtimestamp(m.get('regularMarketTime',0),tz).strftime('%m-%d %H:%M'),'rmp',m.get('regularMarketPrice'))
-          for t,c in zip(r['timestamp'],r['indicators']['quote'][0]['close']):print('  ',d.datetime.fromtimestamp(t,tz).strftime('%m-%d %H:%M'),c)
-          " >> r.txt 2>&1; done; done
-          cat r.txt
+          curl -sS -A 'Mozilla/5.0' -o m.html -w "code=%{http_code}\n" https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html > r.txt
+          grep -o '<title>[^<]*' m.html | head -1 >> r.txt; rm -f m.html; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm kq
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm pub
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
