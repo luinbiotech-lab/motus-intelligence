@@ -9,16 +9,29 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # Clark M2 (12/2): sitemap content, status codes and lastmod vs the latest posts.
+      # Clark daily check 12/3 (Luin 7363731362): M6 top-3 search blogs vs MOTUS; M3 public URLs.
       - run: |
           set +e; mkdir out; cd out
-          for u in robots.txt sitemap.xml "sitemap.xml?page=1" "sitemap.xml?page=2" "feeds/posts/default?alt=json&max-results=5"; do
-            echo "== $u"; curl -sS -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o body -D hdr -w "code=%{http_code} redirect=%{redirect_url}\n" "https://motusnova.blogspot.com/$u"
-            grep -i -E "^(content-type|last-modified|location|x-robots)" hdr; head -c 1500 body | sed 's/<url>/\n<url>/g' | head -20; echo
-            if [ "$u" = "sitemap.xml?page=1" ]; then echo "urls=$(grep -o '<loc>' body | wc -l)"; grep -o '<loc>[^<]*</loc><lastmod>[^<]*' body | head -8; fi
-          done > r.txt 2>&1
-          for p in 2026/12/ai.html 2026/12/2026-12-2-ai.html; do echo "== $p" >> r.txt; curl -sS -A 'Mozilla/5.0 (compatible; Googlebot/2.1)' -o /dev/null -w "code=%{http_code} redirect=%{redirect_url}\n" "https://motusnova.blogspot.com/$p" >> r.txt; done
-          cat r.txt | head -c 6000
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('뉴욕증시 마감'))")
+          curl -sS -A "$UA" "https://search.naver.com/search.naver?ssc=tab.blog.all&query=$q&sm=tab_opt&nso=so%3Ar%2Cp%3A1d" -o s.html -w "search=%{http_code}\n" > r.txt
+          grep -oE 'https://blog\.naver\.com/[A-Za-z0-9_]+/[0-9]+' s.html | awk '!s[$0]++' | head -3 > top.txt
+          cat top.txt >> r.txt
+          while read u; do id=${u#https://blog.naver.com/}; echo "== $u" >> r.txt
+            curl -sS -A "$UA" "https://m.blog.naver.com/$id" -o p.html
+            python3 - >> r.txt <<'PY'
+          import re,html
+          t=open('p.html',encoding='utf-8',errors='ignore').read()
+          title=re.search(r'<meta property="og:title" content="([^"]*)"',t)
+          print('title:',html.unescape(title.group(1)) if title else '?')
+          body=re.findall(r'<div class="se-module se-module-text[^"]*">([\s\S]*?)</div>',t)
+          txt=html.unescape(re.sub(r'<[^>]+>',' ',' '.join(body)));txt=re.sub(r'\s+',' ',txt)
+          print(txt[:2500])
+          PY
+          done < top.txt
+          for p in 2026/12/12-2-3-32.html 2026/12/12-2-122-534886-1-08.html 2026/12/ai.html; do echo "== motus $p $(curl -sS -A "$UA" -o m.html -w '%{http_code}' https://motusnova.blogspot.com/$p) $(grep -o '<title>[^<]*' m.html | head -1)" >> r.txt; done
+          curl -sS -A "$UA" "https://motusnova.blogspot.com/feeds/posts/default?alt=json&max-results=6" | python3 -c "import json,sys;[print('feed',e['published']['\$t'],[l['href'] for l in e['link'] if l['rel']=='alternate'][0],e['title']['\$t']) for e in json.load(sys.stdin)['feed']['entry']]" >> r.txt
+          cat r.txt | head -c 9000
       - run: |
-          cd out && rm -f body hdr && git init -q && git checkout -q -b diag-price && git add . && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm sitemap
+          cd out && rm -f *.html && git init -q && git checkout -q -b diag-price && git add r.txt top.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm m6
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
