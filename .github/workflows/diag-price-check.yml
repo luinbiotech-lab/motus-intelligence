@@ -9,24 +9,22 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 daily check M5/M6: Naver top-3 blogs for the 12/3 Korea close vs MOTUS; feed state.
+      # 12/4 comments/subscribe audit: does the live theme show comments, feed links, follow widgets?
       - run: |
           set +e; mkdir out; cd out
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('12월 3일 코스피 마감'))")
-          curl -sS -A "$UA" "https://search.naver.com/search.naver?ssc=tab.blog.all&query=$q&nso=so%3Ar%2Cp%3A1d" -o s.html -w "search=%{http_code}\n" > r.txt
-          grep -oE 'https://blog\.naver\.com/[A-Za-z0-9_]+/[0-9]+' s.html | awk '!s[$0]++' | head -3 > top.txt; cat top.txt >> r.txt
-          while read u; do id=${u#https://blog.naver.com/}; echo "== $u" >> r.txt
-            curl -sS -A "$UA" "https://m.blog.naver.com/$id" -o p.html
-            python3 -c "
-          import re,html
-          t=open('p.html',encoding='utf-8',errors='ignore').read()
-          m=re.search(r'<meta property=\"og:title\" content=\"([^\"]*)\"',t);print('title:',html.unescape(m.group(1)) if m else '?')
-          b=re.findall(r'<div class=\"se-module se-module-text[^\"]*\">([\s\S]*?)</div>',t)
-          x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',' '.join(b))));print(x[:2200])" >> r.txt
-          done < top.txt
-          curl -sS -A "$UA" "https://motusnova.blogspot.com/feeds/posts/default?alt=json&max-results=5" | python3 -c "import json,sys;[print('feed',e['published']['\$t'],[l['href'] for l in e['link'] if l['rel']=='alternate'][0],e['title']['\$t']) for e in json.load(sys.stdin)['feed']['entry']]" >> r.txt
-          rm -f *.html; head -c 3000 r.txt
+          UA='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
+          U=https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html
+          for v in "$U" "$U?m=1" "https://motusnova.blogspot.com/" ; do
+            curl -sS -L -A "$UA" "$v" -o p.html -w "== $v code=%{http_code} size=%{size_download}\n" >> r.txt
+            for k in comment-form commentForm 'id="comments"' comments-block blogger.com/comment 'feeds/posts/default' 'feeds/' FollowByEmail Follower Subscribe 'widget Feed' 'class="widget' allowComments 'comment-footer' 'comment-replybox' 'Post a Comment' '댓글' '구독'; do printf '%s=%s ' "$k" "$(grep -o -- "$k" p.html | wc -l)" >> r.txt; done; echo >> r.txt
+            grep -oE "id='[A-Za-z]+[0-9]+'|id=\"[A-Za-z]+[0-9]+\"" p.html | sort -u | tr '\n' ' ' >> r.txt; echo >> r.txt
+          done
+          curl -sS -A "$UA" "https://www.blogger.com/feeds/$(grep -oE 'blogId=[0-9]+' p.html | head -1 | cut -d= -f2)/posts/default?max-results=0" -o f.xml -w "feed code=%{http_code}\n" >> r.txt
+          curl -sS -o /dev/null -w "atom code=%{http_code}\n" https://motusnova.blogspot.com/feeds/posts/default >> r.txt
+          curl -sS -o /dev/null -w "rss code=%{http_code}\n" "https://motusnova.blogspot.com/feeds/posts/default?alt=rss" >> r.txt
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,6000 --user-agent="$UA" --screenshot=m.png "$U?m=1" 2>/dev/null; ls -la m.png >> r.txt
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,2400 --user-agent="$UA" --screenshot=home.png "https://motusnova.blogspot.com/?m=1" 2>/dev/null
+          rm -f p.html f.xml; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt top.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm m6b
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.png && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm cmt1
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
