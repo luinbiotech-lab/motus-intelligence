@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
 
 test('a weekend or weekday run reviews the last completed Monday-Friday week', () => {
@@ -156,4 +156,26 @@ test('a long weekly title drops focus items instead of exceeding the limit', () 
   const window=weekWindow('2026-11-01'),q=(label:string,changePct:number)=>({symbol:label,label,group:'US_INDEX',unit:'index',weekClose:1,weekCloseDate:'2026-10-30',priorClose:1,priorCloseDate:'2026-10-23',changePct,changeBp:null,daily:[]}) as WeeklyQuote;
   const title=weeklyTitle({nextStart:window.nextStart,nextEnd:window.nextEnd,earnings:['마이크로소프트·알파벳·메타 플랫폼스'],headline:['미국 소비자물가지수(CPI)','미국 생산자물가지수(PPI)'],usLead:q('S&P 500',2.51),kospi:q('코스피',-11.7)});
   assert.ok(title.length<=WEEKLY_TITLE_MAX,title);assert.match(title,/^주간 증시 전망\(11\/2~11\/6\)｜/);
+});
+
+test('MO-45: the weekly title leads with an earnings name Korean readers know, and English names read cleanly', () => {
+  // The 11/30~12/4 rows as collected (ops-data data/weekly/2026-11-23/evidence.json).
+  const body={data:{rows:[
+    {symbol:'BHP',name:'BHP Group Limited',marketCap:'$178,525,585,000',time:'time-pre-market',fiscalQuarterEnding:'Dec/2026'},
+    {symbol:'MRVL',name:'Marvell Technology, Inc.',marketCap:'$114,812,518,000',time:'time-after-hours',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'CRM',name:'Salesforce, Inc.',marketCap:'$162,303,836,000',time:'time-after-hours',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'BMO',name:'Bank Of Montreal',marketCap:'$110,999,085,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'BNS',name:'Bank of Nova Scotia (The)',marketCap:'$103,520,068,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'RY',name:'Royal Bank Of Canada',marketCap:'$261,089,018,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'TD',name:'Toronto Dominion Bank (The)',marketCap:'$189,786,276,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'}]}};
+  const rows=parseNasdaqEarnings(body,'2026-12-02');
+  assert.deepEqual(titleEarnings(rows).slice(0,3).map(earningsName),['세일즈포스','마벨테크놀로지','Royal Bank of Canada'],'known names first, then market cap');
+  assert.deepEqual(rows.map(earningsName),['BHP Group','마벨테크놀로지','세일즈포스','Bank of Montreal','Bank of Nova Scotia','Royal Bank of Canada','Toronto Dominion Bank']);
+  const article=buildWeeklyArticle(evidence({earnings:rows}));
+  assert.match(article.title,/｜세일즈포스 실적/);assert.doesNotMatch(article.title,/Royal Bank/);
+  assert.match(article.lead,/^이번 주\(11월 2~6일\)에는 세일즈포스·마벨테크놀로지 실적 발표/);
+  const html=renderWeeklyEditorialArticle(article).html;
+  assert.match(html,/Royal Bank of Canada\(RY\)/);assert.doesNotMatch(html,/\(The\)|Bank Of /);
+  // With no known name the order stays market cap.
+  assert.deepEqual(titleEarnings(rows.filter(item=>!item.koreanName)).map(item=>item.symbol).slice(0,2),['RY','TD']);
 });
