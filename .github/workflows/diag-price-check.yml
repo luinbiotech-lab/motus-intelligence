@@ -12,11 +12,11 @@ jobs:
       # 12/4 theme work: save full desktop + mobile HTML of a post (public page) for local preview of a reader-area snippet.
       - run: |
           set +e; mkdir out; cd out
-          M='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
-          U=https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html
+          sleep 90; M='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
+          U=https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html
           curl -sS -L -A "$M" "$U" -o post-m.html -w "m=%{http_code}\n" > r.txt
           sleep 5; curl -sS -L "$U" -o post-d.html -w "d=%{http_code}\n" >> r.txt
           ls -la *.html >> r.txt; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.html && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm th1
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.html && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm th2
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
