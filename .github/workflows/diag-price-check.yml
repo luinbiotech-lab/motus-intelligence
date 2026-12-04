@@ -9,14 +9,19 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 theme work: save full desktop + mobile HTML of a post (public page) for local preview of a reader-area snippet.
+      # 12/4 Luin UNSURE: compare Spec Insight (indexed, mobile crawl SUCCESSFUL 11/28) vs MOTUS (REDIRECT_ERROR) chains.
       - run: |
           set +e; mkdir out; cd out
-          sleep 90; M='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
-          U=https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html
-          curl -sS -L -A "$M" "$U" -o post-m.html -w "m=%{http_code}\n" > r.txt
-          sleep 5; curl -sS -L "$U" -o post-d.html -w "d=%{http_code}\n" >> r.txt
-          ls -la *.html >> r.txt; cat r.txt
+          G='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.69 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+          for u in https://spec-insight.blogspot.com/2026/11/blog-post_17.html http://spec-insight.blogspot.com/2026/11/blog-post_17.html https://motusnova.blogspot.com/2026/11/3-70.html http://motusnova.blogspot.com/2026/11/3-70.html https://spec-insight.blogspot.com/robots.txt; do
+            echo "== $u" >> r.txt
+            curl -sS -L --max-redirs 6 -o b.html -D - -A "$G" "$u" | grep -i -E '^(HTTP|location|x-robots|strict-transport|content-type)' >> r.txt
+            python3 -c "
+          import re;t=open('b.html',encoding='utf-8',errors='ignore').read()
+          print('canon',re.findall(r'<link[^>]*canonical[^>]*>',t)[:2]);print('metarobots',re.findall(r'<meta[^>]*name=.robots[^>]*>',t)[:2]);print('refresh',re.findall(r'http-equiv=.refresh[^>]*',t)[:2]);print('loc',re.findall(r'(?:window\.)?location(?:\.href)?\s*=|location\.replace',t)[:3]);print('size',len(t))" >> r.txt
+            sleep 8
+          done
+          rm -f b.html; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.html && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm th2
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm cmp1
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
