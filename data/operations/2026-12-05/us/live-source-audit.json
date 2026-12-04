@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.0",
+  "sourceMode": "internal",
+  "category": "US_MARKET",
+  "operationDate": "2026-12-05",
+  "status": "LIVE_READY",
+  "reasonCode": null,
+  "entries": [
+    {
+      "sourceId": "twelve:russell-2000",
+      "category": "US_MARKET",
+      "url": "https://api.twelvedata.com/time_series?symbol=RUT&interval=1day",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "TWELVE_DATA_DATA_NOT_FOUND symbol=RUT endpoint=/time_series http=404 providerCode=404"
+    },
+    {
+      "sourceId": "twelve:dxy",
+      "category": "US_MARKET",
+      "url": "https://api.twelvedata.com/time_series?symbol=DXY&interval=1day",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "TWELVE_DATA_DATA_NOT_FOUND symbol=DXY endpoint=/time_series http=404 providerCode=404"
+    },
+    {
+      "sourceId": "fred:sp500",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-15",
+      "status": "FAILED",
+      "recordCount": 1921,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "FRED_STALE_OR_INCOMPLETE",
+      "observedDate": "2026-12-03",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "yahoo-us:sp500",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1770587224&period2=1796507224&interval=1d",
+      "status": "PASS",
+      "recordCount": 208,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "fred:nasdaq",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2019-04-15",
+      "status": "FAILED",
+      "recordCount": 1922,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "FRED_STALE_OR_INCOMPLETE",
+      "observedDate": "2026-12-03",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "yahoo-us:nasdaq",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1770587224&period2=1796507224&interval=1d",
+      "status": "PASS",
+      "recordCount": 208,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "fred:dow-jones",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-04-15",
+      "status": "FAILED",
+      "recordCount": 1921,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "FRED_STALE_OR_INCOMPLETE",
+      "observedDate": "2026-12-03",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "yahoo-us:dow-jones",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1770587224&period2=1796507224&interval=1d",
+      "status": "PASS",
+      "recordCount": 208,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "fred:DGS10",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-01-28",
+      "status": "PASS",
+      "recordCount": 214,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-03"
+    },
+    {
+      "sourceId": "fred:DCOILBRENTEU",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-01-28",
+      "status": "PASS",
+      "recordCount": 215,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-01"
+    },
+    {
+      "sourceId": "fred:VIXCLS",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-01-28",
+      "status": "PASS",
+      "recordCount": 221,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-03"
+    },
+    {
+      "sourceId": "calendar:nyse",
+      "category": "US_MARKET",
+      "url": "https://www.nyse.com/trade/hours-calendars",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "treasury:10y:2026",
+      "category": "US_MARKET",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "status": "PASS",
+      "recordCount": 231,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-03"
+    },
+    {
+      "sourceId": "freshness:vix",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-01-28",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "OPTIONAL_METRIC_STALE",
+      "observedDate": "2026-12-03",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "freshness:brent",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-01-28",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "OPTIONAL_METRIC_STALE",
+      "observedDate": "2026-12-01",
+      "referenceDate": "2026-12-04"
+    },
+    {
+      "sourceId": "market-research:Goldman Sachs",
+      "category": "US_MARKET",
+      "url": "https://www.goldmansachs.com/insights",
+      "status": "PASS",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "market-research:CNBC Investing",
+      "category": "US_MARKET",
+      "url": "https://www.cnbc.com/id/15839069/device/rss/rss.html",
+      "status": "PASS",
+      "recordCount": 2,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "market-research:Bloomberg Markets",
+      "category": "US_MARKET",
+      "url": "https://feeds.bloomberg.com/markets/news.rss",
+      "status": "PASS",
+      "recordCount": 2,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "market-research:article:https://www.cnbc.com/2026/12/04/as-tech-stocks-tank-options-bulls-find-new-hero-in-overlooked-cyber-etfs.html",
+      "category": "US_MARKET",
+      "url": "https://www.cnbc.com/2026/12/04/as-tech-stocks-tank-options-bulls-find-new-hero-in-overlooked-cyber-etfs.html",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "market-research:article:https://www.cnbc.com/2026/12/04/carl-icahns-stock-tumbles-on-credit-report.html",
+      "category": "US_MARKET",
+      "url": "https://www.cnbc.com/2026/12/04/carl-icahns-stock-tumbles-on-credit-report.html",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "market-research:article:https://www.bloomberg.com/news/videos/2026-12-04/you-want-to-be-a-stock-buyer-now-tengler-says-video",
+      "category": "US_MARKET",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-04/you-want-to-be-a-stock-buyer-now-tengler-says-video",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "market-research:article:https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-as-ai-driven-crypto-rout-revives-haven-demand",
+      "category": "US_MARKET",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-as-ai-driven-crypto-rout-revives-haven-demand",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-03"
+    },
+    {
+      "sourceId": "deep:yahoo:spark:megacaps",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&range=5d&interval=1d",
+      "status": "PASS",
+      "recordCount": 11,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:consensus:list:economy",
+      "category": "US_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?report_type=EC&sdate=2026-11-28&edate=2026-12-06&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:invest",
+      "category": "US_MARKET",
+      "url": "https://m.stock.naver.com/api/research/invest?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:market",
+      "category": "US_MARKET",
+      "url": "https://m.stock.naver.com/api/research/market?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:economy",
+      "category": "US_MARKET",
+      "url": "https://m.stock.naver.com/api/research/economy?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 29,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:industry",
+      "category": "US_MARKET",
+      "url": "https://m.stock.naver.com/api/research/industry?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:company",
+      "category": "US_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=business&report_type=CO&sdate=2026-11-28&edate=2026-12-06&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 32,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:market",
+      "category": "US_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=market&report_type=MK&sdate=2026-11-28&edate=2026-12-06&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 46,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:industry",
+      "category": "US_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=industry&report_type=IN&sdate=2026-11-28&edate=2026-12-06&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 56,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:company",
+      "category": "US_MARKET",
+      "url": "https://m.stock.naver.com/api/research/company?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:market:38409",
+      "category": "US_MARKET",
+      "url": "https://stock.pstatic.net/stock-research/market/21/20261204_market_865363000.pdf",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": "NAVER_RESEARCH_EMPTY"
+    },
+    {
+      "sourceId": "deep:naver-research:market:38406",
+      "category": "US_MARKET",
+      "url": "https://stock.pstatic.net/stock-research/market/18/20261204_market_978590000.pdf",
+      "status": "PASS",
+      "recordCount": 3,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:yahoo:trending",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v1/finance/trending/US?count=20",
+      "status": "PASS",
+      "recordCount": 17,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:yahoo:most-active",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=25",
+      "status": "PASS",
+      "recordCount": 25,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:yahoo:spark:stocks",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=ORCL,NVDA,MSFT,OKLO,DOCU,AVGO,TSM,F,S,QQQ,FRHC,VOO,ANT,SNDK,INTC,SPCX,MSTR,NOK,CRWV&range=5d&interval=1d",
+      "status": "PASS",
+      "recordCount": 19,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:yahoo:spark:sectors",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&range=5d&interval=1d",
+      "status": "PASS",
+      "recordCount": 11,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:wire:report:news.einfomax.co.kr/news/articleView.html?idxno=4448159",
+      "category": "US_MARKET",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448159",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:wire:report:www.yna.co.kr/view/AKR20261205008900072",
+      "category": "US_MARKET",
+      "url": "https://www.yna.co.kr/view/AKR20261205008900072",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:wire:report:www.newsis.com/view/NISX20261205_0003896866",
+      "category": "US_MARKET",
+      "url": "https://www.newsis.com/view/NISX20261205_0003896866",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    },
+    {
+      "sourceId": "deep:research:listed:stock.pstatic.net/stock-research/economy/40/20261204_economy_171707000.pdf",
+      "category": "US_MARKET",
+      "url": "https://stock.pstatic.net/stock-research/economy/40/20261204_economy_171707000.pdf",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-04T21:47:04.899Z",
+      "error": null,
+      "observedDate": "2026-12-04"
+    }
+  ]
+}
