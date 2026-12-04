@@ -9,19 +9,14 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 index diagnosis: robots, sitemap, hop-by-hop headers for Googlebot smartphone and http variants.
+      # 12/4 theme work: save full desktop + mobile HTML of a post (public page) for local preview of a reader-area snippet.
       - run: |
           set +e; mkdir out; cd out
-          G='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.69 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-          B=https://motusnova.blogspot.com
-          { echo '== robots'; curl -sS $B/robots.txt; echo; echo '== sitemap head'; curl -sS $B/sitemap.xml | head -c 1500; echo; curl -sS "$B/sitemap.xml?page=1" | grep -oE '<loc>[^<]+' | head -5; } > r.txt
-          for u in "$B/2026/12/12-3-317-551827-1-23.html" "http://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html" "$B/2026/12/12-3-317-551827-1-23.html?m=1" "$B/2026/11/20-33.html"; do
-            echo "== $u" >> r.txt
-            curl -sS -o b.html -D - -A "$G" "$u" | grep -i -E '^(HTTP|location|x-robots|link|content-type|cache-control|set-cookie|vary)' | sed 's/set-cookie:.*/set-cookie: (present)/I' >> r.txt
-            grep -o -i -E '<link rel=.canonical[^>]*>|<meta[^>]*(robots|refresh)[^>]*>|location\.(replace|href)[^;]{0,80}|history\.replaceState[^;]{0,60}' b.html | head -6 >> r.txt
-            echo "size=$(stat -c%s b.html)" >> r.txt
-          done
-          rm -f b.html; cat r.txt
+          M='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
+          U=https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html
+          curl -sS -L -A "$M" "$U" -o post-m.html -w "m=%{http_code}\n" > r.txt
+          sleep 5; curl -sS -L "$U" -o post-d.html -w "d=%{http_code}\n" >> r.txt
+          ls -la *.html >> r.txt; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm ix1
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.html && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm th1
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
