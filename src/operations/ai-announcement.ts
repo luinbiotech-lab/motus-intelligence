@@ -1,0 +1,135 @@
+/**
+ * What an official AI announcement actually announced (Luin DISAGREE 2026-12-02 on PR #152, BLOCKING 2).
+ *
+ * The 12/2 article filed NVIDIA's GTC Washington post under 'AI 컴퓨팅 인프라 확충' because the body's background
+ * ($600 billion of U.S. infrastructure) carried the most infrastructure keywords; the news itself was robot open
+ * models, a safety-certified robot chip and a research humanoid due in early 2027. This module reads, without an LLM:
+ * - the announcement sentence ('… announced X, Y and Z') and the page description ('new skills, A and B, help …');
+ * - named items with a small set of general statements: certified by, will arrive in, is an open model, is now
+ *   available, built with.
+ * English is rendered in Korean only through a fixed glossary; a phrase with any unknown word is not translated and
+ * the item is named as written instead (fail closed). Every Korean sentence keeps the English source sentence.
+ */
+import {josa} from './ai-generic-synthesis.js';
+
+export interface AnnouncedItem {name:string;facts:string[];open?:boolean;when?:string;partner?:string}
+export interface AnnouncementSummary {
+  /** Korean noun phrases of what was announced, in source order ('휴머노이드 로봇·내비게이션용 공개 모델'). */
+  what:string[];
+  items:AnnouncedItem[];
+  /** What the tools are for ('과학자의 데이터셋 정리와 인용 검증'), from a 'help(s) <who> <do>' clause. */
+  purpose:string|null;
+  /** Headline without the company: '… 발표…Agile ONE SN 2027년 초 예정'. */
+  headline:string;
+  /** Korean fact sentences, announcement first. */
+  facts:string[];
+  watch:string|null;
+  /** The English sentences the facts were read from (provenance). */
+  sources:string[];
+}
+
+// Longest phrases first. Only words listed here are ever translated.
+const GLOSSARY:Array<[string,string]>=[
+  ['humanoid robots','휴머노이드 로봇'],['humanoid robot','휴머노이드 로봇'],['research humanoids','연구용 휴머노이드'],['research humanoid','연구용 휴머노이드'],
+  ['robot chips','로봇 칩'],['robot chip','로봇 칩'],['open-source models','오픈소스 모델'],['open-source model','오픈소스 모델'],['open models','공개 모델'],['open model','공개 모델'],
+  ['open weights','공개 가중치'],['physical ai','피지컬 AI'],['autonomous vehicles','자율주행차'],['literature skills','문헌 작업 기능'],['literature customizations','문헌 작업 기능'],
+  ['coding agents','코딩 에이전트'],['coding agent','코딩 에이전트'],['ai agents','AI 에이전트'],['ai agent','AI 에이전트'],['language models','언어 모델'],['language model','언어 모델'],
+  ['reasoning models','추론 모델'],['reasoning model','추론 모델'],['navigation models','내비게이션 모델'],['navigation model','내비게이션 모델'],
+  ['safety-certified','안전 인증'],['open-source','오픈소스'],['agentic','에이전트형'],['multimodal','멀티모달'],['generative','생성형'],
+  ['models','모델'],['model','모델'],['humanoids','휴머노이드'],['humanoid','휴머노이드'],['robots','로봇'],['robot','로봇'],['robotics','로봇'],['navigation','내비게이션'],
+  ['chips','칩'],['chip','칩'],['agents','에이전트'],['agent','에이전트'],['skills','기능'],['skill','기능'],['tools','도구'],['tool','도구'],['features','기능'],['feature','기능'],
+  ['datasets','데이터셋'],['dataset','데이터셋'],['citations','인용'],['citation','인용'],['vehicles','차량'],['vehicle','차량'],['simulation','시뮬레이션'],['factories','공장'],['factory','공장'],
+  ['plugin','플러그인'],['platform','플랫폼'],['api','API'],['sdk','SDK'],['open','공개'],['research','연구용'],['small','소형'],['coding','코딩'],['reasoning','추론'],['speech','음성'],['video','영상'],['image','이미지'],['images','이미지'],
+];
+const DROP=new Set(['a','an','the','new','its','our','their','two','three','several']);
+// 'help(s) <who> <verb phrase>' purposes; the who-word becomes '…의'.
+const WHO:Record<string,string>={scientists:'과학자',researchers:'연구자',developers:'개발자',enterprises:'기업',businesses:'기업',customers:'고객',users:'사용자',teams:'팀',engineers:'엔지니어',doctors:'의사',students:'학생'};
+const DOING:Array<[RegExp,string]>=[
+  [/^curate datasets?$/i,'데이터셋 정리'],[/^verify citations?$/i,'인용 검증'],[/^write code$/i,'코드 작성'],[/^build agents$/i,'에이전트 개발'],[/^train models$/i,'모델 학습'],
+  [/^analy[sz]e data$/i,'데이터 분석'],[/^find papers$/i,'논문 검색'],[/^review code$/i,'코드 검토'],[/^automate workflows$/i,'업무 자동화'],[/^deploy models$/i,'모델 배포'],
+];
+const MONTH:Record<string,number>={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+const BRAND=/^(?:NVIDIA|Google|Microsoft|Amazon|AWS|OpenAI|Meta|Anthropic|Apple|Intel|AMD|Qualcomm|Samsung)\s+/;
+// A product name: capitalised or numeric tokens, at least one with a digit, an inner capital or two capitals in a row,
+// or two or more tokens ('Agile ONE SN', 'IGX Thor', 'GR00T 2', 'Dataset Curator').
+const NAME_SRC="(?:[A-Z][\\w\\u00C0-\\u017F+.-]*|\\d[\\w.]*)(?: (?:[A-Z][\\w\\u00C0-\\u017F+.-]*|\\d[\\w.]*)){0,3}";
+const isName=(value:string)=>{const words=value.split(' ');return words.length>=2||/\d|[a-z][A-Z]|[A-Z]{2}/.test(value)};
+const cleanName=(raw:string)=>{const value=raw.replace(/^(?:The|A|An|This|Our|Its|Supporting this,?)\s+/,'');const name=value.replace(BRAND,'').trim();return name&&isName(name)?name:isName(value)?value:''};
+
+/** One English noun phrase in Korean, or null when any word is not in the glossary. */
+export function koreanNounPhrase(phrase:string):string|null {
+  let text=phrase.trim().replace(/\s+(?:built|developed|made|created) (?:with|by) .+$/i,'').replace(/[.,;:]+$/,'');
+  const forMatch=text.match(/^(.+?) for (.+)$/);
+  if(forMatch){const head=koreanNounPhrase(forMatch[1]!),uses=forMatch[2]!.split(/,\s*(?:and\s+)?|\s+and\s+/).map(koreanNounPhrase);return head&&uses.every(Boolean)?`${uses.join('·')}용 ${head}`:null}
+  const words=text.toLowerCase().split(/\s+/).filter(word=>word&&!DROP.has(word)),out:string[]=[];
+  for(let i=0;i<words.length;){
+    let hit:[string,string]|undefined;
+    for(const entry of GLOSSARY){const n=entry[0].split(' ').length;if(words.slice(i,i+n).join(' ')===entry[0]){hit=entry;break}}
+    if(!hit)return null;out.push(hit[1]);i+=hit[0].split(' ').length;
+  }
+  return out.length?out.join(' ').replace(/(\S+) \1/g,'$1'):null;
+}
+
+function sentences(text:string):string[] {
+  return text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z“"])/).map(value=>value.trim()).filter(value=>value.length>=20);
+}
+function when(timing:RegExpMatchArray):string {
+  const part=(timing[1]??'').toLowerCase(),month=timing[2]?MONTH[timing[2].toLowerCase()]:undefined,year=timing[3]!;
+  return `${year}년 ${month?`${month}월`:part==='early'?'초':part==='mid'?'중반':part==='late'?'말':''}`.trim();
+}
+
+export function summarizeAnnouncement(input:{title:string;evidence:string;description?:string|null}):AnnouncementSummary|null {
+  const description=(input.description??'').trim(),all=sentences(`${description}${description&&!/[.!?]$/.test(description)?'.':''} ${input.evidence}`.slice(0,6000)),used:string[]=[];
+  const what:string[]=[],items=new Map<string,AnnouncedItem>();
+  const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
+  // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
+  for(const sentence of all.slice(0,4)){
+    const object=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i)?.[1];
+    if(!object)continue;
+    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko)what.push(ko)}
+    if(what.length){used.push(sentence);break}
+  }
+  // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.
+  let purpose:string|null=null;
+  for(const sentence of all.slice(0,6)){
+    const list=sentence.match(new RegExp(`new ([a-z][a-z -]{2,40}?), (${NAME_SRC}) and (${NAME_SRC}),\\s+(?:help|helps|let|lets|enable|enables) (\\w+) (.+?)(?:\\.|$)`));
+    if(!list)continue;
+    const kind=koreanNounPhrase(list[1]!),a=item(list[2]!),b=item(list[3]!),who=WHO[list[4]!.toLowerCase()];
+    const doing=list[5]!.split(/\s+and\s+/).map(part=>DOING.find(([pattern])=>pattern.test(part.trim()))?.[1]);
+    if(who&&doing.length&&doing.every(Boolean))purpose=`${who}의 ${(doing as string[]).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')}`;
+    if(a&&b){what.push(kind?`${kind}인 ${a.name}·${b.name}`:`${a.name}·${b.name}`);used.push(sentence)}
+    break;
+  }
+  // 3. General statements about named items anywhere in the body.
+  for(const sentence of all){
+    let hit=false;
+    for(const match of sentence.matchAll(new RegExp(`(?:[Tt]he )?(${NAME_SRC})(?: [a-z][a-z-]+){0,2} (?:is|are|has been|have been) (?:now )?(safety[- ])?certified by (${NAME_SRC})`,'g'))){
+      const found=item(match[1]!);if(found){found.facts.push(`${josa(found.name,'은','는')} ${match[3]}의 ${match[2]?'안전 ':''}인증을 받았다.`);hit=true}
+    }
+    for(const match of sentence.matchAll(new RegExp(`(?:[Tt]he )?(${NAME_SRC})(?: [a-z][a-z-]+){0,2}(?:, (?:built|developed) with (${NAME_SRC}),)? will (?:arrive|launch|ship|be available|become available|roll out|debut) in (?:(early|mid|late)[- ])?(?:(January|February|March|April|May|June|July|August|September|October|November|December) )?(\\d{4})`,'g'))){
+      const found=item(match[1]!);if(!found)continue;
+      found.when=when([match[0],match[3],match[4],match[5]] as unknown as RegExpMatchArray);if(match[2])found.partner=match[2];
+      found.facts.push(`${match[2]?`${josa(match[2],'과','와')} 함께 만든 `:''}${josa(found.name,'은','는')} ${found.when} 나올 예정이다.`);hit=true;
+    }
+    // Definitions: 'GR00T 2 is an open model that …', 'Alpamayo 2 Edge model is a navigation model for robots and vehicles'.
+    for(const match of sentence.matchAll(new RegExp(`(${NAME_SRC})(?: model| chip| robot| agent)? (?:is|are) an? ([a-z][a-z -]+?)(?= that| which| with| to|,|\\.|$)`,'g'))){
+      const found=item(match[1]!),ko=koreanNounPhrase(match[2]!);if(!found||!ko||found.facts.some(fact=>fact.endsWith(`${ko}이다.`)))continue;
+      if(/\bopen\b/.test(match[2]!))found.open=true;found.facts.push(`${josa(found.name,'은','는')} ${ko}이다.`);hit=true;
+    }
+    for(const match of sentence.matchAll(new RegExp(`(${NAME_SRC}) (?:is|are) now (generally )?available`,'g'))){
+      const found=item(match[1]!);if(found){found.facts.push(`${josa(found.name,'은','는')} 이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`);hit=true}
+    }
+    if(hit&&!used.includes(sentence))used.push(sentence);
+  }
+  const named=[...items.values()].filter(entry=>entry.facts.length||what.some(text=>text.includes(entry.name)));
+  if(!what.length&&!named.length)return null;
+  const timed=named.find(entry=>entry.when);
+  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} 공개`;
+  const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
+  const facts:string[]=[];
+  if(what.length)facts.push(`이번 발표에서 ${what.map((text,i,list)=>i<list.length-1?text:josa(text,'을','를')).join(', ')} 내놓았다.`);
+  if(purpose)facts.push(`${josa(purpose,'을','를')} 돕는 기능이다.`);
+  for(const entry of named)facts.push(...entry.facts);
+  const openItems=named.filter(entry=>entry.open).map(entry=>entry.name),watchParts=[openItems.length?`${openItems.join('·')}의 실제 공개 범위`:'',timed?`${timed.name}의 출시 일정`:''].filter(Boolean);
+  return {what,items:named,purpose,headline,facts,watch:watchParts.length?`${josa(watchParts.map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' '),'을','를')} 확인할 필요가 있다.`:null,sources:used};
+}

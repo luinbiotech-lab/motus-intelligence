@@ -25,13 +25,24 @@ interface DailyMasterBase {
 }
 /** A broker report shown as a card: the rating and target exactly as the broker published them. */
 export interface ArticleReportCard {company?:string|null;broker:string;analysts?:string;date:string;title:string;rating?:string|null;target?:string|null}
-export interface ArticleDeepParagraph {text:string;source?:{label:string;url:string;kind?:'article'};report?:ArticleReportCard}
+/** basis marks a sentence that is MOTUS's own inference or a watch point (2026-11-22: the label left the prose, the flag stays in data). */
+export interface ArticleDeepParagraph {text:string;source?:{label:string;url:string;kind?:'article'};report?:ArticleReportCard;basis?:'inference'|'watch'}
 /**
  * A composed article section. The role decides how it is set apart on the page (2026-11-04 owner-approved design):
  * data (charted figures), news (official or wire reports), broker (securities research, highlighted panel),
  * analysis (MOTUS reading, kept apart from facts) and watch (checkpoints).
  */
-export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
+/**
+ * One stock quote with its provenance (Luin DISAGREE 2026-12-02 on PR #152): the article sentence, chart, title and PDF
+ * table are all built from these records, never parsed back out of article text.
+ * - KRX_REGULAR_CLOSE: the Korea Exchange regular-session close (15:30), read after the session closed.
+ * - INTEGRATED_DAILY: Naver's daily row, which keeps moving with Nextrade (NXT) after-hours trading; it is a figure at the
+ *   observed time, not a close, and is never printed in a close column.
+ */
+export interface StockQuoteRecord {name:string;code:string;rank:number;tradeDate:string;exchange:'KRX'|'KRX+NXT';basis:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY';price:number;changePct:number;observedAt:string;source:{name:string;url:string};nxtPrice?:number|null}
+/** One index's session from Naver's daily index rows (Luin MINOR 2026-12-02: the lead says where the session turned). */
+export interface IndexSessionRecord {index:'KOSPI'|'KOSDAQ';tradeDate:string;open:number;high:number;low:number;close:number;changePct:number;prevChangePct:number|null;source:{name:string;url:string}}
+export interface ArticleDeepSection {key:string;title:string;intro?:string;placement?:'early'|'late'|'risks';role?:'data'|'news'|'broker'|'analysis'|'watch';bars?:Array<{label:string;value:number}>;records?:StockQuoteRecord[];intraday?:IndexSessionRecord[];image?:{url:string;alt:string;width:number;height:number};paragraphs:ArticleDeepParagraph[]}
 export interface AIIntelligenceIssue {
   headline:string;whatHappened:string[];coreContent:string;whyItMatters:string|null;
   relatedCompaniesIndustries:string[];marketConnection:string|null;institutionView:string|null;evidenceRefs:string[];

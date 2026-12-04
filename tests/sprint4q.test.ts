@@ -27,7 +27,8 @@ test('next live cycle creates review-ready AI, US and verified Korea units witho
     assert.equal(unit.humanReviewState,'APPROVAL_REQUIRED');
     assert.match(unit.canonicalLabel,/^(?:ai-intelligence|us-market|korea-market)$/);
     assert.match(unit.label,/^(?:AI 인텔리전스|미국증시|국내증시)$/);
-    assert.match(unit.render.html,/data-layout="editorial-article-4q"/);
+    // All three categories use the press layout since the 2026-12-01 owner card ('시안대로 적용', 미국·AI도 같은 형식).
+    assert.match(unit.render.html,/data-layout="press-article-1"/);
     assert.doesNotMatch(unit.render.html,/>왜 중요한가<|>무슨 일이 있었나<|>산업 연결<|>시장 연결<|>핵심 내용</);
     assert.doesNotMatch(unit.render.html,/fixture|sample marker|affiliate|commerce/i);
   }
@@ -44,16 +45,15 @@ test('AI editorial article explains three verified official events with clickabl
   assert.match(ai.render.html,/수학 결과/);
 });
 
-test('US editorial article preserves actual five-session series and four responsive SVG charts',()=>{
-  const us=createNextLiveCycle().units.find(unit=>unit.category==='US_MARKET')!;
-  assert.equal((us.render.html.match(/<svg\b/g)??[]).length,4);
-  assert.match(us.render.html,/7,818\.93/);
-  assert.match(us.render.html,/27,599\.79/);
-  assert.match(us.render.html,/51,521\.28/);
-  assert.match(us.render.html,/2,830\.30/);
-  assert.match(us.render.html,/최근 5거래일 종가/);
-  assert.match(us.render.html,/max-width\s*:\s*100%/i);
-  assert.match(us.render.html,/overflow-x\s*:\s*hidden/i);
+test('US press article prints the verified closes of all four indexes in wire form and a closing table',()=>{
+  const us=createNextLiveCycle().units.find(unit=>unit.category==='US_MARKET')!,html=us.render.html,text=html.replace(/<[^>]+>/g,' ');
+  // 2026-12-01 owner card: no dashboard chart grid; closes are written as a wire close report and repeated in one table.
+  assert.match(html,/data-layout="press-article-1"/);assert.match(html,/data-history-status="verified"/);
+  assert.match(text,/다우존스 산업평균지수는 전 거래일보다 0\.49% 오른 51,521\.28에/);
+  for(const close of ['7,818.93','27,599.79','51,521.28','2,830.30'])assert.ok(html.includes(close),close);
+  assert.match(html,/data-section="press-table"/);
+  assert.match(html,/max-width\s*:\s*100%/i);
+  assert.match(html,/overflow-x\s*:\s*hidden/i);
 });
 
 test('Korea 2026-10-07 uses cross-verified market facts and omits unavailable research',()=>{
@@ -68,12 +68,13 @@ test('Korea 2026-10-07 uses cross-verified market facts and omits unavailable re
   assert.ok(korea.warnings.includes('BROKERAGE_RESEARCH_SECTION_OMITTED'));
 });
 
-test('Korea editorial renderer is prose-first with one optional flow visual',()=>{
+test('Korea editorial renderer is prose-first in the press layout (owner card 2026-12-01)',()=>{
   const korea=createLiveEditorialCycle().units.find(unit=>unit.category==='KOREA_MARKET')!;
   const rendered=renderKoreaEditorialArticle(korea.viewModel as KoreaMarketDailyViewModel);
-  assert.match(rendered.html,/data-layout="editorial-article-4q"/);
-  assert.equal((rendered.html.match(/data-visualization="korea-investor-flow"/g)??[]).length,1);
+  assert.match(rendered.html,/data-layout="press-article-1"/);
   assert.ok((rendered.html.match(/<p\b/g)??[]).length>=5);
+  // No card-layout devices: numbered key-point box, analysis box, role labels.
+  assert.doesNotMatch(rendered.html,/data-section="key-points"|data-visualization="motus-analysis"|MOTUS 분석|해석\(추정\)|관전 포인트/);
   assert.doesNotMatch(rendered.html,/data-layout="responsive-indicator-cards"|Market Dashboard|dashboard card/i);
 });
 
