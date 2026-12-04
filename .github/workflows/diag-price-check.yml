@@ -9,19 +9,11 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 Luin UNSURE: compare Spec Insight (indexed, mobile crawl SUCCESSFUL 11/28) vs MOTUS (REDIRECT_ERROR) chains.
+      # 12/5 daily check M5-M9: MOTUS 12/4 KR article vs Naver top blogs / news, screenshots
+      - uses: actions/checkout@v4
       - run: |
-          set +e; mkdir out; cd out
-          G='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.69 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-          for u in https://spec-insight.blogspot.com/2026/11/blog-post_17.html http://spec-insight.blogspot.com/2026/11/blog-post_17.html https://motusnova.blogspot.com/2026/11/3-70.html http://motusnova.blogspot.com/2026/11/3-70.html https://spec-insight.blogspot.com/robots.txt; do
-            echo "== $u" >> r.txt
-            curl -sS -L --max-redirs 6 -o b.html -D - -A "$G" "$u" | grep -i -E '^(HTTP|location|x-robots|strict-transport|content-type)' >> r.txt
-            python3 -c "
-          import re;t=open('b.html',encoding='utf-8',errors='ignore').read()
-          print('canon',re.findall(r'<link[^>]*canonical[^>]*>',t)[:2]);print('metarobots',re.findall(r'<meta[^>]*name=.robots[^>]*>',t)[:2]);print('refresh',re.findall(r'http-equiv=.refresh[^>]*',t)[:2]);print('loc',re.findall(r'(?:window\.)?location(?:\.href)?\s*=|location\.replace',t)[:3]);print('size',len(t))" >> r.txt
-            sleep 8
-          done
-          rm -f b.html; cat r.txt
+          set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1205* out/; cd out
+          python3 dc1205.py; npm i -s playwright@1.49.1 >/dev/null 2>&1; npx -y playwright@1.49.1 install chromium >/dev/null 2>&1; node dc1205shot.cjs; ls -la
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm cmp1
+          cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1205
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
