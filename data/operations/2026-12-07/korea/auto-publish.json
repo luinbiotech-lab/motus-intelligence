@@ -1,10 +1,74 @@
 {
-  "state": "HOLD",
-  "reasonCode": "YAHOO_FINANCE_KOSDAQ_ROW_MISSING",
-  "reasonCodes": [
-    "YAHOO_FINANCE_KOSDAQ_ROW_MISSING"
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-04T08:23:38.561Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-07:korea",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+    "registeredAt": "2026-12-04T17:23:41+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-07:korea",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-07:korea|https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-07:korea"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-07:korea:sha256:a116857e19b7aac0aefa3a0b446a4098db8e1dcaaa66d0edd48ae3f8dfe64ec9",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-04T08:23:38.561Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-04T08:23:38.561Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-04T08:23:38.561Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-04T17:23:41+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "reason": "YAHOO_FINANCE_KOSDAQ_ROW_MISSING",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "2597965097281237715",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+  "publishedAt": "2026-12-04T17:23:41+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }
