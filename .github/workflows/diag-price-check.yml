@@ -9,23 +9,18 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 comments/subscribe audit: does the live theme show comments, feed links, follow widgets?
+      # 12/4 Naver blog state (divine_calling): last posts and categories from public RSS.
       - run: |
           set +e; mkdir out; cd out
-          UA='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
-          U=https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html
-          for v in "$U" ; do
-            curl -sS -L -A "$UA" "$v" -o p.html -w "== $v code=%{http_code} size=%{size_download}\n" >> r.txt
-            for k in comment-form commentForm 'id="comments"' comments-block blogger.com/comment 'feeds/posts/default' 'feeds/' FollowByEmail Follower Subscribe 'widget Feed' 'class="widget' allowComments 'comment-footer' 'comment-replybox' 'Post a Comment' '댓글' '구독'; do printf '%s=%s ' "$k" "$(grep -o -- "$k" p.html | wc -l)" >> r.txt; done; echo >> r.txt
-            grep -oE "id='[A-Za-z]+[0-9]+'|id=\"[A-Za-z]+[0-9]+\"" p.html | sort -u | tr '\n' ' ' >> r.txt; echo >> r.txt
-          done
-          curl -sS -A "$UA" "https://www.blogger.com/feeds/$(grep -oE 'blogId=[0-9]+' p.html | head -1 | cut -d= -f2)/posts/default?max-results=0" -o f.xml -w "feed code=%{http_code}\n" >> r.txt
-          curl -sS -o /dev/null -w "atom code=%{http_code}\n" https://motusnova.blogspot.com/feeds/posts/default >> r.txt
-          curl -sS -o /dev/null -w "rss code=%{http_code}\n" "https://motusnova.blogspot.com/feeds/posts/default?alt=rss" >> r.txt
-          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1; sleep 20
-          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,14000 --user-agent="$UA" --screenshot=m.png "$U?m=1" 2>/dev/null; ls -la m.png >> r.txt
-          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,2400 --user-agent="$UA" --screenshot=home.png "https://motusnova.blogspot.com/?m=1" 2>/dev/null
-          rm -f p.html f.xml; cat r.txt
+          curl -sS "https://rss.blog.naver.com/divine_calling.xml" -o f.xml -w "rss=%{http_code}\n" > r.txt
+          python3 -c "
+          import re,html
+          t=open('f.xml',encoding='utf-8',errors='ignore').read()
+          for it in re.findall(r'<item>([\s\S]*?)</item>',t)[:30]:
+            g=lambda k:(re.search('<'+k+r'>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?</'+k+'>',it) or [None,''])[1]
+            print(g('pubDate')[:16],'|',g('category'),'|',html.unescape(g('title'))[:60])
+          " >> r.txt
+          rm -f f.xml; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt *.png && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm cmt2
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm nv1
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
