@@ -1,0 +1,12 @@
+{
+  "collectedAt": "2026-12-04T08:12:12.693Z",
+  "signalDate": null,
+  "provider": null,
+  "freshness": "NO_SEARCH_SIGNAL",
+  "fallbackReason": "NO_PRE_RENDER_SEARCH_CONTEXT",
+  "warnings": [],
+  "orderedTopicIds": [],
+  "selectedSecondaryTopicId": null,
+  "factsChanged": false,
+  "gateOverride": false
+}
