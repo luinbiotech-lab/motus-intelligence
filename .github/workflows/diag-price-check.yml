@@ -14,13 +14,13 @@ jobs:
           set +e; mkdir out; cd out
           sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1
           UA='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
-          curl -sS -L -A "$UA" "https://m.yna.co.kr/economy/stock-market" -o s.html -w "section=%{http_code}\n" > r.txt
-          V=$(grep -oE '/view/AKR[0-9A-Z]+' s.html | head -1); echo "view=$V" >> r.txt
+          curl -sS -L -A "$UA" "https://m.yna.co.kr/economy/all" -o s.html -w "section=%{http_code}\n" > r.txt
+          V=$(grep -oE '/view/AKR[0-9A-Z]+' s.html | head -1); [ -z "$V" ] && { curl -sS -L -A "$UA" https://m.yna.co.kr/ -o s.html; V=$(grep -oE '/view/AKR[0-9A-Z]+' s.html | head -1); }; echo "view=$V" >> r.txt
           curl -sS -L -A "$UA" "https://m.yna.co.kr$V" -o a.html -w "article=%{http_code}\n" >> r.txt
           grep -oE '<title>[^<]*' a.html >> r.txt
           for k in 댓글 공유 카카오 링크 '글자' 구독 기자 '많이 본' '관련' 'share' 'comment' 'subscribe' 'reporter' 'font'; do printf '%s=%s ' "$k" "$(grep -o -i -- "$k" a.html | wc -l)" >> r.txt; done; echo >> r.txt
           google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,9000 --user-agent="$UA" --virtual-time-budget=8000 --screenshot=y.png "https://m.yna.co.kr$V" 2>/dev/null; ls -la y.png >> r.txt
           rm -f *.html; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt y.png && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm yna1
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt y.png && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm yna2
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
