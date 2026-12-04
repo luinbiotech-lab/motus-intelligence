@@ -1,10 +1,10 @@
 {
-  "state": "HOLD",
-  "reasonCode": "YAHOO_FINANCE_HTTP_429",
-  "reasonCodes": [
-    "YAHOO_FINANCE_HTTP_429"
-  ],
-  "reason": "YAHOO_FINANCE_HTTP_429",
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_IN_PERSISTED_LEDGER",
+  "identity": "2026-12-07|KOREA_MARKET",
+  "postId": "2597965097281237715",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+  "reason": "persistent publish ledger already records this publication identity",
   "insertCallCount": 0,
   "publishCallCount": 0
 }
