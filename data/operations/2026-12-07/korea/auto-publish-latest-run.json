@@ -1,0 +1,10 @@
+{
+  "state": "HOLD",
+  "reasonCode": "YAHOO_FINANCE_HTTP_429",
+  "reasonCodes": [
+    "YAHOO_FINANCE_HTTP_429"
+  ],
+  "reason": "YAHOO_FINANCE_HTTP_429",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
