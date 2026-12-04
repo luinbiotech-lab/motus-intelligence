@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:7af0e8c09243785ee5df0a9625c972b6e37d5182f5c4bf25b176804d13e60eb6",
+  "articleFingerprint": "sha256:5f557049b300de8cddf1a7d7e20476162df3fef6fcd927342828993080431ab7",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-04T10:50:36.581Z",
-  "expiresAt": "2026-12-04T12:20:36.581Z",
+  "verifiedAt": "2026-12-04T11:40:49.460Z",
+  "expiresAt": "2026-12-04T13:10:49.460Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -52,14 +52,14 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-04/how-23-5-stock-market-trading-could-reshape-financial-markets",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-04/traders-eye-jobs-data-as-test-for-rate-volatility-and-fed-path",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-as-ai-driven-crypto-rout-revives-haven-demand",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment",
     "market-research:article:https://www.cnbc.com/2026/12/03/buffetts-best-advice-for-most-individual-investors.html",
     "market-research:article:https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
     "treasury:10y:2026",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:c1679d1c87840ae43f5df70361f33a329ccebd3c1d3c835f0685ee3294497ee4",
+  "sourceAuditFingerprint": "sha256:2366791802c54fc2eeab0ab2354c9fa187b79323ba619e47dbf8dd37b86494b6",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
