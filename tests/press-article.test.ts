@@ -40,11 +40,11 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   assert.equal(t.paragraphs[3],'연합인포맥스는 "코스피가 증권시장안정펀드(증안펀드) 확대 가동 기대감에 힘입어 \'5천피\'를 훌쩍 웃돈 채 마감했다"고 전했다.');
   assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 6종목 모두 올라');
   // MOT-060 / Luin 2026-12-01: Naver's daily row moves with after-hours trading, so no won price is printed as a close.
-  assert.match(t.stockParagraphs.join(' '),/기사 작성 시점 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
+  assert.match(t.stockParagraphs.join(' '),/관측 시각을 확인하지 못한 넥스트레이드 포함 시세 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
   assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
   assert.match(t.stockParagraphs.join(' '),/iM증권은 지난 27일 낸 현대차 보고서에서 투자의견 '매수'와 목표주가 60만원을 제시했다\./);
   assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다. 외국인 순매수와 원화 강세가 같은 날 나타났다.');
-  assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%.']);
+  assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%(넥스트레이드 포함 시세, 관측 시각 미확인).']);
 });
 
 test('the press layout has no card-layout devices, labels or method notes',()=>{
