@@ -9,18 +9,18 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/4 Naver blog state (divine_calling): last posts and categories from public RSS.
+      # 12/4 M9: one press outlet (Yonhap mobile) article page, screenshot + element inventory.
       - run: |
           set +e; mkdir out; cd out
-          curl -sS "https://rss.blog.naver.com/divine_calling.xml" -o f.xml -w "rss=%{http_code}\n" > r.txt
-          python3 -c "
-          import re,html
-          t=open('f.xml',encoding='utf-8',errors='ignore').read()
-          for it in re.findall(r'<item>([\s\S]*?)</item>',t)[:30]:
-            g=lambda k:(re.search('<'+k+r'>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?</'+k+'>',it) or [None,''])[1]
-            print(g('pubDate')[:16],'|',g('category'),'|',html.unescape(g('title'))[:60])
-          " >> r.txt
-          rm -f f.xml; cat r.txt
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1
+          UA='Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
+          curl -sS -L -A "$UA" "https://m.yna.co.kr/economy/stock-market" -o s.html -w "section=%{http_code}\n" > r.txt
+          V=$(grep -oE '/view/AKR[0-9A-Z]+' s.html | head -1); echo "view=$V" >> r.txt
+          curl -sS -L -A "$UA" "https://m.yna.co.kr$V" -o a.html -w "article=%{http_code}\n" >> r.txt
+          grep -oE '<title>[^<]*' a.html >> r.txt
+          for k in 댓글 공유 카카오 링크 '글자' 구독 기자 '많이 본' '관련' 'share' 'comment' 'subscribe' 'reporter' 'font'; do printf '%s=%s ' "$k" "$(grep -o -i -- "$k" a.html | wc -l)" >> r.txt; done; echo >> r.txt
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=412,9000 --user-agent="$UA" --virtual-time-budget=8000 --screenshot=y.png "https://m.yna.co.kr$V" 2>/dev/null; ls -la y.png >> r.txt
+          rm -f *.html; cat r.txt
       - run: |
-          cd out && git init -q && git checkout -q -b diag-price && git add r.txt && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm nv1
+          cd out && git init -q && git checkout -q -b diag-price && git add r.txt y.png && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm yna1
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
