@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "6c75a867d35b893d",
+  "bundleHash": "f00aedfca0f95450",
   "operationDate": "2026-12-04",
   "sessionDate": "2026-12-03",
   "facts": [
@@ -13,23 +13,23 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "엔비디아는 2026년 12월 04일(한국 시간) 공식 블로그에 「Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 미국이다. 원문은 100기가와트 등의 수치를 명시했다.",
-      "publisher": "엔비디아",
-      "sourceUrl": "https://blogs.nvidia.com/blog/grid-data-centers/"
+      "text": "구글은 2026년 12월 03일(한국 시간) 공식 블로그에 「3 Gemini holiday trends — and prompts to try」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini이다. 원문에서 함께 언급된 국가·기업은 미국이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "구글은 2026년 12월 04일(한국 시간) 공식 블로그에 「Introducing mid-conversation instructions in the Gemini API」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini이다.",
-      "publisher": "구글",
-      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+      "text": "엔비디아는 2026년 12월 04일(한국 시간) 공식 블로그에 「NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 CUDA이다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
     },
     {
       "id": "F4",
       "kind": "official",
-      "text": "구글은 2026년 12월 04일(한국 시간) 공식 블로그에 「The latest AI news we announced in November 2026」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Gemini 4이다. 원문에서 함께 언급된 국가·기업은 애플이다.",
-      "publisher": "구글",
-      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+      "text": "엔비디아는 2026년 12월 04일(한국 시간) 공식 블로그에 「NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’」 제목의 발표를 게시했다. 원문 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Blackwell Ultra이다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
     },
     {
       "id": "F5",
