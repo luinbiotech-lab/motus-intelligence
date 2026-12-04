@@ -12,5 +12,12 @@
     "publicationId": "motus-live-2026-12-03:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
     "publishedAt": "2026-12-04T08:42:29+09:00"
+  },
+  {
+    "idempotencyKey": "weekly:motus-live-2026-12-04:ai",
+    "category": "AI_INTELLIGENCE",
+    "publicationId": "motus-live-2026-12-04:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai_01316040356.html",
+    "publishedAt": "2026-12-04T12:34:45+09:00"
   }
 ]

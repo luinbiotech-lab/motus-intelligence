@@ -1,0 +1,150 @@
+{
+  "schema": "motus.ai-facts/1",
+  "bundleHash": "6c75a867d35b893d",
+  "operationDate": "2026-12-04",
+  "sessionDate": "2026-12-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "calendar",
+      "text": "기사 발행일은 2026-12-04이다. 주가는 직전 미국 정규장(2026-12-03, 12월 3일) 종가 기준이다.",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "F2",
+      "kind": "official",
+      "text": "엔비디아는 2026년 12월 04일(한국 시간) 공식 블로그에 「Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 미국이다. 원문은 100기가와트 등의 수치를 명시했다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/grid-data-centers/"
+    },
+    {
+      "id": "F3",
+      "kind": "official",
+      "text": "구글은 2026년 12월 04일(한국 시간) 공식 블로그에 「Introducing mid-conversation instructions in the Gemini API」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+    },
+    {
+      "id": "F4",
+      "kind": "official",
+      "text": "구글은 2026년 12월 04일(한국 시간) 공식 블로그에 「The latest AI news we announced in November 2026」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Gemini 4이다. 원문에서 함께 언급된 국가·기업은 애플이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+    },
+    {
+      "id": "F5",
+      "kind": "price",
+      "text": "10개 종목 가운데 5개가 올랐다. 가장 강한 종목은 AMD(AMD, +7.14%), 가장 약한 종목은 메타(META, -2.91%)였다.",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F6",
+      "kind": "price",
+      "text": "AMD AMD: 직전 정규장 등락 +7.14%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F7",
+      "kind": "price",
+      "text": "TSMC TSM: 직전 정규장 등락 +1.47%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F8",
+      "kind": "price",
+      "text": "브로드컴 AVGO: 직전 정규장 등락 +1.09%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F9",
+      "kind": "price",
+      "text": "오라클 ORCL: 직전 정규장 등락 +0.47%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F10",
+      "kind": "price",
+      "text": "알파벳 GOOGL: 직전 정규장 등락 +0.03%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F11",
+      "kind": "price",
+      "text": "엔비디아 NVDA: 직전 정규장 등락 -0.76%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F12",
+      "kind": "price",
+      "text": "팔란티어 PLTR: 직전 정규장 등락 -1.13%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F13",
+      "kind": "price",
+      "text": "아마존 AMZN: 직전 정규장 등락 -1.41%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F14",
+      "kind": "price",
+      "text": "마이크로소프트 MSFT: 직전 정규장 등락 -1.98%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F15",
+      "kind": "price",
+      "text": "메타 META: 직전 정규장 등락 -2.91%",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "F16",
+      "kind": "broker",
+      "text": "신한투자증권은 12월 4일 아침 리포트 「Daily Market Digest (12월 4일)」에서 “미국 시장은 Jensen Huang 청문회 소화 속 반도체 강세에도 빅테크 부진 등 혼조. S&P500 +0.1%, NASDAQ +0.3%, Dow -0.2%, SOX +3.9%”라고 진단했다.",
+      "publisher": "신한투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261204_market_904196000.pdf"
+    },
+    {
+      "id": "F17",
+      "kind": "broker",
+      "text": "KB증권은 12월 4일 아침 리포트 「12/4 KB 리서치 모닝코멘트」에서 “의회 청문회 여파, 수출 규제 강화 우려에 엔비디아 약세. 여타 반도체 강세로 나스닥 상승, 다우는 숨 고르기”라고 진단했다.",
+      "publisher": "KB증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/58/20261204_market_526124000.pdf"
+    },
+    {
+      "id": "F18",
+      "kind": "broker",
+      "text": "경계 요인도 제시됐다. KB증권은 “세일즈포스, 3분기 실적 예상 상회에도 4분기 매출 전망 실망감에 -4.9%, AI 사업의 수익화 지연 우려 부각”이라고 짚었다.",
+      "publisher": "KB증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/58/20261204_market_526124000.pdf"
+    },
+    {
+      "id": "F19",
+      "kind": "broker",
+      "text": "유진투자증권은 「엔비디아 청문회에도 반도체 반등 & 비트코인 2년래 최저」에서 “뉴욕증시 3대 지수, 반도체 강세 & 빅테크·소프트웨어 약세 속 혼조. 다우(-0.2%)·S&P500(+0.06%)·나스닥(+0.3%), 필라델피아 반도체(+3.9%)”, “미 정보당국·빅테크가 AI발 위협에 대비한 암호체계 전면 개편을 이례적으로 촉구. 비트코인은 5.1만 달러 부근까지 밀리며 2년래 최저, 암호화폐 시총은 2조 달러 하회. 반면 사이버보안주는 급등. 팔로 알토(+14.2%)·크라우드스트라이크(+13.5%)·클라우드플레어(+13.2%)”, “빅테크는 메타(-2.9%)·마이크로소프트(-2.0%)·애플(-1.2%) 약세. 세일즈포스(-4.8%)는 4분기 가이던스(EPS $3.39~3.41·매출 $121.4~122.9억)가 예상치($3.55·$123.4억)를 밑돌며 급락”이라고 밝혔다.",
+      "publisher": "유진투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261204_market_257424000.pdf"
+    },
+    {
+      "id": "F20",
+      "kind": "broker",
+      "text": "유진투자증권은 「반도체에서 전력기기로 상승 확산, 코스피 6거래일 연속 상승」에서 “국내 양대 증시는 외국인에 이어 기관 매수세 유입으로 반도체 대형주 반등 & 美 에너지 인프라 인허가 개혁법(BAAJA) 하원 통과에 따른 전력기기 급등에 동반 상승. 코스피는 오후 들어 상승폭을 키우며 6거래일 연속 상승, 종가 기준 21거래일 만에 5,500선 회복(코스피 +3.2%·코스닥 +3.3%)”, “2)美 BAAJA 하원 통과 & 전력기기 급등. 발전소·송전망·데이터센터 인허가 절차를 간소화하는 BAAJA가 1일(현지시간) 상원안 그대로 하원을 통과, 트럼프 대통령 서명만 남겨두고 있음. 전력기기(HD현대일렉트릭 +20.1%·LS ELECTRIC +13.4%)·전선(대한전선 +17.3%) 급등”, “코스피 외국인(+6,490억원)·기관(+6,896억원) vs 개인(-2조2,751억원), 코스닥 외국인(+1,885억원)·기관(+1,574억원) vs 개인(-3,619억원). 여타 아시아 증시는 닛케이225(+1.6%)·대만 가권(+1.9%) 상승, 홍콩 항셍(-0.6%) 하락”이라고 밝혔다.",
+      "publisher": "유진투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261204_market_257424000.pdf"
+    },
+    {
+      "id": "F21",
+      "kind": "broker",
+      "text": "KB증권은 「프로젝트 개발이 용이한 구조로 변화 (12/3, 김준섭). LS ELECTRIC +13%대 등」에서 “또한, 이번 BAAJA 하원 통과는 초당적 AI 정책 기조가 구체화된 결과로, 향후 AI 전력”, “건설, 조선, 방산 업종으로도 저가매수 유입. KRX 기계장비 +7%대, KRX 건설업 +6%대”라고 밝혔다.",
+      "publisher": "KB증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/58/20261204_market_577913000.pdf"
+    },
+    {
+      "id": "F22",
+      "kind": "broker",
+      "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 한온시스템(한화투자증권, 12월 3일, Buy, 목표주가 5,100원), 하이록코리아(대신증권, 12월 3일, nr), GS건설(iM증권, 12월 2일, Buy, 목표주가 42,000원), 매드업(0039P0) 돈 잘 버는 AI(SK증권, 12월 2일, 매수, 목표주가 14,500원).",
+      "publisher": "한화투자증권",
+      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654733"
+    }
+  ]
+}
