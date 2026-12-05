@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:24209aa0191f717d9ff14cfa230987ed3b4be42f96946afa4b7633fb2b07993a",
+  "articleFingerprint": "sha256:92f6fe954fd9e285bcc48ed1424bdeef953fcf8a3f278c647bfe6cd18ba7c9aa",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-05T04:44:18.376Z",
-  "expiresAt": "2026-12-05T06:14:18.376Z",
+  "verifiedAt": "2026-12-05T09:46:15.855Z",
+  "expiresAt": "2026-12-05T11:16:15.855Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -38,6 +38,7 @@
     "deep:yahoo:spark:megacaps",
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
+    "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
@@ -47,14 +48,14 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-05/bofa-ceo-moynihan-on-dealmaking-with-warren-buffett-video",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-05/investors-ditched-bullish-european-stocks-call-and-got-burned",
     "market-research:article:https://www.bloomberg.com/news/videos/2026-12-05/wall-street-week-jensen-s-second-term-housing-paradox-video",
     "market-research:article:https://www.cnbc.com/2026/12/04/as-tech-stocks-tank-options-bulls-find-new-hero-in-overlooked-cyber-etfs.html",
     "market-research:article:https://www.cnbc.com/2026/12/04/carl-icahns-stock-tumbles-on-credit-report.html",
     "treasury:10y:2026",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:4c77225b9131e4ea6b62c84d0afd3d0d9b63a6ba0b77ef84826ea63bf261f14d",
+  "sourceAuditFingerprint": "sha256:49abccbb0aa110c028276ba4d876e3a1e53b179547b22ba02d6e6090a9ad8495",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
