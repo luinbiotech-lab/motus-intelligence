@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-03T20:44:05.074Z",
+  "updatedAt": "2026-12-05T02:40:06.392Z",
   "items": [
     {
-      "postId": "436293680527295070",
-      "url": "https://motusnova.blogspot.com/2026/11/1130124royal-bank-of-canada-67-09.html",
-      "title": "주간 증시 전망(11/30~12/4)｜Royal Bank Of Canada 실적 주목…지난주 나스닥 6.7% 상승·코스피 0.9% 상승",
+      "postId": "1123753520016727596",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-2-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 2일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
-        "주간 증시"
+        "리포트"
       ],
-      "originalSha256": "sha256:4eb4304db0536b63096c5d0d71e61902cc40a9e8ad13729767918fc8ccf8063d",
-      "proposedSha256": "sha256:7bcf09e21e3763ccc4b6ed4aa4ea043e92b9f37c40673757723055ff9f3fbe6b",
+      "originalSha256": "sha256:ea2bf9bcb69b569a4119c028c1d4eb7a522bb4ab492b5b793f45b37ea93faf6c",
+      "proposedSha256": "sha256:6ad11328ad66b28f5a4a4149e0cee6784db6860f6e64fc19df6925899b9ac3b4",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "533825539384811729",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-11-30.html",
-      "title": "[데일리 리포트] 2026년 11월 30일 국내 증시 핵심 정리",
+      "postId": "3634556138907164545",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-3-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 3일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:c9683c9faa74ee77061079e3d27909453510ae4e4a53c1c9f030d675f3d15b03",
-      "proposedSha256": "sha256:58364158df7759ab077b0bea48a287cc61807626a1956edd7325e682a8f77948",
+      "originalSha256": "sha256:d092157fcb24ca6afe7d0ce22d8e84e11d43d31044f6b94289fb140905a4501a",
+      "proposedSha256": "sha256:8202cf156c9802a813eabb3ba8108b7b7ab8a82c2e436f5d9e0b9f4208d4fb27",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "639366033504361367",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-1-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 1일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "681863919032558403",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-4-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 4일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:fe73b9ee98d3954054c97caf3f6be1f9e5b94c3a1f16f181834c555001a049c0",
-      "proposedSha256": "sha256:b73565f79c48825a8b6658fb2a6c82e6b5df32d213c6146e7f71c087ccecff8e",
+      "originalSha256": "sha256:4eeea1f4ce89809e92d46100103dc927f180307ebafd804b6201c569e27d907d",
+      "proposedSha256": "sha256:d18fa430b2e90e941e22a261f5a09c1726aecf666bb60c03a1be80a1aa176a3f",
       "image": null,
       "relatedCount": 6
     }
