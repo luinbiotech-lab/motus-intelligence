@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:fb7f2461feaccbf79f35c869cd77aad833a2d46589d565156882d8cf3c09edad",
+  "articleFingerprint": "sha256:3d141e2497ae428464ff859271affcc1e64c0e0eacf627c558f7276a8aad797b",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-04T23:41:48.663Z",
-  "expiresAt": "2026-12-05T01:11:48.663Z",
+  "verifiedAt": "2026-12-05T03:08:29.563Z",
+  "expiresAt": "2026-12-05T04:38:29.563Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -46,15 +46,15 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-04/futures-slip-on-openai-revenue-worries-looming-us-jobs-report",
+    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-05/bofa-ceo-moynihan-on-dealmaking-with-warren-buffett-video",
+    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-05/wall-street-week-jensen-s-second-term-housing-paradox-video",
     "market-research:article:https://www.cnbc.com/2026/12/04/as-tech-stocks-tank-options-bulls-find-new-hero-in-overlooked-cyber-etfs.html",
     "market-research:article:https://www.cnbc.com/2026/12/04/carl-icahns-stock-tumbles-on-credit-report.html",
     "treasury:10y:2026",
     "yahoo-us:nasdaq",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:ff33753b38bb9f09000cebdf682406081a014c34081732947496e73e9fa9c26d",
+  "sourceAuditFingerprint": "sha256:b6cbe3e5d7053f4cce47be49d3bb7b7d3e22ede0c992be9c81745422f45c9997",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
