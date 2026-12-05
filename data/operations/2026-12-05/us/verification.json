@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:3d141e2497ae428464ff859271affcc1e64c0e0eacf627c558f7276a8aad797b",
+  "articleFingerprint": "sha256:24209aa0191f717d9ff14cfa230987ed3b4be42f96946afa4b7633fb2b07993a",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-05T03:08:29.563Z",
-  "expiresAt": "2026-12-05T04:38:29.563Z",
+  "verifiedAt": "2026-12-05T04:44:18.376Z",
+  "expiresAt": "2026-12-05T06:14:18.376Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -43,6 +43,7 @@
     "fred:DGS10",
     "fred:VIXCLS",
     "fred:dow-jones",
+    "fred:nasdaq",
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
@@ -51,10 +52,9 @@
     "market-research:article:https://www.cnbc.com/2026/12/04/as-tech-stocks-tank-options-bulls-find-new-hero-in-overlooked-cyber-etfs.html",
     "market-research:article:https://www.cnbc.com/2026/12/04/carl-icahns-stock-tumbles-on-credit-report.html",
     "treasury:10y:2026",
-    "yahoo-us:nasdaq",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:b6cbe3e5d7053f4cce47be49d3bb7b7d3e22ede0c992be9c81745422f45c9997",
+  "sourceAuditFingerprint": "sha256:4c77225b9131e4ea6b62c84d0afd3d0d9b63a6ba0b77ef84826ea63bf261f14d",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
