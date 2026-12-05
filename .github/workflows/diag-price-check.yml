@@ -12,8 +12,8 @@ jobs:
       # 12/5 daily check M5-M9 round 4 naver sector endpoint probe: KR article text, naver blogs, MT, KR page elements
       - uses: actions/checkout@v4
       - run: |
-          set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1205d* out/; cd out
-          python3 dc1205d.py; ls -la
+          set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1206* out/; cd out
+          python3 dc1206.py; ls -la
       - run: |
-          cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1205d
+          cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1206
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
