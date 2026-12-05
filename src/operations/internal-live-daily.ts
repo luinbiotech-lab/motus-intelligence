@@ -71,13 +71,19 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
  private async us(at:string):Promise<InternalBuildResult>{const audit:InternalSourceAuditEntry[]=[];try{
    const expectedSession=latestCompletedSession('US',at),specs=[['sp500','S&P 500','SP500','^GSPC'],['nasdaq','Nasdaq','NASDAQCOM','^IXIC'],['dow-jones','Dow Jones','DJIA','^DJI']] as const;
    // Russell 2000 and DXY remain optional when the provider does not license the exact index. Proxies are never substituted.
-   const twelveResults=await Promise.allSettled([this.twelve('RUT','US_MARKET',at,audit,'russell-2000','Russell 2000',90),this.twelve('DXY','US_MARKET',at,audit,'dxy','DXY (달러인덱스)',2)]);
+   // MOT-067: the Twelve Data free plan answers 404 for RUT and DXY every day, so the same exact indices are read from Yahoo
+   // (^RUT, DX-Y.NYB = ICE U.S. Dollar Index) with the same session-date check. Still no proxy substitution.
+   const twelveResults=await Promise.allSettled([this.twelve('RUT','US_MARKET',at,audit,'russell-2000','Russell 2000',90).catch(()=>this.yahooUsIndex('^RUT','Russell 2000','russell-2000',at,audit,expectedSession.date)),this.twelve('DXY','US_MARKET',at,audit,'dxy','DXY (달러인덱스)',2).catch(()=>this.yahooUsIndex('DX-Y.NYB','DXY (달러인덱스)','dxy',at,audit,expectedSession.date))]);
    const rut=twelveResults[0]?.status==='fulfilled'?twelveResults[0].value:null,dxy=twelveResults[1]?.status==='fulfilled'?twelveResults[1].value:null;
    const histories=[] as Array<{label:string;url:string;points:Point[]}>;
    for(const [key,label,id,yahooSymbol] of specs)histories.push(await this.usIndexSeries({id,yahooSymbol,key,label,at,audit,expectedDate:expectedSession.date}));if(rut&&rut.points.length>=63)histories.push(rut);
    let tenYear=await this.usTenYearSeries(at,audit);
    const optionalMetricResults=await Promise.allSettled([this.fred('VIXCLS','US_MARKET',at,audit,'VIXCLS','VIX (변동성지수)',10),this.fred('DCOILBRENTEU','US_MARKET',at,audit,'DCOILBRENTEU','Brent (브렌트유)',10)]);
-   const vix=optionalMetricResults[0]?.status==='fulfilled'?optionalMetricResults[0].value:null,brent=optionalMetricResults[1]?.status==='fulfilled'?optionalMetricResults[1].value:null;
+   let vix=optionalMetricResults[0]?.status==='fulfilled'?optionalMetricResults[0].value:null;
+   // MOT-067: FRED posts VIXCLS a day late, so the session's own close comes from Yahoo ^VIX (Cboe VIX, same index). Brent stays
+   // FRED-only: the spot series (DCOILBRENTEU) has no exact Yahoo equivalent and BZ=F futures would be a proxy.
+   if(vix?.points.at(-1)?.date!==expectedSession.date){try{vix=await this.yahooUsIndex('^VIX','VIX (변동성지수)','vix',at,audit,expectedSession.date)}catch{/* keep FRED, the stale guard below still applies */}}
+   const brent=optionalMetricResults[1]?.status==='fulfilled'?optionalMetricResults[1].value:null;
    if(histories.some(item=>item.points.length<63))throw new Error('US_63_SESSION_HISTORY_INCOMPLETE');
    const latestDates=histories.slice(0,3).map(item=>item.points.at(-1)!.date);if(new Set(latestDates).size!==1)throw new Error('US_INDEX_SESSION_DATE_MISMATCH');const observedDate=latestDates[0]!;if(observedDate!==expectedSession.date)throw new Error(`US_COMPLETED_SESSION_MISMATCH:${observedDate}:${expectedSession.date}`);audit.push({sourceId:'calendar:nyse',category:'US_MARKET',url:expectedSession.sourceUrl,status:'PASS',recordCount:1,collectedAt:at,error:null,observedDate:expectedSession.date,referenceDate:observedDate});if(histories[3]?.points.at(-1)?.date!==observedDate)histories.splice(3,1);
    // FRED posts the 10-year yield a day late; the Treasury curve usually has the session's own value by the morning run.
