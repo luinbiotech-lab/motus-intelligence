@@ -32,13 +32,21 @@ export function wireTime(value:string):number {
   return bare?Date.parse(`${bare[1]}T${bare[2]!.length===5?bare[2]+':00':bare[2]}+09:00`):Date.parse(value);
 }
 
-/** The first sentence of the summary that gives a reason for the move (pure index-level lines are skipped). */
+/**
+ * Feed summaries are cut at a fixed length and end in a marker ('…', '..', '...'), e.g. 2026-11-30 연합뉴스
+ * '…6% 이상 오르며 4..' (MOT-068). Such a fragment is not a quotable sentence, whatever its causal words.
+ */
+export function isTruncatedFragment(sentence:string):boolean {
+  return /(?:\.{2,}|…|‥)\s*["'”’」』)\]]*\s*$/.test(sentence.trim());
+}
+
+/** The first sentence of the summary that gives a reason for the move (pure index-level lines and cut fragments are skipped). */
 export function causalSentence(description:string):string|null {
   const sentences=description.replace(/^\s*[[(][^\])]{0,40}[\])]\s*[^=]{0,30}=\s*/,'').split(/(?<=다\.)\s*|\n+/).map(item=>item.trim()).filter(Boolean);
   for(const sentence of sentences){
     if(sentence.length<15||sentence.length>150)continue;
     const digits=(sentence.match(/\d/g)??[]).length/sentence.length;
-    if(digits>0.12||/후속기사|무단 전재|저작권/.test(sentence))continue;
+    if(digits>0.12||/후속기사|무단 전재|저작권/.test(sentence)||isTruncatedFragment(sentence))continue;
     if(CAUSAL.test(sentence))return sentence;
   }
   return null;

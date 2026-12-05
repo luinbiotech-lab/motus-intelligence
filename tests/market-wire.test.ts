@@ -111,3 +111,20 @@ test('wire paragraphs link as articles; Latin names take the particle by sound',
   assert.equal(josa('Boeing(BA)','이','가'),'Boeing(BA)이');
   assert.equal(josa('AMD','은','는'),'AMD는');assert.equal(josa('RTX Spark','은','는'),'RTX Spark는');
 });
+
+// MOT-068 / MO-48: the 2026-11-30 국내 저녁판 quoted a 연합뉴스 summary cut mid-number ('…오르며 4..').
+test('causal sentence skips feed summaries cut with a truncation marker', () => {
+  const cut='30일 코스피가 증권시장안정펀드(증안펀드) 가동 기대감과 AI 관련 저가 매수세에 힘입어 6% 이상 오르며 4..';
+  assert.equal(causalSentence(cut),null);
+  assert.equal(causalSentence('코스피가 반도체 실적 우려에 하락했다는 분석이 나오면서 투자심리가 위축됐…'),null);
+  assert.equal(causalSentence('외국인 순매도에 코스피가 밀리며 투자심리가 흔들렸고...”'),null);
+  // A complete causal sentence after a cut fragment is still found; decimals inside a sentence are not markers.
+  assert.equal(causalSentence(`${cut}\n외국인 순매수에 힘입어 코스피가 6.2% 급등 마감했다.`),'외국인 순매수에 힘입어 코스피가 6.2% 급등 마감했다.');
+  assert.equal(causalSentence('증안펀드 기대감에 힘입어 코스피가 크게 올랐다.'),'증안펀드 기대감에 힘입어 코스피가 크게 올랐다.');
+});
+
+test('a close report whose only summary is cut keeps no sentence, so its article is read instead', () => {
+  const feed=`<rss><channel><item><title><![CDATA[코스피, 증안펀드 기대감에 6.2% 급등…'5천피' 탈환(종합)]]></title><link>https://example.test/wire/k1</link><pubDate>Mon, 30 Nov 2026 16:05:00 +0900</pubDate><description><![CDATA[(서울=통신) 기자 = 30일 코스피가 증권시장안정펀드(증안펀드) 가동 기대감과 AI 관련 저가 매수세에 힘입어 6% 이상 오르며 4..]]></description></item></channel></rss>`;
+  const [report]=parseWireFeed(feed,{url:'https://example.test/k.xml',publisher:'연합뉴스'});
+  assert.equal(report?.sentence,null);
+});
