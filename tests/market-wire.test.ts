@@ -127,6 +127,8 @@ test('a close report whose only summary is cut keeps no sentence, so its article
   const feed=`<rss><channel><item><title><![CDATA[코스피, 증안펀드 기대감에 6.2% 급등…'5천피' 탈환(종합)]]></title><link>https://example.test/wire/k1</link><pubDate>Mon, 30 Nov 2026 16:05:00 +0900</pubDate><description><![CDATA[(서울=통신) 기자 = 30일 코스피가 증권시장안정펀드(증안펀드) 가동 기대감과 AI 관련 저가 매수세에 힘입어 6% 이상 오르며 4..]]></description></item></channel></rss>`;
   const [report]=parseWireFeed(feed,{url:'https://example.test/k.xml',publisher:'연합뉴스'});
   assert.equal(report?.sentence,null);
+});
+
 // MO-43: 11/27/2026 (day after Thanksgiving) closed at 13:00 ET; the Saturday run held with no wire report and no audit row.
 const earlyCloseFeed=`<rss><channel>
 <item><title>[뉴욕증시] 조기 마감 속 블랙프라이데이 기대…3대 지수 상승</title><link>https://example.test/wire/e1</link><description><![CDATA[뉴욕증시가 연말 쇼핑 시즌 소비 기대에 힘입어 상승 마감했다.]]></description><pubDate>2026-11-28 03:41:00</pubDate></item>

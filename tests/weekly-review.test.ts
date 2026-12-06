@@ -197,6 +197,8 @@ test('MO-29: official rows survive the 20-row cap, and an uncovered year is a FA
   const later=weekWindow('2029-01-07'),audit:Parameters<typeof withOfficialSchedule>[2]=[];
   assert.deepEqual(withOfficialSchedule([],later,audit),[]);
   assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.error]),[['bok:mpc-schedule','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12'],['nyse:holiday-calendar','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12']]);
+});
+
 test('MO-45: the weekly title leads with an earnings name Korean readers know, and English names read cleanly', () => {
   // The 11/30~12/4 rows as collected (ops-data data/weekly/2026-11-23/evidence.json).
   const body={data:{rows:[
