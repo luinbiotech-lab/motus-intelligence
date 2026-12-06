@@ -48,7 +48,7 @@ export function koreaPublicationSlot(at:string,runDate:string):{evening:boolean;
   return {evening,slotDate:evening?nextSessionDate('KOREA',runDate):runDate};
 }
 
-export interface InternalSourceAuditEntry {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string;referenceDate?:string;sourceTimestamp?:string;dateField?:string}
+export interface InternalSourceAuditEntry {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string;referenceDate?:string;sourceTimestamp?:string;dateField?:string;attempt?:number;detail?:string}
 export interface InternalBuildResult {payload:LiveDailyPayload|null;audit:InternalSourceAuditEntry[];crossVerification?:KoreaCrossVerificationArtifact|null;searchContext?:PreRenderSearchContext|null;reason:string|null;state:'LIVE_READY'|'HOLD'|'SKIP'}
 export interface InternalBuildOptions {mode?:'SCHEDULED'|'ADMIN_CONTROLLED_RECOVERY'}
 export interface InternalDailyBuilder {build(category:DailyCategory,requestedAt:string,options?:InternalBuildOptions):Promise<InternalBuildResult>}
@@ -211,7 +211,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    for(const entry of audit)if(entry.observedDate!==undefined)entry.referenceDate=entry.sourceId==='naver:usd-krw'?fx.date:observedDate;
    const preferredOfficial=await this.koreaOfficial.fetch(observedDate,at),official=!preferredOfficial.requiredProviderAvailable?await this.koreaSecondary.fetch(observedDate,at):preferredOfficial;
    if(official!==preferredOfficial)for(const item of preferredOfficial.audit)audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status==='SKIPPED'?'FAILED':item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate});
-   for(const item of official.audit)if(item.status!=='SKIPPED')audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate});
+   for(const item of official.audit)if(item.status!=='SKIPPED')audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate,...(item.attempt!==undefined?{attempt:item.attempt}:{}),...(item.detail?{detail:item.detail}:{})});
    crossVerification=crossVerifyKoreaMarket({observedDate,values:{KOSPI:kospi.value,KOSDAQ:kosdaq.value},sourceUrls:[controlledRecovery?NAVER.kospi:NAVER.kospiHistory,controlledRecovery?NAVER.kosdaq:NAVER.kosdaqHistory],metricBasis:{KOSPI:'SESSION_CLOSE',KOSDAQ:'SESSION_CLOSE'}},official,at);
    if(crossVerification.verification!=='VERIFIED')throw new Error(crossVerification.reasonCodes[0]??'KOREA_OFFICIAL_CROSS_VERIFICATION_FAILED');
    const marketMedia=await collectMarketResearch('KOREA_MARKET',at,this.fetcher);
