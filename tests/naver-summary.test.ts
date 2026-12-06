@@ -33,8 +33,10 @@ test('the summary is plain style throughout; a politely written sourced line is 
   assert.deepEqual(politeEndings(s.body),[]);
   assert.doesNotMatch(s.body,/순매수했습니다|확인하세요/);
   assert.match(s.body,/정리했다\./);
-  // A synthesis that is MOTUS's own count is not labelled as the brokers' view.
-  assert.match(s.body,/· MOTUS 정리: 검색 상위/);
+  // A synthesis that is MOTUS's own count is not labelled as the brokers' view, and carries no 'MOTUS 정리:' label (Clark M4).
+  assert.match(s.body,/\n· 검색 상위 6종목/);assert.doesNotMatch(s.body,/MOTUS 정리/);
+  // Clark M7: the original article link is the second line, above the items.
+  assert.equal(s.body.split('\n')[1],'원문 기사: https://motusnova.blogspot.com/2026/11/k.html');
   assert.deepEqual(politeEndings('정리했습니다. 투자 권유가 아닙니다. 확인하세요. 아니다. 했다.'),['습니다','세요']);
 });
 
@@ -60,4 +62,17 @@ test('the evening post is the newest Korea close plus the U.S./AI articles alrea
   const text=phoneText(s);
   assert.ok(text.startsWith('[제목]\n11월 12일 증시 브리핑')&&text.includes('\n[태그]\n#오늘의증시')&&text.includes('\n[본문]\n11월 12일'));
   assert.equal(selectEveningParts(units.filter(part=>part.category!=='korea')),null);
+});
+test('a Korea-only post does not promise U.S. or AI coverage in the intro or tags (MOT-058)', ()=>{
+  const s=buildNaverSummary('2026-11-30',[{category:'korea',title:'11월 30일 코스피 마감, 6.21% 급등해 5,221.17',url:'https://motusnova.blogspot.com/2026/11/k.html',keyPoints:['지수: KOSPI 5,221.17.'],topStock:'삼성전자',heroImageUrl:null}]);
+  const intro=s.body.split('\n')[0]!;
+  assert.match(intro,/국내 증시 흐름을/);assert.doesNotMatch(intro,/미국|AI|항목마다/);
+  for(const tag of ['뉴욕증시','나스닥','미국증시','AI주'])assert.ok(!s.tags.includes(tag),tag);
+  assert.ok(['코스피마감','코스닥','환율','삼성전자'].every(tag=>s.tags.includes(tag)));
+  const ai=buildNaverSummary('2026-11-30',[{category:'korea',title:'11월 30일 코스피 마감, 상승',url:'https://x/k.html',keyPoints:['지수: KOSPI 1.'],heroImageUrl:null},{category:'ai',title:'AI 소식',url:'https://x/a.html',keyPoints:['핵심: 발표.'],heroImageUrl:null}]);
+  assert.match(ai.body.split('\n')[0]!,/국내 증시와 AI 관련 흐름을/);assert.ok(ai.tags.includes('AI주')&&!ai.tags.includes('나스닥'));
+});
+
+test('a summary carrying a checklist AI-tone phrase is not handed over',()=>{
+  assert.throws(()=>buildNaverSummary('2026-12-02',[{category:'korea',title:'12월 2일 코스피 마감',url:'https://motusnova.blogspot.com/2026/12/k.html',keyPoints:['환율이 확인 대상이다.'],heroImageUrl:null}]),/NAVER_SUMMARY_AI_TONE:확인 대상/);
 });

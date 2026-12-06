@@ -67,7 +67,12 @@ const ANALYST_LINE=/^([가-힣]{2,4}(?:[,·][가-힣]{2,4})*)\s*\.\s*\S+@\S+$/;
 const CATEGORY_LINE=/^(?:[A-Za-z][A-Za-z &/]{2,30}|산업 및 종목 분석|기업분석|산업분석|투자전략|시황|경제|채권)$/;
 
 function hangul(value:string){return (value.match(/[가-힣]/g)??[]).length}
-function quotable(value:string){return value.length>=18&&value.length<=200&&hangul(value)>=8&&!/@|https?:|\.com\b/.test(value)&&(value.match(/\d/g)??[]).length<=value.length*0.3}
+/**
+ * A clause cut off mid-sentence (Luin DISAGREE 2026-12-02: '미국채 10년물 금리는 전일대비 11.1bp 상승한' was quoted). It ends
+ * in an adnominal or connective form that can never close a Korean sentence.
+ */
+export function truncatedClause(value:string):boolean {return /(?:[한된는던할될를을및]|에서|하며|이며|으며|하고|면서|지만|으나|는데)$/.test(value.trim().replace(/[\s.,;:·…]+$/,''))}
+function quotable(value:string){return !truncatedClause(value)&&value.length>=18&&value.length<=200&&hangul(value)>=8&&!/@|https?:|\.com\b/.test(value)&&(value.match(/\d/g)??[]).length<=value.length*0.3}
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const SENTENCE_END=/(?:다|함|음|임|됨|마감|전망|예상|지속|필요|유지|상승|하락|강세|약세|확대|축소|전환|발동|기록|주목|부각|반등|급등|급락|우려|기대|\)|%)\.?$/;
 

@@ -13,19 +13,22 @@ function coreView() {
 test('verified three-core-index history renders when optional Russell is unavailable', () => {
   const view = coreView();
   const html = renderUSEditorialArticle(view).html;
-  assert.equal((html.match(/<svg\b/g) ?? []).length, 3);
+  // Press layout (owner card 2026-12-01): the closes are written in the text and the table, not drawn as chart cards.
+  assert.match(html, /data-history-status="verified"/);
   for (const series of view.marketHistory.series) {
     assert.ok(html.includes(({'Nasdaq':'나스닥','Dow Jones':'다우존스','Russell 2000':'러셀 2000'} as Record<string,string>)[series.label] ?? series.label.replaceAll('&', '&amp;')));
-    assert.ok(html.includes(String(series.latestClose)));
-    assert.ok(html.includes(series.sourceUrl.replaceAll('&', '&amp;')));
+    assert.ok(html.includes(series.latestClose.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})));
   }
-  assert.doesNotMatch(html, /data-chart-status="fallback"|data-index="russell-2000"/);
+  assert.doesNotMatch(html, /러셀 2000/);
 });
 test('missing core index and invalid series still fail closed in renderer', () => {
+  // An unverified history prints no index close at all (the summary sentence only).
   const missing = coreView();
   missing.marketHistory.series.pop();
-  assert.match(renderUSEditorialArticle(missing).html, /data-chart-status="fallback"/);
+  const a = renderUSEditorialArticle(missing).html;
+  assert.match(a, /data-history-status="fallback"/);assert.doesNotMatch(a, /data-section="press-table"[\s\S]*S&amp;P 500<\/td>/);
   const invalid = coreView();
   invalid.marketHistory.series[0]!.closes.pop();
-  assert.match(renderUSEditorialArticle(invalid).html, /data-chart-status="fallback"/);
+  const b = renderUSEditorialArticle(invalid).html;
+  assert.match(b, /data-history-status="fallback"/);assert.doesNotMatch(b, /뉴욕증권거래소\(NYSE\)에서/);
 });
