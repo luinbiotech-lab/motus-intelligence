@@ -32,10 +32,12 @@ for(const [http,code,reason] of [[404,404,'DATA_NOT_FOUND'],[403,403,'ACCESS_DEN
   await assert.rejects(()=>provider.fetchSeries({symbol:'RUT',count:63,requestedAt:at}),(error:Error)=>{assert.match(error.message,new RegExp(reason));assert.match(error.message,/symbol=RUT endpoint=\/time_series/);assert.doesNotMatch(error.message,/sentinel-secret|apikey=/);return true;});
  });
 }
-test('optional Russell and DXY failures are audited without a fabricated fallback',async()=>{
- const seen:string[]=[];
+test('optional Russell and DXY failures fall back only to the same exact index on Yahoo, never a proxy (MOT-067)',async()=>{
+ const seen:string[]=[],fetched:string[]=[];
  const provider={providerId:'test',async fetchSeries(request:{symbol:string}){seen.push(request.symbol);throw new Error('TWELVE_DATA_DATA_NOT_FOUND symbol='+request.symbol);}};
- const result=await new RepositoryInternalDailyBuilder((async()=>{throw Error('unexpected fallback')}) as typeof fetch,{},undefined,provider).build('US_MARKET',at);
+ const result=await new RepositoryInternalDailyBuilder((async(input:RequestInfo|URL)=>{fetched.push(String(input));throw Error('unexpected fallback')}) as typeof fetch,{},undefined,provider).build('US_MARKET',at);
+ const yahoo=fetched.filter(url=>url.includes('finance.yahoo.com/v8/finance/chart/')).map(url=>decodeURIComponent(url.split('/chart/')[1]!.split('?')[0]!));
+ assert.ok(yahoo.includes('^RUT')&&yahoo.includes('DX-Y.NYB'));assert.ok(yahoo.every(symbol=>['^RUT','DX-Y.NYB','^GSPC','^IXIC','^DJI','^VIX'].includes(symbol)),yahoo.join(','));
  assert.equal(result.state,'HOLD');assert.equal(result.payload,null);assert.deepEqual(seen,['RUT','DXY']);const twelve=result.audit.filter(entry=>entry.sourceId.startsWith('twelve:'));assert.equal(twelve.length,2);assert.ok(twelve.every(entry=>entry.status==='FAILED'));
 });
 test('Korea reference dates use KST for offset timestamps, preserve explicit provider dates',()=>{
@@ -53,7 +55,7 @@ test('Korea morning edition accepts current FX separately from prior-session clo
   else if(url.includes('/basic'))data={localTradedAt:'2026-10-13T20:15:00+09:00',closePrice:'3000',fluctuationsRatio:'1',marketStatus:'CLOSE'};
   else if(url.includes('FX_USDKRW'))data={exchangeInfo:{localTradedAt:'2026-10-14T03:05:54+09:00',closePrice:'1343.10',fluctuations:'7.10'}};
   else if(url.includes('/trend'))data={bizdate:'20261013',personalValue:'1',foreignValue:'2',institutionalValue:'-3'};
-  else if(url.includes('/upjong/'))data=[{name:'업종',changeRate:'1',thistime:'20261013200504'}];
+  else if(url.includes('/stocks/industry'))data={stockListSortType:'INDUSTRY',groups:[{no:1,name:'업종',totalCount:3,changeRate:'1',riseCount:2,fallCount:1,steadyCount:0}]};
   else data={stocks:[{stockName:'종목',fluctuationsRatio:'1',localTradedAt:'2026-10-13T20:20:18+09:00'}]};
   return new Response(JSON.stringify(data));
  }) as typeof fetch;
@@ -73,7 +75,7 @@ test('Korea 08:45 KST production model uses prior session, explicit FX basis and
   else if(url.includes('/index/KOSDAQ/basic'))data={localTradedAt:'2026-10-14T20:15:00+09:00',closePrice:'900',fluctuationsRatio:'-0.5',marketStatus:'CLOSE'};
   else if(url.includes('FX_USDKRW'))data={exchangeInfo:{localTradedAt:'2026-10-15T08:40:00+09:00',closePrice:'1343.10',fluctuations:'7.10'}};
   else if(url.includes('/trend'))data={bizdate:'20261014',personalValue:'100',foreignValue:'200',institutionalValue:'-300'};
-  else if(url.includes('/upjong/'))data=[{name:'반도체',changeRate:'2.4',thistime:'20261014200504'}];
+  else if(url.includes('/stocks/industry'))data={stockListSortType:'INDUSTRY',groups:[{no:1,name:'반도체',totalCount:3,changeRate:'2.4',riseCount:2,fallCount:1,steadyCount:0}]};
   else data={stocks:[{stockName:'대표 종목',fluctuationsRatio:'1.2',localTradedAt:'2026-10-14T20:20:18+09:00'}]};
   return new Response(JSON.stringify(data));}) as typeof fetch;
  const builder=new RepositoryInternalDailyBuilder(withBrokerBrief(fetcher,'2026-10-15'),{},official);builder.pdfText=async()=>briefFixtureText('3,000');const result=await builder.build('KOREA_MARKET',morning);
@@ -91,7 +93,7 @@ test('Korea Monday morning accepts the Saturday-stamped FX quote from the extend
   else if(url.includes('/index/KOSDAQ/basic'))data={localTradedAt:'2026-10-23T20:15:00+09:00',closePrice:'900',fluctuationsRatio:'-0.5',marketStatus:'CLOSE'};
   else if(url.includes('FX_USDKRW'))data={exchangeInfo:{localTradedAt:'2026-10-24T02:00:00+09:00',closePrice:'1343.10',fluctuations:'7.10'}};
   else if(url.includes('/trend'))data={bizdate:'20261023',personalValue:'100',foreignValue:'200',institutionalValue:'-300'};
-  else if(url.includes('/upjong/'))data=[{name:'반도체',changeRate:'2.4',thistime:'20261023200504'}];
+  else if(url.includes('/stocks/industry'))data={stockListSortType:'INDUSTRY',groups:[{no:1,name:'반도체',totalCount:3,changeRate:'2.4',riseCount:2,fallCount:1,steadyCount:0}]};
   else data={stocks:[{stockName:'대표 종목',fluctuationsRatio:'1.2',localTradedAt:'2026-10-23T20:20:18+09:00'}]};
   return new Response(JSON.stringify(data));}) as typeof fetch;
  const builder=new RepositoryInternalDailyBuilder(withBrokerBrief(fetcher,'2026-10-24'),{},official);builder.pdfText=async()=>briefFixtureText('3,000');const result=await builder.build('KOREA_MARKET',morning);
@@ -107,7 +109,7 @@ test('Korea morning still rejects an FX quote older than the completed session',
   else if(url.includes('/index/KOSDAQ/basic'))data={localTradedAt:'2026-10-23T20:15:00+09:00',closePrice:'900',fluctuationsRatio:'-0.5',marketStatus:'CLOSE'};
   else if(url.includes('FX_USDKRW'))data={exchangeInfo:{localTradedAt:'2026-10-22T15:30:00+09:00',closePrice:'1343.10',fluctuations:'7.10'}};
   else if(url.includes('/trend'))data={bizdate:'20261023',personalValue:'100',foreignValue:'200',institutionalValue:'-300'};
-  else if(url.includes('/upjong/'))data=[{name:'반도체',changeRate:'2.4',thistime:'20261023200504'}];
+  else if(url.includes('/stocks/industry'))data={stockListSortType:'INDUSTRY',groups:[{no:1,name:'반도체',totalCount:3,changeRate:'2.4',riseCount:2,fallCount:1,steadyCount:0}]};
   else data={stocks:[{stockName:'대표 종목',fluctuationsRatio:'1.2',localTradedAt:'2026-10-23T20:20:18+09:00'}]};
   return new Response(JSON.stringify(data));}) as typeof fetch;
  const result=await new RepositoryInternalDailyBuilder(fetcher,{},official).build('KOREA_MARKET',morning);
