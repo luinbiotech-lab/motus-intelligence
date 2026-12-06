@@ -226,7 +226,7 @@ export function composeUSDeepSections(input:{bundle:BrokerResearchBundle|null;st
   return {sections,leadAddition,titleFocus,sources:[...new Map(sources.map(item=>[item.url,item])).values()],hasCoreCommentary:Boolean(cause.first||wire)};
 }
 
-export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null;searchTop:KoreaSearchStock[];checkpoint?:string;wire?:WireReport[];kospiChangePct?:number|null}):DeepComposition {
+export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null;searchTop:KoreaSearchStock[];checkpoint?:string;wire?:WireReport[];events?:WireReport[];kospiChangePct?:number|null}):DeepComposition {
   const sections:DeepSection[]=[],sources:DeepComposition['sources']=[],leadAddition:string[]=[];
   const briefs=input.bundle?.briefs??[],companyReports=input.bundle?.company??[];
   const cause=causeParagraphs(briefs,'KOREA');
@@ -234,6 +234,15 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
   if(cause.first){
     sections.push({key:'korea-causes',placement:'early',role:'broker',title:'상승·하락 요인과 반대 시각',paragraphs:cause.paragraphs});
   }else if(wire){sections.push(wire.section)}
+  // MO-32: a triggered sidecar/circuit breaker is part of why the session moved; quoted from the wire headline with its KST time.
+  const causes=sections.find(section=>section.key==='korea-causes');
+  if(causes&&!causes.paragraphs.some(p=>/사이드카|서킷\s?브레이커/.test(p.text))){
+    for(const event of input.events??[]){
+      const hhmm=new Date(Date.parse(event.publishedAt)+9*3600000).toISOString().slice(11,16);
+      causes.paragraphs.push({text:`${josa(event.publisher,'은','는')} ${koreanDateLabel(kstDay(event.publishedAt))} ${hhmm}(KST) 「${wireHeadline(event.title)}」 기사로 장중 시장 안정화 장치 발동을 전했다.`,source:wireSource(event)});
+      sources.push({label:`${event.publisher} 「${event.title}」 (${kstDay(event.publishedAt)})`,url:event.url,publisher:event.publisher,date:kstDay(event.publishedAt)});
+    }
+  }
   const digests=briefs.flatMap(brief=>brief.digests.filter(item=>plausibleHeading(item.heading)).map(item=>({item,brief})));
   const companyDigest=(name:string)=>digests.find(({item})=>item.heading.replace(/\s+/g,'').includes(name.replace(/\s+/g,'')));
   let titleFocus:string|null=null;
