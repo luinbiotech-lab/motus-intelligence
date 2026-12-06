@@ -1,10 +1,10 @@
 {
   "identity": "weekly|2026-11-30",
   "runDate": "2026-12-06",
-  "state": "HOLD",
-  "reasons": [
-    "WEEKLY_CALENDAR_NOT_ON_NEXT_WEEK"
-  ],
-  "title": "주간 증시 전망(12/7~12/11)｜브로드컴 실적 주목…지난주 나스닥 0.2% 상승·코스피 6.6% 상승",
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "postId": "1461264784778025515",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+  "title": "주간 증시 전망(12/7~12/11)｜브로드컴 실적·FOMC·CPI 주목…지난주 나스닥 0.2% 상승·코스피 6.6% 상승",
+  "pdf": "https://drive.google.com/file/d/1VxhDan20QjEWOiWXakm9475EkoLujM99/view?usp=drivesdk",
+  "publishCallCount": 1
 }
