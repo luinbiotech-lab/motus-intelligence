@@ -66,6 +66,32 @@ export async function fillEmptyDatalabSeries(results:DatalabSeries[],fallbacks:s
 
 
 /**
+ * MO-37 (11/26): the collector runs on a GitHub runner; Google sometimes answers its fetches with the bot-check page
+ * (302 → www.google.com/sorry/… → 429). That is a block on the collector, not what Googlebot sees, so such a chain is
+ * RATE_LIMITED (not measured) and must be left out of every redirect-chain and canonical judgement.
+ */
+export type ChainHop={status:number;location:string|null};
+export type ChainMeasurement='MEASURED'|'RATE_LIMITED';
+export function isGoogleBotCheck(location:string|null,base?:string):boolean {
+  if(!location)return false;
+  try{const url=new URL(location,base);return /(^|\.)google\.[a-z.]+$/i.test(url.hostname)&&/^\/sorry(\/|$)/i.test(url.pathname)}catch{return false}
+}
+export function chainMeasurement(hops:readonly ChainHop[],start?:string):{measurement:ChainMeasurement;reason?:string} {
+  let current=start;
+  for(const hop of hops){
+    if(isGoogleBotCheck(hop.location,current))return {measurement:'RATE_LIMITED',reason:'GOOGLE_SORRY_REDIRECT'};
+    if(current&&isGoogleBotCheck(current))return {measurement:'RATE_LIMITED',reason:'GOOGLE_SORRY_REDIRECT'};
+    if(hop.status===429)return {measurement:'RATE_LIMITED',reason:'HTTP_429'};
+    if(hop.location){try{current=new URL(hop.location,current).href}catch{/* keep */}}
+  }
+  return {measurement:'MEASURED'};
+}
+/** Counts per measurement, so the report can say "14건 중 n건 측정 안 됨" without reading every chain. */
+export function chainSummary(chains:ReadonlyArray<{measurement?:ChainMeasurement;error?:string}>):{total:number;measured:number;rateLimited:number;errors:number} {
+  return {total:chains.length,measured:chains.filter(chain=>chain.measurement==='MEASURED').length,rateLimited:chains.filter(chain=>chain.measurement==='RATE_LIMITED').length,errors:chains.filter(chain=>chain.error!==undefined).length};
+}
+
+/**
  * One page key for Search Console rows and feed URLs (MOT-050): Blogger serves phones `?m=1`, and rows can come as
  * http, with a fragment or another query. Lower-cased host, https, no query or fragment.
  */
