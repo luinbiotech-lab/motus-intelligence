@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
@@ -197,4 +197,24 @@ test('MO-29: official rows survive the 20-row cap, and an uncovered year is a FA
   const later=weekWindow('2029-01-07'),audit:Parameters<typeof withOfficialSchedule>[2]=[];
   assert.deepEqual(withOfficialSchedule([],later,audit),[]);
   assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.error]),[['bok:mpc-schedule','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12'],['nyse:holiday-calendar','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12']]);
+test('MO-45: the weekly title leads with an earnings name Korean readers know, and English names read cleanly', () => {
+  // The 11/30~12/4 rows as collected (ops-data data/weekly/2026-11-23/evidence.json).
+  const body={data:{rows:[
+    {symbol:'BHP',name:'BHP Group Limited',marketCap:'$178,525,585,000',time:'time-pre-market',fiscalQuarterEnding:'Dec/2026'},
+    {symbol:'MRVL',name:'Marvell Technology, Inc.',marketCap:'$114,812,518,000',time:'time-after-hours',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'CRM',name:'Salesforce, Inc.',marketCap:'$162,303,836,000',time:'time-after-hours',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'BMO',name:'Bank Of Montreal',marketCap:'$110,999,085,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'BNS',name:'Bank of Nova Scotia (The)',marketCap:'$103,520,068,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'RY',name:'Royal Bank Of Canada',marketCap:'$261,089,018,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'},
+    {symbol:'TD',name:'Toronto Dominion Bank (The)',marketCap:'$189,786,276,000',time:'time-pre-market',fiscalQuarterEnding:'Oct/2026'}]}};
+  const rows=parseNasdaqEarnings(body,'2026-12-02');
+  assert.deepEqual(titleEarnings(rows).slice(0,3).map(earningsName),['세일즈포스','마벨테크놀로지','Royal Bank of Canada'],'known names first, then market cap');
+  assert.deepEqual(rows.map(earningsName),['BHP Group','마벨테크놀로지','세일즈포스','Bank of Montreal','Bank of Nova Scotia','Royal Bank of Canada','Toronto Dominion Bank']);
+  const article=buildWeeklyArticle(evidence({earnings:rows}));
+  assert.match(article.title,/｜세일즈포스 실적/);assert.doesNotMatch(article.title,/Royal Bank/);
+  assert.match(article.lead,/^이번 주\(11월 2~6일\)에는 세일즈포스·마벨테크놀로지 실적 발표/);
+  const html=renderWeeklyEditorialArticle(article).html;
+  assert.match(html,/Royal Bank of Canada\(RY\)/);assert.doesNotMatch(html,/\(The\)|Bank Of /);
+  // With no known name the order stays market cap.
+  assert.deepEqual(titleEarnings(rows.filter(item=>!item.koreanName)).map(item=>item.symbol).slice(0,2),['RY','TD']);
 });

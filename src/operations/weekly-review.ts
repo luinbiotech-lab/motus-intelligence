@@ -321,6 +321,22 @@ export function parseNasdaqEarnings(body:unknown,date:string,minCap=EARNINGS_MIN
   }
   return out;
 }
+/*
+ * MO-45 (traffic review 11/30): the title used to pick the largest market cap only, so 'Royal Bank Of Canada' led the
+ * 11/30~12/4 weekly title over Salesforce and Marvell. Companies Korean readers know (a US_KOREAN_NAMES entry) come
+ * first, then market cap; with none known the order is market cap as before. English names drop the legal suffix,
+ * a trailing '(The)' and title-cased 'Of/And' so the table and title read as names, not Nasdaq rows.
+ */
+export function earningsName(item:EarningsEvent):string {
+  if(item.koreanName)return item.koreanName;
+  let name=item.name.trim().replace(/\s*\(The\)\s*$/i,'').replace(/^The\s+/i,'');
+  name=name.replace(/,?\s+(Inc|Corp|Corporation|Ltd|Limited|Co|Company|Holdings|plc)\.?$/i,'').trim();
+  return name.replace(/(?<=\S)\s(Of|And|The|For)(?=\s)/g,(match,word:string)=>' '+word.toLowerCase());
+}
+export function titleEarnings(earnings:readonly EarningsEvent[]):EarningsEvent[] {
+  const known=(item:EarningsEvent)=>item.koreanName?1:0;
+  return [...earnings].sort((a,b)=>known(b)-known(a)||b.marketCapUsd-a.marketCapUsd);
+}
 export async function collectEarnings(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[]):Promise<EarningsEvent[]> {
   const out:EarningsEvent[]=[];
   for(let day=window.nextStart;day<=window.nextEnd;day=addDays(day,1)){
@@ -404,7 +420,7 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   const range=weekRangeLabel(window),nextRange=weekRangeLabel({...window,weekStart:window.nextStart,weekEnd:window.nextEnd});
   const usLead=[sp,nasdaq,dow].filter((item):item is WeeklyQuote=>Boolean(item)).sort((a,b)=>Math.abs(b.changePct)-Math.abs(a.changePct))[0];
   const headline=headlineEvents(evidence.calendar),earnings=(evidence.earnings??[]).slice();
-  const bigEarnings=[...earnings].sort((a,b)=>b.marketCapUsd-a.marketCapUsd),earningsName=(item:EarningsEvent)=>item.koreanName??item.name.replace(/,?\s+(Inc|Corp|Corporation|Ltd|Co|Company|Holdings|plc)\.?$/i,'').trim();
+  const bigEarnings=titleEarnings(earnings);
   const title=weeklyTitle({nextStart:window.nextStart,nextEnd:window.nextEnd,earnings:bigEarnings.slice(0,1).map(earningsName),headline,usLead,kospi});
   const subtitle=`${nextRange} 이번 주 증시 일정${earnings.length?'·실적 발표':''}·증권가 전망과 지난주(${range}) 결산`;
   // Outlook first (owner 2026-11-16): readers search for the week ahead on Sunday and Monday morning; the review follows.
