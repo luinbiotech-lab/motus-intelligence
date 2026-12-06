@@ -45,3 +45,10 @@ test('MO-32: event scan never throws and records only what it found', async () =
   const dead=await collectWireEvents({sessionDate:'2026-11-27',fetcher:(async()=>{throw new Error('offline')}) as typeof fetch});
   assert.deepEqual(dead.events,[]);
 });
+
+test('MO-32 (#169 review): a foreign market measure named with 증시 is never a Korean intraday event', () => {
+  const at=Date.parse('2026-11-25T08:10:00Z');
+  assert.deepEqual(marketEventReports([item('뉴욕증시 서킷브레이커 발동','2026-11-25T01:50:00.000Z','https://example.test/x5')],'2026-11-25',at),[]);
+  assert.deepEqual(marketEventReports([item('美증시 폭락에 서킷브레이커 발동','2026-11-25T01:50:00.000Z','https://example.test/x6')],'2026-11-25',at),[]);
+  assert.equal(marketEventReports([item('증시 급락에 코스피 매도 사이드카 발동','2026-11-25T01:50:00.000Z','https://example.test/k1')],'2026-11-25',at).length,1);
+});

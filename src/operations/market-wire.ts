@@ -203,12 +203,14 @@ export async function collectWireCloses(input:{region:WireRegion;sessionDate:str
  * One report per measure (매도/매수 사이드카, 서킷브레이커 × 코스피/코스닥), the earliest first.
  */
 export const MARKET_EVENT=/사이드카|서킷\s?브레이커/;
+/** #169 review: '뉴욕증시 서킷브레이커 발동' names 증시 too; a foreign market's measure is never a Korean intraday event. */
+const FOREIGN_MARKET=/뉴욕|미국|美|나스닥|다우|S&P|유럽|일본|닛케이|중국|홍콩|대만/;
 export function marketEventReports(reports:WireReport[],sessionDate:string,now:number):WireReport[]{
   const from=Date.parse(sessionDate+'T00:00:00+09:00'),to=Math.min(from+86400000,now);
   const byKey=new Map<string,WireReport>();
   const ordered=[...new Map(reports.map(item=>[item.url,item])).values()].filter(item=>{
     const at=Date.parse(item.publishedAt);
-    return at>=from&&at<=to&&MARKET_EVENT.test(item.title)&&/발동/.test(item.title)&&!/가능|우려|임박|전망|[?？]/.test(item.title)&&/코스피|코스닥|유가증권|증시/.test(item.title);
+    return at>=from&&at<=to&&MARKET_EVENT.test(item.title)&&/발동/.test(item.title)&&!/가능|우려|임박|전망|[?？]/.test(item.title)&&(/코스피|코스닥|유가증권/.test(item.title)||(/증시/.test(item.title)&&!FOREIGN_MARKET.test(item.title)));
   }).sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
   for(const item of ordered){
     const kind=/서킷\s?브레이커/.test(item.title)?'cb':/매수\s?사이드카/.test(item.title)?'buy':/매도\s?사이드카/.test(item.title)?'sell':'sidecar';
