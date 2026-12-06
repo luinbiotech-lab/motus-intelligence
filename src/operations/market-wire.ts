@@ -5,6 +5,7 @@
  * report whose headline direction contradicts the verified index move is dropped.
  */
 import type {AttentionAudit} from './market-attention.js';
+import {NYSE_EARLY_CLOSES,newYorkOffsetHours} from './official-schedule.js';
 
 export type WireRegion='US'|'KOREA';
 export interface WireReport {publisher:string;title:string;url:string;publishedAt:string;sentence:string|null;feed:string}
@@ -82,9 +83,17 @@ function usDaylight(date:string):boolean {
   const year=Number(date.slice(0,4)),sunday=(month:number,nth:number)=>{const first=new Date(Date.UTC(year,month,1)).getUTCDay();return new Date(Date.UTC(year,month,1+((7-first)%7)+(nth-1)*7)).toISOString().slice(0,10)};
   return date>=sunday(2,2)&&date<sunday(10,1);
 }
-/** Close window in UTC: the U.S. 16:00 ET close to the next Korean noon; the Korea 15:30 KST close to Korean midnight (next-morning previews fall outside). */
+/**
+ * The U.S. regular close in UTC: 16:00 ET, or 13:00 ET on an NYSE early-close day (MO-43: on 11/27, the day after
+ * Thanksgiving, the session closed at 13:00 ET and every close report landed before the 16:00 ET window opened).
+ */
+export function usCloseUtc(sessionDate:string):number {
+  if(NYSE_EARLY_CLOSES.some(([date])=>date===sessionDate))return Date.parse(`${sessionDate}T13:00:00Z`)-newYorkOffsetHours(sessionDate)*3600000;
+  return Date.parse(sessionDate+(usDaylight(sessionDate)?'T20:00:00Z':'T21:00:00Z'));
+}
+/** Close window in UTC: the U.S. close (16:00 ET, 13:00 ET on early-close days) to the next Korean noon; the Korea 15:30 KST close to Korean midnight (next-morning previews fall outside). */
 export function wireWindow(region:WireRegion,sessionDate:string):[number,number] {
-  return region==='US'?[Date.parse(sessionDate+(usDaylight(sessionDate)?'T20:00:00Z':'T21:00:00Z')),Date.parse(addDays(sessionDate,1)+'T03:00:00Z')]:[Date.parse(sessionDate+'T06:30:00Z'),Date.parse(sessionDate+'T15:00:00Z')];
+  return region==='US'?[usCloseUtc(sessionDate),Date.parse(addDays(sessionDate,1)+'T03:00:00Z')]:[Date.parse(sessionDate+'T06:30:00Z'),Date.parse(sessionDate+'T15:00:00Z')];
 }
 
 /** Close reports only: openings, intraday, flash, preview and question headlines are not explanations of the session. */
@@ -132,6 +141,24 @@ export async function fillSentencesFromArticles(reports:WireReport[],region:Wire
   }));
 }
 
+/**
+ * Why no close report was kept (MO-43: on 11/28 the wire left no audit row at all, so the HOLD had no visible cause).
+ * Each parsed report (one per URL) is counted once, at the first check it fails: outside the session window
+ * (or not yet published), not a close report, headline against the verified direction, or no causal sentence.
+ */
+export function wireMissSummary(reports:WireReport[],region:WireRegion,sessionDate:string,change:number|null,now:number):{parsed:number;outsideWindow:number;notCloseReport:number;oppositeDirection:number;noCause:number} {
+  const [from,to]=wireWindow(region,sessionDate),end=Math.min(to,now),unique=[...new Map(reports.map(item=>[item.url,item])).values()];
+  const summary={parsed:unique.length,outsideWindow:0,notCloseReport:0,oppositeDirection:0,noCause:0};
+  for(const item of unique){
+    const at=Date.parse(item.publishedAt);
+    if(!(at>=from&&at<=end))summary.outsideWindow++;
+    else if(!isCloseReport(region,item.title))summary.notCloseReport++;
+    else if(contradictsDirection(item.title,change))summary.oppositeDirection++;
+    else if(!item.sentence&&!CAUSAL.test(item.title))summary.noCause++;
+  }
+  return summary;
+}
+
 /** One close report per publisher, preferring a report with a causal summary sentence, then the latest. */
 export function selectWireReports(reports:WireReport[],region:WireRegion,sessionDate:string,change:number|null,now:number):WireReport[] {
   const eligible=eligibleCloseReports(reports,region,sessionDate,change,now);
@@ -160,6 +187,10 @@ export async function collectWireCloses(input:{region:WireRegion;sessionDate:str
   await fillSentencesFromArticles(all,input.region,input.sessionDate,input.change,input.now??Date.now(),input.fetcher,audit);
   const reports=selectWireReports(all,input.region,input.sessionDate,input.change,input.now??Date.now());
   for(const report of reports)audit.push({sourceId:'wire:report:'+report.url.replace(/^https:\/\//,''),url:report.url,status:'PASS',count:1,error:null});
+  if(!reports.length){
+    const miss=wireMissSummary(all,input.region,input.sessionDate,input.change,input.now??Date.now());
+    audit.push({sourceId:`wire:none:${input.region}:${input.sessionDate}`,url:WIRE_FEEDS[0]!.url,status:'FAILED',count:miss.parsed,error:`WIRE_NO_CLOSE_REPORT parsed=${miss.parsed} outsideWindow=${miss.outsideWindow} notCloseReport=${miss.notCloseReport} oppositeDirection=${miss.oppositeDirection} noCause=${miss.noCause}`});
+  }
   const events=input.region==='KOREA'?marketEventReports(all,input.sessionDate,input.now??Date.now()):[];
   for(const report of events)audit.push({sourceId:'wire:event:'+report.url.replace(/^https:\/\//,''),url:report.url,status:'PASS',count:1,error:null});
   return {reports,events,audit};

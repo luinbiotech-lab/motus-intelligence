@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {causalSentence,collectWireCloses,contradictsDirection,isCloseReport,parseWireFeed,selectWireReports,wireTime,wireWindow,type WireReport} from '../src/operations/market-wire.js';
+import {causalSentence,collectWireCloses,contradictsDirection,isCloseReport,parseWireFeed,selectWireReports,usCloseUtc,wireMissSummary,wireTime,wireWindow,type WireReport} from '../src/operations/market-wire.js';
 import {composeKoreaDeepSections,composeUSDeepSections} from '../src/operations/market-deep-sections.js';
 
 // Synthetic fixtures in the feed formats observed on the wire RSS endpoints (RFC 822 dates; bare KST dates).
@@ -127,4 +127,38 @@ test('a close report whose only summary is cut keeps no sentence, so its article
   const feed=`<rss><channel><item><title><![CDATA[코스피, 증안펀드 기대감에 6.2% 급등…'5천피' 탈환(종합)]]></title><link>https://example.test/wire/k1</link><pubDate>Mon, 30 Nov 2026 16:05:00 +0900</pubDate><description><![CDATA[(서울=통신) 기자 = 30일 코스피가 증권시장안정펀드(증안펀드) 가동 기대감과 AI 관련 저가 매수세에 힘입어 6% 이상 오르며 4..]]></description></item></channel></rss>`;
   const [report]=parseWireFeed(feed,{url:'https://example.test/k.xml',publisher:'연합뉴스'});
   assert.equal(report?.sentence,null);
+// MO-43: 11/27/2026 (day after Thanksgiving) closed at 13:00 ET; the Saturday run held with no wire report and no audit row.
+const earlyCloseFeed=`<rss><channel>
+<item><title>[뉴욕증시] 조기 마감 속 블랙프라이데이 기대…3대 지수 상승</title><link>https://example.test/wire/e1</link><description><![CDATA[뉴욕증시가 연말 쇼핑 시즌 소비 기대에 힘입어 상승 마감했다.]]></description><pubDate>2026-11-28 03:41:00</pubDate></item>
+<item><title>[뉴욕증시] 블랙프라이데이 단축 거래 시작…상승 출발</title><link>https://example.test/wire/e0</link><description><![CDATA[개장 직후 기사.]]></description><pubDate>2026-11-27 23:35:00</pubDate></item>
+</channel></rss>`;
+
+test('NYSE early-close sessions open the U.S. wire window at 13:00 ET', () => {
+  assert.equal(new Date(usCloseUtc('2026-11-27')).toISOString(),'2026-11-27T18:00:00.000Z');
+  assert.equal(new Date(wireWindow('US','2026-12-24')[0]).toISOString(),'2026-12-24T18:00:00.000Z');
+  // Ordinary sessions keep 16:00 ET, in standard and daylight time.
+  assert.equal(new Date(wireWindow('US','2026-11-25')[0]).toISOString(),'2026-11-25T21:00:00.000Z');
+  assert.equal(new Date(wireWindow('US','2026-12-04')[0]).toISOString(),'2026-12-04T21:00:00.000Z');
+  assert.equal(new Date(wireWindow('US','2026-10-29')[0]).toISOString(),'2026-10-29T20:00:00.000Z');
+  const reports=parseWireFeed(earlyCloseFeed,{url:'https://example.test/e.xml',publisher:'연합인포맥스'});
+  const now=Date.parse('2026-11-28T03:00:00Z');
+  // 03:41 KST = 18:41Z: after the 13:00 ET close, before 16:00 ET — kept now, dropped by the old fixed window.
+  assert.deepEqual(selectWireReports(reports,'US','2026-11-27',0.5,now).map(item=>item.url),['https://example.test/wire/e1']);
+  assert.ok(Date.parse(reports[0]!.publishedAt)<Date.parse('2026-11-27T21:00:00Z'));
+});
+
+test('no wire report leaves a FAILED audit row with the reason counts', async () => {
+  const reports=parseWireFeed(earlyCloseFeed,{url:'https://example.test/e.xml',publisher:'연합인포맥스'});
+  // A down session: the up headline is against the direction; the opening headline is not a close report.
+  assert.deepEqual(wireMissSummary(reports,'US','2026-11-27',-0.5,Date.parse('2026-11-28T03:00:00Z')),{parsed:2,outsideWindow:1,notCloseReport:0,oppositeDirection:1,noCause:0});
+  const fetcher=(async (url:string|URL|Request)=>String(url).includes('einfomax.co.kr/rss/allArticle')?new Response(earlyCloseFeed,{status:200}):new Response('<rss><channel></channel></rss>',{status:200})) as typeof fetch;
+  const result=await collectWireCloses({region:'US',sessionDate:'2026-11-27',change:-0.5,fetcher,now:Date.parse('2026-11-28T03:00:00Z')});
+  assert.equal(result.reports.length,0);
+  const none=result.audit.find(item=>item.sourceId==='wire:none:US:2026-11-27');
+  assert.equal(none?.status,'FAILED');
+  assert.equal(none?.error,'WIRE_NO_CLOSE_REPORT parsed=2 outsideWindow=1 notCloseReport=0 oppositeDirection=1 noCause=0');
+  // With a report kept, no miss row is written.
+  const kept=await collectWireCloses({region:'US',sessionDate:'2026-11-27',change:0.5,fetcher,now:Date.parse('2026-11-28T03:00:00Z')});
+  assert.equal(kept.reports.length,1);
+  assert.ok(!kept.audit.some(item=>item.sourceId.startsWith('wire:none:')));
 });
