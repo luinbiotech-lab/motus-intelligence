@@ -167,6 +167,19 @@ export function titleSubject(title:string,product:string):{name:string;feature?:
     ...(/\b(?:is|are) now (?:generally )?available\b/i.test(title)?{available:true}:{})};
 }
 
+/**
+ * MO-39 (2026-12-02): a research post's title names what the model was shown to do ('GPT-6 models demonstrate intrinsic
+ * protein-design capabilities'). Only these exact research tasks are put in Korean; a title that names none keeps the
+ * product alone ('GPT-6 연구 성과'), and nothing is read from the body.
+ */
+const RESEARCH_TASKS:Array<[RegExp,string]>=[
+  [/\bprotein[- ]design\w*/i,'단백질 설계'],[/\bprotein[- ]structures?\b|\bprotein[- ]folding\b/i,'단백질 구조 예측'],
+  [/\bdrug[- ]discovery\b/i,'신약 개발'],[/\bweather[- ]forecast\w*/i,'날씨 예측'],[/\bmaterials?[- ]discovery\b/i,'신소재 발견'],
+  [/\bchip[- ]design\w*/i,'칩 설계'],[/\bgenom(?:e|es|ic|ics)\b/i,'유전체'],[/\bfusion energy\b|\bnuclear fusion\b/i,'핵융합'],
+  [/\bmath(?:s|ematics|ematical)?\b/i,'수학'],[/\bcod(?:e|ing)[- ]generation\b/i,'코드 생성'],
+];
+export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
+
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
   if(/^[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* and (?:the )?[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* [a-z]+s\b/.test(title)&&!/\b(?:data ?cent|supercomput|compute)\w*/i.test(title))return {type:'partnership',fromTitle:true};
   if(/\/research\//i.test(link)&&!/\b(?:launch|available|introduc\w*|announc\w*)\b/i.test(title))return {type:'research',fromTitle:false};
@@ -226,7 +239,8 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
-    :productInTitle&&classified.type!=='research'?`${named} 관련 ${type.short}`
+    :classified.type==='research'?(()=>{const task=researchTask(input.title);return productInTitle?`${named} ${task?`${task} 연구`:'연구 성과'}`:task?`${task} AI 연구`:type.topic})()
+    :productInTitle?`${named} 관련 ${type.short}`
     :type.topic;
   const channel=channelLabel(input.link,input.sourceId);
   const facts:string[]=[`${josa(company,'은','는')} ${kstDateLabel(input.publishedAt)}(한국 시간) 공식 ${channel}에 「${input.title}」 제목의 발표를 게시했다.`];
