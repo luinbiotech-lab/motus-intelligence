@@ -25,7 +25,7 @@ test('MO-32: the Korea cause section quotes the triggered measure with publisher
   const event=item('[속보] 코스피 매도 사이드카 발동','2026-11-25T01:12:00.000Z','https://example.test/e1');
   const composed=composeKoreaDeepSections({bundle:null,searchTop:[],checkpoint:'다음 확인 지표.',wire:[close],events:[event],kospiChangePct:-6.16});
   const causes=composed.sections.find(s=>s.key==='korea-causes')!;
-  assert.equal(causes.paragraphs.at(-1)!.text,'연합뉴스는 11월 25일 10:12(KST) 「[속보] 코스피 매도 사이드카 발동」 기사로 장중 시장 안정화 장치 발동을 전했다.');
+  assert.equal(causes.paragraphs.at(-1)!.text,'연합뉴스는 11월 25일 10:12(KST) 「코스피 매도 사이드카 발동」 기사로 장중 시장 안정화 장치 발동을 전했다.');
   assert.equal(causes.paragraphs.at(-1)!.source!.url,'https://example.test/e1');
   assert.ok(composed.sources.some(s=>s.url==='https://example.test/e1'));
   const already=composeKoreaDeepSections({bundle:null,searchTop:[],wire:[{...close,sentence:'매도 사이드카가 발동되며 코스피가 급락했다.'}],events:[event],kospiChangePct:-6.16});
