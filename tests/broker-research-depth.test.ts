@@ -260,3 +260,12 @@ test('a later close printed after an intraday or round level is still compared',
   assert.equal(contradictsKospi(line('코스피는 6,000선 회복 후 6,050.12로 마감했다'),5937.66),true);
   assert.equal(contradictsKospi(line('코스피는 5,937.66으로 마감했고 원/달러 환율은 1,336.8원'),5937.66),false);
 });
+
+test('a Nextrade-inclusive search-top figure never reaches the headline, which has no room for its price time (#152 review)',async()=>{
+  const {composeKoreaDeepSections}=await import('../src/operations/market-deep-sections.js');
+  const base={rank:1,name:'SK하이닉스',code:'000660',close:1508000,changePct:12.45,date:'2026-10-28',url:'https://m.stock.naver.com/api/stock/000660/price?pageSize=5&page=1',observedAt:'2026-10-28T20:00:00+09:00'};
+  const nxt=composeKoreaDeepSections({bundle:null,searchTop:[{...base,basis:'INTEGRATED_DAILY' as const}]});
+  assert.equal(nxt.titleFocus,null);
+  const krx=composeKoreaDeepSections({bundle:null,searchTop:[{...base,basis:'KRX_REGULAR_CLOSE' as const}]});
+  assert.equal(krx.titleFocus,'검색 1위 SK하이닉스 12.4% 급등');
+});
