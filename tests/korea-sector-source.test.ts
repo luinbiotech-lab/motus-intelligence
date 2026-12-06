@@ -22,3 +22,11 @@ test('industry list while the market is open is not attributed to a session',asy
 test('industry list with an undated clock fails closed',async()=>{
  await assert.rejects(builder('CLOSE','').koreaSectors('https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100','2026-12-04T09:00:00Z',[]),/KOREA_SECTOR_INCOMPLETE/);
 });
+
+test('optional DXY is credited to the provider that served it, not always Twelve Data (review of #167)',async()=>{
+ const {usProviderSource}=await import('../src/operations/internal-live-daily.js');
+ const yahoo=usProviderSource('DXY','https://query2.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d');
+ assert.match(JSON.stringify(yahoo),/Yahoo Finance DXY/);assert.doesNotMatch(JSON.stringify(yahoo),/Twelve Data/);
+ const twelve=usProviderSource('DXY','https://api.twelvedata.com/time_series?symbol=DXY&interval=1day');
+ assert.match(JSON.stringify(twelve),/Twelve Data DXY/);
+});

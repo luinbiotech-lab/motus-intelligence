@@ -151,3 +151,12 @@ test('Luin L2 2026-12-02: one reading paragraph never repeats the same interpret
     for(const p of html.match(/<p\b[^>]*>[^<]*<\/p>/g)??[])assert.ok((p.match(/풀이된다/g)??[]).length<=1,`${type}: ${p}`);
   }
 });
+
+test('US close names the Philadelphia Semiconductor index when the collector supplied it for the session (Clark M6)',()=>{
+  const view=us();
+  const withSox={...view,supportingMetrics:[...view.supportingMetrics,{label:'SOX (필라델피아 반도체지수)',value:'7,012.34',change:'-6.40%',direction:'DOWN' as const}]};
+  const text=usPressText(withSox);
+  assert.match(text.paragraphs.join(' '),/필라델피아 반도체지수\(SOX\)는 6\.40% 내린 7,012\.34에 마감했다/);
+  assert.match(text.dek.join(' '),/필라델피아 반도체지수 6\.40% 급락/);
+  assert.doesNotMatch(usPressText(view).paragraphs.join(' '),/SOX/);
+});

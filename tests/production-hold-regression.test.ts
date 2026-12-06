@@ -37,7 +37,7 @@ test('optional Russell and DXY failures fall back only to the same exact index o
  const provider={providerId:'test',async fetchSeries(request:{symbol:string}){seen.push(request.symbol);throw new Error('TWELVE_DATA_DATA_NOT_FOUND symbol='+request.symbol);}};
  const result=await new RepositoryInternalDailyBuilder((async(input:RequestInfo|URL)=>{fetched.push(String(input));throw Error('unexpected fallback')}) as typeof fetch,{},undefined,provider).build('US_MARKET',at);
  const yahoo=fetched.filter(url=>url.includes('finance.yahoo.com/v8/finance/chart/')).map(url=>decodeURIComponent(url.split('/chart/')[1]!.split('?')[0]!));
- assert.ok(yahoo.includes('^RUT')&&yahoo.includes('DX-Y.NYB'));assert.ok(yahoo.every(symbol=>['^RUT','DX-Y.NYB','^GSPC','^IXIC','^DJI','^VIX'].includes(symbol)),yahoo.join(','));
+ assert.ok(yahoo.includes('^RUT')&&yahoo.includes('DX-Y.NYB'));assert.ok(yahoo.every(symbol=>['^RUT','DX-Y.NYB','^GSPC','^IXIC','^DJI','^VIX','^SOX'].includes(symbol)),yahoo.join(','));
  assert.equal(result.state,'HOLD');assert.equal(result.payload,null);assert.deepEqual(seen,['RUT','DXY']);const twelve=result.audit.filter(entry=>entry.sourceId.startsWith('twelve:'));assert.equal(twelve.length,2);assert.ok(twelve.every(entry=>entry.status==='FAILED'));
 });
 test('Korea reference dates use KST for offset timestamps, preserve explicit provider dates',()=>{
