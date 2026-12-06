@@ -3,7 +3,7 @@ export type KoreaComparedField='KOSPI'|'KOSDAQ'|'USD_KRW';
 export type KoreaMetricBasis='SESSION_CLOSE'|'CURRENT_AT_COLLECTION'|'REFERENCE_RATE';
 export interface KoreaPrimaryMarketSnapshot {observedDate:string;values:Partial<Record<KoreaComparedField,number>>;sourceUrls:string[];metricBasis?:Partial<Record<KoreaComparedField,KoreaMetricBasis>>}
 export interface KoreaOfficialObservation {field:KoreaComparedField;observedDate:string;value:number;provider:'KRX'|'BOK_ECOS'|'YAHOO_FINANCE';sourceUrl:string;metricBasis?:KoreaMetricBasis}
-export interface KoreaOfficialAudit {sourceId:string;url:string;status:'PASS'|'FAILED'|'SKIPPED';recordCount:number;error:string|null;requestedDate?:string;availableDates?:string[]}
+export interface KoreaOfficialAudit {sourceId:string;url:string;status:'PASS'|'FAILED'|'SKIPPED';recordCount:number;error:string|null;requestedDate?:string;availableDates?:string[];attempt?:number;detail?:string}
 export interface KoreaOfficialFetchResult {observations:KoreaOfficialObservation[];audit:KoreaOfficialAudit[];requiredProviderAvailable:boolean;reasonCode:string|null;phase?:'PRE_PUBLICATION'|'POST_PUBLICATION_RECONCILIATION'}
 export interface KoreaOfficialSourceAdapter {readonly adapterId:string;fetch(observedDate:string,collectedAt:string):Promise<KoreaOfficialFetchResult>}
 export interface KoreaFieldComparison {field:KoreaComparedField;primaryValue:number;independentValue:number;difference:number;tolerance:number;result:'PASS'|'FAIL';primarySourceUrl:string;independentSourceUrl:string;metricBasis?:KoreaMetricBasis|undefined}
@@ -45,18 +45,40 @@ export class KrxBokOfficialSourceAdapter implements KoreaOfficialSourceAdapter {
  }
 }
 
+/** MO-41 (2026-12-03): the 17:10 KST Korea evening run held three days running (11/25~11/27) with
+ * YAHOO_FINANCE_KOSDAQ_ROW_MISSING while the same session passed one to two hours later. When the run is the same
+ * evening as the session (after the 15:30 KST close) and Yahoo simply has no row/quote for it yet, re-query that field a
+ * bounded number of times inside the run. The cross-check itself (Naver vs Yahoo, same tolerance) is unchanged. */
+export interface YahooKoreaRetryOptions {lateRowRetries?:number;lateRowDelayMs?:number;sleep?:(ms:number)=>Promise<void>}
+export function sameEveningAfterClose(collectedAt:string,observedDate:string):boolean {
+ const time=Date.parse(collectedAt);if(!Number.isFinite(time))return false;
+ const kst=new Date(time+9*3600000);
+ return kst.toISOString().slice(0,10)===observedDate&&kst.getUTCHours()*60+kst.getUTCMinutes()>=15*60+30;
+}
+function kstClock(value:number|undefined):string {
+ if(typeof value!=='number'||!Number.isFinite(value))return 'none';
+ return new Date(value*1000+9*3600000).toISOString().slice(0,16).replace('T',' ')+' KST';
+}
+
 export class YahooKoreaSecondarySourceAdapter implements KoreaOfficialSourceAdapter {
  readonly adapterId='yahoo-korea-secondary-v2';
- constructor(private readonly fetcher:typeof fetch=fetch){}
- async fetch(observedDate:string,_collectedAt:string):Promise<KoreaOfficialFetchResult>{
+ private readonly lateRowRetries:number;private readonly lateRowDelayMs:number;private readonly sleep:(ms:number)=>Promise<void>;
+ constructor(private readonly fetcher:typeof fetch=fetch,options:YahooKoreaRetryOptions={}){
+  this.lateRowRetries=Math.max(0,Math.min(3,options.lateRowRetries??2));this.lateRowDelayMs=Math.max(0,Math.min(120000,options.lateRowDelayMs??90000));
+  this.sleep=options.sleep??((ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms)));
+ }
+ async fetch(observedDate:string,collectedAt:string):Promise<KoreaOfficialFetchResult>{
   const observations:KoreaOfficialObservation[]=[],audit:KoreaOfficialAudit[]=[],center=Date.parse(observedDate+'T00:00:00Z'),from=Math.floor((center-2*86400000)/1000),to=Math.floor((center+3*86400000)/1000);
   try{
    for(const [field,symbol] of [['KOSPI','%5EKS11'],['KOSDAQ','%5EKQ11']] as const){
     let accepted:{value:number;url:string;availableDates:string[]}|null=null,lastCode='YAHOO_FINANCE_'+field+'_ROW_MISSING';
+    const rowMissing='YAHOO_FINANCE_'+field+'_ROW_MISSING',maxAttempts=1+(sameEveningAfterClose(collectedAt,observedDate)?this.lateRowRetries:0);
+    for(let attempt=1;attempt<=maxAttempts&&!accepted;attempt++){
+    if(attempt>1){if(lastCode!==rowMissing)break;await this.sleep(this.lateRowDelayMs)}
     for(const host of ['query1.finance.yahoo.com','query2.finance.yahoo.com']){
      const url=`https://${host}/v8/finance/chart/${symbol}?period1=${from}&period2=${to}&interval=1d`;
      const response=await fetchWithTransientRetry(this.fetcher,url,()=>({headers:{accept:'application/json','user-agent':'MOTUS-Internal-Collector/1.0'},signal:AbortSignal.timeout(20000)}));
-     if(!response.ok){lastCode='YAHOO_FINANCE_HTTP_'+response.status;audit.push({sourceId:'yahoo-finance:'+field.toLowerCase()+':'+host,url,status:'FAILED',recordCount:0,error:lastCode,requestedDate:observedDate,availableDates:[]});continue}
+     if(!response.ok){lastCode='YAHOO_FINANCE_HTTP_'+response.status;audit.push({sourceId:'yahoo-finance:'+field.toLowerCase()+':'+host,url,status:'FAILED',recordCount:0,error:lastCode,requestedDate:observedDate,availableDates:[],attempt});continue}
      const body=await response.json() as {chart?:{error?:unknown;result?:Array<{meta?:{exchangeTimezoneName?:string;timezone?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}};
      const result=body.chart?.result?.[0],timestamps=result?.timestamp??[],closes=result?.indicators?.quote?.[0]?.close??[],zone=result?.meta?.exchangeTimezoneName||result?.meta?.timezone||'Asia/Seoul';
      const dates=timestamps.map(value=>yahooSessionDate(value,zone)),index=dates.indexOf(observedDate),rowValue=index>=0?closes[index]:null;
@@ -66,9 +88,11 @@ export class YahooKoreaSecondarySourceAdapter implements KoreaOfficialSourceAdap
      const metaClose=rowValue==null&&yahooClosedSession(result?.meta?.regularMarketTime,zone)===observedDate&&typeof result?.meta?.regularMarketPrice==='number'?result.meta.regularMarketPrice:null;
      const value=rowValue??metaClose;
      const code=body.chart?.error?'YAHOO_FINANCE_PROVIDER_ERROR':value==null?'YAHOO_FINANCE_'+field+'_ROW_MISSING':typeof value!=='number'||!Number.isFinite(value)||value<=0?'YAHOO_FINANCE_'+field+'_INVALID_CLOSE':null;
-     audit.push({sourceId:'yahoo-finance:'+field.toLowerCase()+':'+host+(metaClose!==null&&!code?':quote':''),url,status:code?'FAILED':'PASS',recordCount:code?0:1,error:code,requestedDate:observedDate,availableDates:[...new Set(dates.filter(Boolean))].slice(-8)});
+     const availableDates=[...new Set(dates.filter(Boolean))].slice(-8);
+     audit.push({sourceId:'yahoo-finance:'+field.toLowerCase()+':'+host+(metaClose!==null&&!code?':quote':''),url,status:code?'FAILED':'PASS',recordCount:code?0:1,error:code,requestedDate:observedDate,availableDates,attempt,...(code===rowMissing?{detail:'lastRow='+(availableDates.at(-1)??'none')+';quoteTime='+kstClock(result?.meta?.regularMarketTime)+';quotePrice='+(typeof result?.meta?.regularMarketPrice==='number'?'present':'absent')}:{})});
      if(!code){accepted={value:value as number,url,availableDates:dates};break}
      lastCode=code;
+    }
     }
     if(!accepted)throw new Error(lastCode);
     observations.push({field,observedDate,value:accepted.value,provider:'YAHOO_FINANCE',sourceUrl:accepted.url,metricBasis:'SESSION_CLOSE'});
