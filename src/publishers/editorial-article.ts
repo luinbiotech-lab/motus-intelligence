@@ -3,7 +3,9 @@ import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {MOTUS_DISPLAY_NAME} from '../content/publisher-schema.js';
 import {renderMarketTrendSection} from './motus.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
+import {assertNoAiTone} from '../quality/ai-tone.js';
 import {relatedCategoryHubs} from './related-posts.js';
+import {renderKoreaPressArticle,renderUSPressArticle,renderAIPressArticle} from './press-article.js';
 
 const BODY='font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere';
 const SECTION='width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0';
@@ -78,7 +80,9 @@ export function deepSection(input:import('../intelligence/daily-masters.js').Art
   return roleSection(item.title,body,role,item.key);
 }
 
-export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
+/** AI daily in the press layout (owner decision card 2026-12-01 '시안대로 적용', 미국·AI도 같은 형식). */
+export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {return renderAIPressArticle(view)}
+export function renderAIEditorialArticleLegacy(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
   const deep=view.deepSections??[],seen=new Set<string>([normalized(view.todayCore.summary)]),parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(view.todayCore.summary)];
   const stocks=deep.find(item=>item.key==='ai-stocks'),research=deep.find(item=>item.key==='ai-broker-research'),firstCard=research?.paragraphs.find(p=>p.report?.target)?.report;
   parts.push(keyPoints([stocks?.paragraphs[0]?.text??'',view.issues.length?`공식 발표: ${view.issues.slice(0,3).map(issue=>issue.headline).join(' / ')}.`:'',firstCard?`증권가: ${firstCard.company??firstCard.title} 목표주가 ${firstCard.target}원(${firstCard.broker}${firstCard.rating?`, ${firstCard.rating}`:''}) 등 AI 수요 리포트 ${research!.paragraphs.length}건.`:'']));
@@ -99,7 +103,9 @@ export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):Dail
   parts.push(relatedPosts(view.relatedPosts,BLOGGER_EDITORIAL_CATEGORIES.AI_INTELLIGENCE.publicLabel));parts.push(sources(view.sources));return finish('ai-intelligence',view.title,BLOGGER_EDITORIAL_CATEGORIES.AI_INTELLIGENCE.publicLabel,parts.filter(Boolean),['masthead','lead','key-points','issues','watch','sources']);
 }
 
-export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {
+/** US close article in the press layout (owner decision card 2026-12-01 '시안대로 적용', 미국·AI도 같은 형식). */
+export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {return renderUSPressArticle(view)}
+export function renderUSEditorialArticleLegacy(view:USMarketDailyViewModel):DailyMasterRenderResult {
   const terms=new Set<string>();const describe=(value:string)=>explainTerms(value.replace('U.S. 10Y Treasury Yield (미국 10년물 국채금리)','미국 10년물 국채금리'),terms);
   const parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(describe([view.marketSummary,...view.marketCommentary].join(' ')))];
   const deep=(view.deepSections??[]).filter(item=>item.key!=='us-rates-comment'),place=(where:'early'|'late'|'risks')=>deep.filter(item=>(item.placement??'early')===where).map(deepSection).filter(Boolean);
@@ -125,10 +131,13 @@ export function renderUSEditorialArticle(view:USMarketDailyViewModel):DailyMaste
 }
 
 const metricValue=(value:string)=>{const number=Number(value.replace(/[^0-9.+\-−]/g,'').replace('−','-'));return Number.isFinite(number)?number:Number.NaN};
-export function renderKoreaEditorialArticle(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {
+/** Korea close article in the press layout (owner decision card 2026-12-01 '시안대로 적용'). */
+export function renderKoreaEditorialArticle(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {return renderKoreaPressArticle(view)}
+/** The 2026-11-04 card layout, kept only for reference and old-unit comparisons; no longer used for new articles. */
+export function renderKoreaEditorialArticleLegacy(view:KoreaMarketDailyViewModel):DailyMasterRenderResult {
   const parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(view.marketSummary)];
   // 2026-11-13 owner: the FX and flow readings sit inside their data sections, under the figures.
-  const inline=new Set(['korea-fx-comment','korea-flow-comment']),commentOf=(key:string)=>(view.deepSections??[]).find(item=>item.key===key)?.paragraphs.map(p=>`<p style="margin:0 0 13px">${emph(p.text)}${sourceLink(p.source)}</p>`).join('')??'';
+  const inline=new Set(['korea-fx-comment','korea-flow-comment','korea-movers-comment']),commentOf=(key:string)=>(view.deepSections??[]).find(item=>item.key===key)?.paragraphs.map(p=>`<p style="margin:0 0 13px">${emph(p.text)}${sourceLink(p.source)}</p>`).join('')??'';
   const deep=(view.deepSections??[]).filter(item=>!inline.has(item.key)),place=(where:'early'|'late'|'risks')=>deep.filter(item=>(item.placement??'early')===where).map(deepSection).filter(Boolean);
   const top=deep.find(item=>item.key==='korea-stocks')?.bars?.[0];
   parts.push(keyPoints([view.indexMetrics.length?`지수: ${view.indexMetrics.map(item=>`${item.label} ${item.displayValue}`).join(', ')}.`:'',view.investorFlows.length?`수급: ${view.investorFlows.map(item=>`${item.label} ${item.displayValue}`).join(', ')}.`:'',top?`검색 1위 ${top.label} ${top.value>0?'+':top.value<0?'-':''}${Math.abs(top.value).toFixed(2)}%.`:'']));
@@ -144,7 +153,7 @@ export function renderKoreaEditorialArticle(view:KoreaMarketDailyViewModel):Dail
   const bars=(rows:Array<{label:string;displayValue:string}>)=>rows.map(item=>({label:item.label,value:metricValue(item.displayValue.replace(/^.*\(([^)]*)\).*$/,'$1'))})).filter(item=>Number.isFinite(item.value));
   if(view.sectors.length){const chart=barsSvg(bars(view.sectors));parts.push(roleSection('업종별 등락',chart||metricProse(view.sectors),'data','korea-sectors'))}
   const ordinaryMovers=view.movers.filter(item=>!isStructuredLeveragedProduct(item.label));
-  if(ordinaryMovers.length){const chart=barsSvg(bars(ordinaryMovers));parts.push(roleSection('주요 종목 흐름',chart||metricProse(ordinaryMovers),'data','korea-movers'))}
+  if(ordinaryMovers.length){const chart=barsSvg(bars(ordinaryMovers));parts.push(roleSection('주요 종목 흐름',(chart||metricProse(ordinaryMovers))+commentOf('korea-movers-comment'),'data','korea-movers'))}
   parts.push(...place('late'));
   if(view.marketResearch?.length)parts.push(renderMarketResearchEntries(view.marketResearch,view.operationDate??view.issueDate));
   const risks=place('risks');
@@ -218,7 +227,8 @@ export const DAILY_REPORT_LABEL='리포트';
 export function renderDailyReportArticle(view:{date:string;title:string;subtitle:string;lead:string;sections:import('../operations/weekly-review.js').WeeklySection[];sources:Array<{label:string;url:string}>;heroImage?:{url:string;alt:string;width:number;height:number}}):DailyMasterRenderResult {
   const parts=[masthead(view.title,view.subtitle,DAILY_REPORT_LABEL,view.date)+heroFigure(view.heroImage),lead(view.lead).replace('<p data-section="editorial-lead"',`<p data-section="editorial-lead" data-daily-report="${attr(view.date)}"`),...view.sections.map(renderWeeklySection)];
   parts.push(sources(view.sources.map(item=>({...item,publisher:''}))));
-  return finish('daily-report',view.title,DAILY_REPORT_LABEL,parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
+  const result=finish('daily-report',view.title,DAILY_REPORT_LABEL,parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
+  assertNoAiTone(result.html);return result;
 }
 /** Weekly review: the same editorial masthead and sections as the daily articles, with tables for the numbers and the calendar. */
 export function renderWeeklyEditorialArticle(view:import('../operations/weekly-review.js').WeeklyArticle):DailyMasterRenderResult {

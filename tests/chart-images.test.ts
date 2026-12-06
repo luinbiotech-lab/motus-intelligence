@@ -40,9 +40,12 @@ test('daily report section carries the stock table (largest moves first), broker
     {key:'korea-causes',title:'요인',role:'broker',paragraphs:[{text:'A증권은 “반도체 강세”라고 진단했다.',source:{label:'A증권',url:'https://example.com/a'}}]},
     {key:'korea-risks',title:'위험',role:'watch',paragraphs:[{text:'환율이 확인 대상이다.'}]}]} as never;
   const section=dailyReportSection({key:'daily-report-korea',title:'국내 증시',view,link:{label:'기사',url:'https://motusnova.blogspot.com/2026/11/x.html',meta:'기사 전문'}});
-  assert.deepEqual(section.table!.rows,[['한진칼','-','+12.77%'],['삼성전자','199,400원','+5.00%'],['카카오','-','-1.00%']]);
+  // MOT-060 (Luin 2026-12-02): a Korea unit without structured records has no verified close, so no close column.
+  assert.deepEqual(section.table!.rows,[['한진칼','+12.77%'],['삼성전자','+5.00%'],['카카오','-1.00%']]);
+  assert.deepEqual(section.table!.headers,['종목','등락']);
   assert.equal(section.paragraphs!.length,2);
-  assert.match(section.paragraphs![1]!.text,/^다음 확인: 환율/);
+  assert.equal(section.paragraphs![1]!.text,'환율이 관심이다.');
   const html=renderDailyReportArticle({date:'2026-11-11',title:'[데일리 리포트] 2026년 11월 11일 국내 증시 핵심 정리',subtitle:'s',lead:'리포트입니다.',sections:[section],sources:[]}).html;
   assert.match(html,/한진칼[\s\S]*\+12\.77%/);
+  assert.doesNotMatch(html,/다음 확인|확인 대상|세션/);
 });

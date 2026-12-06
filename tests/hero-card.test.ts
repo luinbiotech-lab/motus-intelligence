@@ -38,8 +38,11 @@ test('no image when off, when the renderer is missing or when the bytes are not 
 });
 
 test('the article shows the image first after the masthead, only for MOTUS ops-data hero URLs', () => {
-  const view=JSON.parse(readFileSync('tests/fixtures/ai-narrative/view-2026-11-04.json','utf8')) as AIIntelligenceDailyViewModel;
+  // Press layout (owner card 2026-12-01): one picture per article. The hero card is that picture on days without a stock chart.
+  const full=JSON.parse(readFileSync('tests/fixtures/ai-narrative/view-2026-11-04.json','utf8')) as AIIntelligenceDailyViewModel;
+  const view={...full,deepSections:(full.deepSections??[]).filter(item=>item.key!=='ai-stocks')};
   const url=`${HERO_BASE_URL}data/operations/2026-11-04/ai/hero-0123456789ab.png`;
+  assert.doesNotMatch(renderAIEditorialArticle({...full,heroImage:{url,alt:'a',width:1200,height:630}}).html,/<img/,'with the stock chart the hero is not repeated');
   const html=renderAIEditorialArticle({...view,heroImage:{url,alt:'AI 인텔리전스 "알트"',width:1200,height:630}}).html;
   const img=html.indexOf('<img'),header=html.indexOf('</header>'),lead=html.indexOf('data-section="editorial-lead"');
   assert.ok(header<img&&img<lead);assert.equal(html.match(/<img/g)?.length,1);assert.match(html,/alt="AI 인텔리전스 &quot;알트&quot;"/);
