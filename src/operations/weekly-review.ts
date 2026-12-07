@@ -442,7 +442,8 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   if(kospi&&kosdaq)leadParts.push(`국내 증시는 코스피가 주간 ${signedPct(kospi.changePct)}(${fmt(kospi.weekClose)}), 코스닥이 ${signedPct(kosdaq.changePct)}(${fmt(kosdaq.weekClose)})를 기록했다.`);
   // Clark M6 (12/7): the top posts led with Friday's 5% KOSPI fall; a weekly gain hid it. A last-session move of 3% or more is named.
   const lastDay=kospi?.daily.at(-1),dayBefore=kospi?.daily.at(-2);
-  if(kospi&&lastDay&&dayBefore){const move=(lastDay.close-dayBefore.close)/dayBefore.close*100;if(Math.abs(move)>=3)leadParts.push(`다만 코스피는 주 마지막 거래일인 ${koreanDateLabel(lastDay.date)} 하루에만 ${Math.abs(move).toFixed(2)}% ${move<0?'내렸다':'올랐다'}.`)}
+  // Review MINOR: contrast word only when the day runs against the week; the sentence needs the weekly KOSPI line before it.
+  if(kospi&&kosdaq&&lastDay&&dayBefore){const move=(lastDay.close-dayBefore.close)/dayBefore.close*100;const lead=Math.sign(move)!==Math.sign(kospi.changePct)?'다만':'특히';if(Math.abs(move)>=3)leadParts.push(`${lead} 코스피는 주 마지막 거래일인 ${koreanDateLabel(lastDay.date)} 하루에만 ${Math.abs(move).toFixed(2)}% ${move<0?'내렸다':'올랐다'}.`)}
   if(tenYear){const bp=tenYear.changeBp!,rate=`미국 10년물 국채금리는 ${fmt(tenYear.weekClose)}%로 한 주 사이 ${bp===0?'보합이었다':`${Math.abs(bp)}bp ${bp>0?'올랐다':'내렸다'}`}.`;leadParts.push(krw?`${rate} 원·달러 환율은 ${fmt(krw.weekClose)}원으로 주간 ${Math.abs(krw.changePct).toFixed(2)}% ${krw.changePct>0?'올랐다(원화 약세)':krw.changePct<0?'내렸다(원화 강세)':'보합이었다'}.`:rate)}
   const sections:WeeklySection[]=[];
   const cite=(item:WeeklyBrokerQuote,verb:string)=>({text:`${josa(item.broker,'은','는')} ${koreanDateLabel(item.date)} 「${item.title}」에서 ${said(quote(item.sentence))} ${verb}.`,source:{label:`${item.broker} ${item.title} (${koreanDateLabel(item.date)})`,url:item.url}});

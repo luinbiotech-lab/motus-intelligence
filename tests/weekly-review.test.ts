@@ -234,4 +234,10 @@ test('Clark M6 (12/7): a 3%+ KOSPI move on the last session is named after the w
   const quotes=evidence().quotes.map(item=>item.label==='코스피'?kospi:item);
   assert.match(buildWeeklyArticle(evidence({quotes})).lead,/다만 코스피는 주 마지막 거래일인 12월 4일 하루에만 5\.01% 내렸다\./);
   assert.doesNotMatch(buildWeeklyArticle(evidence()).lead,/주 마지막 거래일인/,'a 1% last-day move is not singled out');
+  const down:WeeklyQuote={...kospi,changePct:-6.2};
+  const lead=buildWeeklyArticle(evidence({quotes:evidence().quotes.map(item=>item.label==='코스피'?down:item)})).lead;
+  assert.match(lead,/특히 코스피는 주 마지막 거래일인/,'same direction as the week is not a contrast');
+  assert.doesNotMatch(lead,/다만 코스피는/);
+  const noKosdaq=evidence({quotes}).quotes.filter(item=>item.label!=='코스닥');
+  assert.doesNotMatch(buildWeeklyArticle(evidence({quotes:noKosdaq})).lead,/주 마지막 거래일인/,'no weekly KOSPI line, no last-day sentence');
 });
