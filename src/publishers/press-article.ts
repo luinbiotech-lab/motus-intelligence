@@ -312,6 +312,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   if(main.length){
     dek.push(`${main.length===3?'3대 지수':'주요 지수'} ${ups===main.length?'동반 상승':downs===main.length?'동반 하락':'혼조'}…${(nas??main[0])!.short} ${usPct((nas??main[0])!.change)}% ${usUpDown((nas??main[0])!.change,'상승')}`);
     const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%로 ${rate.down?'하락':'상승'}`:''].filter(Boolean);
+    const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     paragraphs.push(`${day}일(현지시간) 뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
@@ -324,6 +325,8 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     else if(extra.length)extra[extra.length-1]=extra[extra.length-1]!.replace(/고$/,'다.');
     const russell=idx.find(item=>item.key==='russell-2000');
     if(russell)extra.push(`${josa(russell.full,'은','는')} ${usPct(russell.change)}% ${usUpDown(russell.change,'올랐다')}.`);
+    const sox=usSox(view);
+    if(sox)extra.push(`반도체 종목으로 구성된 필라델피아 반도체지수(SOX)는 ${usPct(sox.change)}% ${usUpDown(sox.change,'오른')} ${sox.level}에 마감했다.`);
     if(extra.length)paragraphs.push(extra.join(' '));
     void dow;
   }
@@ -369,6 +372,8 @@ function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:
 }
 
 const US_METRIC:Record<string,string>={VIX:'VIX (변동성지수)',DXY:'DXY (달러인덱스)'};
+/** SOX metric from the session (collector only adds it when its date equals the session date). */
+function usSox(view:USMarketDailyViewModel):{change:number;level:string}|null {const metric=view.supportingMetrics.find(item=>/^SOX\b/.test(item.label.trim()));const change=Number(String(metric?.change??'').replace(/[%+\s]/g,'').replace('−','-'));return metric&&Number.isFinite(change)&&/\d/.test(String(metric.change))?{change,level:metric.value}:null}
 const PROVIDER:Record<string,string>={'Yahoo Finance':'야후 파이낸스','Federal Reserve Bank of St. Louis':'세인트루이스 연방준비은행(FRED)','FRED':'세인트루이스 연방준비은행(FRED)','U.S. Department of the Treasury':'미국 재무부','U.S. Treasury':'미국 재무부','Daum Finance':'다음 금융','Twelve Data':'Twelve Data'};
 /** Price providers actually used by the index series and the 10-year yield (never a fixed list). */
 function usProviders(view:USMarketDailyViewModel):string[] {
