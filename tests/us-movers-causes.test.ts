@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {usPressText} from '../src/publishers/press-article.js';
+import {usPressText,renderUSPressArticle} from '../src/publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 
 // 12/7 (US session) article as published (ops-data, run 47942916073): the title led with Tesla -10% but the body never
@@ -23,4 +23,9 @@ test('Clark M5 (12/8): untranslated search-trend listing names are not printed; 
   assert.doesNotMatch(t.rateHead??'',/0bp/);
   assert.match(t.rateHead??'',/보합/);
   assert.doesNotMatch(t.dek.join(' '),/5\.01%로 상승/,'0bp is not a rise');
+});
+
+test('Clark M9 (12/8): the byline says the date is the US session date', () => {
+  const html=renderUSPressArticle(view).html;
+  assert.match(html,/2026\.12\.07 \(현지시간\) 마감 기준<\/span>/);
 });

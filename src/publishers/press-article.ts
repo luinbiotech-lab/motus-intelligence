@@ -238,8 +238,8 @@ function note(values:NewsletterSourceLink[],basis:string):string {
   return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>`;
 }
 
-function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크'):string {
-  return `<header data-section="press-head" style="margin:0 0 20px">${dek.length?`<div data-section="dek" style="border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all">${dek.map(line=>`<p style="margin:0">${esc(line)}</p>`).join('')}</div>`:''}<div data-section="byline" style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:${MUTED};border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};padding:9px 0"><b style="color:#333;font-weight:500">${esc(desk)}</b><span>${esc(issueDate.replace(/-/g,'.'))}</span></div></header>`;
+function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크',dateNote=''):string {
+  return `<header data-section="press-head" style="margin:0 0 20px">${dek.length?`<div data-section="dek" style="border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all">${dek.map(line=>`<p style="margin:0">${esc(line)}</p>`).join('')}</div>`:''}<div data-section="byline" style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:${MUTED};border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};padding:9px 0"><b style="color:#333;font-weight:500">${esc(desk)}</b><span>${esc(issueDate.replace(/-/g,'.'))}${dateNote?` ${esc(dateNote)}`:''}</span></div></header>`;
 }
 function wrap(product:string,title:string,parts:string[],status?:'verified'|'fallback'):string {
   const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body><article data-product="motus-${product}" data-layout="${PRESS_LAYOUT}"${status?` data-history-status="${status}"`:''} style="font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:${INK};width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere">${parts.filter(Boolean).join('\n')}</article></body></html>`;
@@ -394,7 +394,8 @@ function usProviders(view:USMarketDailyViewModel):string[] {
 export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {
   const text=usPressText(view),idx=usIndexes(view),rate=usRate(view),sectors=usSectors(view),session=usSessionDate(view);
   const dateLabel=`${Number(session.slice(5,7))}월 ${Number(session.slice(8,10))}일`;
-  const parts:string[]=[head(text.dek,view.issueDate)];
+  // Clark M9 (12/8): posted the next Korean morning, so the session date alone read as a wrong date beside Blogger's post date.
+  const parts:string[]=[head(text.dek,view.issueDate,'MOTUS 마켓데스크','(현지시간) 마감 기준')];
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
   if(sectors.length>=3){
     const section=(view.deepSections??[]).find(item=>item.key==='us-sectors-stocks');
