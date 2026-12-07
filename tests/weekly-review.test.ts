@@ -58,7 +58,7 @@ test('the economic calendar is kept only once it is on next week, in KST, with K
   assert.equal(events[1]!.kstLabel,'11/6(금) 22:30');
   assert.deepEqual(headlineEvents(events),['미국 ISM 지수','미국 고용보고서']);
   assert.equal(joinEvents(headlineEvents(events)),'미국 ISM 지수와 고용보고서');
-  assert.deepEqual(koreanEventName('Core CPI m/m'),{name:'근원 소비자물가(CPI)',group:'CPI'});
+  assert.deepEqual(koreanEventName('Core CPI m/m'),{name:'근원 소비자물가(CPI·전월비)',group:'CPI'});
   assert.deepEqual(koreanEventName('10-y Bond Auction'),{name:'10년물 국채 입찰',group:null});
 });
 
@@ -181,7 +181,7 @@ test('MO-29: the 11/23 week table shows 금통위·휴장·조기 마감 and nam
   const article=buildWeeklyArticle(evidence({window,calendar}));
   const table=article.sections.find(item=>item.key==='weekly-calendar')!.table!;
   const rows=table.rows.map(row=>row.slice(0,2).join(' | '));
-  assert.deepEqual(rows,['11/25(수) 22:30 | 미국 국내총생산(GDP, 잠정치) ★','11/25(수) 22:30 | 미국 GDP 물가지수','11/26(목) | 한국 한은 금통위 기준금리 결정 ★','11/26(목) 00:00 | 미국 근원 PCE 물가 ★','11/26(목) 미국 현지 | 미국 뉴욕증시 휴장(추수감사절)','11/28(토) 03:00 | 미국 뉴욕증시 조기 마감(추수감사절 다음 날, 현지 13:00)']);
+  assert.deepEqual(rows,['11/25(수) 22:30 | 미국 국내총생산(GDP, 잠정치) ★','11/25(수) 22:30 | 미국 GDP 물가지수','11/26(목) | 한국 한은 금통위 기준금리 결정 ★','11/26(목) 00:00 | 미국 근원 PCE 물가(전월비) ★','11/26(목) 미국 현지 | 미국 뉴욕증시 휴장(추수감사절)','11/28(토) 03:00 | 미국 뉴욕증시 조기 마감(추수감사절 다음 날, 현지 13:00)']);
   assert.equal(new Set(rows.map(row=>row.split(' | ')[1])).size,rows.length,'no two rows read the same');
   assert.match(table.note!,/한국은행 발표 일정/);assert.match(table.note!,/NYSE 공식 일정/);
   assert.ok(article.sources.some(item=>/bok\.or\.kr/.test(item.url)));assert.ok(article.sources.some(item=>/theice\.com/.test(item.url)));
@@ -219,4 +219,12 @@ test('MO-45: the weekly title leads with an earnings name Korean readers know, a
   assert.match(html,/Royal Bank of Canada\(RY\)/);assert.doesNotMatch(html,/\(The\)|Bank Of /);
   // With no known name the order stays market cap.
   assert.deepEqual(titleEarnings(rows.filter(item=>!item.koreanName)).map(item=>item.symbol).slice(0,2),['RY','TD']);
+});
+
+test('Clark M5 (12/7): CPI m/m and y/y rows say which is which, and FOMC projections read in Korean', () => {
+  assert.equal(koreanEventName('CPI m/m').name,'소비자물가(CPI·전월비)');
+  assert.equal(koreanEventName('CPI y/y').name,'소비자물가(CPI·전년비)');
+  assert.equal(koreanEventName('Core CPI y/y').name,'근원 소비자물가(CPI·전년비)');
+  assert.equal(koreanEventName('Prelim GDP q/q').name,'국내총생산(GDP, 잠정치)');
+  assert.deepEqual(koreanEventName('FOMC Economic Projections'),{name:'FOMC 경제전망(점도표)',group:'FOMC'});
 });

@@ -193,7 +193,7 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^Final Manufacturing PMI/i,'S&P 글로벌 제조업 PMI(확정)',''],[/^Final Services PMI/i,'S&P 글로벌 서비스업 PMI(확정)',''],[/^Flash Manufacturing PMI/i,'제조업 PMI(예비)',''],[/^Flash Services PMI/i,'서비스업 PMI(예비)',''],
   [/^Core CPI/i,'근원 소비자물가(CPI)','CPI'],[/^CPI/i,'소비자물가(CPI)','CPI'],[/^Core PPI/i,'근원 생산자물가(PPI)','PPI'],[/^PPI/i,'생산자물가(PPI)','PPI'],
   [/^Core PCE Price Index/i,'근원 PCE 물가','PCE 물가'],[/^PCE Price Index/i,'PCE 물가','PCE 물가'],[/GDP Price Index/i,'GDP 물가지수',''],[/^Advance GDP/i,'국내총생산(GDP, 속보치)','GDP'],[/^Prelim GDP/i,'국내총생산(GDP, 잠정치)','GDP'],[/^Final GDP/i,'국내총생산(GDP, 확정치)','GDP'],[/GDP/i,'국내총생산(GDP)','GDP'],
-  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
+  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Economic Projections/i,'FOMC 경제전망(점도표)','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
   [/^Fed Chair .* Speaks/i,'연준 의장 발언','연준 의장 발언'],[/^FOMC Member (.+) Speaks/i,'연준 위원 발언',''],
   [/^Core Retail Sales/i,'근원 소매판매','소매판매'],[/^Retail Sales/i,'소매판매','소매판매'],
   [/^Prelim UoM Consumer Sentiment/i,'미시간대 소비자심리지수(예비)','소비심리'],[/^Revised UoM Consumer Sentiment/i,'미시간대 소비자심리지수(확정)',''],[/UoM Inflation Expectations/i,'미시간대 기대인플레이션',''],[/^CB Consumer Confidence/i,'콘퍼런스보드 소비자신뢰지수','소비심리'],
@@ -205,9 +205,18 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^BOJ Policy Rate/i,'일본은행 기준금리 결정','일본은행'],[/^Main Refinancing Rate/i,'ECB 기준금리 결정','ECB'],[/^Official Bank Rate/i,'영란은행 기준금리 결정','영란은행'],[/^Cash Rate/i,'호주중앙은행 기준금리 결정','호주중앙은행'],
   [/^Monetary Policy Statement/i,'통화정책 성명',''],[/^BOE Monetary Policy Report/i,'영란은행 통화정책 보고서',''],[/^Overnight Rate/i,'캐나다중앙은행 기준금리 결정',''],
 ];
+/** Clark M5 (12/7): CPI m/m and y/y printed as two identical '소비자물가(CPI)' rows; the basis is now named. */
+// q/q is left unnamed: U.S. GDP q/q is an annualised rate, so '전분기비' would misstate it.
+const BASIS:Record<string,string>={m:'전월비',y:'전년비'};
+function withBasis(name:string,suffix:string|undefined):string {
+  const basis=suffix?BASIS[suffix[0]!.toLowerCase()]:undefined;
+  if(!basis)return name;
+  return name.endsWith(')')?`${name.slice(0,-1)}·${basis})`:`${name}(${basis})`;
+}
 export function koreanEventName(title:string):{name:string|null;group:string|null} {
+  const suffix=title.trim().match(/\s([mqy])\/[mqy]$/i)?.[1];
   const clean=title.replace(/\s+[mqy]\/[mqy]$/i,'').trim();
-  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:name.replace('$1',match[1]??''),group:group||null}}
+  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:withBasis(name.replace('$1',match[1]??''),suffix),group:group||null}}
   return {name:null,group:null};
 }
 const KEPT=new Set(['USD','CNY','JPY','EUR','GBP']);
