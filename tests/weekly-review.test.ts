@@ -228,3 +228,10 @@ test('Clark M5 (12/7): CPI m/m and y/y rows say which is which, and FOMC project
   assert.equal(koreanEventName('Prelim GDP q/q').name,'국내총생산(GDP, 잠정치)');
   assert.deepEqual(koreanEventName('FOMC Economic Projections'),{name:'FOMC 경제전망(점도표)',group:'FOMC'});
 });
+
+test('Clark M6 (12/7): a 3%+ KOSPI move on the last session is named after the weekly figure', () => {
+  const kospi:WeeklyQuote={...q('코스피','KOREA_INDEX',6.63,5241.55),daily:[{date:'2026-12-03',close:5517.98},{date:'2026-12-04',close:5241.55}]};
+  const quotes=evidence().quotes.map(item=>item.label==='코스피'?kospi:item);
+  assert.match(buildWeeklyArticle(evidence({quotes})).lead,/다만 코스피는 주 마지막 거래일인 12월 4일 하루에만 5\.01% 내렸다\./);
+  assert.doesNotMatch(buildWeeklyArticle(evidence()).lead,/주 마지막 거래일인/,'a 1% last-day move is not singled out');
+});
