@@ -1,0 +1,139 @@
+{
+  "schema": "motus.ai-facts/1",
+  "bundleHash": "f16acd7436566dce",
+  "operationDate": "2026-12-07",
+  "sessionDate": null,
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "calendar",
+      "text": "기사 발행일은 2026-12-07이다.",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "F2",
+      "kind": "official",
+      "text": "구글은 2026년 12월 03일(한국 시간) 공식 블로그에 「3 Gemini holiday trends — and prompts to try」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini이다. 원문에서 함께 언급된 국가·기업은 미국이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
+    },
+    {
+      "id": "F3",
+      "kind": "official",
+      "text": "엔비디아는 2026년 12월 04일(한국 시간) 공식 블로그에 「NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’」 제목의 발표를 게시했다. 원문 본문은 AI 컴퓨팅 인프라 확충에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Blackwell Ultra이다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/"
+    },
+    {
+      "id": "F4",
+      "kind": "official",
+      "text": "앤트로픽은 2026년 12월 05일(한국 시간) 공식 뉴스 페이지에 「Joint statement from Anthropic and OpenAI on recent advances in cryptography」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 오픈AI이다.",
+      "publisher": "앤트로픽",
+      "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "id": "F5",
+      "kind": "price",
+      "text": "10개 종목이 모두 내렸다. 오라클(ORCL)이 -9.44%로 낙폭이 가장 컸고, 메타(META)는 -0.29%로 상대적으로 선방했다."
+    },
+    {
+      "id": "F6",
+      "kind": "price",
+      "text": "메타 META: 직전 정규장 등락 -0.29%"
+    },
+    {
+      "id": "F7",
+      "kind": "price",
+      "text": "아마존 AMZN: 직전 정규장 등락 -1.65%"
+    },
+    {
+      "id": "F8",
+      "kind": "price",
+      "text": "팔란티어 PLTR: 직전 정규장 등락 -2.12%"
+    },
+    {
+      "id": "F9",
+      "kind": "price",
+      "text": "알파벳 GOOGL: 직전 정규장 등락 -2.17%"
+    },
+    {
+      "id": "F10",
+      "kind": "price",
+      "text": "마이크로소프트 MSFT: 직전 정규장 등락 -3.66%"
+    },
+    {
+      "id": "F11",
+      "kind": "price",
+      "text": "TSMC TSM: 직전 정규장 등락 -4.69%"
+    },
+    {
+      "id": "F12",
+      "kind": "price",
+      "text": "엔비디아 NVDA: 직전 정규장 등락 -7.81%"
+    },
+    {
+      "id": "F13",
+      "kind": "price",
+      "text": "브로드컴 AVGO: 직전 정규장 등락 -7.82%"
+    },
+    {
+      "id": "F14",
+      "kind": "price",
+      "text": "AMD AMD: 직전 정규장 등락 -8.01%"
+    },
+    {
+      "id": "F15",
+      "kind": "price",
+      "text": "오라클 ORCL: 직전 정규장 등락 -9.44%"
+    },
+    {
+      "id": "F16",
+      "kind": "broker",
+      "text": "신한투자증권은 「Daily Market Digest (12월 7일)」 보고서에서 “미국 시장은 OpenAI 발 AI 수익성 우려+Nvidia 노이즈에 반도체 등 기술주↓ vs 헬스케어↑. S&P500 -1.5%, NASDAQ -2.4%, Dow -0.8%, SOX -6.4%”라고 진단했다.",
+      "publisher": "신한투자증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261207_market_429841000.pdf"
+    },
+    {
+      "id": "F17",
+      "kind": "broker",
+      "text": "SK증권은 「SK증권 아침에 슥_2026.12.07」 보고서에서 “AI 투자 수익성 우려 재부각에 3대 지수 하락 마감”이라고 진단했다.",
+      "publisher": "SK증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261207_market_160728000.pdf"
+    },
+    {
+      "id": "F18",
+      "kind": "broker",
+      "text": "KB증권은 「12/7 KB 리서치 모닝코멘트」에서 “엔비디아, 브로드컴 7%대 급락, 필리 지수 -6.4%. 막대한 AI 투자 대비 수익성 창출에 대한 우려가 다시 부각”이라고 진단했다.",
+      "publisher": "KB증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/58/20261207_market_594151000.pdf"
+    },
+    {
+      "id": "F19",
+      "kind": "broker",
+      "text": "대신증권은 「THE GLOBAL 주간 증시 전략」 보고서에서 “5일 미국 증시(S&P500 -1.47%, NASDAQ -2.37%, DOW -0.77%) 하락은 엔비디아와 오픈AI라는 AI 산업을 대표하는 두 기업의 악재가 기술주 전반의 매도세를 불러일으킨 데 영향을 줬다”고 진단했다.",
+      "publisher": "대신증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/invest/15/20261207_invest_51618000.pdf"
+    },
+    {
+      "id": "F20",
+      "kind": "broker",
+      "text": "SK증권은 “오픈AI 매출 성장 둔화 및 엔비디아 분기보고서 지연 우려에 반도체·네오클라우드 관련주 급락”이라고 경계했다.",
+      "publisher": "SK증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261207_market_160728000.pdf"
+    },
+    {
+      "id": "F21",
+      "kind": "broker",
+      "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 한온시스템(한화투자증권, 12월 3일, Buy, 목표주가 5,100원), 하이록코리아(대신증권, 12월 3일, nr), GS건설(iM증권, 12월 2일, Buy, 목표주가 42,000원), 매드업(0039P0) 돈 잘 버는 AI(SK증권, 12월 2일, 매수, 목표주가 14,500원).",
+      "publisher": "한화투자증권",
+      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654733"
+    },
+    {
+      "id": "F22",
+      "kind": "broker",
+      "text": "하나증권은 12월 7일 「AI발 사이버 보안 우려, 근원은 불확실성」 산업 리포트에서 “11월 말 글로벌 AI 기업이 기존 암호체계를 파훼했다는 소문이 확산되면서, 금융·통신·클라우드 인프라에 쓰이는 암호를 양자내성암호(PQC, Post-Quantum Cryptography) 표준으로 조기에 전환할 필요성이 부각됐다”, “12월 2일 미국 정부가 전환 가속을 권고한 데 이어, 5일 오픈AI와 앤트로픽은 미공개 모델을 시험하던 중 현재 사용되는 일부 암호의 수학적 약점을 각각 발견했다고 밝혔다”고 분석했다.",
+      "publisher": "하나증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/industry/57/20261207_industry_784180000.pdf"
+    }
+  ]
+}
