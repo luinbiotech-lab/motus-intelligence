@@ -160,11 +160,31 @@ export function titleSubject(title:string,product:string):{name:string;feature?:
   if(at[1]&&!announced)return null;
   let name=product+(at[1]??'');const rest=title.slice(at.index+at[0].length),suffix=SUBJECT_SUFFIX.exec(rest);
   if(suffix&&!at[1])name+=` ${suffix[1]}`;
-  const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim();
+  const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim()
+    ??announcedFeature(rest,product);
+  const announcedAgain=!announced&&Boolean(announcedFeature(rest,product));
   return {name,
     ...(feature&&feature.split(/\s+/).length<=5?{feature}:{}),
-    ...(announced?{announced:true}:{}),
+    ...(announced||announcedAgain?{announced:true}:{}),
     ...(/\b(?:is|are) now (?:generally )?available\b/i.test(title)?{available:true}:{})};
+}
+
+/**
+ * MO-50 (2026-12-07): 'Amazon SageMaker AI announces SageMaker AI optimizer, an agent-guided experience…' names the
+ * product twice; the words after the second mention (up to three, until a comma, colon or connecting word) are the
+ * announced feature ('optimizer'). Only the title is read; nothing is translated. Returns null when the title does not
+ * say '<verb> <product> <words>' right after the first mention.
+ */
+const FEATURE_STOP=/^(?:for|to|in|on|with|that|and|now|is|are|from|by|at|the|a|an)$/i;
+export function announcedFeature(rest:string,product:string):string|null {
+  const match=new RegExp(`^\\s+(?:announces?|introduces?|unveils?|launch(?:es)?)\\s+(?:the\\s+|new\\s+)?${escapeRegExp(product)}\\s+([^,:;—–()]+)`,'i').exec(rest);
+  if(!match)return null;
+  const words:string[]=[];
+  for(const word of match[1]!.trim().split(/\s+/)){
+    if(FEATURE_STOP.test(word)||!/^[A-Za-z0-9][\w.+-]*$/.test(word))break;
+    words.push(word);if(words.length===3)break;
+  }
+  return words.length?words.join(' '):null;
 }
 
 /**
