@@ -193,7 +193,7 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^Final Manufacturing PMI/i,'S&P 글로벌 제조업 PMI(확정)',''],[/^Final Services PMI/i,'S&P 글로벌 서비스업 PMI(확정)',''],[/^Flash Manufacturing PMI/i,'제조업 PMI(예비)',''],[/^Flash Services PMI/i,'서비스업 PMI(예비)',''],
   [/^Core CPI/i,'근원 소비자물가(CPI)','CPI'],[/^CPI/i,'소비자물가(CPI)','CPI'],[/^Core PPI/i,'근원 생산자물가(PPI)','PPI'],[/^PPI/i,'생산자물가(PPI)','PPI'],
   [/^Core PCE Price Index/i,'근원 PCE 물가','PCE 물가'],[/^PCE Price Index/i,'PCE 물가','PCE 물가'],[/GDP Price Index/i,'GDP 물가지수',''],[/^Advance GDP/i,'국내총생산(GDP, 속보치)','GDP'],[/^Prelim GDP/i,'국내총생산(GDP, 잠정치)','GDP'],[/^Final GDP/i,'국내총생산(GDP, 확정치)','GDP'],[/GDP/i,'국내총생산(GDP)','GDP'],
-  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
+  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Economic Projections/i,'FOMC 경제전망(점도표)','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
   [/^Fed Chair .* Speaks/i,'연준 의장 발언','연준 의장 발언'],[/^FOMC Member (.+) Speaks/i,'연준 위원 발언',''],
   [/^Core Retail Sales/i,'근원 소매판매','소매판매'],[/^Retail Sales/i,'소매판매','소매판매'],
   [/^Prelim UoM Consumer Sentiment/i,'미시간대 소비자심리지수(예비)','소비심리'],[/^Revised UoM Consumer Sentiment/i,'미시간대 소비자심리지수(확정)',''],[/UoM Inflation Expectations/i,'미시간대 기대인플레이션',''],[/^CB Consumer Confidence/i,'콘퍼런스보드 소비자신뢰지수','소비심리'],
@@ -205,9 +205,18 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^BOJ Policy Rate/i,'일본은행 기준금리 결정','일본은행'],[/^Main Refinancing Rate/i,'ECB 기준금리 결정','ECB'],[/^Official Bank Rate/i,'영란은행 기준금리 결정','영란은행'],[/^Cash Rate/i,'호주중앙은행 기준금리 결정','호주중앙은행'],
   [/^Monetary Policy Statement/i,'통화정책 성명',''],[/^BOE Monetary Policy Report/i,'영란은행 통화정책 보고서',''],[/^Overnight Rate/i,'캐나다중앙은행 기준금리 결정',''],
 ];
+/** Clark M5 (12/7): CPI m/m and y/y printed as two identical '소비자물가(CPI)' rows; the basis is now named. */
+// q/q is left unnamed: U.S. GDP q/q is an annualised rate, so '전분기비' would misstate it.
+const BASIS:Record<string,string>={m:'전월비',y:'전년비'};
+function withBasis(name:string,suffix:string|undefined):string {
+  const basis=suffix?BASIS[suffix[0]!.toLowerCase()]:undefined;
+  if(!basis)return name;
+  return name.endsWith(')')?`${name.slice(0,-1)}·${basis})`:`${name}(${basis})`;
+}
 export function koreanEventName(title:string):{name:string|null;group:string|null} {
+  const suffix=title.trim().match(/\s([mqy])\/[mqy]$/i)?.[1];
   const clean=title.replace(/\s+[mqy]\/[mqy]$/i,'').trim();
-  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:name.replace('$1',match[1]??''),group:group||null}}
+  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:withBasis(name.replace('$1',match[1]??''),suffix),group:group||null}}
   return {name:null,group:null};
 }
 const KEPT=new Set(['USD','CNY','JPY','EUR','GBP']);
@@ -431,6 +440,10 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   if(ahead)leadParts.push(`이번 주(${nextRange})에는 ${josa(ahead,'이','가')} 예정돼 있다.`);
   if(sp&&nasdaq&&dow)leadParts.push(`지난주(${range}) 뉴욕증시는 S&P 500 ${signedPct(sp.changePct)}, 나스닥 ${signedPct(nasdaq.changePct)}, 다우존스 ${signedPct(dow.changePct)}로 마감했다.`);
   if(kospi&&kosdaq)leadParts.push(`국내 증시는 코스피가 주간 ${signedPct(kospi.changePct)}(${fmt(kospi.weekClose)}), 코스닥이 ${signedPct(kosdaq.changePct)}(${fmt(kosdaq.weekClose)})를 기록했다.`);
+  // Clark M6 (12/7): the top posts led with Friday's 5% KOSPI fall; a weekly gain hid it. A last-session move of 3% or more is named.
+  const lastDay=kospi?.daily.at(-1),dayBefore=kospi?.daily.at(-2);
+  // Review MINOR: contrast word only when the day runs against the week; the sentence needs the weekly KOSPI line before it.
+  if(kospi&&kosdaq&&lastDay&&dayBefore){const move=(lastDay.close-dayBefore.close)/dayBefore.close*100;const lead=Math.sign(move)!==Math.sign(kospi.changePct)?'다만':'특히';if(Math.abs(move)>=3)leadParts.push(`${lead} 코스피는 주 마지막 거래일인 ${koreanDateLabel(lastDay.date)} 하루에만 ${Math.abs(move).toFixed(2)}% ${move<0?'내렸다':'올랐다'}.`)}
   if(tenYear){const bp=tenYear.changeBp!,rate=`미국 10년물 국채금리는 ${fmt(tenYear.weekClose)}%로 한 주 사이 ${bp===0?'보합이었다':`${Math.abs(bp)}bp ${bp>0?'올랐다':'내렸다'}`}.`;leadParts.push(krw?`${rate} 원·달러 환율은 ${fmt(krw.weekClose)}원으로 주간 ${Math.abs(krw.changePct).toFixed(2)}% ${krw.changePct>0?'올랐다(원화 약세)':krw.changePct<0?'내렸다(원화 강세)':'보합이었다'}.`:rate)}
   const sections:WeeklySection[]=[];
   const cite=(item:WeeklyBrokerQuote,verb:string)=>({text:`${josa(item.broker,'은','는')} ${koreanDateLabel(item.date)} 「${item.title}」에서 ${said(quote(item.sentence))} ${verb}.`,source:{label:`${item.broker} ${item.title} (${koreanDateLabel(item.date)})`,url:item.url}});
