@@ -1,32 +1,11 @@
 {
-  "collectedAt": "2026-12-07T09:57:38.792Z",
+  "collectedAt": "2026-12-07T23:18:49.342Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
-  "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
-  "warnings": [
-    "NAVER_DATALAB:NAVER_DATALAB_HTTP_400"
-  ],
-  "orderedTopicIds": [
-    "index:KOSPI",
-    "index:KOSDAQ",
-    "mover:0",
-    "mover:1",
-    "mover:2",
-    "mover:3",
-    "mover:5",
-    "mover:4",
-    "mover:7",
-    "mover:6",
-    "sector:0",
-    "sector:1",
-    "sector:2",
-    "sector:3",
-    "sector:4",
-    "sector:5",
-    "sector:6",
-    "sector:7"
-  ],
+  "fallbackReason": "NO_PRE_RENDER_SEARCH_CONTEXT",
+  "warnings": [],
+  "orderedTopicIds": [],
   "selectedSecondaryTopicId": null,
   "factsChanged": false,
   "gateOverride": false
