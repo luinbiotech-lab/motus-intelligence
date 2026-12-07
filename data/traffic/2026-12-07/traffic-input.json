@@ -1,20 +1,20 @@
 {
   "date": "2026-12-07",
   "articlesDay": "2026-12-06",
-  "collectedAt": "2026-12-07T03:35:04.912Z",
+  "collectedAt": "2026-12-07T04:41:59.152Z",
   "pageviews": {
     "state": "PASS",
-    "capturedAt": "2026-12-07T03:35:05.382Z",
-    "allTime": 1991,
-    "sevenDays": 363,
-    "thirtyDays": 1585,
+    "capturedAt": "2026-12-07T04:41:59.759Z",
+    "allTime": 1992,
+    "sevenDays": 364,
+    "thirtyDays": 1586,
     "previous": {
       "capturedAt": "2026-12-06T04:41:19.281Z",
       "allTime": 1952
     },
     "sincePrevious": {
-      "views": 39,
-      "hours": 22.9
+      "views": 40,
+      "hours": 24
     }
   },
   "articles": {
@@ -82,9 +82,9 @@
     "sitemapFreshness": {
       "state": "STALE",
       "lastDownloaded": "2026-12-02T14:02:03.827Z",
-      "hours": 109.7,
+      "hours": 110.8,
       "maxHours": 48,
-      "checkedAt": "2026-12-07T03:41:14.992Z"
+      "checkedAt": "2026-12-07T04:48:10.530Z"
     },
     "inspected": 57,
     "indexed": 2,
@@ -155,6 +155,9 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-05T14:35:59Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -222,6 +225,9 @@
         "lastCrawlTime": "2026-11-02T14:10:53Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/11/20-33.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/11/20-33.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -236,6 +242,16 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-12-06T15:53:41Z"
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/2026-12-7-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
@@ -389,10 +405,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-12-03T12:33:48Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-12-03T12:33:48Z"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
@@ -418,6 +431,9 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-12-01T13:29:25Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "http://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -432,9 +448,6 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-12-01T13:29:05Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -561,16 +574,10 @@
         "source": "recent",
         "attempts": 1,
         "verdict": "NEUTRAL",
-        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
         "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
-        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
-        "referringUrls": [
-          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
-        ]
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/ai-ai.html",
@@ -614,9 +621,6 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-25T12:17:07Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/feeds/posts/default"
         ]
@@ -648,9 +652,6 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-25T12:34:02Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -726,10 +727,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-11-25T12:33:58Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-11-25T12:33:58Z"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/11-23-331-470854-1-28.html",
@@ -801,20 +799,32 @@
         "source": "recent",
         "attempts": 1,
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
-        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/azure-ai.html",
         "source": "recent",
         "attempts": 1,
         "verdict": "NEUTRAL",
-        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
         "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
-        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/11-19-3-23-amd-77.html",
@@ -838,7 +848,10 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-11-19T12:14:35Z"
+        "lastCrawlTime": "2026-11-19T12:14:35Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/2026-11-19-ai.html",
@@ -864,6 +877,9 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-19T12:17:16Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/2026/11/2026-11-19-ai.html"
         ]
@@ -877,10 +893,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-11-19T12:26:38Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-11-19T12:26:38Z"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/11/11-18-199-506744-1-27.html",
@@ -892,9 +905,6 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-19T12:25:54Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "http://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -909,28 +919,8 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-19T12:23:52Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "http://www.blogger.com/feeds/3015267553244608361/posts/default"
-        ]
-      },
-      {
-        "url": "https://motusnova.blogspot.com/2026/11/copilot.html",
-        "source": "recent",
-        "attempts": 1,
-        "verdict": "NEUTRAL",
-        "coverageState": "리디렉션 오류",
-        "robotsTxtState": "ALLOWED",
-        "indexingState": "INDEXING_STATE_UNSPECIFIED",
-        "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-11-19T12:24:16Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
-        "referringUrls": [
-          "https://motusnova.blogspot.com/feeds/posts/default"
         ]
       }
     ],
@@ -951,7 +941,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgSstuCGGNXV2NgGIi2j8K26hzcEcnG2cflFOiOo7vPZ0ebv2AjT8-0XmKQvUkJVYFvV4DzXSTZU_GgyAnJSWgFDYJ-W_sjkyb_m6gE"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgSs0JkyGIX12NgGIi0yYhXveg1cNzTAJxERoPaXBpdBNmqsXhFc9JZj7HglWuGskxEEnAtr4-LzIHMyAnJSWgFDYKyW7NHu1qv4XA"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/",
@@ -965,7 +955,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgSstuCGGNbV2NgGIi1o7NOhn4XTueNLSxVI2nuP0TwfhxL_MMv5TYo2GqX3K6qwkG4pOD-y7lYl6uIyAnJSWgFDYOH4sP7QuMCiIQ"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgSs0JkyGIX12NgGIi3u4vQu_WXeo4Y9v9obYeivif7G-zN64PVnsNYAmstiPFGoS7qqup6Qji2LIpoyAnJSWgFDYP-Q2_PLwMnCVA"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/",
@@ -979,7 +969,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgSstuCGGNbV2NgGIi1tm6nn2t5jVnSofye-KAht2JH4RMC3H9IYZiQuTY0FuBCYyNXWFqkMZUCRIcUyAnJSWgFDYOfx0rv6nO6Fcg"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgSs0JkyGIb12NgGIi2mGMgG_Arl0KCFV7e4vZdvtHEYhGHAYRzHsEYhMmoiTX5Ye3tGbTYnmkVLbOMyAnJSWgFDYLyUxpyKir6gUA"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/3-70.html",
@@ -993,7 +983,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgSstuCGGNfV2NgGIi2ysKt48ur7BR5VSVQRHyE_N53gZvdPoko7i6EkyVejDpqe43gp9JqQ6sE5Gk4yAnJSWgFDYLuU7aGojt-8UQ"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgSs0JkyGIb12NgGIi2QuG93xCTsEFG1xMxHY1UhC1jFIe8mqHNuJZahqQq_DVW7P_9sQVzPmtsWeuoyAnJSWgFDYJLI76_LvKPoSQ"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/3-70.html",
@@ -1007,7 +997,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html&q=EgSstuCGGNfV2NgGIi0KoHu1vS69xCn-WMuEouviNtgVMAJ2dvk7dQi0j-g9CiK7PAywGa32FbJLONgyAnJSWgFDYPPWpbvA1br9Rw"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html&q=EgSs0JkyGIf12NgGIi2j_uv2RT6m7gMam0py4A_p0lVnnhlGYH6LqcgN7oz1EJm3kZgA6qCDwASjOroyAnJSWgFDYMS889GDnLPQtQE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
@@ -1025,7 +1015,7 @@
             },
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html%3Fm%3D1&q=EgSstuCGGNfV2NgGIi0VgRP6JMwAcUOPhE264d9kbcJ-EkJxfrRmOX2HorHJYA-lYbxUTmaEGd4lyEYyAnJSWgFDYJKigtmXwcCPIw"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html%3Fm%3D1&q=EgSs0JkyGIf12NgGIi2118W6gQOBBjDQWPWN8Y0PKEdJOH1gac4XJ9gWbDCxjPTkpbk5CHCfJY5YBxMyAnJSWgFDYPOM48KXw8v_Fg"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html?m=1",
@@ -1039,7 +1029,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgSstuCGGNjV2NgGIi1A89E5rlK9-TBLxFnnDytU_dvJSYJ_PiePmoXEAt34kGoEgp3GOAkRfam_hYQyAnJSWgFDYMjG4MbT-73EhwE"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgSs0JkyGIf12NgGIi034RQuW5m_q3_dook5tG_3F8d4ZDKiNp0xENzsjBydUNlCQqQX2GOEIhUrReIyAnJSWgFDYIyf57Xf9bP6UA"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
@@ -1053,7 +1043,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgSstuCGGNjV2NgGIi1mOPcxohDr3Ns_NQtmGWMBHwnMYkj4TGJDxqpYCPiiZwwG-MPNoaeuuT6_NnoyAnJSWgFDYMqJxfLUkoOG0QE"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgSs0JkyGIj12NgGIi2ytFtvbuwQb5i-SylBeIP7gDm7qn5E6j3BCIEj-5v8dY0QB69jzvyWhpNxDoMyAnJSWgFDYJH67fbntIKBygE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
@@ -1067,7 +1057,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgSstuCGGNnV2NgGIi2sDrXrB8YJnej6sJXR9zaYbiLrH7xUij4C5nU9QKVnF5XBwY-l5d9enRq9j6kyAnJSWgFDYNvepNqc1fi-QA"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgSs0JkyGIj12NgGIi0WJxC1o6P61d6hs7JkNiIrS9KImIxTZSZi7FuU14kuQIs1mqKY87ozO2YggAwyAnJSWgFDYKDq9Krc4qWR3AE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
@@ -1081,7 +1071,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgSstuCGGNnV2NgGIi0H-1knjoLLRzyxzPkbO6pwPCqiyBuxmtgJ2cf1MKWpgf8VlYThQF7rvQccfYAyAnJSWgFDYLvQx7z3prexqAE"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgSs0JkyGIn12NgGIi3RT2PkzGSHzXdyWDz40pWT9PUuCRs_yuB2wYLKxD1DQGkImSfmFLENXzp4nIEyAnJSWgFDYJurxuDtwo6v5gE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
@@ -1095,7 +1085,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-58.html&q=EgSstuCGGNnV2NgGIi15BFe1TyjTQiicFgyMIoAiGrmnfxsNVLx29zmMWR4XCt03FflRYXwOBNauAxQyAnJSWgFDYLOlr-6D3NyeEQ"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-58.html&q=EgSs0JkyGIn12NgGIi1nurm5KIXCKyxyQqFE3mQ_VLXrvrrt_ySRONmRCddyWU2oVxh4iRXO2OLEGxkyAnJSWgFDYM3uuPqjxsj9cA"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/3-58.html",
@@ -1109,7 +1099,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-58.html&q=EgSstuCGGNnV2NgGIi0sjStOC6_CL03Gsvk1u2QKbrsRs-aibiJIRNw2AwdX9RrJx81asX1CJagwX3AyAnJSWgFDYMn11Mu187HIFw"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-58.html&q=EgSs0JkyGIn12NgGIi3sCeEhQbJEHtIdn_VDHEwu4OpJCfSxzfSr4RoC6-MAv_VdBGrBrRaAR9appDwyAnJSWgFDYNG0wYKTmPWTzgE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/3-58.html",
@@ -1123,7 +1113,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgSstuCGGNrV2NgGIi3BUHmfTQE0_8IxrexbwLJ6bP_McA8ehWLTkOHX3eMi80LGjJEnq8jwyHMPWRcyAnJSWgFDYJTD-fCOyPjFEA"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgSs0JkyGIn12NgGIi09tCCLrFb12CT-6tBFAO7oF3vUDBfE9VWPA8TG0QPQxUCUUEDqMF7ZKZluEDgyAnJSWgFDYKm34JmjzqfI_QE"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html",
@@ -1137,7 +1127,7 @@
           "hops": [
             {
               "status": 302,
-              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgSstuCGGNrV2NgGIi0Iz3A_dtOEcxxtQYlAwo9YyUSxSA1K-TT1i36FV0Y53biBqlhMHx3eNUpNboIyAnJSWgFDYIK7qM3ig7CorwE"
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgSs0JkyGIr12NgGIi3n11Y8HnAs6W4x9tm57x2lao9hfg4aeq46vqr0pvqbnkMNM3emA8eTz9XdDN4yAnJSWgFDYMzVoZ3aouWbZw"
             }
           ],
           "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html",
@@ -1501,21 +1491,21 @@
             },
             {
               "rank": 8,
-              "title": "이번 주 증시 주요 이슈 TOP 7. 반도체·미국 고용·FOMC 금리 전망",
-              "link": "https://blog.naver.com/james_run/224500619919",
-              "blogger": "제임스 러닝 로그",
-              "bloggerLink": "https://blog.naver.com/james_run",
-              "postdate": "20261202",
-              "description": "이번 주 증시 주요 이슈 TOP 7｜반도체·미국 고용·FOMC 금리 전망 2026년 12월 첫째 주 증시 전망. 11월 30일(월) ~ 12월 4일(금) 최근 국내 증시가 강하게 반등하면서 반도체 수출, 메모리 공급 부족, 미국 기준금리... "
-            },
-            {
-              "rank": 9,
               "title": "코스피 5% 폭락 이후 증시 전망, 이번 주 주목해야 할 3가지와 주요 ....",
               "link": "https://blog.naver.com/slove0412/224506647155",
               "blogger": "재테크홀릭의 경제이야기",
               "bloggerLink": "https://blog.naver.com/slove0412",
               "postdate": "20261207",
               "description": "이유 이번 주에는 국내외 증시에 영향을 줄 수 있는 주요 경제... 결정 이번 회의에서는 기준금리 결정뿐만 아니라 연준이 앞으로 어떤... 일정 #코스피 #코스피폭락 #코스피전망 #이번주증시전망... "
+            },
+            {
+              "rank": 9,
+              "title": "이번 주 증시 주요 이슈 TOP 7. 반도체·미국 고용·FOMC 금리 전망",
+              "link": "https://blog.naver.com/james_run/224500619919",
+              "blogger": "제임스 러닝 로그",
+              "bloggerLink": "https://blog.naver.com/james_run",
+              "postdate": "20261202",
+              "description": "이번 주 증시 주요 이슈 TOP 7｜반도체·미국 고용·FOMC 금리 전망 2026년 12월 첫째 주 증시 전망. 11월 30일(월) ~ 12월 4일(금) 최근 국내 증시가 강하게 반등하면서 반도체 수출, 메모리 공급 부족, 미국 기준금리... "
             },
             {
               "rank": 10,
