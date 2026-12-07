@@ -1,66 +1,12 @@
 {
   "schemaVersion": "1.0",
   "category": "KOREA_MARKET",
-  "observedDate": "2026-12-04",
-  "primarySource": {
-    "provider": "Naver Finance",
-    "domain": "naver.com",
-    "urls": [
-      "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
-      "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1"
-    ]
-  },
-  "independentSource": {
-    "providers": [
-      "YAHOO_FINANCE"
-    ],
-    "domains": [
-      "yahoo.com"
-    ],
-    "urls": [
-      "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1796169600&period2=1796601600&interval=1d",
-      "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796169600&period2=1796601600&interval=1d"
-    ]
-  },
-  "comparedFields": [
-    {
-      "field": "KOSPI",
-      "primaryValue": 5241.55,
-      "independentValue": 5241.5498046875,
-      "difference": 0.00019531250018189894,
-      "tolerance": 0.05,
-      "result": "PASS",
-      "primarySourceUrl": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
-      "independentSourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1796169600&period2=1796601600&interval=1d",
-      "metricBasis": "SESSION_CLOSE"
-    },
-    {
-      "field": "KOSDAQ",
-      "primaryValue": 711.39,
-      "independentValue": 711.3900146484375,
-      "difference": 0.00001464843751364242,
-      "tolerance": 0.05,
-      "result": "PASS",
-      "primarySourceUrl": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1",
-      "independentSourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796169600&period2=1796601600&interval=1d",
-      "metricBasis": "SESSION_CLOSE"
-    }
+  "observedDate": null,
+  "comparisonResult": "UNAVAILABLE",
+  "sourceDiversityPass": false,
+  "verification": "REVIEW_REQUIRED",
+  "reasonCodes": [
+    "KOREA_MORNING_EDITION_RETIRED"
   ],
-  "tolerance": {
-    "KOSPI": 0.05,
-    "KOSDAQ": 0.05,
-    "USD_KRW": 2
-  },
-  "comparisonResult": "PASS",
-  "sourceDiversityPass": true,
-  "verification": "VERIFIED",
-  "reasonCodes": [],
-  "verifiedAt": "2026-12-04T11:35:31.646Z",
-  "officialPhase": "PRE_PUBLICATION",
-  "reconciliation": {
-    "status": "NOT_REQUIRED",
-    "officialObservedDates": [
-      "2026-12-04"
-    ]
-  }
+  "verifiedAt": "2026-12-07T02:32:25.669Z"
 }
