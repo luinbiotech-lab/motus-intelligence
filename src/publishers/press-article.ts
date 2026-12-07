@@ -255,7 +255,7 @@ const opsImage=(image:ArticleDeepSection['image'])=>image&&/^https:\/\/raw\.gith
 /* ---------------- US close (same card, 2026-12-01: 미국·AI도 같은 형식) ---------------- */
 const US_NAMES:Record<string,{short:string;full:string}>={'dow-jones':{short:'다우',full:'다우존스 산업평균지수'},sp500:{short:'S&P 500',full:'S&P 500지수'},nasdaq:{short:'나스닥',full:'기술주 중심의 나스닥 종합지수'},'russell-2000':{short:'러셀 2000',full:'중소형주 중심의 러셀 2000지수'}};
 interface UsIndex {key:string;short:string;full:string;close:number;change:number}
-interface UsMover {name:string;ticker:string;price:string;change:number;tags:string}
+interface UsMover {name:string;ticker:string;price:string;change:number;tags:string;note:string}
 const fmt2=(value:number)=>value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 /** The index history passes the same checks as the old trend charts (sessions, dates, provenance); otherwise no index figure is printed. */
 function historyVerified(view:USMarketDailyViewModel):boolean {try{validateMarketHistory(view.marketHistory);return true}catch{return false}}
@@ -266,7 +266,10 @@ function usIndexes(view:USMarketDailyViewModel):UsIndex[] {
 function usSessionDate(view:USMarketDailyViewModel):string {return view.marketHistory.series.find(item=>item.key==='sp500')?.dates.at(-1)??view.marketHistory.asOf.slice(0,10)}
 function usMovers(view:USMarketDailyViewModel):UsMover[] {
   const section=(view.deepSections??[]).find(item=>item.key==='us-sectors-stocks');
-  return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+)\))?\.?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??''}));
+  return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+?)\))?\.?(?:\s+(.+))?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??'',note:m[7]??''}))
+    // Clark M5 (12/8): an untranslated listing name ('Ace Green Holdings, Inc. Common Stock') with a 500% move is a thin
+    // search-trend ticker, not market news; leading wire stories do not name it.
+    .filter(item=>!/Common Stock|Ordinary Shares|, Inc\.|Class [A-C]\b/.test(item.name));
 }
 function usSectors(view:USMarketDailyViewModel):Array<{label:string;value:number}> {return ((view.deepSections??[]).find(item=>item.key==='us-sectors-stocks')?.bars??[]).filter(bar=>Number.isFinite(bar.value))}
 const mdOf=(iso:string)=>`${Number(iso.slice(5,7))}월 ${Number(iso.slice(8,10))}일`;
@@ -284,7 +287,12 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
     // A broker 'summary' (요약: …) has no verbatim provenance, so it is never turned into a direct quote (Luin DISAGREE 2026-12-01).
     if(/요약:/.test(p.text))continue;
     const direct=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 (아침 )?(?:리포트|보고서) 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚)했다\.$/);
-    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));}
+    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));continue}
+    // Clark M6 (12/8): the reasons the top posts led with (Tesla-SpaceX deal off, Nvidia internal control) came only in this
+    // undated form ('KB증권은 「…」에서 “…”라고 진단했다', 'SK증권은 “…”라고 경계했다') and were all dropped.
+    const titled=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (?:「(.+?)」(?: 보고서)?에서 )?“([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚|경계)했다\.$/);
+    if(titled&&/증권|투자|리서치|자산/.test(titled[1]!)){const body=titled[3]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body)||out.some(line=>line.includes(body)))continue;
+      out.push(`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`);}
   }
   return [...new Set(out)].slice(0,2);
 }
@@ -311,7 +319,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   if(!main.length&&view.marketSummary)paragraphs.push(view.marketSummary);
   if(main.length){
     dek.push(`${main.length===3?'3대 지수':'주요 지수'} ${ups===main.length?'동반 상승':downs===main.length?'동반 하락':'혼조'}…${(nas??main[0])!.short} ${usPct((nas??main[0])!.change)}% ${usUpDown((nas??main[0])!.change,'상승')}`);
-    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%로 ${rate.down?'하락':'상승'}`:''].filter(Boolean);
+    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%${rate.bp===0?' 보합':`로 ${rate.down?'하락':'상승'}`}`:''].filter(Boolean);
     const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
@@ -345,13 +353,16 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       if(first.length)lines.push(`시가총액 상위 종목 가운데 ${first.map((item,i)=>i===0?`${said(item)}에 마감했다.`:'').join('')}${first.length>1?` ${first.slice(1).map(item=>`${item.name}(${usPct(item.change)}%)`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ')}도 ${first[0]!.change<0?'내렸다':'올랐다'}.`:''}`);
       if(second.length)lines.push(`반면 ${second.map(item=>`${said(item)}`).join(', ')}${second.length>1?'로 거래를 마쳤다.':'에 거래를 마쳤다.'}`.replace(/, ([^,]+)로 거래를/,', $1로 거래를'));
       if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${item.change>=0?'급등했다':'급락했다'}`).join('. ')}.`);
+      // Clark M6 (12/8): a mover's attributed reason is printed with it (a complete quote only, max 2).
+      const shown=[...first,...second,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
+      for(const item of shown.slice(0,2))lines.push(item.note.replace(/“([^”]+)”/g,'"$1"'));
       if(lines.length)sectorParagraphs.push(lines.join(' '));
     }
   }
   let rateHead:string|null=null,rateParagraph:string|null=null;
     // MOT-063: FRED DGS10 is published a day late, so the 'latest' 10Y value can be the previous session's; say which day.
   if(rate){
-    rateHead=`${staleRate?`${rate.asOf} `:''}10년물 국채금리 ${rate.bp}bp ${rate.down?'하락':'상승'}`;
+    rateHead=`${staleRate?`${rate.asOf} `:''}10년물 국채금리 ${rate.bp===0?'보합':`${rate.bp}bp ${rate.down?'하락':'상승'}`}`;
     const comment=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs.map(p=>p.text)??[];
     // The composer's own sentences are kept; labelled or forecast-styled lines from older runs are dropped (2026-11-22 owner).
     const fact=comment[0]?pressRateFact(comment[0]):`미국 10년물 국채금리는 ${rate.level}%로 ${rate.bp}bp ${rate.down?'내렸다':'올랐다'}.`;

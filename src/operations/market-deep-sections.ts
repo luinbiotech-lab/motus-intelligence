@@ -393,7 +393,8 @@ export function composeRatesComment(input:{label?:string;points:RatePoint[];sess
   if(!latest||!previous)return null;
   const paragraphs:DeepParagraph[]=[],change=latest.value-previous.value;
   // 1. Level and context: prior session, five sessions, the last 20 sessions, and a run in one direction.
-  let fact=`미국 10년물 국채금리는 ${md(latest.date)} ${pct2(latest.value)}로 전 거래일(${md(previous.date)} ${pct2(previous.value)})보다 ${Math.abs(bp(change))}bp ${moved(change)}.`;
+  // Clark M5 (12/8): '0bp 변동이 없었다' read as machine text; an unchanged close is written the way wires do.
+  let fact=bp(change)===0?`미국 10년물 국채금리는 ${md(latest.date)} ${pct2(latest.value)}로 전 거래일(${md(previous.date)})과 같았다.`:`미국 10년물 국채금리는 ${md(latest.date)} ${pct2(latest.value)}로 전 거래일(${md(previous.date)} ${pct2(previous.value)})보다 ${Math.abs(bp(change))}bp ${moved(change)}.`;
   if(latest.date!==input.sessionDate)fact+=` 이 값은 ${md(latest.date)} 고시분으로, ${md(input.sessionDate)} 정규장 값은 아직 고시되지 않았다.`;
   const week=points.at(-6);if(week)fact+=` 5거래일 전(${md(week.date)} ${pct2(week.value)})과 비교하면 ${signedBp(latest.value-week.value)}이다.`;
   const window=points.slice(-20);
@@ -421,7 +422,7 @@ export function composeRatesComment(input:{label?:string;points:RatePoint[];sess
   if(nasdaq&&latest.date===input.sessionDate){
     const b=bp(change),n=`나스닥 ${signedPct(nasdaq.changePct)}${sp?`, S&P 500 ${signedPct(sp.changePct)}`:''}`;
     const ab=`${Math.abs(b)}bp`;
-    const reading=Math.abs(b)<5?`금리 움직임(${signedBp(change)})이 크지 않아 이날 지수 등락(${n})을 금리로 설명하기는 어렵다.`
+    const reading=Math.abs(b)<5?`${b===0?'금리가 움직이지 않아':`금리 움직임(${signedBp(change)})이 크지 않아`} 이날 지수 등락(${n})을 금리로 설명하기는 어렵다.`
       :b>0&&nasdaq.changePct<0?`금리가 ${ab} 오르면서 성장주 가치평가에 부담이 된 것으로 보인다(${n}).`
       :b>0?`금리가 ${ab} 올랐지만 지수는 상승해(${n}), 금리보다 실적과 개별 종목 재료가 장을 이끈 것으로 풀이된다.`
       :nasdaq.changePct>0?`금리가 ${ab} 내리면서 성장주에 우호적인 환경이 만들어졌다(${n}).`

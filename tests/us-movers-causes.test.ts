@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {usPressText} from '../src/publishers/press-article.js';
+import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
+
+// 12/7 (US session) article as published (ops-data, run 47942916073): the title led with Tesla -10% but the body never
+// named it, the broker reasons (Tesla-SpaceX deal off, Nvidia internal control) were dropped, and a 500% search-trend
+// ticker was printed. Clark daily check M5/M6, 2026-12-08.
+const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261207.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
+
+test('Clark M6 (12/8): the title mover and its reason are in the body', () => {
+  const t=usPressText(view),body=[...t.paragraphs,...t.sectorParagraphs].join(' ');
+  assert.match(body,/테슬라\(TSLA\)/);
+  assert.match(body,/합병 협상 결렬/);
+  assert.match(body,/엔비디아 불안 지속과 테슬라-스페이스X 합병 불발/);
+  assert.match(body,/엔비디아 내부통제 우려/);
+});
+
+test('Clark M5 (12/8): untranslated search-trend listing names are not printed; unchanged 10Y reads as 보합', () => {
+  const t=usPressText(view),all=[...t.dek,...t.paragraphs,...t.sectorParagraphs,t.rateHead??'',t.rateParagraph??''].join(' ');
+  assert.doesNotMatch(all,/Common Stock|Ace Green/);
+  assert.doesNotMatch(t.rateHead??'',/0bp/);
+  assert.match(t.rateHead??'',/보합/);
+  assert.doesNotMatch(t.dek.join(' '),/5\.01%로 상승/,'0bp is not a rise');
+});
