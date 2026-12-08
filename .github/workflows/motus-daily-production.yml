@@ -196,9 +196,20 @@ jobs:
           dir="data/operations/$RUN_DATE/$CATEGORY"
           if [[ -f "$dir/publish-ledger.jsonl" && -f "$dir/live-unit.json" ]] && node -e 'const id=process.env.GITHUB_RUN_ID;const fs=require("fs"),dir=process.argv[1],snap=fs.existsSync(dir+"/published-unit.json");const ok=fs.readFileSync(dir+"/publish-ledger.jsonl","utf8").split("\n").filter(Boolean).some(l=>{try{const e=JSON.parse(l);return String(e.attemptId)===id&&(e.event==="REPUBLISHED"||(e.event==="PUBLISHED"&&!snap))}catch{return false}});process.exit(ok?0:1)' "$dir"; then
             cp "$dir/live-unit.json" "$dir/published-unit.json" && echo 'published unit snapshot saved'
+            if [[ "$REPUBLISH" != 'true' ]]; then echo 'MOTUS_JUST_PUBLISHED=true' >> "$GITHUB_ENV"; fi
           else
             echo 'not published by this run; no snapshot'
           fi
+      # Owner 2026-12-08 (blog promotion): announce the article this run just published in the public Telegram
+      # channel (title + link only). Without TELEGRAM_BOT_TOKEN and vars.TELEGRAM_CHANNEL the step does nothing; a
+      # Telegram failure is a warning and never fails the publication run.
+      - name: Announce the new article in the Telegram channel
+        if: always() && env.MOTUS_JUST_PUBLISHED == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+        run: node scripts/telegram-announce.mjs "data/operations/$RUN_DATE/$CATEGORY" "$CATEGORY"
       # AI narrative, shadow mode (owner 2026-11-06): runs after publication, writes only narrative files next to the
       # unit and never changes the published article. The subscription token is scoped to this step; without it the
       # step does nothing. The CLI child process gets only PATH and the token (src/narrative/claude-cli-provider.ts).
