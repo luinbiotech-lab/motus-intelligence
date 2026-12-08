@@ -1,11 +1,9 @@
 name: MOTUS Telegram Check
 
 # Owner request 2026-12-08: after the channel and secret are set, post the latest published Korea close article
-# once to confirm the bot can write to the channel. Manual (or a push touching .github/telegram-check-trigger).
+# once to confirm the bot can write to the channel. Manual only (each run posts again).
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/telegram-check-trigger']
 
 permissions:
   contents: read
@@ -26,7 +24,8 @@ jobs:
           [[ -n "$TELEGRAM_BOT_TOKEN" && -n "$TELEGRAM_CHANNEL" ]] || { echo '::error::TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL missing'; exit 1; }
           git fetch -q origin ops-data
           dir=$(git ls-tree --name-only origin/ops-data data/operations/ | sort -r | while read d; do
-            if git show "origin/ops-data:$d/korea/auto-publish.json" 2>/dev/null | grep -q '"state": "PUBLISHED"' && git cat-file -e "origin/ops-data:$d/korea/published-unit.json" 2>/dev/null; then echo "$d/korea"; break; fi; done)
+            ap=$(git show "origin/ops-data:$d/korea/auto-publish.json" 2>/dev/null || true)
+            if [[ "$ap" =~ \"state\":[[:space:]]*\"PUBLISHED\" ]] && git cat-file -e "origin/ops-data:$d/korea/published-unit.json" 2>/dev/null; then echo "$d/korea"; break; fi; done)
           [[ -n "$dir" ]] || { echo '::error::no published Korea article found'; exit 1; }
           mkdir -p "$dir"
           for f in auto-publish.json published-unit.json; do git show "origin/ops-data:$dir/$f" > "$dir/$f"; done

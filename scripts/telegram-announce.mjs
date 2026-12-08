@@ -28,9 +28,9 @@ if(import.meta.url===`file://${process.argv[1]}`){
  if(!token||!channel){console.log('telegram: NOT_CONFIGURED (TELEGRAM_BOT_TOKEN/TELEGRAM_CHANNEL); skipped');process.exit(0);}
  const record=`${dir}/telegram-announce.json`;
  if(existsSync(record)){console.log('telegram: already announced; skipped');process.exit(0);}
- const article=readArticle(dir,category);
- if(!article){console.log('telegram: not PUBLISHED; skipped');process.exit(0);}
  try{
+  const article=readArticle(dir,category);
+  if(!article){console.log('telegram: not PUBLISHED; skipped');process.exit(0);}
   const messageId=await announce({token,channel,text:buildMessage(article)});
   writeFileSync(record,JSON.stringify({state:'SENT',channel,messageId,url:article.url,at:new Date().toISOString()},null,1)+'\n');
   console.log(`telegram: SENT message ${messageId}`);
