@@ -7,13 +7,13 @@ def get(u):
 def clean(t):
     t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S);return html.unescape(re.sub(r'\n\s*\n+','\n',re.sub(r'<[^>]+>','\n',t)))
 out={}
-s,t=get('https://search.naver.com/search.naver?ssc=tab.news.all&sort=1&query='+urllib.parse.quote('뉴욕증시 마감 테슬라 급락 나스닥'))
+s,t=get('https://search.naver.com/search.naver?ssc=tab.news.all&sort=1&query='+urllib.parse.quote('뉴욕증시 마감 스페이스X 마이크로소프트'))
 news=re.findall(r'https://n\.news\.naver\.com/(?:mnews/)?article/(\d{3})/(\d+)',t);seen=[]
 [seen.append(f'https://n.news.naver.com/article/{a}/{b}') for a,b in news if f'https://n.news.naver.com/article/{a}/{b}' not in seen]
 out['news']=seen[:10]
 for i,u in enumerate(seen[:3]):
     time.sleep(3); s,t=get(u); open(f'news{i}.txt','w').write(u+'\n'+clean(t)[:9000])
-time.sleep(3);s,t=get('https://search.naver.com/search.naver?ssc=tab.blog.all&query='+urllib.parse.quote('12월 8일 뉴욕증시 마감 테슬라'))
+time.sleep(3);s,t=get('https://search.naver.com/search.naver?ssc=tab.blog.all&query='+urllib.parse.quote('12월 9일 뉴욕증시 마감 스페이스X'))
 ls=re.findall(r'blog\.naver\.com/([A-Za-z0-9_\-]+)/(\d{9,})',t);bl=[]
 [bl.append((a,b)) for a,b in ls if (a,b) not in bl]
 out['blogs']=[f'https://blog.naver.com/{a}/{b}' for a,b in bl[:5]]

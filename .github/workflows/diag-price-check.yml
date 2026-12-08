@@ -9,11 +9,11 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/8 daily check M5/M6/M8/M9: US close vs news/blogs, capture
+      # 12/9 daily check M5/M6/M8/M9: US close vs news/blogs, capture
       - uses: actions/checkout@v4
       - run: |
-          set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1208* out/; cd out
-          python3 dc1208.py; npm i -s playwright@1.49.1 >/dev/null 2>&1; npx -y playwright@1.49.1 install chromium >/dev/null 2>&1; node dc1208shot.cjs; sleep 20; ls -la
+          set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1209* out/; cd out
+          python3 dc1209.py; npm i -s playwright@1.49.1 >/dev/null 2>&1; npx -y playwright@1.49.1 install chromium >/dev/null 2>&1; node dc1209shot.cjs; sleep 20; ls -la
       - run: |
-          cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1207b
+          cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1209
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
