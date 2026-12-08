@@ -76,3 +76,14 @@ test('a Korea-only post does not promise U.S. or AI coverage in the intro or tag
 test('a summary carrying a checklist AI-tone phrase is not handed over',()=>{
   assert.throws(()=>buildNaverSummary('2026-12-02',[{category:'korea',title:'12월 2일 코스피 마감',url:'https://motusnova.blogspot.com/2026/12/k.html',keyPoints:['환율이 확인 대상이다.'],heroImageUrl:null}]),/NAVER_SUMMARY_AI_TONE:확인 대상/);
 });
+
+// Blog-promotion room 2026-12-08: the 12/8 AI run was held, and the 12/7 AI article (28.7 hours old) filled the AI slot.
+test('a held AI run leaves the AI slot out instead of reusing the previous day article', ()=>{
+  const units=[
+    unit('korea','2026-12-09','2026-12-08T17:12:00+09:00','12월 8일 코스피 마감, 하락'),
+    unit('us','2026-12-08','2026-12-08T06:50:00+09:00','12월 7일 뉴욕증시 마감, 하락'),
+    unit('ai','2026-12-07','2026-12-07T12:33:00+09:00','브로드컴 7.8% 급락')];
+  assert.deepEqual(selectEveningParts(units)!.parts.map(part=>part.category),['korea','us']);
+  const sameDay=[...units,unit('ai','2026-12-08','2026-12-08T14:20:00+09:00','엔비디아 5.7% 급락')];
+  assert.deepEqual(selectEveningParts(sameDay)!.parts.map(part=>part.category+':'+part.operationDate),['korea:2026-12-09','us:2026-12-08','ai:2026-12-08']);
+});

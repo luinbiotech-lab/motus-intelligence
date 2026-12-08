@@ -85,7 +85,11 @@ export function selectEveningParts(units:PublishedCandidate[]):{anchor:Published
   const anchor=valid.filter(unit=>unit.category==='korea').sort((a,b)=>at(b)-at(a))[0];
   if(!anchor)return null;
   const pick=(category:'us'|'ai')=>valid.filter(unit=>unit.category===category&&at(unit)<=at(anchor)&&at(anchor)-at(unit)<=EVENING_WINDOW_HOURS*3600e3).sort((a,b)=>at(b)-at(a))[0];
-  return {anchor,parts:[anchor,pick('us'),pick('ai')].filter((unit):unit is PublishedCandidate=>Boolean(unit))};
+  // 2026-12-08: the AI article runs at 12:30 KST, so the 30-hour window let the previous day's AI article into the post
+  // when the day's AI run was held. The AI part must have gone public on the Korea close's own KST date; otherwise it is left out.
+  const kstDate=(unit:PublishedCandidate)=>new Date(at(unit)+9*3600e3).toISOString().slice(0,10);
+  const ai=pick('ai');
+  return {anchor,parts:[anchor,pick('us'),ai&&kstDate(ai)===kstDate(anchor)?ai:undefined].filter((unit):unit is PublishedCandidate=>Boolean(unit))};
 }
 /** Phone copy text: title, tags and body in the order they are pasted into the Naver app. */
 export function phoneText(summary:NaverSummary):string{return ['[제목]',summary.title,'','[태그]',summary.tags.map(tag=>'#'+tag).join(' '),'','[대표 이미지] 링크를 열어 길게 눌러 저장',summary.imageUrl??'없음','','[본문]',summary.body,''].join('\n')}
