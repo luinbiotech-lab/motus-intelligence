@@ -29,3 +29,14 @@ test('Clark M9 (12/8): the byline says the date is the US session date', () => {
   const html=renderUSPressArticle(view).html;
   assert.match(html,/2026\.12\.07 \(현지시간\) 마감 기준<\/span>/);
 });
+
+test('Review MINOR (#175): no 0bp anywhere in the rendered article on an unchanged day, and the new composer sentence parses', () => {
+  const html=renderUSPressArticle(view).html.replace(/0bp 변동이 없었다|금리 움직임\(0bp\)/g,'');// stored text from the old composer
+  assert.doesNotMatch(html,/[▲▼+\-]0bp/);
+  const fresh=structuredClone(view);
+  const rates=fresh.deepSections!.find(item=>item.key==='us-rates-comment')!;
+  rates.paragraphs[0]={...rates.paragraphs[0]!,text:'미국 10년물 국채금리는 12월 7일 5.01%로 전 거래일(12월 4일)과 같았다.'};
+  fresh.supportingMetrics=fresh.supportingMetrics.filter(item=>!/10년물|10Y/.test(item.label));
+  assert.match(usPressText(fresh).rateHead??'',/보합/);
+});
+
