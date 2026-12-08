@@ -126,7 +126,8 @@ export function ownSentences(text:string):string {
   return text.split(/(?<=\.)\s+/).filter(sentence=>!aiTonePhrasesIn(`<p>${sentence}</p>`).length&&!/^[^.]{0,12}:\s/.test(sentence)&&!/해석\(추정\)/.test(sentence)).join(' ').trim();
 }
 export function plainCheckpoint(text:string):string {
-  return text.replace(/^(?:변동성 점검|확인 지점|관전 포인트|MOTUS 정리):\s*/,'').replace(/(?:이|가) (?:함께 )?확인 대상이다\./g,m=>`${m.startsWith('이')?'이':'가'} 관심이다.`).replace(/확인 대상이다\./g,'관심이다.').replace(/직전 정규장/g,'전 거래일');
+  // 12/8: the U.S. risks section also carries '국내 시장 연결(증권사 아침 리포트 인용, MOTUS 전망 아님):' paragraphs.
+  return text.replace(/^국내 시장 연결\([^)]*\):\s*/,'').replace(/^(?:변동성 점검|확인 지점|관전 포인트|MOTUS 정리):\s*/,'').replace(/(?:이|가) (?:함께 )?확인 대상이다\./g,m=>`${m.startsWith('이')?'이':'가'} 관심이다.`).replace(/확인 대상이다\./g,'관심이다.').replace(/직전 정규장/g,'전 거래일');
 }
 function checkpoints(view:View):string[] {
   const risks=(view.deepSections??[]).find((section:ArticleDeepSection)=>section.role==='watch'||/risks/.test(section.key));
