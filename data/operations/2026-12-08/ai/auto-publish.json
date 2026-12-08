@@ -1,0 +1,21 @@
+{
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "boilerplate prose repetition detected"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-08T03:34:50.686Z"
+  },
+  "reasonCodes": [
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "boilerplate prose repetition detected"
+  ],
+  "reason": "verification is not VERIFIED; unresolved verification conflict; boilerplate prose repetition detected",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
