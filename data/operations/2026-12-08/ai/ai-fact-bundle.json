@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "68532fedf7fd1cba",
+  "bundleHash": "521873d4310f7dc3",
   "operationDate": "2026-12-08",
   "sessionDate": null,
   "facts": [
@@ -13,23 +13,23 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "엔비디아는 2026년 12월 08일(한국 시간) 공식 블로그에 「American Manufacturing Needs You, NVIDIA’s Suppliers Say」 제목의 발표를 게시했다. 원문 본문은 AI 투자 확대에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 미국, 마이크론이다.",
-      "publisher": "엔비디아",
-      "sourceUrl": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
+      "text": "아마존웹서비스(AWS)는 2026년 12월 07일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 발표를 게시했다. Claude Sonnet 5.5는 이제 이용할 수 있다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "메타는 2026년 12월 07일(한국 시간) 공식 뉴스룸에 「Meet Muse: Your Personal AI Agent, Now in the EU」 제목의 발표를 게시했다. 원문 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 유럽이다.",
-      "publisher": "메타",
-      "sourceUrl": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+      "text": "엔비디아는 2026년 12월 08일(한국 시간) 공식 블로그에 「NVIDIA Open Models Invite Researchers to Break Ground Across Fields」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Cosmos이다.",
+      "publisher": "엔비디아",
+      "sourceUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
     },
     {
       "id": "F4",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 08일(한국 시간) 공식 What’s New 공지에 「Introducing the new Amazon Bedrock console」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 앤트로픽이다.",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 08일(한국 시간) 공식 What’s New 공지에 「Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 오픈AI이다.",
       "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
     },
     {
       "id": "F5",
