@@ -4,22 +4,20 @@
   "operationDate": "2026-12-08",
   "observedDate": "2026-12-08",
   "sourceMode": "internal",
-  "verification": "REVIEW_REQUIRED",
-  "unresolvedConflicts": [
-    "editorial quality: boilerplate prose repetition detected"
-  ],
+  "verification": "VERIFIED",
+  "unresolvedConflicts": [],
   "provenancePass": true,
   "sourceDiversityPass": true,
   "sourceLinksPass": true,
   "mobilePass": true,
-  "editorialQualityPass": false,
+  "editorialQualityPass": true,
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:6ac5173a3283ee001ee560981bf859d4d9713eb6dd9a7939fb3521d62bff44be",
+  "articleFingerprint": "sha256:7459bde391ebc1c6423bc935e79b893e8a7467850d0bbc539a74e38d976640b7",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-08T03:34:34.764Z",
-  "expiresAt": "2026-12-08T05:04:34.764Z",
+  "verifiedAt": "2026-12-08T09:46:58.163Z",
+  "expiresAt": "2026-12-08T11:16:58.163Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:10",
@@ -61,7 +59,7 @@
     "nvidia-newsroom",
     "openai"
   ],
-  "sourceAuditFingerprint": "sha256:48a11736dd26a4593272e4f4558a92eeaffe0a90cf1abbd21132cc9a7c3b866d",
+  "sourceAuditFingerprint": "sha256:58c777b0202f7e2d815726dc21f0ca0f70284f8f15a5adf9f7f91598c9ee7aef",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

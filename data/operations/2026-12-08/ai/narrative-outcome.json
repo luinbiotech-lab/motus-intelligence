@@ -2,14 +2,13 @@
   "schema": "motus.ai-narrative-outcome/1",
   "mode": "SHADOW",
   "bundleHash": "68532fedf7fd1cba",
-  "status": "VALID",
-  "reason": null,
+  "status": "REJECTED",
+  "reason": "NARRATIVE_INVALID:LENGTH",
   "attempts": 2,
-  "errors": [],
+  "errors": [
+    "LENGTH:s5p2:64"
+  ],
   "model": "claude-sonnet-5-5",
-  "durationMs": 34774,
-  "editorialQuality": {
-    "pass": true,
-    "reasons": []
-  }
+  "durationMs": 21075,
+  "editorialQuality": null
 }

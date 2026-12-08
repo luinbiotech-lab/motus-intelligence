@@ -1,0 +1,412 @@
+{
+  "publicationId": "motus-live-2026-12-08:ai",
+  "category": "AI_INTELLIGENCE",
+  "observedDate": "2026-12-08",
+  "title": "엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
+  "label": "AI 인텔리전스",
+  "sourceCount": 10,
+  "itemCount": 3,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "7459bde391ebc1c6423bc935e79b893e8a7467850d0bbc539a74e38d976640b7",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 6개 하락…엔비디아 5.72%·AMD 4.98% 약세</p><p style=\"margin:0\">엔비디아, AI 투자 확대</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.08</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 6개가 내렸다. 엔비디아가 5.72%, AMD가 4.98% 내렸고 메타는 3.98% 올랐다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">AI 관련 종목 보고서도 나왔다. 키움증권은 NHN 목표주가로 7만4천원을 제시했다. 한화투자증권은 한온시스템 목표주가로 5천100원을 제시했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-08/ai/chart-348d338e2afe.png\" alt=\"AI 인텔리전스 2026년 12월 8일 AI 대표 종목의 주가 흐름: 메타 META +3.98%, 마이크로소프트 MSFT +1.90%, 알파벳 GOOGL +0.83%, 아마존 AMZN +0.29%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">엔비디아·메타·아마존웹서비스(AWS) 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">엔비디아는 8일(한국 시간) 공식 블로그에 「American Manufacturing Needs You, NVIDIA’s Suppliers Say」 제목의 글을 올렸다. AI 투자 확대를 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 미국, 마이크론이 언급됐다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앞으로는 투자 집행 일정과 자금 사용처, 실제 설비·인력 확충 진행 상황이 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">메타는 7일(한국 시간) 공식 뉴스룸에 「Meet Muse: Your Personal AI Agent, Now in the EU」 제목의 글을 올렸다. 신규 AI 제품·기능을 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 유럽이 언급됐다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앞으로는 제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점이 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 8일(한국 시간) 공식 What’s New 공지에 「Introducing the new Amazon Bedrock console」 제목의 글을 올렸다. Amazon Bedrock 관련 신규 AI 제품·기능을 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 앤트로픽이 언급됐다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 8일 코스피 마감, 2.00% 올라 5,328.41…검색 1위 삼성전자 0.8% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락</a><a href=\"https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/78-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">브로드컴 7.8% 급락…증권가가 짚은 AI 투자 쟁점</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 10건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">엔비디아 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">메타 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261208_market_98948000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261208_market_399491000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 5200선 공방 속 ADR은 석 달 만의 최고치」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/8 KB 리서치 모닝코멘트」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261208_market_670253000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.08」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/company/39/20261208_company_731274000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">키움증권 「AI 브레이크다운」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/industry/17/20261208_industry_460985000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">메리츠증권 「2027 Outlook #15-1 (해설판) [반도체/디스플레이] Prolonged Upcycle」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance AI 대표 종목 일별 종가</a></li></ul></details></section></article></body></html>",
+    "renderedSections": [
+      "press-head",
+      "lead",
+      "stocks",
+      "news",
+      "related",
+      "sources"
+    ],
+    "label": "AI 인텔리전스"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-08:ai",
+    "issueDate": "2026-12-08",
+    "issueNumber": 20261208,
+    "title": "엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
+    "subtitle": "증권가 분석과 공식 발표로 읽는 AI 산업",
+    "category": "AI_INTELLIGENCE",
+    "canonicalLabel": "AI Intelligence",
+    "displayLabel": "AI 인텔리전스 (AI Intelligence)",
+    "todayCore": {
+      "headline": "엔비디아, AI 투자 확대",
+      "summary": "직전 미국 정규장(12월 7일)에서 엔비디아(NVDA)는 5.72% 급락했다. 공식 채널에서는 엔비디아의 AI 투자 확대, 메타의 신규 AI 제품·기능, 아마존웹서비스(AWS)의 Amazon Bedrock 발표가 나왔다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 13건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
+      "bullets": [
+        "엔비디아, AI 투자 확대",
+        "메타, 신규 AI 제품·기능 공개",
+        "아마존웹서비스(AWS), Amazon Bedrock 공개"
+      ]
+    },
+    "issues": [
+      {
+        "headline": "엔비디아, AI 투자 확대",
+        "whatHappened": [
+          "엔비디아는 2026년 12월 08일(한국 시간) 공식 블로그에 「American Manufacturing Needs You, NVIDIA’s Suppliers Say」 제목의 발표를 게시했다.",
+          "원문 본문은 AI 투자 확대에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 미국, 마이크론이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 투자 발표는 집행 일정과 사용처가 구체화될수록 신뢰도가 높아진다. 발표 금액이 실제 설비 발주와 인력 채용으로 이어지는지 확인해야 관련 공급망에 미치는 영향을 판단할 수 있다.",
+        "relatedCompaniesIndustries": [
+          "엔비디아",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
+        ]
+      },
+      {
+        "headline": "메타, 신규 AI 제품·기능 공개",
+        "whatHappened": [
+          "메타는 2026년 12월 07일(한국 시간) 공식 뉴스룸에 「Meet Muse: Your Personal AI Agent, Now in the EU」 제목의 발표를 게시했다.",
+          "원문 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 유럽이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다.",
+        "relatedCompaniesIndustries": [
+          "메타",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        ]
+      },
+      {
+        "headline": "아마존웹서비스(AWS), Amazon Bedrock 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 08일(한국 시간) 공식 What’s New 공지에 「Introducing the new Amazon Bedrock console」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 앤트로픽이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
+        ]
+      }
+    ],
+    "deepSections": [
+      {
+        "key": "ai-issue",
+        "placement": "early",
+        "role": "broker",
+        "title": "오늘의 AI 쟁점: 증권가 시각",
+        "intro": "직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.",
+        "paragraphs": [
+          {
+            "text": "MOTUS 정리: 증권사 5곳의 리포트를 대조하면 AI 투자(신한투자증권·유안타증권·유진투자증권·SK증권), 반도체(신한투자증권·유진투자증권·SK증권)가 공통으로 꼽힌 배경이다. KB증권은 FOMC·통화정책·환율·달러를 따로 짚었다."
+          },
+          {
+            "text": "유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」에서 “이번 주 연준의 금리 인상이 예고된 가운데, 테슬라-스페이스X 합병 결렬과 엔비디아 보고서 제출 지연이 겹치며 AI·성장주에서 자금이 빠져나간 하루였습니다”라고 진단했다.",
+            "source": {
+              "label": "유안타증권 유안타 AI 미국 주식시장 마감 시황 (26.12.08) (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/market/18/20261208_market_98948000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 「12/8 KB 리서치 모닝코멘트」에서 “엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세. 12월 FOMC 25bp 인상이 유력한 점도 부담”이라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/8 KB 리서치 모닝코멘트 (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf"
+            }
+          },
+          {
+            "text": "SK증권은 「SK증권 아침에 슥_2026.12.08」 보고서에서 “엔비디아 내부통제 우려에 AI·반도체주 중심 하락”이라고 진단했다.",
+            "source": {
+              "label": "SK증권 SK증권 아침에 슥_2026.12.08 (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/market/64/20261208_market_670253000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 “씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향”이라고 경계했다.",
+            "source": {
+              "label": "KB증권 12/8 KB 리서치 모닝코멘트 (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "key": "ai-stocks",
+        "placement": "early",
+        "role": "data",
+        "bars": [
+          {
+            "label": "메타 META",
+            "value": 3.979542911938625
+          },
+          {
+            "label": "마이크로소프트 MSFT",
+            "value": 1.904444444444443
+          },
+          {
+            "label": "알파벳 GOOGL",
+            "value": 0.8269385752829509
+          },
+          {
+            "label": "아마존 AMZN",
+            "value": 0.2907433600502832
+          },
+          {
+            "label": "팔란티어 PLTR",
+            "value": -0.2023381294963946
+          },
+          {
+            "label": "브로드컴 AVGO",
+            "value": -2.1943376001008827
+          },
+          {
+            "label": "오라클 ORCL",
+            "value": -2.789171452009843
+          },
+          {
+            "label": "TSMC TSM",
+            "value": -4.913367372562153
+          },
+          {
+            "label": "AMD AMD",
+            "value": -4.976282307044374
+          },
+          {
+            "label": "엔비디아 NVDA",
+            "value": -5.720048987825082
+          }
+        ],
+        "title": "AI 대표 종목의 주가 흐름",
+        "intro": "미국 AI 대표 종목 10개의 12월 7일(현지시간) 종가 기준 등락률이다.",
+        "paragraphs": [
+          {
+            "text": "10개 종목 가운데 4개가 오르고 6개가 내렸다. 메타(META)가 +3.98%로 가장 많이 올랐고, 엔비디아(NVDA)는 -5.72%로 가장 많이 내렸다."
+          },
+          {
+            "text": "메타 +3.98% · 마이크로소프트 +1.90% · 알파벳 +0.83% · 아마존 +0.29% · 팔란티어 -0.20% · 브로드컴 -2.19% · 오라클 -2.79% · TSMC -4.91% · AMD -4.98% · 엔비디아 -5.72%"
+          }
+        ],
+        "image": {
+          "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-08/ai/chart-348d338e2afe.png",
+          "alt": "AI 인텔리전스 2026년 12월 8일 AI 대표 종목의 주가 흐름: 메타 META +3.98%, 마이크로소프트 MSFT +1.90%, 알파벳 GOOGL +0.83%, 아마존 AMZN +0.29%",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "key": "ai-broker-research",
+        "role": "broker",
+        "title": "증권가가 본 AI 산업",
+        "intro": "국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.",
+        "paragraphs": [
+          {
+            "text": "유진투자증권은 「엔비디아, 테슬라 동반 급락, FOMC 앞 경계」에서 “뉴욕증시 3대 지수 AI주 매도세 & FOMC 경계감에 약세. 다우(-0.7%)·S&P500(-1.0%)·나스닥(-1.5%)·필 반도체(-4.0%). 연초 대비 누적은 S&P500 +5.5%, 다우 +4.9%, 나스닥 +2.5%로 축소”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 5200선 공방 속 ADR은 석 달 만의 최고치 (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261208_market_399491000.pdf"
+            }
+          },
+          {
+            "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: NHN(키움증권, 12월 8일, OutPerform, 목표주가 74,000원), 한온시스템(한화투자증권, 12월 3일, Buy, 목표주가 5,100원), 하이록코리아(대신증권, 12월 3일, nr).",
+            "source": {
+              "label": "키움증권 AI 브레이크다운 (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/company/39/20261208_company_731274000.pdf"
+            }
+          },
+          {
+            "text": "메리츠증권은 12월 8일 「2027 Outlook #15-1 (해설판) [반도체/디스플레이] Prolonged Upcycle」 산업 리포트에서 “글로벌 반도체 시장 2조달러 목전. 성장의 속도가 달라졌다”, “글로벌 반도체 시장은 2026년 1조 6,840억달러, 2027년 2조 3,430억달러, 2028년 2조 4,760억달러로 당사 기존 예상을 크게 넘어 성장할 전망이다”고 분석했다.",
+            "source": {
+              "label": "메리츠증권 2027 Outlook #15-1 (해설판) [반도체/디스플레이] Prolonged Upcycle (12월 8일)",
+              "url": "https://stock.pstatic.net/stock-research/industry/17/20261208_industry_460985000.pdf"
+            }
+          }
+        ]
+      }
+    ],
+    "industryFlow": [
+      "AI 제품 적용",
+      "AI 인프라",
+      "기업 도입"
+    ],
+    "industryConnections": [
+      {
+        "title": "엔비디아 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 투자 발표는 집행 일정과 사용처가 구체화될수록 신뢰도가 높아진다. 발표 금액이 실제 설비 발주와 인력 채용으로 이어지는지 확인해야 관련 공급망에 미치는 영향을 판단할 수 있다.",
+        "connectedCompanies": [
+          "엔비디아"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "메타 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다.",
+        "connectedCompanies": [
+          "메타"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
+        ],
+        "optionalWatchPoint": ""
+      }
+    ],
+    "whatToWatch": [
+      {
+        "headline": "엔비디아 AI 투자 확대",
+        "watchFor": "투자 집행 일정과 자금 사용처, 실제 설비·인력 확충 진행 상황을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "메타 신규 AI 제품·기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "아마존웹서비스(AWS) Amazon Bedrock",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      }
+    ],
+    "sources": [
+      {
+        "label": "엔비디아 공식 발표",
+        "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+        "publisher": "NVIDIA"
+      },
+      {
+        "label": "메타 공식 발표",
+        "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+        "publisher": "Meta"
+      },
+      {
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/",
+        "publisher": "Amazon AWS"
+      },
+      {
+        "label": "유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/market/18/20261208_market_98948000.pdf",
+        "publisher": "유안타증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「Eugene Daily Snapshot - 5200선 공방 속 ADR은 석 달 만의 최고치」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/market/63/20261208_market_399491000.pdf",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "KB증권 「12/8 KB 리서치 모닝코멘트」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "SK증권 「SK증권 아침에 슥_2026.12.08」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/market/64/20261208_market_670253000.pdf",
+        "publisher": "SK증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "키움증권 「AI 브레이크다운」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/company/39/20261208_company_731274000.pdf",
+        "publisher": "키움증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "메리츠증권 「2027 Outlook #15-1 (해설판) [반도체/디스플레이] Prolonged Upcycle」 (2026-12-08)",
+        "url": "https://stock.pstatic.net/stock-research/industry/17/20261208_industry_460985000.pdf",
+        "publisher": "메리츠증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance AI 대표 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      }
+    ],
+    "relatedPosts": [
+      {
+        "title": "12월 8일 코스피 마감, 2.00% 올라 5,328.41…검색 1위 삼성전자 0.8% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+        "label": "국내증시",
+        "published": "2026-12-08"
+      },
+      {
+        "title": "12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+        "label": "미국증시",
+        "published": "2026-12-08"
+      },
+      {
+        "title": "12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+        "label": "국내증시",
+        "published": "2026-12-07"
+      },
+      {
+        "title": "브로드컴 7.8% 급락…증권가가 짚은 AI 투자 쟁점",
+        "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-07"
+      },
+      {
+        "title": "11월 24일 코스피 마감, 6.32% 급등해 5,006.03…검색 1위 삼성전자 6.2% 급등",
+        "url": "https://motusnova.blogspot.com/2026/11/11-24-632-500603-1-62.html",
+        "label": "국내증시",
+        "published": "2026-11-24"
+      },
+      {
+        "title": "[데일리 리포트] 2026년 12월 2일 국내 증시·미국 증시·AI 핵심 정리",
+        "url": "https://motusnova.blogspot.com/2026/12/2026-12-2-ai.html",
+        "label": "리포트",
+        "published": "2026-12-02"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-08/ai/hero-38ef798f1720.png",
+      "alt": "AI 인텔리전스 2026년 12월 8일: 엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}
