@@ -62,10 +62,13 @@ export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSum
     lines.push(`→ 전체 분석: ${part.url}`,'');
   });
   lines.push('※ 공개된 시세와 증권사 리포트를 정리한 정보이며 투자 권유가 아니다. 투자 판단과 책임은 투자자 본인에게 있다.');
-  const body=lines.join('\n');
-  const tone=aiTonePhrasesIn(`<p>${body}</p>`);if(tone.length)throw new Error('NAVER_SUMMARY_AI_TONE:'+tone.join(','));
-  const polite=politeEndings(body);if(polite.length)throw new Error('NAVER_SUMMARY_MIXED_STYLE:'+polite.join(','));
   const tags=[...new Set(['오늘의증시','증시브리핑',...(has('korea')?['코스피마감','코스닥']:[]),...(has('us')?['뉴욕증시','나스닥','미국증시']:[]),...(has('ai')?['AI주']:[]),...(has('korea')?['환율']:[]),'MOTUS',...list.map(part=>part.topStock??'').filter(Boolean).map(name=>name.replace(/\s+/g,''))])].slice(0,15);
+  // Owner 2026-12-08 '해시태그도 넣어': the tags also close the body, so one copy of the body carries them.
+  // The style checks read the prose only, so a stock name in a tag cannot fail the summary.
+  const prose=lines.join('\n');
+  const tone=aiTonePhrasesIn(`<p>${prose}</p>`);if(tone.length)throw new Error('NAVER_SUMMARY_AI_TONE:'+tone.join(','));
+  const polite=politeEndings(prose);if(polite.length)throw new Error('NAVER_SUMMARY_MIXED_STYLE:'+polite.join(','));
+  const body=`${prose}\n\n${tags.map(tag=>'#'+tag).join(' ')}`;
   const imageUrl=list.find(part=>part.heroImageUrl)?.heroImageUrl??null;
   const markdown=[`# 네이버 블로그 올리기 — ${date}`,'',`**제목** (복사)`,'',title,'',`**카테고리**: ${NAVER_CATEGORY}`,'',`**태그** (복사)`,'',tags.map(tag=>'#'+tag).join(' '),'',imageUrl?`**대표 이미지** (저장 후 첨부): ${imageUrl}`:'**대표 이미지**: 없음','','**본문** (아래 전체 복사)','','```text',body,'```',''].join('\n');
   return {date,title,body,tags,category:NAVER_CATEGORY,imageUrl,markdown};
