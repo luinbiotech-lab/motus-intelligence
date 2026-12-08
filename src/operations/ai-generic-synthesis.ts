@@ -178,6 +178,14 @@ const RESEARCH_TASKS:Array<[RegExp,string]>=[
   [/\bchip[- ]design\w*/i,'칩 설계'],[/\bgenom(?:e|es|ic|ics)\b/i,'유전체'],[/\bfusion energy\b|\bnuclear fusion\b/i,'핵융합'],
   [/\bmath(?:s|ematics|ematical)?\b/i,'수학'],[/\bcod(?:e|ing)[- ]generation\b/i,'코드 생성'],
 ];
+/**
+ * MO-53: the phrase an official title puts in quotes ('…Into ‘One Computer’' → 'One Computer'), 2–40 characters.
+ * An apostrophe inside a word ('NVIDIA’s') is not an opening quote. Null when the title quotes nothing.
+ */
+export function titleQuotedSubject(title:string):string|null {
+  const match=title.match(/(?:^|\s)[‘“"']([^‘’“”"']{2,40})[’”"'](?=$|[\s.,:;!?])/);
+  return match?match[1]!.trim()||null:null;
+}
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
@@ -252,7 +260,13 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   const owner=rawProduct?productOwner(rawProduct):null;
   const named=product&&productInTitle&&owner&&owner!==company&&!company.startsWith(owner)?`${owner} ${product}`:product;
   const newProduct=productInTitle&&(/^(?:introducing|meet|announcing|launching)\b/i.test(input.title)||Boolean(subject?.announced));
-  const topic=classified.type==='launch'&&productInTitle?(subject?.feature?`${named} ${subject.feature}`:newProduct?`${named}`:subject?.available?`${named} 이용 확대`:`${named} 신규 기능`)
+  // MO-53 (2026-12-05, MOT-071): a type read from the body only (fromTitle=false) is background, not the news. Two
+  // different NVIDIA GTC DC speaker posts (12/2, 12/4) both became '미국 AI 컴퓨팅 인프라 확충', so the 12/4 AI title
+  // repeated the 12/2 one. Such an item names the phrase its own title quotes ('One Computer'), never the place+type.
+  // A product named in the title still leads ('마이크로소프트 Azure 관련 AI 인프라').
+  const bodyOnly=!classified.fromTitle&&!productInTitle&&(classified.type==='infrastructure'||classified.type==='policy'),quoted=bodyOnly?titleQuotedSubject(input.title):null;
+  const topic=bodyOnly?(quoted?`${quoted} 관련 ${type.short}`:type.topic)
+    :classified.type==='launch'&&productInTitle?(subject?.feature?`${named} ${subject.feature}`:newProduct?`${named}`:subject?.available?`${named} 이용 확대`:`${named} 신규 기능`)
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
@@ -270,7 +284,8 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   else if(input.basis!=='OFFICIAL_PAGE')facts.push(`${input.fallbackReason==='PAGE_TEXT_INSUFFICIENT'?'원문 페이지에서 본문을 충분히 추출하지 못해':'원문 페이지가 자동 수집을 허용하지 않아'} 이 항목은 ${company} 공식 RSS에 게시된 ${input.basis==='OFFICIAL_RSS_FULLTEXT'?'본문':'요약'}을 근거로 정리했으며, 발표일은 공식 RSS 기록으로 확인했다.`);
   const richness=(productInTitle?1:product?0.5:0)+(place?1:0)+(org?1:0)+Math.min(figures.length,2);
   // Short product-update notices (e.g. AWS What's New) rank below announcements from blogs and newsrooms.
-  const priority=input.sourceId==='aws-whats-new'?-2:0;
+  // MO-53: a body-only infrastructure/policy reading ranks below items whose title states the type, so it does not lead.
+  const priority=(input.sourceId==='aws-whats-new'?-2:0)+(bodyOnly?-1:0);
   // Too little first-party detail to state anything beyond the headline: not an article item.
   const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
   if(richness===0&&!announced)return null;
