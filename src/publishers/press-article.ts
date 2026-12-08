@@ -495,7 +495,9 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   // With the day's market issue explained by brokers, announcements are reported as facts only (2026-10-30 rule).
   const issueLed=(view.deepSections??[]).some(item=>item.key==='ai-issue');
   const watchFor=(issue:AIIntelligenceDailyViewModel['issues'][number])=>{const company=issue.headline.split(/,|…/)[0]!.trim();return view.whatToWatch.find(item=>company&&item.headline.includes(company))?.watchFor??null};
-  const news=view.issues.map(issue=>announcement(issue,!issueLed,watchFor(issue))).filter(list=>list.length);
+  // Two announcements of the same type share one type-level watch line; print it once (2026-12-08 AI HOLD: boilerplate prose repetition).
+  const usedWatch=new Set<string>();
+  const news=view.issues.map(issue=>{const watch=watchFor(issue),line=watch?watchLine(watch):null;const keep=line&&!usedWatch.has(line)?watch:null;const list=announcement(issue,!issueLed,keep);if(keep&&line&&list.some(text=>text.includes(line)))usedWatch.add(line);return list}).filter(list=>list.length);
   const dek:string[]=[],paragraphs:string[]=[];
   if(sorted.length>=3){
     const up=sorted.filter(row=>row.change>0).length,down=sorted.filter(row=>row.change<0).length,weak=sorted.slice(-2).reverse(),strong=sorted[0]!;
