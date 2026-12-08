@@ -87,3 +87,10 @@ test('a held AI run leaves the AI slot out instead of reusing the previous day a
   const sameDay=[...units,unit('ai','2026-12-08','2026-12-08T14:20:00+09:00','엔비디아 5.7% 급락')];
   assert.deepEqual(selectEveningParts(sameDay)!.parts.map(part=>part.category+':'+part.operationDate),['korea:2026-12-09','us:2026-12-08','ai:2026-12-08']);
 });
+
+test('owner 12/8: the body ends with the hashtags', ()=>{
+  const s=buildNaverSummary('2026-12-08',[{category:'korea',title:'12월 8일 코스피 마감, 2.00% 올라 5,328.41',url:'https://x/k.html',keyPoints:['지수: KOSPI 5,328.41.'],topStock:'삼성전자',heroImageUrl:null}]);
+  const last=s.body.trim().split('\n').at(-1)!;
+  assert.equal(last,s.tags.map(tag=>'#'+tag).join(' '));
+  assert.ok(last.includes('#코스피마감'));
+});
