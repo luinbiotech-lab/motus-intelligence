@@ -163,7 +163,7 @@ test('US close names the Philadelphia Semiconductor index when the collector sup
 
 // Owner request 2026-12-08 (blog promotion): every press article ends with the Telegram channel link.
 test('press articles end with the Telegram channel link, after (not inside) the sources section',()=>{
-  const htmls=[renderUSPressArticle(us()).html];
+  const htmls=[renderKoreaPressArticle(view()).html,renderUSPressArticle(us()).html,renderAIPressArticle(ai()).html];
   for(const html of htmls){
     const sources=html.slice(html.indexOf('data-section="sources"'));
     assert.match(sources,/<\/section><p data-section="telegram"[^>]*>새 기사 알림은 <a href="https:\/\/t\.me\/motus_briefing"/);
