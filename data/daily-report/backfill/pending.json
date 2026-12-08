@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-05T02:40:06.392Z",
+  "updatedAt": "2026-12-08T06:55:04.307Z",
   "items": [
     {
-      "postId": "1123753520016727596",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-2-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 2일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "1461264784778025515",
+      "url": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+      "title": "주간 증시 전망(12/7~12/11)｜브로드컴 실적·FOMC·CPI 주목…지난주 나스닥 0.2% 상승·코스피 6.6% 상승",
       "labels": [
-        "리포트"
+        "주간 증시"
       ],
-      "originalSha256": "sha256:ea2bf9bcb69b569a4119c028c1d4eb7a522bb4ab492b5b793f45b37ea93faf6c",
-      "proposedSha256": "sha256:6ad11328ad66b28f5a4a4149e0cee6784db6860f6e64fc19df6925899b9ac3b4",
+      "originalSha256": "sha256:e2e262de2fea496300a78f018988aa0b63b9e7a85208fe9c88983cebab03f100",
+      "proposedSha256": "sha256:a9cdfd38ed19887cb6b4bed2073c8559e9e95414df23758880df3f722d507b34",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "3634556138907164545",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-3-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 3일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "9061414285147216281",
+      "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+      "title": "12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락",
       "labels": [
-        "리포트"
+        "국내증시"
       ],
-      "originalSha256": "sha256:d092157fcb24ca6afe7d0ce22d8e84e11d43d31044f6b94289fb140905a4501a",
-      "proposedSha256": "sha256:8202cf156c9802a813eabb3ba8108b7b7ab8a82c2e436f5d9e0b9f4208d4fb27",
-      "image": null,
+      "originalSha256": "sha256:6355b8ae8e455bb6da4aee7c32271b600fb723a354dc32675865e6ca64270bd1",
+      "proposedSha256": "sha256:633615751c143e155203b02d7125c7ec6fa0bddcaf69db370f8dbbb711f10bb9",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-d67247f6eec6.png",
       "relatedCount": 6
     },
     {
-      "postId": "681863919032558403",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-4-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 4일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "8140022851574592091",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-7-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 7일 국내 증시·AI 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:4eeea1f4ce89809e92d46100103dc927f180307ebafd804b6201c569e27d907d",
-      "proposedSha256": "sha256:d18fa430b2e90e941e22a261f5a09c1726aecf666bb60c03a1be80a1aa176a3f",
+      "originalSha256": "sha256:774494b1b499f896a39b91fde98ccdd6cac1e1bd4e42390956a2f1c8bee69c85",
+      "proposedSha256": "sha256:ea63e2c9ab43df9743f3309976bef527d382bc312a701c62394992dd638249c5",
       "image": null,
       "relatedCount": 6
     }
