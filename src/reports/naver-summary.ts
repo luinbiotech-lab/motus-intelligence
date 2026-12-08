@@ -61,6 +61,8 @@ export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSum
     if(part.checkpoint&&plain(part.checkpoint))lines.push(`· 다음에 볼 것: ${part.checkpoint}`);
     lines.push(`→ 전체 분석: ${part.url}`,'');
   });
+  // Owner request 2026-12-08 (blog promotion): point Naver readers to the Telegram channel too.
+  lines.push('텔레그램으로 새 글 알림 받기: https://t.me/motus_briefing','');
   lines.push('※ 공개된 시세와 증권사 리포트를 정리한 정보이며 투자 권유가 아니다. 투자 판단과 책임은 투자자 본인에게 있다.');
   const tags=[...new Set(['오늘의증시','증시브리핑',...(has('korea')?['코스피마감','코스닥']:[]),...(has('us')?['뉴욕증시','나스닥','미국증시']:[]),...(has('ai')?['AI주']:[]),...(has('korea')?['환율']:[]),'MOTUS',...list.map(part=>part.topStock??'').filter(Boolean).map(name=>name.replace(/\s+/g,''))])].slice(0,15);
   // Owner 2026-12-08 '해시태그도 넣어': the tags also close the body, so one copy of the body carries them.
