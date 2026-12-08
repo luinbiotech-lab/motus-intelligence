@@ -1,0 +1,10 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_IN_PERSISTED_LEDGER",
+  "identity": "2026-12-08|US_MARKET",
+  "postId": "8329199566824547920",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+  "reason": "persistent publish ledger already records this publication identity",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
