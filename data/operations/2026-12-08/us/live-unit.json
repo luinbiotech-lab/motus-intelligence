@@ -4,7 +4,7 @@
   "observedDate": "2026-12-07",
   "title": "12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락",
   "label": "미국증시",
-  "sourceCount": 27,
+  "sourceCount": 25,
   "itemCount": 4,
   "readiness": "READY",
   "readinessReasons": [],
@@ -18,9 +18,9 @@
   "draftPostId": null,
   "publicPostUrl": null,
   "duplicateCount": 0,
-  "contentFingerprint": "8641b81e9d9c3062fee82411e2ea3ec1036d1cd16fb5a60d4a2f0efe3f0e27aa",
+  "contentFingerprint": "f815676df858713d6501e262a5c5dcbea3537639fe78fe14efdb55fd8ab8717a",
   "render": {
-    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락</title></head><body><article data-product=\"motus-us-market\" data-layout=\"press-article-1\" data-history-status=\"verified\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">3대 지수 동반 하락…나스닥 1.49% 하락</p><p style=\"margin:0\">테슬라 10% 넘게 급락, 10년물 금리 5.01% 보합, 필라델피아 반도체지수 3.96% 하락</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.07 (현지시간) 마감 기준</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">7일(현지시간) 뉴욕증시 3대 지수가 일제히 내렸다. 시가총액 상위 종목 가운데 테슬라는 10.36% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.67% 내린 50,420.61에, S&amp;P 500지수는 1.02% 내린 7,222.54에, 기술주 중심의 나스닥 종합지수는 1.49% 내린 23,826.04에 장을 마쳤다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 7.63% 낮은 수준이다. 중소형주 중심의 러셀 2000지수는 1.72% 내렸다. 반도체 종목으로 구성된 필라델피아 반도체지수(SOX)는 3.96% 내린 8,991.85에 마감했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;FOMC·AVGO 실적(9), 美 CPI·ERCOT 보고서(10), 美 임시예산 만료(11) 대기&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;이번 주 연준의 금리 인상이 예고된 가운데, 테슬라-스페이스X 합병 결렬과 엔비디아 보고서 제출 지연이 겹치며 AI·성장주에서 자금이 빠져나간 하루였습니다&quot;라고 진단했다.</p>\n<figure data-section=\"us-sectors-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-08/us/chart-aeb2e3aca6c7.png\" alt=\"미국증시 2026년 12월 7일 업종과 종목: 커뮤니케이션 +1.74%, 헬스케어 −0.02%, 필수소비재 −0.18%, 금융 −0.35%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">S&amp;P 500 업종을 추종하는 SPDR 업종 ETF 11종의 12월 7일(현지시간) 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"us-sectors\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">커뮤니케이션 상승·기술 하락…업종 11개 중 1개 상승</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500 업종 ETF 11종 가운데 1종이 올랐다. 커뮤니케이션이 1.74% 올라 가장 강했고 헬스케어(0.02%)·필수소비재(0.18%)가 뒤를 이었다. 반면 기술은 2.23% 내렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">시가총액 상위 종목 가운데 테슬라(TSLA)는 10.36% 내린 368.12달러에 마감했다. 엔비디아(5.72%)도 내렸다. 반면 메타(META)는 3.98% 오른 650.60달러에 거래를 마쳤다. 야후 파이낸스 검색 상위 종목인 마이크론(MU)은 6.73% 급락했다. KB증권은 &quot;번스타인, 마이크론 목표주가 1,300 → 760달러로 대폭 하향. 테슬라는 합병 협상 결렬 실망감에 -10.36%&quot;라고 설명했다. 신한투자증권은 &quot;NVDA(-5.7%), 中과 인수 기업 핵심 기술 美 이전 금지 합의설+재무제표 노이즈&quot;라고 설명했다.</p></section>\n<section data-section=\"us-rates\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">10년물 국채금리 보합</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 10년물 국채금리는 12월 7일 5.01%로 전 거래일(12월 4일)과 같았다. 5거래일 전(11월 30일 4.93%)보다는 8bp 높다. 최근 20거래일 범위(4.85~5.15%)의 중간이다. 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」에서 금리에 대해 “이번 주 연준의 금리 인상이 예고된 가운데, 테슬라-스페이스X 합병 결렬과 엔비디아 보고서 제출 지연이 겹치며 AI·성장주에서 자금이 빠져나간 하루였습니다”라고 짚었다. 한화투자증권은 「실물과 심리의 줄다리기」에서 금리에 대해 “반도체 수출이 이끈 무역흑자와 기업 외화예금이 환율 상단을 누르는 가운데, 기업 이익 모멘텀 둔화를 반영한 외국인의 보수적 시각과 대외 금리 환경이 하단을 지지하고 있다”고 짚었다. 금리가 움직이지 않아 이날 지수 등락(나스닥 -1.49%, S&amp;P 500 -1.02%)을 금리로 설명하기는 어렵다. 다음 거래일에는 10년물 금리가 5.25%를 넘어서는지, 5.00% 아래로 내려가는지가 관심사다.</p></section>\n<div data-section=\"press-table\"><table style=\"width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums\"><thead><tr><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:left\">지표</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">종가</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">등락</th></tr></thead><tbody><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">다우존스</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">50,420.61</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼0.67%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">S&amp;P 500</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">7,222.54</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.02%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">나스닥 종합</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">23,826.04</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.49%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">러셀 2000</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">2,725.26</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.72%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">미국 10년물 국채금리</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">5.01%</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#777\">보합</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">VIX (변동성지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">23.26</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">+7.34%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">SOX (필라델피아 반도체지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">8,991.85</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">-3.96%</td></tr></tbody></table><p style=\"font-size:12.5px;color:#888;margin:0 0 24px\">자료: 세인트루이스 연방준비은행(FRED)·야후 파이낸스·미국 재무부. 12월 7일(현지시간) 종가.</p></div>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/2026-12-7-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">[데일리 리포트] 2026년 12월 7일 국내 증시·AI 핵심 정리</a><a href=\"https://motusnova.blogspot.com/2026/12/78-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">브로드컴 7.8% 급락…증권가가 짚은 AI 투자 쟁점</a><a href=\"https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 4일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.4% 하락…오라클 9.4% 급락</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 세인트루이스 연방준비은행(FRED)·야후 파이낸스·미국 재무부 시세와 증권사 보고서, 언론 보도를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 27건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED S&amp;P 500</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED Nasdaq</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED Dow Jones</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&amp;period2=1796800717&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance Russell 2000</a></li><li style=\"margin:4px 0\"><a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">U.S. Treasury U.S. 10Y Treasury Yield (미국 10년물 국채금리)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1770880717&amp;period2=1796800717&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance VIX (변동성지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1770880717&amp;period2=1796800717&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance SOX (필라델피아 반도체지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261208_market_643192000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 8일)」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261208_market_98948000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/61/20261208_market_79180000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「[Market Time] 메모리 반도체 피크 아웃 우려 재확산」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261208_market_399491000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 5200선 공방 속 ADR은 석 달 만의 최고치」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/8 KB 리서치 모닝코멘트」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261208_market_670253000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.08」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/61/20261208_economy_786605000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「1,200원대로 달려가고 있는 달러-원 환율」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/39/20261208_economy_29300000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">키움증권 「(Macro Snapshot) 미국 예산안 협상, 중동 리스크의 변곡점 될까」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/21/20261208_economy_689071000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「미국 임시예산 만료 임박, 고개를 드는 재정 리스크」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/16/20261207_economy_154592000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">한화투자증권 실물과 심리의 줄다리기 (12월 7일)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 검색 상위 종목</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=TSLA,META,AGXI,TOL,T,COGT,LULU,BLSH,CELH,SHOP,DIS,CSCO,NVDA,SNDK,ANT,SPCX,F,INTC,NU,CRWV&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NOK&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 미국 시가총액 상위 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=MU,C&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 리포트·기사 언급 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance SPDR 업종 ETF 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://www.cnbc.com/2026/12/07/prediction-markets-regulation-kalshi.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">CNBC Investing 공개 시장기사 (2026-12-07)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 공개 시장기사 (2026-12-07)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/live-blog/2026-12-08/ftse-100-live-updates-pound-gilts-bonds-bat-ai-trade-nvidia-oil-prices-what-s-moving-uk-markets-right-now-markets-today-mxecagha\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 공개 시장기사 (2026-12-08)</a></li></ul></details></section></article></body></html>",
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락</title></head><body><article data-product=\"motus-us-market\" data-layout=\"press-article-1\" data-history-status=\"verified\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">3대 지수 동반 하락…나스닥 1.49% 하락</p><p style=\"margin:0\">테슬라 10% 넘게 급락, 10년물 금리 5.01% 보합, 필라델피아 반도체지수 3.96% 하락</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.07 (현지시간) 마감 기준</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">7일(현지시간) 뉴욕증시 3대 지수가 일제히 내렸다. 시가총액 상위 종목 가운데 테슬라는 10.36% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.67% 내린 50,420.61에, S&amp;P 500지수는 1.02% 내린 7,222.54에, 기술주 중심의 나스닥 종합지수는 1.49% 내린 23,826.04에 장을 마쳤다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 7.63% 낮은 수준이다. 중소형주 중심의 러셀 2000지수는 1.72% 내렸다. 반도체 종목으로 구성된 필라델피아 반도체지수(SOX)는 3.96% 내린 8,991.85에 마감했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;FOMC·AVGO 실적(9), 美 CPI·ERCOT 보고서(10), 美 임시예산 만료(11) 대기&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;이번 주 연준의 금리 인상이 예고된 가운데, 테슬라-스페이스X 합병 결렬과 엔비디아 보고서 제출 지연이 겹치며 AI·성장주에서 자금이 빠져나간 하루였습니다&quot;라고 진단했다.</p>\n<figure data-section=\"us-sectors-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-08/us/chart-aeb2e3aca6c7.png\" alt=\"미국증시 2026년 12월 7일 업종과 종목: 커뮤니케이션 +1.74%, 헬스케어 −0.02%, 필수소비재 −0.18%, 금융 −0.35%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">S&amp;P 500 업종을 추종하는 SPDR 업종 ETF 11종의 12월 7일(현지시간) 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"us-sectors\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">커뮤니케이션 상승·기술 하락…업종 11개 중 1개 상승</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500 업종 ETF 11종 가운데 1종이 올랐다. 커뮤니케이션이 1.74% 올라 가장 강했고 헬스케어(0.02%)·필수소비재(0.18%)가 뒤를 이었다. 반면 기술은 2.23% 내렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">시가총액 상위 종목 가운데 테슬라(TSLA)는 10.36% 내린 368.12달러에 마감했다. 엔비디아(5.72%)도 내렸다. 반면 메타(META)는 3.98% 오른 650.60달러에 거래를 마쳤다. 야후 파이낸스 검색 상위 종목인 마이크론(MU)은 6.73% 급락했다. KB증권은 &quot;번스타인, 마이크론 목표주가 1,300 → 760달러로 대폭 하향. 테슬라는 합병 협상 결렬 실망감에 -10.36%&quot;라고 설명했다. 신한투자증권은 &quot;NVDA(-5.7%), 中과 인수 기업 핵심 기술 美 이전 금지 합의설+재무제표 노이즈&quot;라고 설명했다.</p></section>\n<section data-section=\"us-rates\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">10년물 국채금리 보합</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 10년물 국채금리는 12월 7일 5.01%로 전 거래일(12월 4일)과 같았다. 5거래일 전(11월 30일 4.93%)보다는 8bp 높다. 최근 20거래일 범위(4.85~5.15%)의 중간이다. 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」에서 금리에 대해 “이번 주 연준의 금리 인상이 예고된 가운데, 테슬라-스페이스X 합병 결렬과 엔비디아 보고서 제출 지연이 겹치며 AI·성장주에서 자금이 빠져나간 하루였습니다”라고 짚었다. 한화투자증권은 「실물과 심리의 줄다리기」에서 금리에 대해 “반도체 수출이 이끈 무역흑자와 기업 외화예금이 환율 상단을 누르는 가운데, 기업 이익 모멘텀 둔화를 반영한 외국인의 보수적 시각과 대외 금리 환경이 하단을 지지하고 있다”고 짚었다. 금리가 움직이지 않아 이날 지수 등락(나스닥 -1.49%, S&amp;P 500 -1.02%)을 금리로 설명하기는 어렵다. 다음 거래일에는 10년물 금리가 5.25%를 넘어서는지, 5.00% 아래로 내려가는지가 관심사다.</p></section>\n<div data-section=\"press-table\"><table style=\"width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums\"><thead><tr><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:left\">지표</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">종가</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">등락</th></tr></thead><tbody><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">다우존스</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">50,420.61</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼0.67%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">S&amp;P 500</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">7,222.54</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.02%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">나스닥 종합</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">23,826.04</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.49%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">러셀 2000</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">2,725.26</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.72%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">미국 10년물 국채금리</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">5.01%</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#777\">보합</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">SOX (필라델피아 반도체지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">8,991.85</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">-3.96%</td></tr></tbody></table><p style=\"font-size:12.5px;color:#888;margin:0 0 24px\">자료: 세인트루이스 연방준비은행(FRED)·야후 파이낸스·미국 재무부. 12월 7일(현지시간) 종가.</p></div>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 8일 코스피 마감, 2.00% 올라 5,328.41…검색 1위 삼성전자 0.8% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/2026-12-7-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">[데일리 리포트] 2026년 12월 7일 국내 증시·AI 핵심 정리</a><a href=\"https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 4일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.4% 하락…오라클 9.4% 급락</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 세인트루이스 연방준비은행(FRED)·야후 파이낸스·미국 재무부 시세와 증권사 보고서, 언론 보도를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 25건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED S&amp;P 500</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED Nasdaq</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-19\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">FRED Dow Jones</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&amp;period2=1796805301&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance Russell 2000</a></li><li style=\"margin:4px 0\"><a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">U.S. Treasury U.S. 10Y Treasury Yield (미국 10년물 국채금리)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1770885301&amp;period2=1796805301&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance SOX (필라델피아 반도체지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261208_market_643192000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 8일)」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261208_market_98948000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.08)」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/61/20261208_market_79180000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「[Market Time] 메모리 반도체 피크 아웃 우려 재확산」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261208_market_399491000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 5200선 공방 속 ADR은 석 달 만의 최고치」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261208_market_929938000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/8 KB 리서치 모닝코멘트」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261208_market_670253000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.08」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/61/20261208_economy_786605000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「1,200원대로 달려가고 있는 달러-원 환율」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/39/20261208_economy_29300000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">키움증권 「(Macro Snapshot) 미국 예산안 협상, 중동 리스크의 변곡점 될까」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/21/20261208_economy_689071000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「미국 임시예산 만료 임박, 고개를 드는 재정 리스크」 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/economy/16/20261207_economy_154592000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">한화투자증권 실물과 심리의 줄다리기 (12월 7일)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 검색 상위 종목</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=TSLA,META,AGXI,TOL,T,LULU,COGT,SNDK,BLSH,DIS,NBIS,COHR,NVDA,ANT,SPCX,F,INTC,NU,CRWV,NOK&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 미국 시가총액 상위 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=MU,C&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance 리포트·기사 언급 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance SPDR 업종 ETF 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://www.cnbc.com/2026/12/07/prediction-markets-regulation-kalshi.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">CNBC Investing 공개 시장기사 (2026-12-07)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-08/french-debt-lost-more-than-any-other-major-bond-market-this-year\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 공개 시장기사 (2026-12-08)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-07/gold-steadies-as-focus-turns-to-federal-reserve-s-rate-hike-path\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 공개 시장기사 (2026-12-07)</a></li></ul></details></section></article></body></html>",
     "renderedSections": [
       "press-head",
       "lead",
@@ -2114,14 +2114,14 @@
           "latestClose": 2725.260009765625,
           "latestChangePct": -1.7184078767096451,
           "sourceLabel": "Yahoo Finance",
-          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
           "provenance": [
             {
               "date": "2026-09-09",
               "inputDate": "2026-09-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2129,7 +2129,7 @@
               "inputDate": "2026-09-10",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2137,7 +2137,7 @@
               "inputDate": "2026-09-11",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2145,7 +2145,7 @@
               "inputDate": "2026-09-14",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2153,7 +2153,7 @@
               "inputDate": "2026-09-15",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2161,7 +2161,7 @@
               "inputDate": "2026-09-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2169,7 +2169,7 @@
               "inputDate": "2026-09-17",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2177,7 +2177,7 @@
               "inputDate": "2026-09-18",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2185,7 +2185,7 @@
               "inputDate": "2026-09-21",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2193,7 +2193,7 @@
               "inputDate": "2026-09-22",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2201,7 +2201,7 @@
               "inputDate": "2026-09-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2209,7 +2209,7 @@
               "inputDate": "2026-09-24",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2217,7 +2217,7 @@
               "inputDate": "2026-09-25",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2225,7 +2225,7 @@
               "inputDate": "2026-09-28",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2233,7 +2233,7 @@
               "inputDate": "2026-09-29",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2241,7 +2241,7 @@
               "inputDate": "2026-09-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2249,7 +2249,7 @@
               "inputDate": "2026-10-01",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2257,7 +2257,7 @@
               "inputDate": "2026-10-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2265,7 +2265,7 @@
               "inputDate": "2026-10-05",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2273,7 +2273,7 @@
               "inputDate": "2026-10-06",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2281,7 +2281,7 @@
               "inputDate": "2026-10-07",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2289,7 +2289,7 @@
               "inputDate": "2026-10-08",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2297,7 +2297,7 @@
               "inputDate": "2026-10-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2305,7 +2305,7 @@
               "inputDate": "2026-10-12",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2313,7 +2313,7 @@
               "inputDate": "2026-10-13",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2321,7 +2321,7 @@
               "inputDate": "2026-10-14",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2329,7 +2329,7 @@
               "inputDate": "2026-10-15",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2337,7 +2337,7 @@
               "inputDate": "2026-10-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2345,7 +2345,7 @@
               "inputDate": "2026-10-19",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2353,7 +2353,7 @@
               "inputDate": "2026-10-20",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2361,7 +2361,7 @@
               "inputDate": "2026-10-21",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2369,7 +2369,7 @@
               "inputDate": "2026-10-22",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2377,7 +2377,7 @@
               "inputDate": "2026-10-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2385,7 +2385,7 @@
               "inputDate": "2026-10-26",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2393,7 +2393,7 @@
               "inputDate": "2026-10-27",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2401,7 +2401,7 @@
               "inputDate": "2026-10-28",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2409,7 +2409,7 @@
               "inputDate": "2026-10-29",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2417,7 +2417,7 @@
               "inputDate": "2026-10-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2425,7 +2425,7 @@
               "inputDate": "2026-11-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2433,7 +2433,7 @@
               "inputDate": "2026-11-03",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2441,7 +2441,7 @@
               "inputDate": "2026-11-04",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2449,7 +2449,7 @@
               "inputDate": "2026-11-05",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2457,7 +2457,7 @@
               "inputDate": "2026-11-06",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2465,7 +2465,7 @@
               "inputDate": "2026-11-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2473,7 +2473,7 @@
               "inputDate": "2026-11-10",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2481,7 +2481,7 @@
               "inputDate": "2026-11-11",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2489,7 +2489,7 @@
               "inputDate": "2026-11-12",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2497,7 +2497,7 @@
               "inputDate": "2026-11-13",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2505,7 +2505,7 @@
               "inputDate": "2026-11-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2513,7 +2513,7 @@
               "inputDate": "2026-11-17",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2521,7 +2521,7 @@
               "inputDate": "2026-11-18",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2529,7 +2529,7 @@
               "inputDate": "2026-11-19",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2537,7 +2537,7 @@
               "inputDate": "2026-11-20",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2545,7 +2545,7 @@
               "inputDate": "2026-11-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2553,7 +2553,7 @@
               "inputDate": "2026-11-24",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2561,7 +2561,7 @@
               "inputDate": "2026-11-25",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2569,7 +2569,7 @@
               "inputDate": "2026-11-27",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2577,7 +2577,7 @@
               "inputDate": "2026-11-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2585,7 +2585,7 @@
               "inputDate": "2026-12-01",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2593,7 +2593,7 @@
               "inputDate": "2026-12-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2601,7 +2601,7 @@
               "inputDate": "2026-12-03",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2609,7 +2609,7 @@
               "inputDate": "2026-12-04",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2617,7 +2617,7 @@
               "inputDate": "2026-12-07",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
               "collectionMode": "API"
             }
           ]
@@ -2907,12 +2907,6 @@
         "direction": "FLAT"
       },
       {
-        "label": "VIX (변동성지수)",
-        "value": "23.26",
-        "change": "+7.34%",
-        "direction": "UP"
-      },
-      {
         "label": "SOX (필라델피아 반도체지수)",
         "value": "8,991.85",
         "change": "-3.96%",
@@ -2933,17 +2927,17 @@
       },
       {
         "publisher": "Bloomberg Markets",
-        "headline": "Nasdaq Futures Rise as AI Trade Steadies, Oil Dips: Markets Wrap",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap",
-        "publishedAt": "2026-12-07T22:06:56.000Z",
+        "headline": "French Debt Lost More Than Any Other Major Bond Market This Year",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-08/french-debt-lost-more-than-any-other-major-bond-market-this-year",
+        "publishedAt": "2026-12-08T08:08:29.000Z",
         "kind": "FINANCIAL_MEDIA",
         "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
       },
       {
         "publisher": "Bloomberg Markets",
-        "headline": "FTSE 100 Live Updates: UK Stocks Set to Lag Market Rebound",
-        "url": "https://www.bloomberg.com/news/live-blog/2026-12-08/ftse-100-live-updates-pound-gilts-bonds-bat-ai-trade-nvidia-oil-prices-what-s-moving-uk-markets-right-now-markets-today-mxecagha",
-        "publishedAt": "2026-12-08T06:49:56.000Z",
+        "headline": "Gold Steadies as Focus Turns to Federal Reserve’s Rate-Hike Path",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-07/gold-steadies-as-focus-turns-to-federal-reserve-s-rate-hike-path",
+        "publishedAt": "2026-12-07T23:30:12.000Z",
         "kind": "FINANCIAL_MEDIA",
         "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
       }
@@ -2973,7 +2967,7 @@
       },
       {
         "label": "Yahoo Finance Russell 2000",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770880717&period2=1796800717&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1770885301&period2=1796805301&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2982,13 +2976,8 @@
         "publisher": "U.S. Department of the Treasury"
       },
       {
-        "label": "Yahoo Finance VIX (변동성지수)",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1770880717&period2=1796800717&interval=1d",
-        "publisher": "Yahoo Finance"
-      },
-      {
         "label": "Yahoo Finance SOX (필라델피아 반도체지수)",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1770880717&period2=1796800717&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1770885301&period2=1796805301&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -3064,13 +3053,7 @@
       },
       {
         "label": "Yahoo Finance 종목 일별 종가",
-        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=TSLA,META,AGXI,TOL,T,COGT,LULU,BLSH,CELH,SHOP,DIS,CSCO,NVDA,SNDK,ANT,SPCX,F,INTC,NU,CRWV&range=5d&interval=1d",
-        "publisher": "Yahoo Finance",
-        "role": "SUPPLEMENTARY"
-      },
-      {
-        "label": "Yahoo Finance 종목 일별 종가",
-        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NOK&range=5d&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=TSLA,META,AGXI,TOL,T,LULU,COGT,SNDK,BLSH,DIS,NBIS,COHR,NVDA,ANT,SPCX,F,INTC,NU,CRWV,NOK&range=5d&interval=1d",
         "publisher": "Yahoo Finance",
         "role": "SUPPLEMENTARY"
       },
@@ -3098,13 +3081,13 @@
         "publisher": "CNBC Investing"
       },
       {
-        "label": "Bloomberg Markets 공개 시장기사 (2026-12-07)",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap",
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-08)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-08/french-debt-lost-more-than-any-other-major-bond-market-this-year",
         "publisher": "Bloomberg Markets"
       },
       {
-        "label": "Bloomberg Markets 공개 시장기사 (2026-12-08)",
-        "url": "https://www.bloomberg.com/news/live-blog/2026-12-08/ftse-100-live-updates-pound-gilts-bonds-bat-ai-trade-nvidia-oil-prices-what-s-moving-uk-markets-right-now-markets-today-mxecagha",
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-07)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-07/gold-steadies-as-focus-turns-to-federal-reserve-s-rate-hike-path",
         "publisher": "Bloomberg Markets"
       }
     ],
@@ -3124,6 +3107,12 @@
     },
     "relatedPosts": [
       {
+        "title": "12월 8일 코스피 마감, 2.00% 올라 5,328.41…검색 1위 삼성전자 0.8% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+        "label": "국내증시",
+        "published": "2026-12-08"
+      },
+      {
         "title": "12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락",
         "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
         "label": "국내증시",
@@ -3136,28 +3125,22 @@
         "published": "2026-12-07"
       },
       {
-        "title": "브로드컴 7.8% 급락…증권가가 짚은 AI 투자 쟁점",
-        "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
-        "label": "AI 인텔리전스",
-        "published": "2026-12-07"
-      },
-      {
         "title": "12월 4일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.4% 하락…오라클 9.4% 급락",
         "url": "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html",
         "label": "미국증시",
         "published": "2026-12-05"
       },
       {
-        "title": "11월 19일 코스피 마감, 1.39% 올라 5,137.89…검색 1위 삼성전자 0.9% 상승",
-        "url": "https://motusnova.blogspot.com/2026/11/11-19-139-513789-1-09.html",
-        "label": "국내증시",
-        "published": "2026-11-19"
+        "title": "오픈AI의 AI 연구 성과 공개, 제품으로 이어질 시점",
+        "url": "https://motusnova.blogspot.com/2026/11/ai-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-11-26"
       },
       {
-        "title": "11월 26일 코스피 마감, 0.29% 올라 4,711.21…검색 1위 삼성전자 0.5% 상승",
-        "url": "https://motusnova.blogspot.com/2026/11/11-26-029-471121-1-05.html",
-        "label": "국내증시",
-        "published": "2026-11-26"
+        "title": "구글이 공개한 Gemini 신규 기능, 마이크로소프트 움직임까지 읽기",
+        "url": "https://motusnova.blogspot.com/2026/11/gemini_0912487108.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-11-19"
       }
     ],
     "heroImage": {
