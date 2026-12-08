@@ -19,6 +19,8 @@ test('summary has its own title, links each full article, tags and a disclaimer'
   assert.ok(s.body.indexOf('1. 국내증시')<s.body.indexOf('2. 뉴욕증시'));
   assert.match(s.body,/전체 분석: https:\/\/motusnova\.blogspot\.com\/2026\/11\/k\.html/);
   assert.match(s.body,/투자 권유가 아니다/);
+  // Owner request 2026-12-08: the Telegram channel line sits right before the disclaimer.
+  assert.ok(s.body.indexOf('텔레그램으로 새 글 알림 받기: https://t.me/motus_briefing')<s.body.indexOf('※ 공개된 시세'));
   assert.deepEqual(politeEndings(s.body),[]);
   assert.ok(s.tags.includes('삼성전자')&&s.tags.length<=15);
   assert.equal(s.imageUrl,'https://raw.githubusercontent.com/x/hero.png');

@@ -233,9 +233,13 @@ function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):s
   if(!items.length&&!hubs)return '';
   return `<div data-section="related" style="border-top:2px solid ${INK};margin-top:34px;padding-top:12px"><h3 style="font-size:15px;margin:0 0 6px;color:${INK}">관련 기사</h3>${items.map(post=>`<a href="${attr(post.url)}" style="display:block;color:${INK};text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee">${esc(post.title)}</a>`).join('')}${hubs?`<p data-section="category-hubs" style="margin:10px 0 0;font-size:13.5px;color:#555">${hubs}</p>`:''}</div>`;
 }
+// Owner request 2026-12-08 (blog promotion): every article ends with the public Telegram channel where new articles are posted.
+// It sits after the sources section, so source-link checks never count it as a source.
+export const TELEGRAM_CHANNEL_URL='https://t.me/motus_briefing';
+const TELEGRAM_LINE=`<p data-section="telegram" style="font-size:13px;color:#666;margin:14px 0 0">새 기사 알림은 <a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="color:#555;text-decoration:underline">텔레그램 채널 MOTUS 브리핑</a>에서 받아볼 수 있다.</p>`;
 function note(values:NewsletterSourceLink[],basis:string):string {
   const unique=[...new Map(values.map(item=>[item.url,item])).values()];
-  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>`;
+  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
 }
 
 function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크',dateNote=''):string {
