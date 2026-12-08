@@ -238,8 +238,8 @@ function note(values:NewsletterSourceLink[],basis:string):string {
   return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>`;
 }
 
-function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크'):string {
-  return `<header data-section="press-head" style="margin:0 0 20px">${dek.length?`<div data-section="dek" style="border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all">${dek.map(line=>`<p style="margin:0">${esc(line)}</p>`).join('')}</div>`:''}<div data-section="byline" style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:${MUTED};border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};padding:9px 0"><b style="color:#333;font-weight:500">${esc(desk)}</b><span>${esc(issueDate.replace(/-/g,'.'))}</span></div></header>`;
+function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크',dateNote=''):string {
+  return `<header data-section="press-head" style="margin:0 0 20px">${dek.length?`<div data-section="dek" style="border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all">${dek.map(line=>`<p style="margin:0">${esc(line)}</p>`).join('')}</div>`:''}<div data-section="byline" style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:${MUTED};border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};padding:9px 0"><b style="color:#333;font-weight:500">${esc(desk)}</b><span>${esc(issueDate.replace(/-/g,'.'))}${dateNote?` ${esc(dateNote)}`:''}</span></div></header>`;
 }
 function wrap(product:string,title:string,parts:string[],status?:'verified'|'fallback'):string {
   const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body><article data-product="motus-${product}" data-layout="${PRESS_LAYOUT}"${status?` data-history-status="${status}"`:''} style="font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:${INK};width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere">${parts.filter(Boolean).join('\n')}</article></body></html>`;
@@ -255,7 +255,7 @@ const opsImage=(image:ArticleDeepSection['image'])=>image&&/^https:\/\/raw\.gith
 /* ---------------- US close (same card, 2026-12-01: 미국·AI도 같은 형식) ---------------- */
 const US_NAMES:Record<string,{short:string;full:string}>={'dow-jones':{short:'다우',full:'다우존스 산업평균지수'},sp500:{short:'S&P 500',full:'S&P 500지수'},nasdaq:{short:'나스닥',full:'기술주 중심의 나스닥 종합지수'},'russell-2000':{short:'러셀 2000',full:'중소형주 중심의 러셀 2000지수'}};
 interface UsIndex {key:string;short:string;full:string;close:number;change:number}
-interface UsMover {name:string;ticker:string;price:string;change:number;tags:string}
+interface UsMover {name:string;ticker:string;price:string;change:number;tags:string;note:string}
 const fmt2=(value:number)=>value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 /** The index history passes the same checks as the old trend charts (sessions, dates, provenance); otherwise no index figure is printed. */
 function historyVerified(view:USMarketDailyViewModel):boolean {try{validateMarketHistory(view.marketHistory);return true}catch{return false}}
@@ -266,13 +266,18 @@ function usIndexes(view:USMarketDailyViewModel):UsIndex[] {
 function usSessionDate(view:USMarketDailyViewModel):string {return view.marketHistory.series.find(item=>item.key==='sp500')?.dates.at(-1)??view.marketHistory.asOf.slice(0,10)}
 function usMovers(view:USMarketDailyViewModel):UsMover[] {
   const section=(view.deepSections??[]).find(item=>item.key==='us-sectors-stocks');
-  return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+)\))?\.?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??''}));
+  return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+?)\))?\.?(?:\s+(.+))?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??'',note:m[7]??''}))
+    // Clark M5 (12/8): an untranslated listing name ('Ace Green Holdings, Inc. Common Stock') with a 500% move is a thin
+    // search-trend ticker, not market news; leading wire stories do not name it.
+    .filter(item=>!/Common Stock|Ordinary Shares|, Inc\.|Class [A-C]\b/.test(item.name));
 }
 function usSectors(view:USMarketDailyViewModel):Array<{label:string;value:number}> {return ((view.deepSections??[]).find(item=>item.key==='us-sectors-stocks')?.bars??[]).filter(bar=>Number.isFinite(bar.value))}
 const mdOf=(iso:string)=>`${Number(iso.slice(5,7))}월 ${Number(iso.slice(8,10))}일`;
 function usRate(view:USMarketDailyViewModel):{level:string;prev:string|null;bp:number;down:boolean;run:number|null;range:{lo:string;hi:string;where:string}|null;asOf:string|null}|null {
   const text=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs[0]?.text??'';
-  const m=text.match(/미국 10년물 국채금리는 ([^ ]+ [^ ]+) ([\d.]+)%로 전 거래일\((?:[^)]*?)([\d.]+)%\)보다 (\d+)bp (내렸|올랐)/);
+  // Review MINOR (#175): an unchanged close is written '…로 전 거래일(12월 4일)과 같았다.' and is read as 0bp.
+  const same=text.match(/미국 10년물 국채금리는 ([^ ]+ [^ ]+) ([\d.]+)%로 전 거래일\([^)]*\)과 같았다/);
+  const m=same?[same[0],same[1],same[2],same[2],'0','올랐'] as unknown as RegExpMatchArray:text.match(/미국 10년물 국채금리는 ([^ ]+ [^ ]+) ([\d.]+)%로 전 거래일\((?:[^)]*?)([\d.]+)%\)보다 (\d+)bp (내렸|올랐)/);
   if(!m){const metric=view.supportingMetrics.find(item=>/10년물|10Y/.test(item.label));const bp=metric?.change?.match(/([+\-−]?)(\d+)bp/);const iso=metric?.label.match(/(\d{4})-(\d{2})-(\d{2}) 기준/);return metric&&bp?{level:metric.value.replace('%',''),prev:null,bp:Number(bp[2]),down:bp[1]==='-'||bp[1]==='−',run:null,range:null,asOf:iso?`${Number(iso[2])}월 ${Number(iso[3])}일`:null}:null}
   const run=text.match(/(\d+)거래일 연속 (상승|하락)/),range=text.match(/최근 (\d+)거래일 범위 ([\d.]+)%~([\d.]+)%에서 (하단|상단|중간)/);
   return {asOf:m[1]!,level:m[2]!,prev:m[3]!,bp:Number(m[4]),down:m[5]==='내렸',run:run&&((run[2]==='하락')===(m[5]==='내렸'))?Number(run[1]):null,range:range?{lo:range[2]!,hi:range[3]!,where:`최근 ${range[1]}거래일 범위(${range[2]}~${range[3]}%)의 ${range[4]}`}:null};
@@ -284,7 +289,12 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
     // A broker 'summary' (요약: …) has no verbatim provenance, so it is never turned into a direct quote (Luin DISAGREE 2026-12-01).
     if(/요약:/.test(p.text))continue;
     const direct=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 (아침 )?(?:리포트|보고서) 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚)했다\.$/);
-    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));}
+    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));continue}
+    // Clark M6 (12/8): the reasons the top posts led with (Tesla-SpaceX deal off, Nvidia internal control) came only in this
+    // undated form ('KB증권은 「…」에서 “…”라고 진단했다', 'SK증권은 “…”라고 경계했다') and were all dropped.
+    const titled=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (?:「(.+?)」(?: 보고서)?에서 )?“([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚|경계)했다\.$/);
+    if(titled&&/증권|투자|리서치|자산/.test(titled[1]!)){const body=titled[3]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body)||out.some(line=>line.includes(body)))continue;
+      out.push(`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`);}
   }
   return [...new Set(out)].slice(0,2);
 }
@@ -311,7 +321,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   if(!main.length&&view.marketSummary)paragraphs.push(view.marketSummary);
   if(main.length){
     dek.push(`${main.length===3?'3대 지수':'주요 지수'} ${ups===main.length?'동반 상승':downs===main.length?'동반 하락':'혼조'}…${(nas??main[0])!.short} ${usPct((nas??main[0])!.change)}% ${usUpDown((nas??main[0])!.change,'상승')}`);
-    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%로 ${rate.down?'하락':'상승'}`:''].filter(Boolean);
+    const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%${rate.bp===0?' 보합':`로 ${rate.down?'하락':'상승'}`}`:''].filter(Boolean);
     const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
@@ -345,13 +355,16 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       if(first.length)lines.push(`시가총액 상위 종목 가운데 ${first.map((item,i)=>i===0?`${said(item)}에 마감했다.`:'').join('')}${first.length>1?` ${first.slice(1).map(item=>`${item.name}(${usPct(item.change)}%)`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ')}도 ${first[0]!.change<0?'내렸다':'올랐다'}.`:''}`);
       if(second.length)lines.push(`반면 ${second.map(item=>`${said(item)}`).join(', ')}${second.length>1?'로 거래를 마쳤다.':'에 거래를 마쳤다.'}`.replace(/, ([^,]+)로 거래를/,', $1로 거래를'));
       if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${item.change>=0?'급등했다':'급락했다'}`).join('. ')}.`);
+      // Clark M6 (12/8): a mover's attributed reason is printed with it (a complete quote only, max 2).
+      const shown=[...first,...second,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
+      for(const item of shown.slice(0,2))lines.push(item.note.replace(/“([^”]+)”/g,'"$1"'));
       if(lines.length)sectorParagraphs.push(lines.join(' '));
     }
   }
   let rateHead:string|null=null,rateParagraph:string|null=null;
     // MOT-063: FRED DGS10 is published a day late, so the 'latest' 10Y value can be the previous session's; say which day.
   if(rate){
-    rateHead=`${staleRate?`${rate.asOf} `:''}10년물 국채금리 ${rate.bp}bp ${rate.down?'하락':'상승'}`;
+    rateHead=`${staleRate?`${rate.asOf} `:''}10년물 국채금리 ${rate.bp===0?'보합':`${rate.bp}bp ${rate.down?'하락':'상승'}`}`;
     const comment=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs.map(p=>p.text)??[];
     // The composer's own sentences are kept; labelled or forecast-styled lines from older runs are dropped (2026-11-22 owner).
     const fact=comment[0]?pressRateFact(comment[0]):`미국 10년물 국채금리는 ${rate.level}%로 ${rate.bp}bp ${rate.down?'내렸다':'올랐다'}.`;
@@ -360,7 +373,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       .filter(text=>!(text.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
     rateParagraph=[fact,...rest].join(' ');
   }
-  const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.down?'-':'+'}${rate.bp}bp${staleRate?`, ${rate.asOf} 고시분`:''}).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
+  const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.bp===0?'보합':`${rate.down?'-':'+'}${rate.bp}bp`}${staleRate?`, ${rate.asOf} 고시분`:''}).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,keyPoints};
 }
 
@@ -383,7 +396,8 @@ function usProviders(view:USMarketDailyViewModel):string[] {
 export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRenderResult {
   const text=usPressText(view),idx=usIndexes(view),rate=usRate(view),sectors=usSectors(view),session=usSessionDate(view);
   const dateLabel=`${Number(session.slice(5,7))}월 ${Number(session.slice(8,10))}일`;
-  const parts:string[]=[head(text.dek,view.issueDate)];
+  // Clark M9 (12/8): posted the next Korean morning, so the session date alone read as a wrong date beside Blogger's post date.
+  const parts:string[]=[head(text.dek,session,'MOTUS 마켓데스크','(현지시간) 마감 기준')];
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
   if(sectors.length>=3){
     const section=(view.deepSections??[]).find(item=>item.key==='us-sectors-stocks');
@@ -393,7 +407,7 @@ export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRen
   if(text.sectorHead&&text.sectorParagraphs.length)parts.push(`<section data-section="us-sectors">${H2(text.sectorHead)}${text.sectorParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   if(text.rateParagraph)parts.push(`<section data-section="us-rates">${text.rateHead?H2(text.rateHead):''}${P(esc(text.rateParagraph))}</section>`);
   const rows=idx.map(item=>({name:item.short==='나스닥'?'나스닥 종합':item.short==='다우'?'다우존스':item.short,level:fmt2(item.close),change:`${item.change>=0?'▲':'▼'}${usPct(item.change)}%`,up:item.change>=0 as boolean|null}));
-  if(rate)rows.push({name:'미국 10년물 국채금리',level:`${rate.level}%`,change:`${rate.down?'▼':'▲'}${rate.bp}bp`,up:!rate.down});
+  if(rate)rows.push({name:'미국 10년물 국채금리',level:`${rate.level}%`,change:rate.bp===0?'보합':`${rate.down?'▼':'▲'}${rate.bp}bp`,up:rate.bp===0?null:!rate.down});
   for(const metric of view.supportingMetrics.filter(item=>!/10년물|10Y/.test(item.label)))rows.push({name:US_METRIC[metric.label.trim()]??metric.label,level:metric.value,change:metric.change??'-',up:metric.direction==='UP'?true:metric.direction==='DOWN'?false:null});
   const providers=usProviders(view);
   if(rows.length)parts.push(table(rows,`자료: ${providers.join('·')}. ${dateLabel}(현지시간) 종가.`));
