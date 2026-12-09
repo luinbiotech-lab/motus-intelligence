@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:9463c1b73603b99b0c1b047de3a152fc0c5036b14c49e9772dde243a186f2e91",
+  "articleFingerprint": "sha256:95ea60d75e27c30ff834b379471cdfa6f84828dde2182f6771b8503bd98a8e9c",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-09T06:12:11.737Z",
-  "expiresAt": "2026-12-09T07:42:11.737Z",
+  "verifiedAt": "2026-12-09T07:56:48.249Z",
+  "expiresAt": "2026-12-09T09:26:48.249Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -55,8 +55,8 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-08/gold-trades-in-narrow-range-ahead-of-fed-interest-rate-decision",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-08/stock-market-today-dow-s-p-live-updates",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-09/fed-hawkishness-is-peaking-and-looks-priced-in-taking-stock",
+    "market-research:article:https://www.bloomberg.com/news/newsletters/2026-12-09/uk-s-consumer-stocks-lose-their-defensive-appeal",
     "market-research:article:https://www.cnbc.com/2026/12/07/prediction-markets-regulation-kalshi.html",
     "market-research:article:https://www.cnbc.com/2026/12/08/bond-investing-treasury-yields.html",
     "treasury:10y:2026",
@@ -65,7 +65,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:34a1f532b9fc34c9c931a52f3044c874a11831d614181b5c7f6909fd113c9f02",
+  "sourceAuditFingerprint": "sha256:57e3d134c6de1fee5b6027ee1c068711e528577d66b27b9f14b718b36032be94",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
