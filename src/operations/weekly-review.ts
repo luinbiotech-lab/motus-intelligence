@@ -7,7 +7,7 @@
  * titles. Nothing here invents a cause, a forecast or a schedule.
  */
 import {josa} from './ai-generic-synthesis.js';
-import {BOK_MPC_SOURCE,NYSE_CALENDAR_SOURCE,newYorkOffsetHours,officialSchedule} from './official-schedule.js';
+import {BOK_MPC_SOURCE,KOSPI200_REBALANCE_SOURCE,KRX_DERIVATIVES_SOURCE,NYSE_CALENDAR_SOURCE,newYorkOffsetHours,officialSchedule} from './official-schedule.js';
 import {koreanDateLabel} from './broker-briefs.js';
 import {US_KOREAN_NAMES,US_MEGACAPS,signedPct} from './market-attention.js';
 import {listNaverResearch,naverResearchDetail,naverResearchPageUrl,summaryText,type NaverResearchCategory,type NaverResearchItem} from './naver-research.js';
@@ -20,8 +20,8 @@ export interface WeekWindow {runDate:string;weekStart:string;weekEnd:string;next
 export interface WeeklyQuote {symbol:string;label:string;group:'US_INDEX'|'KOREA_INDEX'|'MACRO'|'US_STOCK'|'KOREA_STOCK';unit:'index'|'yield'|'fx'|'price';weekClose:number;weekCloseDate:string;priorClose:number;priorCloseDate:string;changePct:number;changeBp:number|null;daily:Array<{date:string;close:number}>}
 export interface WeeklyBrokerQuote {broker:string;title:string;date:string;url:string;sentence:string;kind:'review'|'outlook'}
 export interface CalendarEvent {at:string;kstLabel:string;country:string;countryLabel:string;title:string;koreanTitle:string|null;group:string|null;impact:'High'|'Medium';forecast:string;previous:string;
-  /** Absent = Forex Factory. BOK·NYSE rows come from the institutions' published schedules (official-schedule.ts). */
-  source?:'BOK'|'NYSE'}
+  /** Absent = Forex Factory. BOK·NYSE·KRX rows come from the institutions' published schedules (official-schedule.ts). */
+  source?:'BOK'|'NYSE'|'KRX'}
 export interface MotusWeekPost {title:string;url:string;publishedAt:string;category:'US_MARKET'|'KOREA_MARKET'|'AI_INTELLIGENCE'|'OTHER'}
 export interface WeeklyAudit {sourceId:string;url:string;status:'PASS'|'FAILED';count:number;error:string|null}
 /** A large-cap US earnings release in the previewed week (Nasdaq earnings calendar; the date is the company's expected date). */
@@ -250,13 +250,17 @@ export function parseForexFactory(body:unknown,window:WeekWindow):{events:Calend
 export function withOfficialSchedule(events:CalendarEvent[],window:WeekWindow,audit:WeeklyAudit[]):CalendarEvent[] {
   const schedule=officialSchedule(window.nextStart,window.nextEnd),out=[...events];
   for(const item of schedule.items){
+    // KRX rows: expiry is the 15:20 KST close of the second Thursday; the rebalance applies from that day's open (09:00).
+    if(item.kind==='KRX_EXPIRY'||item.kind==='KOSPI200_REBALANCE'){const expiry=item.kind==='KRX_EXPIRY';out.push({at:new Date(Date.parse(`${item.date}T${expiry?'15:20':'09:00'}:00+09:00`)).toISOString(),kstLabel:shortDayLabel(item.date),country:'KRW',countryLabel:'한국',title:expiry?'KOSPI200 Derivatives Expiry':'KOSPI200 Rebalance',koreanTitle:item.koreanTitle,group:null,impact:'Medium',forecast:'',previous:'',source:'KRX'});continue}
     if(item.kind==='BOK_MPC'){out.push({at:new Date(Date.parse(`${item.date}T00:00:00+09:00`)).toISOString(),kstLabel:shortDayLabel(item.date),country:'KRW',countryLabel:'한국',title:'BOK Monetary Policy Decision',koreanTitle:item.koreanTitle,group:'한은 금통위',impact:'High',forecast:'',previous:'',source:'BOK'});continue}
     // NYSE dates are New York dates. Holidays sort at that day's 09:30 ET open; early closes at 13:00 ET.
     const offset=newYorkOffsetHours(item.date),at=(hhmm:string)=>new Date(Date.parse(`${item.date}T${hhmm}:00Z`)-offset*3600000).toISOString();
     out.push({at:item.kind==='NYSE_HOLIDAY'?at('09:30'):at('13:00'),kstLabel:item.kind==='NYSE_HOLIDAY'?`${shortDayLabel(item.date)} 미국 현지`:item.kstClose!,country:'USD',countryLabel:'미국',title:item.kind==='NYSE_HOLIDAY'?'NYSE Holiday':'NYSE Early Close',koreanTitle:item.koreanTitle,group:null,impact:'Medium',forecast:'',previous:'',source:'NYSE'});
   }
-  for(const [source,info,id] of [['BOK_MPC',BOK_MPC_SOURCE,'bok:mpc-schedule'],['NYSE',NYSE_CALENDAR_SOURCE,'nyse:holiday-calendar']] as const){
-    const gap=schedule.uncovered.filter(item=>item.source===source),count=schedule.items.filter(item=>source==='BOK_MPC'?item.kind==='BOK_MPC':item.kind!=='BOK_MPC').length;
+  const kindsOf={BOK_MPC:['BOK_MPC'],NYSE:['NYSE_HOLIDAY','NYSE_EARLY_CLOSE'],KRX:['KRX_EXPIRY','KOSPI200_REBALANCE']} as const;
+  for(const [source,info,id] of [['BOK_MPC',BOK_MPC_SOURCE,'bok:mpc-schedule'],['NYSE',NYSE_CALENDAR_SOURCE,'nyse:holiday-calendar'],['KRX',KRX_DERIVATIVES_SOURCE,'krx:derivatives-schedule']] as const){
+    const kinds:readonly string[]=kindsOf[source];
+    const gap=schedule.uncovered.filter(item=>item.source===source),count=schedule.items.filter(item=>kinds.includes(item.kind)).length;
     audit.push({sourceId:id,url:info.url,status:gap.length?'FAILED':'PASS',count,error:gap.length?`SCHEDULE_NOT_COVERED ${gap.map(item=>`${item.from}~${item.to}`).join(',')}`:null});
   }
   return out.sort((a,b)=>a.at.localeCompare(b.at));
@@ -403,7 +407,7 @@ export function weeklyTitle(input:{nextStart:string;nextEnd:string;earnings:stri
   return head;
 }
 
-/** At most 20 rows; BOK·NYSE rows are always kept (a holiday cut off by the cap is the miss MO-29 fixes). */
+/** At most 20 rows; BOK·NYSE·KRX rows are always kept (a holiday cut off by the cap is the miss MO-29 fixes). */
 export function calendarRows(events:CalendarEvent[],limit=20):CalendarEvent[] {
   const official=events.filter(item=>item.source),rest=events.filter(item=>!item.source).slice(0,Math.max(0,limit-official.length));
   return [...official,...rest].sort((a,b)=>a.at.localeCompare(b.at));
@@ -414,6 +418,7 @@ export function calendarNote(events:CalendarEvent[]):string {
   if(events.some(item=>!item.source))parts.push('예상치는 Forex Factory 집계 기준이다.');
   if(events.some(item=>item.source==='BOK'))parts.push('금통위 날짜는 한국은행 발표 일정 기준이다.');
   if(events.some(item=>item.source==='NYSE'))parts.push('휴장·조기 마감은 NYSE 공식 일정 기준이다.');
+  if(events.some(item=>item.source==='KRX'))parts.push('만기·정기변경은 한국거래소 규정·발표 기준이다.');
   parts.push('일정은 발표 기관 사정에 따라 바뀔 수 있다.');
   return parts.join(' ');
 }
@@ -469,6 +474,8 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   if(evidence.calendar.some(item=>!item.source))sourceList.push(['ff',{label:'Forex Factory 경제 캘린더',url:FF_CALENDAR_PAGE}]);
   if(evidence.calendar.some(item=>item.source==='BOK'))sourceList.push(['bok',BOK_MPC_SOURCE]);
   if(evidence.calendar.some(item=>item.source==='NYSE'))sourceList.push(['nyse',NYSE_CALENDAR_SOURCE]);
+  if(evidence.calendar.some(item=>item.koreanTitle?.includes('만기')&&item.source==='KRX'))sourceList.push(['krx',KRX_DERIVATIVES_SOURCE]);
+  if(evidence.calendar.some(item=>item.koreanTitle?.includes('정기변경')&&item.source==='KRX'))sourceList.push(['krx-rebalance',KOSPI200_REBALANCE_SOURCE]);
   if(earnings.length)sourceList.push(['nasdaq',{label:'Nasdaq 실적 발표 캘린더',url:NASDAQ_EARNINGS_PAGE}]);
   const sources=[...new Map(sourceList).values()];
   return {publicationId:`motus-weekly-${window.weekStart}`,weekStart:window.weekStart,weekEnd:window.weekEnd,title,subtitle,lead:leadParts.join(' '),sections,sources,readiness:reasons.length?'HOLD':'READY',reasons};
