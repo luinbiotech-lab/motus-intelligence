@@ -18,6 +18,20 @@ test('KRX returning no rows for the date (not yet published) is distinguished fr
   assert.equal(result.reasonCode,'KRX_KOSPI_NO_ROWS_FOR_DATE');
 });
 
+// Clark M10 12/9: the 17:10 KST evening run asks KRX for today's rows, which KRX publishes T+1. That is 'not yet
+// published' (SKIPPED), not a failed source; the next-day answer and any other error stay FAILED.
+test('KRX empty answer on the collection day itself is SKIPPED, not FAILED',async()=>{
+  const fetcher=(async()=>new Response(JSON.stringify({OutBlock_1:[]}),{status:200,headers:{'content-type':'application/json'}})) as typeof fetch;
+  const evening=await new KrxBokOfficialSourceAdapter(fetcher,{KRX_AUTH_KEY:'k'}).fetch('2026-12-08','2026-12-08T08:10:00Z');
+  const entry=evening.audit.find(item=>item.sourceId==='krx:official')!;
+  assert.equal(entry.status,'SKIPPED');assert.equal(entry.error,'KRX_T_PLUS_ONE_NOT_YET_PUBLISHED');assert.equal(evening.reasonCode,'KRX_KOSPI_NO_ROWS_FOR_DATE');
+  const later=await new KrxBokOfficialSourceAdapter(fetcher,{KRX_AUTH_KEY:'k'}).fetch('2026-12-08','2026-12-09T03:00:00Z');
+  assert.equal(later.audit.find(item=>item.sourceId==='krx:official')!.status,'FAILED');
+  const broken=(async()=>new Response('{}',{status:500})) as typeof fetch;
+  const failed=await new KrxBokOfficialSourceAdapter(broken,{KRX_AUTH_KEY:'k'}).fetch('2026-12-08','2026-12-08T08:10:00Z');
+  assert.equal(failed.audit.find(item=>item.sourceId==='krx:official')!.status,'FAILED');
+});
+
 test('Naver API HUB authentication failure carries the gateway error code and never the credentials',async()=>{
   let headers:Headers|undefined;
   const fetcher=(async(_input:RequestInfo|URL,init?:RequestInit)=>{headers=new Headers(init?.headers);return new Response(JSON.stringify({error:{errorCode:'200',message:'Authentication Failed',details:'Invalid authentication information.'}}),{status:401,headers:{'content-type':'application/json'}})}) as typeof fetch;
