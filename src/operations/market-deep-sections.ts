@@ -56,11 +56,11 @@ const AGENDA_FRAGMENT=/(?:^|[\s,(])[가-힣A-Za-z]{1,3}-\s/;
 const OTHER_FOR_US=/유럽|유로존|유로스톡스|독일|영국|프랑스|일본|닛케이|중국|홍콩|항셍|상해|상하이|대만/;
 const US_MARKET_WORDS=/뉴욕|미국|美|미 증시|나스닥|S&P|다우|필라델피아|미 국채/;
 // A line naming a foreign index is about that market, whatever US words it also carries (review BLOCKER 12/9).
-const FOREIGN_INDEX=/닛케이|항셍|가권|유로스톡스|범유럽|DAX|상해종합|대표지수|토픽스|CAC/;
+const FOREIGN_INDEX=/닛케이|항셍|가권|유로스톡스|범유럽|DAX|상해종합|토픽스|CAC/;
 // Companies listed abroad first, and names that are also common words ('비자 면제'), do not make a line about the
-// US session; a name must not run into Hangul ('메타버스').
+// US session; a name may be followed only by a particle ('엔비디아가'), never by more Hangul ('메타버스').
 const NOT_US_SIGNAL=new Set(['알리바바','니오','PDD','TSMC','ASML','노보노디스크','비자']);
-const US_NAMES=Object.values(US_KOREAN_NAMES).filter(name=>name.length>=2&&!NOT_US_SIGNAL.has(name)).map(name=>new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![가-힣])'));
+const US_NAMES=Object.values(US_KOREAN_NAMES).filter(name=>name.length>=2&&!NOT_US_SIGNAL.has(name)).map(name=>new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:(?![가-힣])|(?=(?:가|는|은|이|의|에|와|과|도|를|을|로|만)(?![가-힣])))'));
 // A foreign cause that moved a US stock ('중국 수출 규제에 엔비디아 하락') still explains the US session (review MINOR 12/9).
 const US_MARKET={test:(text:string)=>!FOREIGN_INDEX.test(text)&&(US_MARKET_WORDS.test(text)||US_NAMES.some(name=>name.test(text)))};
 function causes(briefs:BrokerBrief[],region:'US'|'KOREA'){
