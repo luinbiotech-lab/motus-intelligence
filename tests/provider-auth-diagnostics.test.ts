@@ -49,3 +49,15 @@ test('provider messages that reflect the submitted key are never recorded',async
   const provider=new NaverDataLabProvider({startDate:'2026-10-01',endDate:'2026-10-12',timeUnit:'date',keywordGroups:[{groupName:'AI 인프라',keywords:['AI 데이터센터']}]},{clientId:key,clientSecret:key},naver);
   await assert.rejects(provider.collect([{label:'AI 인프라',aliases:[]} as never],'2026-10-28T00:00:00Z'),(error:Error)=>{assert.equal(error.message,'NAVER_DATALAB_HTTP_401');return true});
 });
+
+test('review BLOCKER 12/9: the build leaves the same-day KRX row out instead of turning SKIPPED back into FAILED',async()=>{
+  const {fallbackOfficialAudit}=await import('../src/operations/internal-live-daily.js');
+  const empty=(async()=>new Response(JSON.stringify({OutBlock_1:[]}),{status:200,headers:{'content-type':'application/json'}})) as typeof fetch;
+  const evening=await new KrxBokOfficialSourceAdapter(empty,{KRX_AUTH_KEY:'k'}).fetch('2026-12-08','2026-12-08T08:10:00Z');
+  const rows=fallbackOfficialAudit(evening.audit,'2026-12-08T08:10:00Z','2026-12-08');
+  assert.ok(!rows.some(row=>row.sourceId==='krx:official'),JSON.stringify(rows));
+  // Next-day empty, HTTP errors and other SKIPPED rows stay FAILED.
+  const later=await new KrxBokOfficialSourceAdapter(empty,{KRX_AUTH_KEY:'k'}).fetch('2026-12-08','2026-12-09T03:00:00Z');
+  assert.equal(fallbackOfficialAudit(later.audit,'x','2026-12-08').find(row=>row.sourceId==='krx:official')?.status,'FAILED');
+  assert.equal(fallbackOfficialAudit([{sourceId:'bok:usd-krw',url:'u',status:'SKIPPED',recordCount:0,error:'BOK_ECOS_API_KEY_MISSING'}],'x','d')[0]?.status,'FAILED');
+});
