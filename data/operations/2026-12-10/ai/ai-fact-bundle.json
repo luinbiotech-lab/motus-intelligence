@@ -1,0 +1,83 @@
+{
+  "schema": "motus.ai-facts/1",
+  "bundleHash": "ea65f6c8d0c60659",
+  "operationDate": "2026-12-09",
+  "sessionDate": null,
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "calendar",
+      "text": "기사 발행일은 2026-12-09이다.",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "F2",
+      "kind": "official",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 07일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 발표를 게시했다. Claude Sonnet 5.5는 이제 이용할 수 있다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
+    },
+    {
+      "id": "F3",
+      "kind": "official",
+      "text": "구글은 2026년 12월 10일(한국 시간) 공식 블로그에 「We’re co-designing an AI research assistant for policymakers.」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 아프리카이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
+    },
+    {
+      "id": "F4",
+      "kind": "price",
+      "text": "10개 종목 가운데 6개가 오르고 4개가 내렸다. 마이크로소프트(MSFT)가 +3.99%로 가장 많이 올랐고, AMD(AMD)는 -2.27%로 가장 많이 내렸다."
+    },
+    {
+      "id": "F5",
+      "kind": "price",
+      "text": "마이크로소프트 MSFT: 직전 정규장 등락 +3.99%"
+    },
+    {
+      "id": "F6",
+      "kind": "price",
+      "text": "팔란티어 PLTR: 직전 정규장 등락 +3.86%"
+    },
+    {
+      "id": "F7",
+      "kind": "price",
+      "text": "오라클 ORCL: 직전 정규장 등락 +2.51%"
+    },
+    {
+      "id": "F8",
+      "kind": "price",
+      "text": "아마존 AMZN: 직전 정규장 등락 +1.63%"
+    },
+    {
+      "id": "F9",
+      "kind": "price",
+      "text": "메타 META: 직전 정규장 등락 +1.54%"
+    },
+    {
+      "id": "F10",
+      "kind": "price",
+      "text": "브로드컴 AVGO: 직전 정규장 등락 +0.59%"
+    },
+    {
+      "id": "F11",
+      "kind": "price",
+      "text": "엔비디아 NVDA: 직전 정규장 등락 -0.77%"
+    },
+    {
+      "id": "F12",
+      "kind": "price",
+      "text": "TSMC TSM: 직전 정규장 등락 -0.93%"
+    },
+    {
+      "id": "F13",
+      "kind": "price",
+      "text": "알파벳 GOOGL: 직전 정규장 등락 -1.11%"
+    },
+    {
+      "id": "F14",
+      "kind": "price",
+      "text": "AMD AMD: 직전 정규장 등락 -2.27%"
+    }
+  ]
+}
