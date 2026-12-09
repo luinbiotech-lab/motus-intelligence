@@ -5,7 +5,7 @@
  */
 import {josa} from './ai-generic-synthesis.js';
 import {analystLabel,koreanDateLabel,type BrokerBrief,type BrokerDigest,type BrokerReport,type BrokerResearchBundle} from './broker-briefs.js';
-import {displayName,moveWord,signedPct,absPct,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
+import {displayName,moveWord,signedPct,absPct,US_KOREAN_NAMES,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
 import type {WireReport} from './market-wire.js';
 import {pressEok,pressFlow,quotative} from './market-narrative.js';
 
@@ -54,7 +54,9 @@ const OTHER_FOR_KOREA=/뉴욕|미 증시|미국 증시|나스닥|S&P|다우|알�
 // '한- GDP, 미- 금리결정, FOMC 기자 회견' (an agenda list, not a sentence). Neither explains the session.
 const AGENDA_FRAGMENT=/(?:^|[\s,(])[가-힣A-Za-z]{1,3}-\s/;
 const OTHER_FOR_US=/유럽|유로존|유로스톡스|독일|영국|프랑스|일본|닛케이|중국|홍콩|항셍|상해|상하이|대만/;
-const US_MARKET=/뉴욕|미국|美|미 증시|나스닥|S&P|다우|필라델피아|미 국채|국채금리/;
+const US_MARKET_WORDS=/뉴욕|미국|美|미 증시|나스닥|S&P|다우|필라델피아|미 국채|국채금리|기술주|빅테크|반도체주/;
+// A foreign cause that moved a US stock ('중국 수출 규제에 엔비디아 하락') still explains the US session (review MINOR 12/9).
+const US_MARKET={test:(text:string)=>US_MARKET_WORDS.test(text)||Object.values(US_KOREAN_NAMES).some(name=>name.length>=2&&text.includes(name))};
 function causes(briefs:BrokerBrief[],region:'US'|'KOREA'){
   const drivers:Pick[]=[],cautions:Pick[]=[];
   for(const brief of briefs){
