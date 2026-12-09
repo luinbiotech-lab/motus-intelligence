@@ -121,7 +121,12 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     // ('코스피가 나흘째 올랐지만 장중 5,393.06에서 5,284.58로 밀렸고, 코스닥은 하락 전환했다').
     const day2=(view.deepSections??[]).find(item=>item.key==='korea-intraday')?.intraday??[],ki=day2.find(row=>row.index==='KOSPI'),kqi=day2.find(row=>row.index==='KOSDAQ');
     const f2=(v:number)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),runWord=s&&s.up===up&&s.days>=2?`${s.days<=5?({2:'이틀',3:'사흘',4:'나흘',5:'닷새'} as Record<number,string>)[s.days]:`${s.days}거래일`}째 `:'';
-    const turned=ki&&Math.abs(ki.close-num(kospi.level))<0.005?(up&&(ki.high-ki.close)/ki.close>=0.01?`${runWord||`${word} `}올랐지만 장중 ${f2(ki.high)}에서 ${f2(ki.close)}로 밀렸`:!up&&(ki.close-ki.low)/ki.close>=0.01?`${runWord||`${word} `}내렸지만 장중 ${f2(ki.low)}에서 ${f2(ki.close)}로 낙폭을 줄였`:null):null;
+    // MO-62 (12/7): KOSPI opened 1.9% up (5,341.38) and closed 0.34% down; the lead only said it trimmed losses from the low.
+    // An open 1% or more against the close's direction is the session's story: '…오른 5,341.38에서 출발했지만 하락 마감해'.
+    const prevClose=ki&&ki.changePct>-100?ki.close/(1+ki.changePct/100):NaN,gap=ki&&Number.isFinite(prevClose)&&prevClose>0?(ki.open-prevClose)/prevClose*100:0;
+    // The open is printed, so it must be a real price inside the day's range (review BLOCKER 12/9).
+    const reversed=ki&&ki.open>0&&ki.low<=ki.open&&ki.open<=ki.high&&Math.abs(ki.close-num(kospi.level))<0.005&&Math.abs(gap)>=1&&(gap>0)!==up&&ki.changePct!==0?`${pct2(Math.abs(gap))}% ${gap>0?'오른':'내린'} ${f2(ki.open)}에서 출발했지만 ${up?'상승':'하락'} 마감해 ${word} ${up?'올랐':'내렸'}`:null;
+    const turned=reversed??(ki&&Math.abs(ki.close-num(kospi.level))<0.005?(up&&(ki.high-ki.close)/ki.close>=0.01?`${runWord||`${word} `}올랐지만 장중 ${f2(ki.high)}에서 ${f2(ki.close)}로 밀렸`:!up&&(ki.close-ki.low)/ki.close>=0.01?`${runWord||`${word} `}내렸지만 장중 ${f2(ki.low)}에서 ${f2(ki.close)}로 낙폭을 줄였`:null):null);
     const kqTurn=kqi&&kqi.prevChangePct!==null&&kqi.changePct!==0&&Math.sign(kqi.changePct)!==Math.sign(kqi.prevChangePct)?`코스닥은 ${kqi.changePct<0?'하락':'상승'} 전환했다`:kosdaq&&kosdaq.change!==null&&(kosdaq.change>=0)!==up?`코스닥은 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'올랐다':'내렸다'}`:null;
     paragraphs.push(turned?`${who}코스피가 ${turned}${kqTurn?`고, ${kqTurn}`:'다'}.`:`${who}코스피가 ${word} ${up?'올라':'내려'} ${band}에서 장을 마쳤다.`);
     const run=s&&s.up===up&&s.days>=2?`${s.days}거래일 연속 ${s.up?'상승':'하락'}`:'',ten=high&&((high.mark==='높')===up)?`최근 ${high.days}거래일 종가 가운데 가장 ${high.mark}다`:'';
