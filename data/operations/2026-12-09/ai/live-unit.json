@@ -1,0 +1,374 @@
+{
+  "publicationId": "motus-live-2026-12-09:ai",
+  "category": "AI_INTELLIGENCE",
+  "observedDate": "2026-12-09",
+  "title": "아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기",
+  "label": "AI 인텔리전스",
+  "sourceCount": 7,
+  "itemCount": 3,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "157623ab621d99a28656eaf05768fb66771b755b6191b1d14f0e95f732eb6085",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 6개 상승…마이크로소프트 3.99%·팔란티어 3.86% 강세</p><p style=\"margin:0\">아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.09</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 6개가 올랐다. 마이크로소프트가 3.99%, 팔란티어가 3.86% 올랐고 AMD는 2.27% 내렸다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-09/ai/chart-602c961cc1e8.png\" alt=\"AI 인텔리전스 2026년 12월 9일 AI 대표 종목의 주가 흐름: 마이크로소프트 MSFT +3.99%, 팔란티어 PLTR +3.86%, 오라클 ORCL +2.51%, 아마존 AMZN +1.63%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">아마존웹서비스(AWS)·엔비디아·엔비디아 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 8일(한국 시간) 공식 What’s New 공지에 「Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint」 제목의 글을 올렸다. Amazon Bedrock 관련 신규 AI 제품·기능을 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 오픈AI가 언급됐다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앞으로는 제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점이 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">엔비디아는 8일(한국 시간) 공식 블로그에 「NVIDIA Open Models Invite Researchers to Break Ground Across Fields」 제목의 글을 올렸다. AI 연구 성과를 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 Cosmos가 언급됐다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앞으로는 재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획이 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">엔비디아는 9일(한국 시간) 공식 블로그에 「Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA」 제목의 글을 올렸다. AI 보안·안전 강화를 다룬 내용이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">원문에는 DGX가 언급됐다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 8일 뉴욕증시 마감, 3대 지수 상승…스페이스X 5.4% 급등</a><a href=\"https://motusnova.blogspot.com/2026/12/2026-12-8-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">[데일리 리포트] 2026년 12월 8일 국내 증시·미국 증시·AI 핵심 정리</a><a href=\"https://motusnova.blogspot.com/2026/12/57-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점</a><a href=\"https://motusnova.blogspot.com/2026/11/11-18-3-amd-53.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">11월 18일 뉴욕증시 마감, 3대 지수 혼조…AMD 5.3% 급등</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 7건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://blogs.nvidia.com/blog/neurips-open-models-research/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">엔비디아 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">엔비디아 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/76/20261209_market_297266000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">다올투자증권 「Daily Morning Brief(2026.12.09)」 (2026-12-09)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261209_market_451520000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 비반도체의 반격」 (2026-12-09)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261209_market_247757000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/9 KB 리서치 모닝코멘트」 (2026-12-09)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance AI 대표 종목 일별 종가</a></li></ul></details></section><p data-section=\"telegram\" style=\"font-size:13px;color:#666;margin:14px 0 0\">새 기사 알림은 <a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"color:#555;text-decoration:underline\">텔레그램 채널 MOTUS 브리핑</a>에서 받아볼 수 있다.</p></article></body></html>",
+    "renderedSections": [
+      "press-head",
+      "lead",
+      "stocks",
+      "news",
+      "related",
+      "sources"
+    ],
+    "label": "AI 인텔리전스"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-09:ai",
+    "issueDate": "2026-12-09",
+    "issueNumber": 20261209,
+    "title": "아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기",
+    "subtitle": "증권가 분석과 공식 발표로 읽는 AI 산업",
+    "category": "AI_INTELLIGENCE",
+    "canonicalLabel": "AI Intelligence",
+    "displayLabel": "AI 인텔리전스 (AI Intelligence)",
+    "todayCore": {
+      "headline": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+      "summary": "아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능이 오늘 AI 산업의 중심축이다. 여기에 엔비디아의 AI 연구 성과 공개를 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 16건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
+      "bullets": [
+        "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+        "엔비디아, AI 연구 성과 공개",
+        "엔비디아, AI 보안·안전 강화"
+      ]
+    },
+    "issues": [
+      {
+        "headline": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 08일(한국 시간) 공식 What’s New 공지에 「Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 오픈AI이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
+        ]
+      },
+      {
+        "headline": "엔비디아, AI 연구 성과 공개",
+        "whatHappened": [
+          "엔비디아는 2026년 12월 08일(한국 시간) 공식 블로그에 「NVIDIA Open Models Invite Researchers to Break Ground Across Fields」 제목의 발표를 게시했다.",
+          "원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Cosmos이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "relatedCompaniesIndustries": [
+          "엔비디아",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+        ]
+      },
+      {
+        "headline": "엔비디아, AI 보안·안전 강화",
+        "whatHappened": [
+          "엔비디아는 2026년 12월 09일(한국 시간) 공식 블로그에 「Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA」 제목의 발표를 게시했다.",
+          "원문 본문은 AI 보안·안전 강화에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 DGX이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: AI 서비스 이용자가 늘수록 보안과 안전 체계는 기업 고객의 도입 여부를 가르는 조건이 된다. 공개된 조치가 실제 사고 예방이나 인증 획득으로 이어지는지가 신뢰도의 기준이다.",
+        "relatedCompaniesIndustries": [
+          "엔비디아",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+        ]
+      }
+    ],
+    "deepSections": [
+      {
+        "key": "ai-issue",
+        "placement": "early",
+        "role": "broker",
+        "title": "오늘의 AI 쟁점: 증권가 시각",
+        "intro": "직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.",
+        "paragraphs": [
+          {
+            "text": "MOTUS 정리: 증권사 3곳의 리포트를 대조하면 반도체(다올투자증권·유진투자증권·KB증권), AI 투자(다올투자증권·KB증권)가 공통으로 꼽힌 배경이다."
+          },
+          {
+            "text": "다올투자증권은 「Daily Morning Brief(2026.12.09)」에서 “미국증시, FOMC 금리 결정 앞두고 경계심 이어지는 가운데, 소프트웨어 및 사이버보안주가 강세를 보이며 3대 지수 상승 마감. 한편 반도체주는 AI 성장성 우려와 수출통제 불확실성에 약세”라고 진단했다.",
+            "source": {
+              "label": "다올투자증권 Daily Morning Brief(2026.12.09) (12월 9일)",
+              "url": "https://stock.pstatic.net/stock-research/market/76/20261209_market_297266000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 「12/9 KB 리서치 모닝코멘트」에서 “엔비디아 5거래일 연속 하락, 필리 지수 3연속 하락 등 반도체 약세는 지속됐으나, 업종별 차별화에 증시 반등”이라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/9 KB 리서치 모닝코멘트 (12월 9일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261209_market_247757000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 “AI의 발전으로 기존 암호화 체계가 무력화될 수 있다는 우려가 높아지며 사이버 보안 관련주, 소프트웨어 강세”라고 경계했다.",
+            "source": {
+              "label": "KB증권 12/9 KB 리서치 모닝코멘트 (12월 9일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261209_market_247757000.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "key": "ai-stocks",
+        "placement": "early",
+        "role": "data",
+        "bars": [
+          {
+            "label": "마이크로소프트 MSFT",
+            "value": 3.9928473297424603
+          },
+          {
+            "label": "팔란티어 PLTR",
+            "value": 3.8634827663888176
+          },
+          {
+            "label": "오라클 ORCL",
+            "value": 2.510548523206761
+          },
+          {
+            "label": "아마존 AMZN",
+            "value": 1.6336284572592712
+          },
+          {
+            "label": "메타 META",
+            "value": 1.5401168152474611
+          },
+          {
+            "label": "브로드컴 AVGO",
+            "value": 0.5866804203468484
+          },
+          {
+            "label": "엔비디아 NVDA",
+            "value": -0.771758233361344
+          },
+          {
+            "label": "TSMC TSM",
+            "value": -0.9272300469483642
+          },
+          {
+            "label": "알파벳 GOOGL",
+            "value": -1.112076455256295
+          },
+          {
+            "label": "AMD AMD",
+            "value": -2.2697053815111197
+          }
+        ],
+        "title": "AI 대표 종목의 주가 흐름",
+        "intro": "미국 AI 대표 종목 10개의 12월 8일(현지시간) 종가 기준 등락률이다.",
+        "paragraphs": [
+          {
+            "text": "10개 종목 가운데 6개가 오르고 4개가 내렸다. 마이크로소프트(MSFT)가 +3.99%로 가장 많이 올랐고, AMD(AMD)는 -2.27%로 가장 많이 내렸다."
+          },
+          {
+            "text": "마이크로소프트 +3.99% · 팔란티어 +3.86% · 오라클 +2.51% · 아마존 +1.63% · 메타 +1.54% · 브로드컴 +0.59% · 엔비디아 -0.77% · TSMC -0.93% · 알파벳 -1.11% · AMD -2.27%"
+          }
+        ],
+        "image": {
+          "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-09/ai/chart-602c961cc1e8.png",
+          "alt": "AI 인텔리전스 2026년 12월 9일 AI 대표 종목의 주가 흐름: 마이크로소프트 MSFT +3.99%, 팔란티어 PLTR +3.86%, 오라클 ORCL +2.51%, 아마존 AMZN +1.63%",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "key": "ai-broker-research",
+        "role": "broker",
+        "title": "증권가가 본 AI 산업",
+        "intro": "국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.",
+        "paragraphs": [
+          {
+            "text": "유진투자증권은 「3대 지수 동반 상승, 반도체지수는 3거래일째 하락」에서 “뉴욕증시 3대 지수는 소프트웨어·사이버보안주 주도로 반등. 다우(+0.6%)·S&P500(+0.5%)·나스닥(+0.8%) 모두 상승. 다우는 3거래일, S&P500·나스닥은 2거래일간 이어진 하락세를 끊음. 필 반도체(-0.6%)는 3거래일째 약세”, “기술주에 저가 매수 유입. 마이크로소프트(+4.0%)·크라우드스트라이크(+4.8%)·팔란티어(+3.9%)·메타(+1.5%) 상승. 세일포인트(+11.1%)는 영업이익 가이던스 상향에 급등, 옥타(+7.1%)도 강세”, “미 국채금리는 전 구간 상승. 2년물 4.83%(+4.7bp), 10년물 5.02%(+1.5bp), 30년물 5.39%(+3.1bp). 12월 FOMC 결과는 한국시간 10일 새벽 4시 발표 예정(점도표 포함). 국제 유가는 걸프 긴장에 3거래일 만에 반등(WTI 연결물 +0.9%, $82.29)”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 비반도체의 반격 (12월 9일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261209_market_451520000.pdf"
+            }
+          },
+          {
+            "text": "유진투자증권은 「코스피·코스닥 장중 최고치 마감 & 비반도체 순환매」에서 “국내 양대 증시는 2차전지·철강 등 비반도체 순환매 & 기관·기타법인 매수에 동반 상승. 코스피는 간밤 美 기술주 약세 여파에 -2.1% 출발, 장 초반 5,105.98까지 밀린 뒤 상승 전환해 장중 최고치인 5,328.41로 마감. 코스닥도 당일 최고치로 마감(코스피 +2.0%·코스닥 +3.2%)”, “2)반도체 약세 출발 후 반등 & SK하이닉스 자사주 매수 유입. 번스타인의 메모리 가격 정점 가능성 제기·목표가 하향에 반도체 약세 출발. SK하이닉스(+2.9%)는 자사주 장내매수 등 기타법인 매수 속 상승 전환, 삼성전자(+0.8%)도 상승 전환”, “3)코스닥 주요 업종 전반 상승. 2차전지(에코프로비엠 +11.8%)·반도체 장비(주성엔지니어링 +6.5%)·바이오(삼천당제약 +5.8%)·로봇(로보티즈 +5.8%) 강세”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 비반도체의 반격 (12월 9일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261209_market_451520000.pdf"
+            }
+          }
+        ]
+      }
+    ],
+    "industryFlow": [
+      "AI 제품 적용",
+      "AI 인프라",
+      "기업 도입"
+    ],
+    "industryConnections": [
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "엔비디아 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "connectedCompanies": [
+          "엔비디아"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "엔비디아 발표의 산업 연결",
+        "explanation": "MOTUS 분석: AI 서비스 이용자가 늘수록 보안과 안전 체계는 기업 고객의 도입 여부를 가르는 조건이 된다. 공개된 조치가 실제 사고 예방이나 인증 획득으로 이어지는지가 신뢰도의 기준이다.",
+        "connectedCompanies": [
+          "엔비디아"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+        ],
+        "optionalWatchPoint": ""
+      }
+    ],
+    "whatToWatch": [
+      {
+        "headline": "아마존웹서비스(AWS) Amazon Bedrock 신규 기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "엔비디아 AI 연구 성과 공개",
+        "watchFor": "재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "엔비디아 AI 보안·안전 강화",
+        "watchFor": "적용 대상 서비스와 시점, 외부 검증 결과가 공개되는지 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      }
+    ],
+    "sources": [
+      {
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+        "publisher": "Amazon AWS"
+      },
+      {
+        "label": "엔비디아 공식 발표",
+        "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+        "publisher": "NVIDIA"
+      },
+      {
+        "label": "엔비디아 공식 발표",
+        "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+        "publisher": "NVIDIA"
+      },
+      {
+        "label": "다올투자증권 「Daily Morning Brief(2026.12.09)」 (2026-12-09)",
+        "url": "https://stock.pstatic.net/stock-research/market/76/20261209_market_297266000.pdf",
+        "publisher": "다올투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「Eugene Daily Snapshot - 비반도체의 반격」 (2026-12-09)",
+        "url": "https://stock.pstatic.net/stock-research/market/63/20261209_market_451520000.pdf",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "KB증권 「12/9 KB 리서치 모닝코멘트」 (2026-12-09)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261209_market_247757000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance AI 대표 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      }
+    ],
+    "relatedPosts": [
+      {
+        "title": "12월 8일 뉴욕증시 마감, 3대 지수 상승…스페이스X 5.4% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+        "label": "미국증시",
+        "published": "2026-12-09"
+      },
+      {
+        "title": "[데일리 리포트] 2026년 12월 8일 국내 증시·미국 증시·AI 핵심 정리",
+        "url": "https://motusnova.blogspot.com/2026/12/2026-12-8-ai.html",
+        "label": "리포트",
+        "published": "2026-12-08"
+      },
+      {
+        "title": "엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
+        "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-08"
+      },
+      {
+        "title": "11월 18일 뉴욕증시 마감, 3대 지수 혼조…AMD 5.3% 급등",
+        "url": "https://motusnova.blogspot.com/2026/11/11-18-3-amd-53.html",
+        "label": "미국증시",
+        "published": "2026-11-19"
+      },
+      {
+        "title": "[데일리 리포트] 2026년 11월 26일 국내 증시·미국 증시·AI 핵심 정리",
+        "url": "https://motusnova.blogspot.com/2026/11/2026-11-26-ai.html",
+        "label": "리포트",
+        "published": "2026-11-26"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-09/ai/hero-a8a3a073baf6.png",
+      "alt": "AI 인텔리전스 2026년 12월 9일: 아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}

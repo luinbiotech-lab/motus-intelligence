@@ -1,0 +1,14 @@
+{
+  "schema": "motus.ai-narrative-outcome/1",
+  "mode": "SHADOW",
+  "bundleHash": "cdc8e036b8441039",
+  "status": "REJECTED",
+  "reason": "NARRATIVE_INVALID:SCHEMA",
+  "attempts": 2,
+  "errors": [
+    "SCHEMA:sections"
+  ],
+  "model": "claude-sonnet-5-5",
+  "durationMs": 43623,
+  "editorialQuality": null
+}

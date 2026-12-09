@@ -1,0 +1,74 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-09T03:34:39.252Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-09:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+    "registeredAt": "2026-12-09T12:34:44+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-09:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-09:ai|https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-09:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-09:ai:sha256:157623ab621d99a28656eaf05768fb66771b755b6191b1d14f0e95f732eb6085",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-09T03:34:39.252Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-09T03:34:39.252Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-09T03:34:39.252Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-09T12:34:44+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "4762917867691972281",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+  "publishedAt": "2026-12-09T12:34:44+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}
