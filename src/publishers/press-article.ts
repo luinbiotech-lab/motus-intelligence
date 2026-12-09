@@ -307,6 +307,42 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   }
   return [...new Set(out)].slice(0,2);
 }
+/**
+ * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
+ * built from prices only and the decision sat in a broker quote further down. The decision is put in the lead only when
+ * two different brokers' verbatim quotes in this run state the same direction and level (and the same size when given).
+ */
+export function usPolicyEvent(view:USMarketDailyViewModel):{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean}|null {
+  const seen=new Map<string,{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean;brokers:Set<string>}>();
+  for(const section of view.deepSections??[])for(const p of section.paragraphs){
+    const m=p.text.match(/^(\S+(?: \S+)?)(?:은|는) [^“]*“([^”]{8,})”/);
+    // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
+    if(!m||/요약:/.test(p.text)||!/증권|투자|리서치|자산/.test(m[1]!))continue;
+    const body=m[2]!;
+    if(!/FOMC|연준|Fed|美|미국|연방/.test(body))continue;
+    const moved=body.match(/기준금리(?: 목표)?(?: 범위)?(?:를)?(?: (상단))? ?(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)/);
+    const held=moved?null:body.match(/기준금리(?:를)?(?: (상단))? ?(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결/);
+    if(!moved&&!held)continue;
+    const event=moved?{direction:moved[4] as '인상'|'인하',level:moved[2]!,bp:moved[3]?Number(moved[3]):null,upper:Boolean(moved[1])}:{direction:'동결' as const,level:held![2]??null,bp:null,upper:Boolean(held![1])};
+    const key=`${event.direction}|${event.level??''}`;
+    const prev=seen.get(key)??{...event,brokers:new Set<string>()};
+    if(prev.bp!==null&&event.bp!==null&&prev.bp!==event.bp)return null;
+    prev.bp=prev.bp??event.bp;prev.upper=prev.upper||event.upper;prev.brokers.add(m[1]!.replace(/ 리서치센터$/,''));
+    seen.set(key,prev);
+  }
+  // Two brokers disagreeing on the decision means no lead claim at all.
+  if(new Set([...seen.values()].map(item=>item.direction)).size>1)return null;
+  const agreed=[...seen.values()].filter(item=>item.brokers.size>=2);
+  if(agreed.length!==1)return null;
+  const {direction,level,bp,upper}=agreed[0]!;
+  return {direction,level,bp,upper};
+}
+function usPolicyClause(event:NonNullable<ReturnType<typeof usPolicyEvent>>):string {
+  const level=event.level?`${event.upper?'상단 기준 ':''}${event.level}%`:'';
+  if(event.direction==='동결')return `미국 연방준비제도(Fed)가 기준금리를${level?` ${level}로`:''} 동결한 가운데`;
+  const size=event.bp?`${(event.bp/100).toFixed(2)}%포인트 `:'';
+  return `미국 연방준비제도(Fed)가 기준금리를 ${level?`${level}로 `:''}${size}${event.direction}한 가운데`;
+}
 const usPct=(value:number)=>pct2(value);
 const usUpDown=(value:number,form:'오른'|'올라'|'상승'|'올랐다')=>value>=0?form:({오른:'내린',올라:'내려',상승:'하락',올랐다:'내렸다'} as const)[form];
 const sinceStreak=(view:USMarketDailyViewModel)=>{const m=(view.narrative?.analysis??[]).join(' ').match(/S&P 500은 (\d+)거래일 연속 (상승|하락)/);return m?{days:Number(m[1]),up:m[2]==='상승'}:null};
@@ -334,7 +370,8 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
-    paragraphs.push(`${day}일(현지시간) 뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
+    const policy=usPolicyEvent(view);
+    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
     const order=['dow-jones','sp500','nasdaq'].map(key=>main.find(item=>item.key===key)).filter((item):item is UsIndex=>Boolean(item));
     const clauses=order.map((item,i)=>`${i===0?`${josa(item.full,'은','는')} 전 거래일보다 `:`${josa(item.full,'은','는')} `}${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${fmt2(item.close)}${i<order.length-1?'에,':'에'}`);
     paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.`);
