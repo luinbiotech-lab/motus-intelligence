@@ -37,7 +37,7 @@ export async function collectMarketResearch(region:MarketResearchRegion,at:strin
    const text=await response.text();if(text.length>2000000)throw new Error('FEED_OVERSIZED');
    const selected=selectMarketResearch(text,feed,at);
    entries.push(...selected);audit.push({publisher:feed.publisher,url:feed.url,status:'PASS',count:selected.length,error:null});
-  }catch(error){audit.push({publisher:feed.publisher,url:feed.url,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'})}
+  }catch(error){audit.push({publisher:feed.publisher,url:feed.url,status:'FAILED',count:0,error:feedError(error)})}
  }
  return {entries:[...new Map(entries.map(e=>[e.url,e])).values()].slice(0,8),audit};
 }
@@ -66,7 +66,7 @@ export async function collectKbBrokerResearch(at:string,fetcher:typeof fetch=fet
    entries.push({publisher:'KB증권 리서치',headline:kind+' · '+title.slice(0,180),url:'https://rc.kbsec.com/detailView.able?documentid='+id,publishedAt:iso,kind:'BROKER_RESEARCH',sourceFeed:feed,...(bullets.length?{evidence:bullets}:{})});
   }
   return {entries,audit:[{publisher:'KB증권 리서치',url:feed,status:'PASS',count:entries.length,error:null}]};
- }catch(error){return {entries:[],audit:[{publisher:'KB증권 리서치',url:feed,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'}]}}
+ }catch(error){return {entries:[],audit:[{publisher:'KB증권 리서치',url:feed,status:'FAILED',count:0,error:feedError(error)}]}}
 }
 
 /** First-party Goldman Sachs public Insights article references. The HTML card's
@@ -91,5 +91,15 @@ export async function collectGoldmanBrokerResearch(at:string,fetcher:typeof fetc
    if(entries.length>=3)break;
   }
   return {entries,audit:[{publisher:'Goldman Sachs',url:feed,status:'PASS',count:entries.length,error:null}]};
- }catch(error){return {entries:[],audit:[{publisher:'Goldman Sachs',url:feed,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'}]}}
+ }catch(error){return {entries:[],audit:[{publisher:'Goldman Sachs',url:feed,status:'FAILED',count:0,error:feedError(error)}]}}
+}
+/** Clark M10 12/9: 'FEED_FETCH_FAILED' hid why KB failed three days running while the same request from a runner
+ * answered 200 in ~1.5s. Keep the known codes, name a timeout, and append only a bare system error code (never a
+ * message or URL). */
+export function feedError(error:unknown):string {
+ if(!(error instanceof Error))return 'FEED_FETCH_FAILED';
+ if(/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message))return error.message;
+ if(error.name==='TimeoutError'||error.name==='AbortError')return 'FEED_TIMEOUT';
+ const cause=(error as {cause?:{code?:unknown}}).cause?.code;
+ return typeof cause==='string'&&/^[A-Z][A-Z0-9_]{2,40}$/.test(cause)?'FEED_FETCH_FAILED:'+cause:'FEED_FETCH_FAILED';
 }
