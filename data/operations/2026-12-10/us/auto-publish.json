@@ -1,0 +1,74 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-09T23:42:01.296Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-09:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+    "registeredAt": "2026-12-10T08:42:04+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-09:us",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-09:us|https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-09:us"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-09:us:sha256:3d41b63531f847f68584cc47c921ee641ee6bbcfd30befd28397c103cf934ec5",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-09T23:42:01.296Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-09T23:42:01.296Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-09T23:42:01.296Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-10T08:42:04+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "5021035023190655944",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+  "publishedAt": "2026-12-10T08:42:04+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}
