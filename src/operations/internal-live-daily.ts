@@ -210,7 +210,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    const sameSession=<T extends {date:string;metrics:KoreaMarketNewsletterMetric[]}>(result:PromiseSettledResult<T>,sourceIds:string[])=>{if(result.status!=='fulfilled')return [] as KoreaMarketNewsletterMetric[];if(result.value.date===observedDate)return result.value.metrics;for(const sourceId of sourceIds){const entry=[...audit].reverse().find(item=>item.sourceId===sourceId);if(entry){entry.status='FAILED';entry.error='CURRENT_SESSION_DATA_EXCLUDED';entry.referenceDate=observedDate}}return [] as KoreaMarketNewsletterMetric[]},flows=sameSession(flowResult,['naver:flows']),sectorMetrics=sameSession(sectorResult,['naver:sector']),moverMetrics=sameSession(moverResult,['naver:mover']);
    for(const entry of audit)if(entry.observedDate!==undefined)entry.referenceDate=entry.sourceId==='naver:usd-krw'?fx.date:observedDate;
    const preferredOfficial=await this.koreaOfficial.fetch(observedDate,at),official=!preferredOfficial.requiredProviderAvailable?await this.koreaSecondary.fetch(observedDate,at):preferredOfficial;
-   if(official!==preferredOfficial)for(const item of preferredOfficial.audit)audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status==='SKIPPED'?'FAILED':item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate});
+   if(official!==preferredOfficial)audit.push(...fallbackOfficialAudit(preferredOfficial.audit,at,observedDate));
    for(const item of official.audit)if(item.status!=='SKIPPED')audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate,...(item.attempt!==undefined?{attempt:item.attempt}:{}),...(item.detail?{detail:item.detail}:{})});
    crossVerification=crossVerifyKoreaMarket({observedDate,values:{KOSPI:kospi.value,KOSDAQ:kosdaq.value},sourceUrls:[controlledRecovery?NAVER.kospi:NAVER.kospiHistory,controlledRecovery?NAVER.kosdaq:NAVER.kosdaqHistory],metricBasis:{KOSPI:'SESSION_CLOSE',KOSDAQ:'SESSION_CLOSE'}},official,at);
    if(crossVerification.verification!=='VERIFIED')throw new Error(crossVerification.reasonCodes[0]??'KOREA_OFFICIAL_CROSS_VERIFICATION_FAILED');
@@ -397,4 +397,13 @@ async function previouslyPublishedAILinks(operationsRoot:string):Promise<Set<str
   }
  }
  return links;
+}
+/**
+ * Audit rows for a preferred official adapter that was replaced by the secondary one. A SKIPPED row is a failure of the
+ * preferred source, except KRX's same-day 'not yet published' answer: KRX posts daily index data T+1, so a 17:10 KST
+ * request for today's rows says nothing about KRX health and is left out rather than counted as a failed source
+ * (Clark M10 12/9; review BLOCKER on 63f7857: the adapter's SKIPPED was turned back into FAILED here).
+ */
+export function fallbackOfficialAudit(items:Array<{sourceId:string;url:string;status:string;recordCount:number;error:string|null}>,at:string,observedDate:string):InternalSourceAuditEntry[]{
+ return items.filter(item=>!(item.status==='SKIPPED'&&item.error==='KRX_T_PLUS_ONE_NOT_YET_PUBLISHED')).map(item=>({sourceId:item.sourceId,category:'KOREA_MARKET' as const,url:item.url,status:item.status==='PASS'?'PASS' as const:'FAILED' as const,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate}));
 }
