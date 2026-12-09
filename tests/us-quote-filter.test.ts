@@ -13,6 +13,9 @@ test('M5 12/9: a European index line or an agenda list is not a US cause', ()=>{
   assert.equal(hasBrokerCause([brief(['MS 실적 기대에 뉴욕증시가 반등했다'])],'US'),true);
   // A foreign cause that moved a US stock is kept.
   assert.equal(hasBrokerCause([brief(['중국 수출 규제 우려에 엔비디아 하락'])],'US'),true);
+  // Review BLOCKER 12/9: sector words, foreign-listed names and name substrings do not make a foreign line a US one.
+  for(const text of ['유럽 반도체주 약세 우려에 범유럽 지수 하락','대만 반도체주 강세 기대에 가권지수 상승','일본 기술주 약세 영향으로 닛케이 하락','홍콩 증시에서 알리바바 급등 기대에 항셍지수 상승','유럽 메타버스 관련주 강세 기대에 지수 상승','중국 비자 면제 확대 기대에 소비주 강세'])
+    assert.equal(hasBrokerCause([brief([text])],'US'),false,text);
 });
 test('M5 12/9: search-trend tickers have Korean names', ()=>{
   assert.equal(US_KOREAN_NAMES.APP,'앱러빈');
