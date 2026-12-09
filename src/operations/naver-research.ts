@@ -89,11 +89,11 @@ export function isMarketComment(item:NaverResearchItem):boolean {return (DAILY.t
 
 export function naverReport(item:NaverResearchItem,kind:BrokerReportKind,detail:NaverResearchDetail|null,category:NaverResearchCategory):BrokerReport {
   const goal=detail?.goalPrice?new Intl.NumberFormat('en-US').format(Number(detail.goalPrice)):null;
-  return {kind,date:item.writeDate,title:item.title,broker:item.brokerName,analysts:'',url:detail?.attachUrl??naverResearchPageUrl(category,item.researchId),summary:[],targetPrice:goal,rating:detail?.opinion??null,stockCode:item.itemCode&&/^[0-9][0-9A-Z]{5}$/.test(item.itemCode)?item.itemCode:null,company:item.itemName?.trim()||null};
+  return {kind,date:item.writeDate,title:item.title,broker:item.brokerName,analysts:'',url:detail?.attachUrl??naverResearchPageUrl(category,item.researchId),summary:[],targetPrice:goal,rating:detail?.opinion??null,stockCode:item.itemCode&&/^(?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d)$/.test(item.itemCode)?item.itemCode:null,company:item.itemName?.trim()||null};
 }
 
 /** One key per broker report across aggregators: broker, date and the title without spacing, punctuation or a leading company tag. */
 export function reportKey(report:Pick<BrokerReport,'broker'|'date'|'title'|'stockCode'>):string {
-  const title=report.title.replace(/^.+?\([0-9][0-9A-Z]{5}\)\s*/,'').replace(/[\s\[\](){}.,·:;!?'"“”‘’_\-–—/]+/g,'').toLowerCase();
+  const title=report.title.replace(/^[^()]+?\((?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d)\)\s*/,'').replace(/[\s\[\](){}.,·:;!?'"“”‘’_\-–—/]+/g,'').toLowerCase();
   return `${report.broker.replace(/\s+/g,'')}|${report.date}|${report.stockCode??''}|${title}`;
 }

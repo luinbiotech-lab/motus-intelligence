@@ -37,7 +37,7 @@ function digestParagraph(digest:BrokerDigest,brief:BrokerBrief,limit=3):DeepPara
 
 function ratingSentence(report:BrokerReport):string {
   const parts=[report.rating?`투자의견 ${report.rating}`:'',report.targetPrice?`목표주가 ${report.targetPrice}원`:''].filter(Boolean);
-  const headline=report.company?report.title.replace(/^.+?\([0-9][0-9A-Z]{5}\)\s*/,''):report.title;
+  const headline=report.company?report.title.replace(/^[^()]+?\((?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d)\)\s*/,''):report.title;
   return `${subject(report)} ${koreanDateLabel(report.date)} 「${headline}」 리포트에서 ${parts.length?parts.join(', ')+'을 제시했다':'관련 분석을 내놨다'}${report.summary.length?`. 요약: ${report.summary.slice(0,2).map(quote).join(', ')}`:''}.`;
 }
 
