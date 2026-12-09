@@ -320,13 +320,17 @@ export function usTurnSentence(view:USMarketDailyViewModel):string|null {
     const c=series.closes,today=Math.sign(c.at(-1)!-c.at(-2)!);if(!today)continue;
     let run=0;for(let i=c.length-2;i>0;i--){if(Math.sign(c[i]!-c[i-1]!)===-today)run++;else break}
     const [name,step]=NAME[key]!;
-    if(run>=2){const label=`${run+1}거래일 만에 ${today>0?'반등':'반락'}`;turns.set(label,[...(turns.get(label)??[]),name])}
+    // A run that reaches the start of the series is only a lower bound; an exact count is never printed from it (review 12/9).
+    if(run>=2&&run<c.length-2){const label=`${run+1}거래일 만에 ${today>0?'반등':'반락'}`;turns.set(label,[...(turns.get(label)??[]),name])}
     const before=Math.floor(c.at(-2)!/step),after=Math.floor(c.at(-1)!/step);
-    if(before!==after){const level=(today>0?after:before)*step;levels.push(`${josa(name,'은','는')} ${level.toLocaleString('en-US')}선${today>0?'을 회복했다':' 아래로 내려갔다'}`)}
+    if(before!==after){const level=(today>0?after:before)*step;// '회복' only when an earlier close was at or above the level; a first crossing is '넘어섰다' (review 12/9).
+const regained=c.slice(0,-2).some(close=>close>=level);levels.push(`${josa(name,'은','는')} ${level.toLocaleString('en-US')}선${today>0?(regained?'을 회복했다':'을 넘어섰다'):' 아래로 내려갔다'}`)}
   }
   const out:string[]=[];
   const groups=[...turns].map(([label,names])=>({days:label.split('거래일')[0]!,verb:label.endsWith('반등')?'반등':'반락',who:names.length>1?`${names.slice(0,-1).join('·')}${josa(names.slice(0,-1).join('·'),'과','와').slice(-1)} ${names.at(-1)}`:names[0]!}));
   if(groups.length&&groups.every(g=>g.verb===groups[0]!.verb))out.push(`${groups.map(g=>`${josa(g.who,'은','는')} ${g.days}거래일 만에`).join(', ')} ${groups[0]!.verb}했다.`);
+  // Mixed directions keep each turn as its own clause instead of dropping both (review 12/9).
+  else if(groups.length)out.push(groups.map((g,i)=>`${josa(g.who,'은','는')} ${g.days}거래일 만에 ${g.verb}${i<groups.length-1?'했고':'했다.'}`).join(' '));
   if(levels.length)out.push(levels.map((text,i)=>i<levels.length-1?text.replace(/다$/,'고'):text).join(', ')+'.');
   return out.length?out.join(' '):null;
 }
