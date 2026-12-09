@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:95ea60d75e27c30ff834b379471cdfa6f84828dde2182f6771b8503bd98a8e9c",
+  "articleFingerprint": "sha256:8607322206e688912a2feb69e23b231a312cdebe0a70e7685d1ef4157a1fb727",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-09T07:56:48.249Z",
-  "expiresAt": "2026-12-09T09:26:48.249Z",
+  "verifiedAt": "2026-12-09T13:35:29.810Z",
+  "expiresAt": "2026-12-09T15:05:29.810Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -55,17 +55,16 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-09/fed-hawkishness-is-peaking-and-looks-priced-in-taking-stock",
-    "market-research:article:https://www.bloomberg.com/news/newsletters/2026-12-09/uk-s-consumer-stocks-lose-their-defensive-appeal",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-08/stock-market-today-dow-s-p-live-updates",
+    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-09/this-is-a-market-that-is-tough-to-trade-subramanian-video",
     "market-research:article:https://www.cnbc.com/2026/12/07/prediction-markets-regulation-kalshi.html",
     "market-research:article:https://www.cnbc.com/2026/12/08/bond-investing-treasury-yields.html",
     "treasury:10y:2026",
     "yahoo-us:russell-2000",
     "yahoo-us:sox",
-    "yahoo-us:sp500",
-    "yahoo-us:vix"
+    "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:57e3d134c6de1fee5b6027ee1c068711e528577d66b27b9f14b718b36032be94",
+  "sourceAuditFingerprint": "sha256:eeade258d9a682226718a243ac523309c8e85a49a62fb9920421471702a72ae4",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
