@@ -4,10 +4,11 @@ import { RepositoryInternalDailyBuilder } from '../src/operations/internal-live-
 
 // MOT-066: sector rows come from the industry list (no per-row date); they count only when KOSPI basic says CLOSE.
 type Builder={koreaSectors(url:string,at:string,audit:unknown[]):Promise<{date:string;metrics:{label:string}[]}>};
-const industry={stockListSortType:'INDUSTRY',groups:[{no:298,name:'가정용기기와용품',totalCount:20,changeRate:'2.97',riseCount:7,fallCount:12,steadyCount:1},{no:322,name:'비철금속',totalCount:40,changeRate:'2.53',riseCount:13,fallCount:25,steadyCount:2}]};
-function builder(status:string,tradedAt='2026-12-04T20:15:00+09:00'){
+const industry:Record<string,unknown>={stockListSortType:'INDUSTRY',marketStatus:'CLOSE',groups:[{no:298,name:'가정용기기와용품',totalCount:20,changeRate:'2.97',riseCount:7,fallCount:12,steadyCount:1},{no:322,name:'비철금속',totalCount:40,changeRate:'2.53',riseCount:13,fallCount:25,steadyCount:2}]};
+function builder(status:string,tradedAt='2026-12-04T20:15:00+09:00',rowStamp='2026-12-04T15:30:00+09:00',listStatus='CLOSE'){
  const fetcher=(async(input:RequestInfo|URL)=>{const url=String(input);
-  if(url.includes('/stocks/industry'))return new Response(JSON.stringify(industry));
+  if(/\/stocks\/industry\/298\?/.test(url))return new Response(JSON.stringify({stocks:[{localTradedAt:rowStamp},{localTradedAt:rowStamp}]}));
+  if(url.includes('/stocks/industry?'))return new Response(JSON.stringify({...industry,marketStatus:listStatus}));
   if(url.includes('/index/KOSPI/basic'))return new Response(JSON.stringify({localTradedAt:tradedAt,marketStatus:status,closePrice:'5,241.55'}));
   return new Response('{}',{status:404});}) as typeof fetch;
  return new RepositoryInternalDailyBuilder(fetcher,{}) as unknown as Builder;
@@ -29,4 +30,14 @@ test('optional DXY is credited to the provider that served it, not always Twelve
  assert.match(JSON.stringify(yahoo),/Yahoo Finance DXY/);assert.doesNotMatch(JSON.stringify(yahoo),/Twelve Data/);
  const twelve=usProviderSource('DXY','https://api.twelvedata.com/time_series?symbol=DXY&interval=1day');
  assert.match(JSON.stringify(twelve),/Twelve Data DXY/);
+});
+
+// Luin BLOCKING on bf1b9a5 (12/9): the list's own status and its rows' trade stamps must match the KOSPI session.
+const URL_='https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100';
+test('industry list that still says OPEN is not attributed to a session',async()=>{
+ await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-04T15:31:19+09:00','OPEN').koreaSectors(URL_,'2026-12-04T09:00:00Z',[]),/KOREA_SECTOR_LIST_NOT_CLOSED/);
+});
+test('rows stamped on another day or before the close fail closed',async()=>{
+ await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-03T15:30:00+09:00').koreaSectors(URL_,'2026-12-04T09:00:00Z',[]),/KOREA_SECTOR_ROWS_SESSION_MISMATCH/);
+ await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-04T14:02:00+09:00').koreaSectors(URL_,'2026-12-04T09:00:00Z',[]),/KOREA_SECTOR_ROWS_SESSION_MISMATCH/);
 });
