@@ -9,11 +9,11 @@ jobs:
     permissions: {contents: write}
     timeout-minutes: 10
     steps:
-      # 12/9 KB research feed probe (M10)
+      # 12/9 KB research feed probe with node fetch (M10)
       - uses: actions/checkout@v4
       - run: |
           set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1209* out/; cd out
-          python3 dc1209s.py; ls -la
+          node dc1209k.mjs; ls -la
       - run: |
           cd out && rm -rf node_modules package*.json && git init -q && git checkout -q -b diag-price && git add -A && git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -qm dc1209s
           git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} diag-price
