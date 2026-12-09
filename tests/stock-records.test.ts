@@ -160,3 +160,15 @@ test('four rows keep their own basis and time in the article, caption, daily rep
   for(const [name,label] of Object.entries(expect))assert.match(pdf,new RegExp(`${name}</td>[\\s\\S]*?<td[^>]*>${label.replace(/[()]/g,'\\$&')}</td>`),`pdf ${name}`);
   assert.match(pdf,/1,260,000원/);assert.doesNotMatch(pdf,/넥스트레이드 포함 15시 30분/);
 });
+
+// MO-62 (12/7): an open 1% or more against the close's direction leads ('상승 출발 후 하락 전환' was the No.2 Naver title).
+test('MO-62: an opening gap against the close direction is the lead',()=>{
+  const v=k1201();
+  // Verified close 5,284.58 (+1.21%) → previous close ≈ 5,221.40; an open at 5,160.00 is 1.18% below it.
+  v.deepSections!.push({key:'korea-intraday',title:'장중 흐름',role:'data',paragraphs:[{text:'x'}],intraday:[
+    {index:'KOSPI',tradeDate:'2026-12-01',open:5160.00,high:5293.06,low:5150.55,close:5284.58,changePct:1.21,prevChangePct:6.21,source:{name:'n',url:naverIndex}}]});
+  assert.equal(koreaPressText(v).paragraphs[0],'개인이 1조3천억원 넘게 판 가운데 코스피가 1.18% 내린 5,160.00에서 출발했지만 상승 전환해 1% 넘게 올랐고, 코스닥은 0.66% 내렸다.');
+  // A gap under 1% keeps the earlier lead rules.
+  v.deepSections!.at(-1)!.intraday![0]!.open=5200.00;
+  assert.doesNotMatch(koreaPressText(v).paragraphs[0]!,/출발했지만/);
+});
