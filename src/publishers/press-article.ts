@@ -310,7 +310,7 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
  * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
- * (a) the session is a Wednesday (scheduled FOMC decisions are announced on a Wednesday), (b) at least two different
+ * (a) the session is a Wednesday and the note is dated the KST morning after it (no preview can state the decision) (scheduled FOMC decisions are announced on a Wednesday), (b) at least two different
  * brokers' verbatim quotes name the US Fed as the subject of 기준금리 and state the decision as made (not expected, not
  * a recap, no other central bank in the quote), and (c) no quote in the run disagrees on direction or level.
  * The size and '상단' are printed only when two brokers state them the same way. Anything else: no lead claim.
@@ -323,9 +323,9 @@ const POLICY_END=String.raw`(?:했다)?(?=$|[.,;]| 및 )`;
 const POLICY_MOVED=new RegExp(POLICY_SUBJECT+String.raw`(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)`+POLICY_END);
 const POLICY_HELD=new RegExp(POLICY_SUBJECT+String.raw`(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결`+POLICY_END);
 // Anywhere before the decision: a date or recap marker, a preview or a hedge, or another central bank.
-const POLICY_REJECT_BEFORE=/\d+월|\d+일|어제|전날|전일|작년|지난|올해|이번|당시|앞서|프리뷰|preview|예상|전망|가능성|만약|시나리오|한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행/i;
+const POLICY_REJECT_BEFORE=/확률|선물|FedWatch|컨센|오늘밤|\d+월|\d+일|어제|전날|전일|작년|지난|올해|이번|당시|앞서|프리뷰|preview|예상|전망|가능성|만약|시나리오|한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행/i;
 // After the decision, up to the end of that sentence: a hedge turns the whole list into a forecast.
-const POLICY_REJECT_AFTER=/예상|전망|가능성|할 것|여부|관건|주목|임박|추정|시나리오|이라면|라면|다면|우려|기대/;
+const POLICY_REJECT_AFTER=/예상|전망|가능성|할 것|여부|관건|주목|임박|추정|시나리오|이라면|라면|다면|우려|기대|확률|반영|컨센|유력|저울질|베이스|오늘밤/;
 const policyBroker=(speaker:string)=>speaker.split(' ')[0]!.replace(/(투자증권|증권|리서치센터|리서치|자산운용)$/,'');
 function policyQuote(text:string):PolicyQuote|null {
   // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
@@ -344,7 +344,17 @@ function policyQuote(text:string):PolicyQuote|null {
 export function usPolicyEvent(view:USMarketDailyViewModel):{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean}|null {
   if(new Date(`${usSessionDate(view)}T12:00:00Z`).getUTCDay()!==3)return null;
   const quotes:PolicyQuote[]=[];
-  for(const section of view.deepSections??[])for(const p of section.paragraphs){const q=policyQuote(p.text);if(q)quotes.push(q)}
+  // Only notes dated the KST morning after the session count: a note written before the decision cannot state it (review f0e819a).
+  const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).toISOString().slice(0,10);
+  const noteDate=(p:{source?:{label?:string}|null;report?:{date?:string|null}|null})=>{
+    if(p.report?.date)return p.report.date;
+    const m=p.source?.label?.match(/\((\d{1,2})월 (\d{1,2})일\)$/);
+    return m?`${morning.slice(0,4)}-${m[1]!.padStart(2,'0')}-${m[2]!.padStart(2,'0')}`:null;
+  };
+  for(const section of view.deepSections??[])for(const p of section.paragraphs){
+    if(noteDate(p as never)!==morning)continue;
+    const q=policyQuote(p.text);if(q)quotes.push(q);
+  }
   if(!quotes.length)return null;
   const directions=new Set(quotes.map(q=>q.direction)),levels=new Set(quotes.map(q=>q.level).filter(Boolean)),sizes=new Set(quotes.map(q=>q.bp).filter(v=>v!==null));
   if(directions.size!==1||levels.size>1||sizes.size>1)return null;

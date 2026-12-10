@@ -7,7 +7,7 @@ import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js'
 // 12/9 (US session, FOMC day) view as published (ops-data us/published-unit.json, 2026-12-10): the lead said only
 // '3대 지수가 혼조세로 마감했다' while the wire and the top three posts led with the 25bp hike. Clark M5/M6/M9, 2026-12-10.
 const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261209.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
-const withParagraphs=(texts:string[]):USMarketDailyViewModel=>({...view,deepSections:[{...view.deepSections![0]!,paragraphs:texts.map(text=>({...view.deepSections![0]!.paragraphs[0]!,text}))}]});
+const withParagraphs=(texts:string[]):USMarketDailyViewModel=>({...view,deepSections:[{...view.deepSections![0]!,paragraphs:texts.map(text=>({...view.deepSections![0]!.paragraphs[1]!,text}))}]});
 
 test('Clark M5 (12/10): two brokers agreeing on the hike put the decision in the lead', () => {
   assert.deepEqual(usPolicyEvent(view),{direction:'인상',level:'4.25',bp:null,upper:false});
@@ -75,4 +75,16 @@ test('PR #193 review 2: pending, hypothetical, recap and hedged decisions are no
 test('PR #193 review 2: KB증권 and KB 리서치 are one broker', () => {
   const v=withParagraphs(['KB증권은 「a」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.','KB 리서치는 「b」에서 “美 기준금리 4.25%로 25bp 인상, 점도표 상향”이라고 진단했다.']);
   assert.equal(usPolicyEvent(v),null);
+});
+
+test('PR #193 review 3: a note dated before the morning after cannot state the decision; pricing phrases are not a decision', () => {
+  const p0=view.deepSections![0]!.paragraphs[1]!;
+  const dated=(label:string,text:string)=>({...p0,source:{...p0.source!,label},text});
+  const preview:USMarketDailyViewModel={...view,deepSections:[{...view.deepSections![0]!,paragraphs:[
+    dated('KB증권 모닝코멘트 (12월 9일)','KB증권은 「a」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.'),
+    dated('대신증권 brief (12월 9일)','대신증권은 「b」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.')]}]};
+  assert.equal(usPolicyEvent(preview),null);
+  for(const q of ['CME FedWatch: 美 기준금리 4.25%로 인상, 확률 92%','선물시장은 美 기준금리 4.25%로 25bp 인상, 이미 반영','美 기준금리 4.25%로 인상, 당사 컨센서스',
+    '美 기준금리 4.25%로 인상, 유력','연준 기준금리 4.25%로 인상 및 동결 놓고 저울질','FOMC 기준금리 4.25%로 동결, 베이스케이스','오늘밤 FOMC, 기준금리 4.25%로 인상, 컨센'])
+    assert.equal(usPolicyEvent(two(q,q)),null,q);
 });
