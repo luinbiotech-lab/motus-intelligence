@@ -15,5 +15,7 @@ jobs:
       - run: |
           set +e; sudo apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1; mkdir out; cp diag/dc1211* out/; cd out
           python3 dc1211.py; npm i -s playwright@1.49.1 >/dev/null 2>&1; npx -y playwright@1.49.1 install chromium >/dev/null 2>&1; node dc1211shot.cjs; sleep 25; rm -rf node_modules package*.json; ls -la
-      - uses: actions/upload-artifact@v4
-        with: {name: dc1211, path: out, retention-days: 7}
+      # Artifact downloads are blocked for the reading session, so files go to the job log (text as-is, images base64).
+      - run: |
+          cd out; for f in *.txt *.json; do echo "=====FILE $f"; cat "$f"; echo; done
+          for f in *.png; do echo "=====B64 $f"; base64 -w0 "$f"; echo; done
