@@ -307,6 +307,68 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   }
   return [...new Set(out)].slice(0,2);
 }
+/**
+ * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
+ * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
+ * (a) the session is a Wednesday and the note is dated the KST morning after it (no preview can state the decision) (scheduled FOMC decisions are announced on a Wednesday), (b) at least two different
+ * brokers' verbatim quotes name the US Fed as the subject of 기준금리 and state the decision as made (not expected, not
+ * a recap, no other central bank in the quote), and (c) no quote in the run disagrees on direction or level.
+ * The size and '상단' are printed only when two brokers state them the same way. Anything else: no lead claim.
+ */
+type PolicyQuote={broker:string;direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean};
+// The decision verb must close its clause as a stated fact: end of quote, a full stop/comma/semicolon, '했다.' or ' 및 …'
+// (a list of what the meeting did). '결정 여부', '했다면', '하며 …할 것' and the like do not qualify (review 4c74728).
+const POLICY_SUBJECT=String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?`;
+const POLICY_END=String.raw`(?:했다)?(?=$|[.,;]| 및 )`;
+const POLICY_MOVED=new RegExp(POLICY_SUBJECT+String.raw`(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)`+POLICY_END);
+const POLICY_HELD=new RegExp(POLICY_SUBJECT+String.raw`(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결`+POLICY_END);
+// Anywhere before the decision: a date or recap marker, a preview or a hedge, or another central bank.
+const POLICY_REJECT_BEFORE=/확률|선물|FedWatch|컨센|오늘밤|\d+월|\d+일|어제|전날|전일|작년|지난|올해|이번|당시|앞서|프리뷰|preview|예상|전망|가능성|만약|시나리오|한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행/i;
+// After the decision, up to the end of that sentence: a hedge turns the whole list into a forecast.
+const POLICY_REJECT_AFTER=/예상|전망|가능성|할 것|여부|관건|주목|임박|추정|시나리오|이라면|라면|다면|우려|기대|확률|반영|컨센|유력|저울질|베이스|오늘밤/;
+const policyBroker=(speaker:string)=>speaker.split(' ')[0]!.replace(/(투자증권|증권|리서치센터|리서치|자산운용)$/,'');
+function policyQuote(text:string):PolicyQuote|null {
+  // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
+  if(/요약:/.test(text))return null;
+  const m=text.match(/^(\S+(?: \S+)?)(?:은|는) [^“]*“([^”]{8,})”/);
+  if(!m||!/증권|투자|리서치|자산/.test(m[1]!))return null;
+  const body=m[2]!;
+  const hit=body.match(POLICY_MOVED)??body.match(POLICY_HELD);
+  if(!hit)return null;
+  const before=body.slice(0,hit.index!),after=body.slice(hit.index!+hit[0].length).split(/\.\s|\.$/)[0]!;
+  if(POLICY_REJECT_BEFORE.test(before+hit[0])||POLICY_REJECT_AFTER.test(after))return null;
+  const broker=policyBroker(m[1]!);
+  return /동결/.test(hit[0])?{broker,direction:'동결',level:hit[2]??null,bp:null,upper:Boolean(hit[1])}
+    :{broker,direction:hit[4] as '인상'|'인하',level:hit[2]!,bp:hit[3]?Number(hit[3]):null,upper:Boolean(hit[1])};
+}
+export function usPolicyEvent(view:USMarketDailyViewModel):{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean}|null {
+  if(new Date(`${usSessionDate(view)}T12:00:00Z`).getUTCDay()!==3)return null;
+  const quotes:PolicyQuote[]=[];
+  // Only notes dated the KST morning after the session count: a note written before the decision cannot state it (review f0e819a).
+  const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).toISOString().slice(0,10);
+  const noteDate=(p:{source?:{label?:string}|null;report?:{date?:string|null}|null})=>{
+    if(p.report?.date)return p.report.date;
+    const m=p.source?.label?.match(/\((\d{1,2})월 (\d{1,2})일\)$/);
+    return m?`${morning.slice(0,4)}-${m[1]!.padStart(2,'0')}-${m[2]!.padStart(2,'0')}`:null;
+  };
+  for(const section of view.deepSections??[])for(const p of section.paragraphs){
+    if(noteDate(p as never)!==morning)continue;
+    const q=policyQuote(p.text);if(q)quotes.push(q);
+  }
+  if(!quotes.length)return null;
+  const directions=new Set(quotes.map(q=>q.direction)),levels=new Set(quotes.map(q=>q.level).filter(Boolean)),sizes=new Set(quotes.map(q=>q.bp).filter(v=>v!==null));
+  if(directions.size!==1||levels.size>1||sizes.size>1)return null;
+  const brokers=(pick:(q:PolicyQuote)=>boolean)=>new Set(quotes.filter(pick).map(q=>q.broker)).size;
+  if(brokers(()=>true)<2)return null;
+  const level=[...levels][0]??null;
+  return {direction:quotes[0]!.direction,level:level&&brokers(q=>q.level===level)>=2?level:null,bp:brokers(q=>q.bp!==null)>=2?[...sizes][0]!:null,upper:brokers(q=>q.upper)>=2};
+}
+function usPolicyClause(event:NonNullable<ReturnType<typeof usPolicyEvent>>):string {
+  const level=event.level?`${event.upper?'상단 기준 ':''}${event.level}%`:'';
+  if(event.direction==='동결')return `미국 연방준비제도(Fed)가 기준금리를${level?` ${level}로`:''} 동결한 가운데`;
+  const size=event.bp?`${(event.bp/100).toFixed(2)}%포인트 `:'';
+  return `미국 연방준비제도(Fed)가 기준금리를 ${level?`${level}로 `:''}${size}${event.direction}한 가운데`;
+}
 const usPct=(value:number)=>pct2(value);
 const usUpDown=(value:number,form:'오른'|'올라'|'상승'|'올랐다')=>value>=0?form:({오른:'내린',올라:'내려',상승:'하락',올랐다:'내렸다'} as const)[form];
 const sinceStreak=(view:USMarketDailyViewModel)=>{const m=(view.narrative?.analysis??[]).join(' ').match(/S&P 500은 (\d+)거래일 연속 (상승|하락)/);return m?{days:Number(m[1]),up:m[2]==='상승'}:null};
@@ -362,7 +424,8 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
-    paragraphs.push(`${day}일(현지시간) 뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
+    const policy=usPolicyEvent(view);
+    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
     const order=['dow-jones','sp500','nasdaq'].map(key=>main.find(item=>item.key===key)).filter((item):item is UsIndex=>Boolean(item));
     const clauses=order.map((item,i)=>`${i===0?`${josa(item.full,'은','는')} 전 거래일보다 `:`${josa(item.full,'은','는')} `}${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${fmt2(item.close)}${i<order.length-1?'에,':'에'}`);
     paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.`);
