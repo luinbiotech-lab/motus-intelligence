@@ -287,7 +287,10 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
   // close), so only rows last traded in the KRX closing minute (15:30:00-15:30:59 KST) are KRX-only. Any later print rejects.
   const krxCloseMinute=(value:string)=>{const instant=Date.parse(value);if(!Number.isFinite(instant))return false;const kst=new Date(instant+9*3600000);return kst.getUTCHours()===15&&kst.getUTCMinutes()===30};
   const latest=[...stamps].sort().at(-1);recordKoreaDate(audit,'naver:sector:rows','stocks[].localTradedAt',latest);
-  if(!stamps.length||stamps.some(value=>koreaReferenceDate(value)!==date||!krxCloseMinute(value)))throw new Error('KOREA_SECTOR_ROWS_SESSION_MISMATCH');
+  const afterClose=(value:string)=>{const instant=Date.parse(value);if(!Number.isFinite(instant))return false;const kst=new Date(instant+9*3600000);return kst.getUTCHours()*60+kst.getUTCMinutes()>15*60+30};
+  if(!stamps.length||stamps.some(value=>koreaReferenceDate(value)!==date||!krxCloseMinute(value)&&!afterClose(value)))throw new Error('KOREA_SECTOR_ROWS_SESSION_MISMATCH');
+  // Same session, but last traded after the KRX close (NXT after-market): the designed exclusion, not a source fault.
+  if(stamps.some(value=>!krxCloseMinute(value)))throw new Error('KOREA_SECTOR_ROWS_AFTER_CLOSE');
  }
  private async koreaSectors(url:string,at:string,audit:InternalSourceAuditEntry[]){const raw=await this.text(url,'KOREA_MARKET','naver:sector',at,audit),data=JSON.parse(raw) as unknown,rows:Array<Record<string,unknown>>=Array.isArray(data)?data as Array<Record<string,unknown>>:((data as {groups?:Array<Record<string,unknown>>}).groups??[]),metrics:KoreaMarketNewsletterMetric[]=[];let stamp='';if(Array.isArray(data)){stamp=String(rows[0]?.thistime??'')}else{const clock=JSON.parse(await this.text(NAVER.sectorClock,'KOREA_MARKET','naver:sector:clock',at,audit)) as {marketStatus?:string;localTradedAt?:string};if(clock.marketStatus!=='CLOSE')throw new Error('KOREA_SECTOR_MARKET_NOT_CLOSED');stamp=String(clock.localTradedAt??'');recordKoreaDate(audit,'naver:sector:clock','localTradedAt',stamp)}const date=koreaReferenceDate(stamp);for(const row of rows){const label=String(row.name??''),value=Number(row.changeRate);if(label&&Number.isFinite(value))metrics.push(kMetric('sector:'+metrics.length,'SECTOR',label,value,value,url));if(metrics.length===8)break}if(!metrics.length||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('KOREA_SECTOR_INCOMPLETE');recordKoreaDate(audit,'naver:sector',Array.isArray(data)?'thistime':'kospi.localTradedAt',stamp);if(!Array.isArray(data))try{await this.koreaSectorSession(data as {marketStatus?:string},rows,date,at,audit)}catch(error){const entry=[...audit].reverse().find(item=>item.sourceId==='naver:sector');if(entry){entry.status='FAILED';entry.error=message(error);entry.recordCount=0}throw error};return {date,metrics}}
 
@@ -404,6 +407,10 @@ async function previouslyPublishedAILinks(operationsRoot:string):Promise<Set<str
  * request for today's rows says nothing about KRX health and is left out rather than counted as a failed source
  * (Clark M10 12/9; review BLOCKER on 63f7857: the adapter's SKIPPED was turned back into FAILED here).
  */
+// M10 (12/10): after #189 the evening run never has a KRX-only sector list (Naver keeps the list OPEN and stamps rows
+// with NXT prints until 20:00). These designed exclusions keep their own codes so a source-health check can tell them
+// from a real source fault (HTTP, parse, stale or intraday rows -> KOREA_SECTOR_ROWS_SESSION_MISMATCH and others).
+export const KOREA_SECTOR_BY_DESIGN:ReadonlySet<string>=new Set(['KOREA_SECTOR_LIST_NOT_CLOSED','KOREA_SECTOR_ROWS_AFTER_CLOSE']);
 export function fallbackOfficialAudit(items:Array<{sourceId:string;url:string;status:string;recordCount:number;error:string|null}>,at:string,observedDate:string):InternalSourceAuditEntry[]{
  return items.filter(item=>!(item.status==='SKIPPED'&&item.error==='KRX_T_PLUS_ONE_NOT_YET_PUBLISHED')).map(item=>({sourceId:item.sourceId,category:'KOREA_MARKET' as const,url:item.url,status:item.status==='PASS'?'PASS' as const:'FAILED' as const,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate}));
 }
