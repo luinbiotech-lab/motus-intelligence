@@ -1,15 +1,21 @@
 {
-  "state": "SKIP",
-  "reasonCode": "ALREADY_PUBLISHED_SAME_SESSION",
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "title is not natural Korean-first editorial copy"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-10T03:34:02.903Z"
+  },
   "reasonCodes": [
-    "ALREADY_PUBLISHED_SAME_SESSION"
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "title is not natural Korean-first editorial copy"
   ],
-  "identity": "2026-12-10|AI_INTELLIGENCE",
-  "sessionDate": "2026-12-09",
-  "previousOperationDate": "2026-12-09",
-  "postId": "4762917867691972281",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
-  "reason": "a publication for this category and session date is already recorded in the persistent ledger",
+  "reason": "verification is not VERIFIED; unresolved verification conflict; title is not natural Korean-first editorial copy",
   "insertCallCount": 0,
   "publishCallCount": 0
 }

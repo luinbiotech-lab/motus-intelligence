@@ -1,19 +1,14 @@
 {
   "schema": "motus.ai-narrative-outcome/1",
   "mode": "SHADOW",
-  "bundleHash": "ea65f6c8d0c60659",
+  "bundleHash": "680da103fbc2d1e2",
   "status": "REJECTED",
-  "reason": "NARRATIVE_INVALID:EDITORIAL_QUALITY",
-  "attempts": 1,
+  "reason": "NARRATIVE_INVALID:CAUSE_UNATTRIBUTED",
+  "attempts": 2,
   "errors": [
-    "title is not natural Korean-first editorial copy"
+    "CAUSE_UNATTRIBUTED:s2p1"
   ],
   "model": "claude-sonnet-5-5",
-  "durationMs": 18235,
-  "editorialQuality": {
-    "pass": false,
-    "reasons": [
-      "title is not natural Korean-first editorial copy"
-    ]
-  }
+  "durationMs": 43608,
+  "editorialQuality": null
 }
