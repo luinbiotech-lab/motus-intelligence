@@ -26,9 +26,10 @@ const esc=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 const attr=(value:string)=>esc(value).replace(/'/g,'&#39;');
 const num=(value:string)=>Number(value.replace(/[^0-9.\-−+]/g,'').replace('−','-'));
 
-/** 29124 (억원) → '2조9천124억원'; 9876 → '9천876억원'; 500 → '500억원'. */
+/** 29124 (억원) → '2조9천124억원'; 9876 → '9천876억원'; 500 → '500억원'; 10000 → '1조원' (never '1조억원', MO-68). */
 export function eokWon(eok:number):string {
   const value=Math.round(Math.abs(eok)),jo=Math.floor(value/10000),rest=value%10000;
+  if(jo&&!rest)return `${jo}조원`;
   return `${jo?`${jo}조`:''}${rest?thousands(rest):''}${jo||rest?'':'0'}억원`;
 }
 /** Rounded down for a lead or headline: 29124 → '2조9천억원', 15516 → '1조5천억원', 9876 → '9천800억원', 480 → '480억원'. */
