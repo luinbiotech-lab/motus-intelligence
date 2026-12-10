@@ -30,7 +30,7 @@ export function buildAIFactBundle(view:AIIntelligenceDailyViewModel):AIFactBundl
   for(const bar of stocks?.bars??[])facts.push({kind:'price',text:`${bar.label}: 직전 정규장 등락 ${pct(bar.value)}`,...(sessionDate?{date:sessionDate}:{})});
   for(const section of deep.filter(item=>item.role==='broker'))for(const paragraph of section.paragraphs){
     if(!paragraph.source)continue;
-    const r=paragraph.report,text=r?`${r.company??r.title}: ${r.broker}${r.analysts?` ${r.analysts} 연구원`:''}, ${r.date} 리포트 「${r.title}」${r.rating?`, 투자의견 ${r.rating}`:''}${r.target?`, 목표주가 ${r.target}원`:''}.`:paragraph.text;
+    const r=paragraph.report,text=r?`${r.company??`「${r.title}」 리포트`}: ${r.broker}${r.analysts?` ${r.analysts} 연구원`:''}, ${r.date} 리포트 「${r.title}」${r.rating?`, 투자의견 ${r.rating}`:''}${r.target?`, 목표주가 ${r.target}원`:''}.`:paragraph.text;
     facts.push({kind:'broker',text,publisher:r?.broker??paragraph.source.label.split(' ')[0]!,sourceUrl:paragraph.source.url,...(r?.date?{date:r.date}:{})});
   }
   const numbered=facts.map((fact,index)=>({id:`F${index+1}`,...fact}));

@@ -530,12 +530,14 @@ function announcement(issue:AIIntelligenceDailyViewModel['issues'][number],withR
 }
 const TYPE_LABEL=new RegExp(`, (?:${Object.values(AI_EVENT_TEMPLATES).map(item=>item.topic).join('|')})(?: 공개)?$`);
 const splitSentences=(text:string)=>text.split(/(?<=다\.)\s+/).map(item=>item.trim()).filter(Boolean);
+// MO-63 (12/7): '매드업(0039P0) 돈 잘 버는 AI(SK증권, …)' printed the report title as the company. An entry must start
+// right after ': ' or ', ', and a title stand-in (「…」 리포트) is never a company.
 function aiReports(view:AIIntelligenceDailyViewModel):string|null {
   const text=(view.deepSections??[]).find(item=>item.key==='ai-broker-research')?.paragraphs.map(p=>p.text).find(item=>/투자의견만 공개된/.test(item));if(!text)return null;
   // PR #198: a report is printed only when its broker is among the article's sources (한화투자증권 on 한온시스템 was printed
   // with no source, because the composer kept only the first listed report's link).
   const cited=view.sources.map(source=>`${source.publisher??''} ${source.label}`).join('\n');
-  const found=[...text.matchAll(/([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))})).filter(item=>cited.includes(item.broker)).slice(0,4);
+  const found=[...text.matchAll(/(?<=[:,]\s)([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))})).filter(item=>!/[「」]|리포트$/.test(item.company)&&cited.includes(item.broker)).slice(0,4);
   const byBroker=new Map<string,typeof found>();for(const item of found)byBroker.set(item.broker,[...(byBroker.get(item.broker)??[]),item]);
   // One sentence per broker: 'iM증권은 LG유플러스와 SK텔레콤 목표주가를 각각 1만9천500원, 11만2천원으로 제시했다.'
   const items=[...byBroker].map(([broker,list])=>list.length===1?`${josa(broker,'은','는')} ${list[0]!.company} 목표주가로 ${list[0]!.target}을 제시했다.`:`${josa(broker,'은','는')} ${list.slice(0,-1).map(item=>josa(item.company,'과','와')).join(' ')} ${list.at(-1)!.company} 목표주가를 각각 ${list.map(item=>item.target).join(', ')}으로 제시했다.`);
