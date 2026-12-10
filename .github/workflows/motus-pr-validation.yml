@@ -15,3 +15,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # scripts/*.test.mjs are plain-node tests outside dist/tests (2026-12-10: a failing one passed CI unseen).
+      - run: node --test scripts/*.test.mjs
