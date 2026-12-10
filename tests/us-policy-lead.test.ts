@@ -31,7 +31,7 @@ test('Clark M5 (12/10): a summary line, a non-broker speaker or a non-US rate is
 });
 
 test('Clark M5 (12/10): a hold agreed by two brokers reads as 동결', () => {
-  const v=withParagraphs(['KB증권은 「a」에서 “FOMC, 기준금리 4.25% 동결, 점도표 변화 없음”이라고 진단했다.','대신증권은 「b」에서 “美 연준 기준금리 4.25%로 만장일치로 동결 결정”이라고 진단했다.']);
+  const v=withParagraphs(['KB증권은 「a」에서 “FOMC, 기준금리 4.25% 동결, 점도표 변화 없음”이라고 진단했다.','대신증권은 「b」에서 “美 연준 기준금리 4.25%로 만장일치로 동결. 점도표 유지”이라고 진단했다.']);
   assert.deepEqual(usPolicyEvent(v),{direction:'동결',level:'4.25',bp:null,upper:false});
   assert.match(usPressText(v).paragraphs[0]!,/기준금리를 4\.25%로 동결한 가운데 뉴욕증시/);
 });
@@ -63,4 +63,16 @@ test('PR #193 review: size and 상단 need two brokers; a non-Wednesday session 
   const series=view.marketHistory.series.map(item=>item.key==='sp500'?{...item,dates:[...item.dates.slice(0,-1),'2026-12-10']}:item);
   const thursday={...two('FOMC, 기준금리 상단 4.25%로 25bp 인상','美 기준금리 상단 4.25%로 25bp 인상. 만장일치'),marketHistory:{...view.marketHistory,series}};
   assert.equal(usPolicyEvent(thursday),null);
+});
+
+test('PR #193 review 2: pending, hypothetical, recap and hedged decisions are not a decision', () => {
+  for(const q of ['美 기준금리 4.25%로 인상 결정 여부에 주목','연준 기준금리 4.25%로 25bp 인상 결정 임박','연준이 기준금리를 4.25%로 인상했다면 증시 충격',
+    '美 기준금리 4.25%로 인상했을 것으로 추정','美 기준금리 4.25%에서 동결하고 버틸 수 있을지가 관건','FOMC 프리뷰: 연준 기준금리 4.25%로 인상 및 점도표 상향 시나리오',
+    '10월 연준 기준금리 4.00%로 25bp 인하, 이번엔 동결 무게','어제 美 기준금리 4.25%로 인상, 오늘은 CPI','작년 12월 美 기준금리 4.50%로 인상, 올해는 다르다',
+    '美 기준금리 4.25%로 인상하며 매파적 기조 유지할 것이라는 시장의 예상'])assert.equal(usPolicyEvent(two(q,q)),null,q);
+});
+
+test('PR #193 review 2: KB증권 and KB 리서치 are one broker', () => {
+  const v=withParagraphs(['KB증권은 「a」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.','KB 리서치는 「b」에서 “美 기준금리 4.25%로 25bp 인상, 점도표 상향”이라고 진단했다.']);
+  assert.equal(usPolicyEvent(v),null);
 });

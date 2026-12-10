@@ -316,24 +316,30 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
  * The size and '상단' are printed only when two brokers state them the same way. Anything else: no lead claim.
  */
 type PolicyQuote={broker:string;direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean};
-const POLICY_FINAL=String.raw`(?=$|[.,;·)]|\s*(?:및|결정|했|단행|하며|하고|\(|,))`;
-const POLICY_MOVED=new RegExp(String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)`+POLICY_FINAL);
-const POLICY_HELD=new RegExp(String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결`+POLICY_FINAL);
-const POLICY_REJECT=/한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행|지난|이후|앞서|전월|예상|전망|가능성|할 것|관측|기대|없이|대신/;
+// The decision verb must close its clause as a stated fact: end of quote, a full stop/comma/semicolon, '했다.' or ' 및 …'
+// (a list of what the meeting did). '결정 여부', '했다면', '하며 …할 것' and the like do not qualify (review 4c74728).
+const POLICY_SUBJECT=String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?`;
+const POLICY_END=String.raw`(?:했다)?(?=$|[.,;]| 및 )`;
+const POLICY_MOVED=new RegExp(POLICY_SUBJECT+String.raw`(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)`+POLICY_END);
+const POLICY_HELD=new RegExp(POLICY_SUBJECT+String.raw`(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결`+POLICY_END);
+// Anywhere before the decision: a date or recap marker, a preview or a hedge, or another central bank.
+const POLICY_REJECT_BEFORE=/\d+월|\d+일|어제|전날|전일|작년|지난|올해|이번|당시|앞서|프리뷰|preview|예상|전망|가능성|만약|시나리오|한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행/i;
+// After the decision, up to the end of that sentence: a hedge turns the whole list into a forecast.
+const POLICY_REJECT_AFTER=/예상|전망|가능성|할 것|여부|관건|주목|임박|추정|시나리오|이라면|라면|다면|우려|기대/;
+const policyBroker=(speaker:string)=>speaker.split(' ')[0]!.replace(/(투자증권|증권|리서치센터|리서치|자산운용)$/,'');
 function policyQuote(text:string):PolicyQuote|null {
   // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
   if(/요약:/.test(text))return null;
   const m=text.match(/^(\S+(?: \S+)?)(?:은|는) [^“]*“([^”]{8,})”/);
-  const broker=m?.[1]!.split(' ').find(token=>/증권|투자|리서치|자산/.test(token));
-  if(!m||!broker)return null;
+  if(!m||!/증권|투자|리서치|자산/.test(m[1]!))return null;
   const body=m[2]!;
-  const moved=body.match(POLICY_MOVED),held=moved?null:body.match(POLICY_HELD);
-  if(!moved&&!held)return null;
-  // Expectation, recap or another central bank anywhere in the decision clause's quote: not a decided US fact.
-  const clause=body.slice(0,(moved??held)!.index!+(moved??held)![0].length+12);
-  if(POLICY_REJECT.test(clause))return null;
-  return moved?{broker,direction:moved[4] as '인상'|'인하',level:moved[2]!,bp:moved[3]?Number(moved[3]):null,upper:Boolean(moved[1])}
-    :{broker,direction:'동결',level:held![2]??null,bp:null,upper:Boolean(held![1])};
+  const hit=body.match(POLICY_MOVED)??body.match(POLICY_HELD);
+  if(!hit)return null;
+  const before=body.slice(0,hit.index!),after=body.slice(hit.index!+hit[0].length).split(/\.\s|\.$/)[0]!;
+  if(POLICY_REJECT_BEFORE.test(before+hit[0])||POLICY_REJECT_AFTER.test(after))return null;
+  const broker=policyBroker(m[1]!);
+  return /동결/.test(hit[0])?{broker,direction:'동결',level:hit[2]??null,bp:null,upper:Boolean(hit[1])}
+    :{broker,direction:hit[4] as '인상'|'인하',level:hit[2]!,bp:hit[3]?Number(hit[3]):null,upper:Boolean(hit[1])};
 }
 export function usPolicyEvent(view:USMarketDailyViewModel):{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean}|null {
   if(new Date(`${usSessionDate(view)}T12:00:00Z`).getUTCDay()!==3)return null;
