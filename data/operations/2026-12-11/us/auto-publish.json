@@ -1,10 +1,74 @@
 {
-  "state": "HOLD",
-  "reasonCode": "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-10:2026-12-09",
-  "reasonCodes": [
-    "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-10:2026-12-09"
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-10T23:42:54.410Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-10:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+    "registeredAt": "2026-12-11T08:42:59+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-10:us",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-10:us|https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-10:us"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-10:us:sha256:d8c94dc78e4b1b4d9b5fb8c2bfb1f6180493859e9c4e397a79cc1bf41b1c9ede",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-10T23:42:54.410Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-10T23:42:54.410Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-10T23:42:54.410Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-11T08:42:59+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "reason": "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-10:2026-12-09",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "7131596245155859245",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+  "publishedAt": "2026-12-11T08:42:59+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }
