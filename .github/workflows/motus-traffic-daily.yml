@@ -57,6 +57,13 @@ jobs:
           NAVER_SEARCH_CLIENT_ID: ${{ secrets.NAVER_SEARCH_CLIENT_ID }}
           NAVER_SEARCH_CLIENT_SECRET: ${{ secrets.NAVER_SEARCH_CLIENT_SECRET }}
         run: node dist/src/traffic-daily-cli.js --date "$RUN_DATE"
+      - name: Record the Telegram channel member count (promotion KPI)
+        # Owner plan 2026-12-08 (KPI judged 2027-01-08). Read-only; writes telegram-channel.json and never fails the run.
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+        run: node scripts/telegram-members.mjs "data/traffic/$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
@@ -84,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           RUN_DATE="${INPUT_DATE:-$(TZ=Asia/Seoul date +%F)}"
-          if grep -RIlE -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|(CLIENT_SECRET|REFRESH_TOKEN)=|ya29\.|1//0' incoming; then echo '::error title=Secret scan failed::traffic input contains credential material'; exit 1; fi
+          if grep -RIlE -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|(CLIENT_SECRET|REFRESH_TOKEN)=|ya29\.|1//0|[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}' incoming; then echo '::error title=Secret scan failed::traffic input contains credential material'; exit 1; fi
           git config user.name 'motus-operations-bot'; git config user.email 'actions@users.noreply.github.com'
           for attempt in 1 2 3 4 5; do
             git fetch origin ops-data && git reset --hard origin/ops-data

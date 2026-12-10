@@ -321,6 +321,7 @@ function ratingList(reports:BrokerReport[]):DeepParagraph[]{
 }
 
 /** AI article: AI bellwether moves on the latest U.S. session and broker research that names AI demand. */
+const AI_STRICT=/AI|인공지능|HBM|GPU|데이터센터|엔비디아|LLM/;
 const AI_ISSUE=/AI|인공지능|빅테크|알파벳|구글|마이크로소프트|\bMS\b|아마존|AWS|애저|Azure|메타(?!버스)|엔비디아|오라클|데이터센터|클라우드|설비투자|CapEx|반도체|HBM|GPU/;
 
 /** AI article: the day's AI issue as brokers explained the latest U.S. session, AI bellwether moves and AI research. */
@@ -356,16 +357,21 @@ export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;st
   const companies=[...new Map((input.bundle?.company??[]).filter(item=>AI_WORDS.test(item.title)&&(item.rating||item.targetPrice)).map(item=>[item.stockCode??item.url,item])).values()].slice(0,4);
   // An industry report is cited only with its summary; a title alone ('리포트를 냈다') is not analysis.
   const industry=(input.bundle?.industry??[]).filter(item=>AI_WORDS.test(item.title)&&!/daily|데일리|weekly|위클리/i.test(item.title)&&item.summary.length).slice(0,3);
-  if(digests.length||companies.length||industry.length){
+  // PR #198: a rating with no summary says nothing about AI by itself, so it is listed only when the report's own title is
+  // about AI (한온시스템 was listed as an 'AI 관련' report because a broad word such as 반도체·서버 matched).
+  const ratingOnly=companies.filter(report=>!report.summary.length&&AI_STRICT.test(report.title));
+  if(digests.length||companies.some(report=>report.summary.length)||ratingOnly.length||industry.length){
     sections.push({key:'ai-broker-research',role:'broker',title:'증권가가 본 AI 산업',intro:'국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.',paragraphs:[
       ...digests.map(({item,brief})=>digestParagraph(item,brief)),
       // A rating with no quoted reasoning is one line; such reports are listed together instead of one paragraph each.
       ...companies.filter(report=>report.summary.length).map(report=>({text:`${report.company??report.title}: ${ratingSentence(report)}`,source:reportSource(report),report:reportCard(report)})),
-      ...ratingList(companies.filter(report=>!report.summary.length)),
+      ...ratingList(ratingOnly),
       ...industry.map(report=>({text:`${subject(report)} ${koreanDateLabel(report.date)} 「${report.title}」 산업 리포트에서 ${said(report.summary.slice(0,2).map(quote))} 분석했다.`,source:reportSource(report)})),
     ]});
   }
   const used=new Set(sections.flatMap(section=>section.paragraphs.map(p=>p.source?.url).filter(Boolean)));
+  // Every report named in the rating list is cited, not only the first one (PR #198: 한화투자증권 was named without a source).
+  if(sections.some(section=>section.key==='ai-broker-research'))for(const report of ratingOnly)used.add(report.url);
   for(const report of [...briefs.map(item=>item.report),...companies,...industry])if(used.has(report.url))sources.push(sourceEntry(report));
   return {sections,leadAddition,titleFocus,hasCoreCommentary:Boolean(issue.first),sources:[...new Map(sources.map(item=>[item.url,item])).values()]};
 }

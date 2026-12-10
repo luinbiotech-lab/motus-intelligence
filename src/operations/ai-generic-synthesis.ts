@@ -18,7 +18,7 @@ export interface EvidenceBoundAIInput {
   fallbackReason?:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT';
 }
 
-export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'investment'|'research'|'security'|'policy'|'education';
+export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'manufacturing'|'investment'|'research'|'security'|'policy'|'education';
 
 const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'infrastructure',pattern:/\b(?:data ?cent(?:er|re)s?|supercomput\w*|compute capacity|expands? compute|ai factor(?:y|ies)|gpu clusters?|gigawatts?|infrastructure|sovereign (?:ai|cloud)|compute for)\b/i},
@@ -28,6 +28,8 @@ const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'education',pattern:/\b(?:literacy|skilling|upskill\w*|training programs?|skills? (?:training|programs?)|curricul\w*|educators?|teachers?|classrooms?|librar(?:y|ies))\b/i},
   {type:'launch',pattern:/\b(?:launch(?:es|ed)?|introduc(?:es|ed|ing)|unveil(?:s|ed)?|announc(?:es|ed|ing)|now (?:generally )?available|general availability|now supports?|adds? support|releas(?:es|ed)|debuts?|rolls? out)\b/i},
   {type:'adoption',pattern:/\b(?:deploy(?:s|ed|ing|ment)? (?:across|to|at)|adopt(?:s|ed|ion)?|putting [\w\s]+ to work|selects?|chooses?|case study)\b/i},
+  // PR #198: a supplier / manufacturing post ('American Manufacturing Needs You, NVIDIA’s Suppliers Say') is not an investment announcement; checked after the investment, launch and adoption rules so 'invests in …' or 'Introducing … for manufacturing' keep their type.
+  {type:'manufacturing',pattern:/\b(?:manufactur\w*|suppliers?|supply[- ]chains?|reindustriali[sz]\w*|reshoring|onshoring|fabs?\b|foundr(?:y|ies))/i},
   {type:'research',pattern:/\b(?:research|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
   {type:'policy',pattern:/\b(?:government|public sector|policy|regulat\w*|nation(?:al|s)?|sovereignty|ministry)\b/i},
 ];
@@ -41,6 +43,8 @@ const TYPE_KO:Record<AIEventType,{topic:string;short:string;analysis:(ctx:Analys
     analysis:ctx=>`MOTUS 분석: 협력 발표는 실제 공동 고객과 매출로 이어질 때 의미가 커진다.${ctx.orgs?` ${ctx.orgs} 등이 함께 언급된 만큼, 각 사의 제품이 어떤 고객층에 함께 공급되는지가 후속 판단의 기준이 된다.`:''}`},
   adoption:{topic:'기업 AI 도입 사례',short:'AI 도입',watch:'도입 범위와 비용 절감·생산성 지표, 다른 고객으로의 확산 여부를 확인할 필요가 있다.',
     analysis:ctx=>`MOTUS 분석: 도입 사례는 AI가 시범 단계를 넘어 실제 업무 흐름에 들어가는지를 보여 주는 신호다.${ctx.orgs?` ${ctx.orgs}의 사례가 반복 가능한 성과로 확인되면 같은 산업의 다른 기업으로 확산될 여지가 있다.`:''} 다만 공개된 성과 지표가 없다면 효과는 아직 검증 전 단계로 봐야 한다.`},
+  manufacturing:{topic:'AI 공급망·제조',short:'AI 공급망',watch:'생산 거점과 가동 시점, 참여 공급사와 실제 발주 규모를 확인할 필요가 있다.',
+    analysis:ctx=>`MOTUS 분석: 공급망·제조 발표는 생산 거점과 공급사 참여가 실제 발주와 가동으로 이어질 때 의미가 생긴다.${ctx.orgs?` ${ctx.orgs} 등 함께 언급된 기업의 생산 일정이 구체화되는지가 판단의 기준이 된다.`:''} 다만 발주 규모가 공개되기 전까지는 효과를 단정하기 어렵다.`},
   investment:{topic:'AI 투자 확대',short:'AI 투자',watch:'투자 집행 일정과 자금 사용처, 실제 설비·인력 확충 진행 상황을 확인할 필요가 있다.',
     analysis:()=>'MOTUS 분석: 투자 발표는 집행 일정과 사용처가 구체화될수록 신뢰도가 높아진다. 발표 금액이 실제 설비 발주와 인력 채용으로 이어지는지 확인해야 관련 공급망에 미치는 영향을 판단할 수 있다.'},
   research:{topic:'AI 연구 성과 공개',short:'AI 연구',watch:'재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획을 확인할 필요가 있다.',

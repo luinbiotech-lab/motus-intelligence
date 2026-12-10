@@ -169,7 +169,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
-   const synthesized=selectAIEvents(events);if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
+   const synthesized=selectAIEvents(events,Date.parse(at));if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
    const corroboratingSources:NewsletterSourceLink[]=[];if(synthesized.some(item=>/베라 루빈/.test(item.topic))){try{const html=await this.text(AI_CORROBORATION.veraRubinGoogleCloud,'AI_INTELLIGENCE','ai:corroboration:google-cloud-vera-rubin',at,audit),plain=clean(html),lower=plain.toLowerCase();if(/vera\s+rubin/.test(lower)&&/a5x/.test(lower)){corroboratingSources.push(source('구글 클라우드 A5X·Vera Rubin 공식 발표',AI_CORROBORATION.veraRubinGoogleCloud,'Google Cloud'))}else throw new Error('AI_CORROBORATION_CONTENT_MISMATCH')}catch{}}
    const topics:VerifiedSearchTopic[]=synthesized.map(item=>({topicId:item.topicId,label:item.company,aliases:[item.publisher,item.topic],category:'AI_INTELLIGENCE',claimRefs:[item.link],sourceRefs:[item.link,...corroboratingSources.map(source=>source.url)],verificationStatus:'VERIFIED'})),searchContext=await collectPreRenderSearch(topics,at,this.environment),decision=buildAIEditorialDecision(synthesized,searchContext),observedDate=new Date(at).toISOString().slice(0,10),sources=dedupe([...decision.ordered.map(item=>source(item.company+' 공식 발표',item.link,item.publisher)),...corroboratingSources]);
    // The optional price section must never stop the AI article (e.g. an unverified calendar year only drops it).
@@ -210,7 +210,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    const sameSession=<T extends {date:string;metrics:KoreaMarketNewsletterMetric[]}>(result:PromiseSettledResult<T>,sourceIds:string[])=>{if(result.status!=='fulfilled')return [] as KoreaMarketNewsletterMetric[];if(result.value.date===observedDate)return result.value.metrics;for(const sourceId of sourceIds){const entry=[...audit].reverse().find(item=>item.sourceId===sourceId);if(entry){entry.status='FAILED';entry.error='CURRENT_SESSION_DATA_EXCLUDED';entry.referenceDate=observedDate}}return [] as KoreaMarketNewsletterMetric[]},flows=sameSession(flowResult,['naver:flows']),sectorMetrics=sameSession(sectorResult,['naver:sector']),moverMetrics=sameSession(moverResult,['naver:mover']);
    for(const entry of audit)if(entry.observedDate!==undefined)entry.referenceDate=entry.sourceId==='naver:usd-krw'?fx.date:observedDate;
    const preferredOfficial=await this.koreaOfficial.fetch(observedDate,at),official=!preferredOfficial.requiredProviderAvailable?await this.koreaSecondary.fetch(observedDate,at):preferredOfficial;
-   if(official!==preferredOfficial)for(const item of preferredOfficial.audit)audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status==='SKIPPED'?'FAILED':item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate});
+   if(official!==preferredOfficial)audit.push(...fallbackOfficialAudit(preferredOfficial.audit,at,observedDate));
    for(const item of official.audit)if(item.status!=='SKIPPED')audit.push({sourceId:item.sourceId,category:'KOREA_MARKET',url:item.url,status:item.status,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate,...(item.attempt!==undefined?{attempt:item.attempt}:{}),...(item.detail?{detail:item.detail}:{})});
    crossVerification=crossVerifyKoreaMarket({observedDate,values:{KOSPI:kospi.value,KOSDAQ:kosdaq.value},sourceUrls:[controlledRecovery?NAVER.kospi:NAVER.kospiHistory,controlledRecovery?NAVER.kosdaq:NAVER.kosdaqHistory],metricBasis:{KOSPI:'SESSION_CLOSE',KOSDAQ:'SESSION_CLOSE'}},official,at);
    if(crossVerification.verification!=='VERIFIED')throw new Error(crossVerification.reasonCodes[0]??'KOREA_OFFICIAL_CROSS_VERIFICATION_FAILED');
@@ -273,7 +273,26 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
   * KOSPI basic quote fetched alongside, and only when that quote says the market is CLOSE. Otherwise the sector rows
   * are not attributed to any session and the article keeps going without them (same as a failed source).
   */
- private async koreaSectors(url:string,at:string,audit:InternalSourceAuditEntry[]){const raw=await this.text(url,'KOREA_MARKET','naver:sector',at,audit),data=JSON.parse(raw) as unknown,rows:Array<Record<string,unknown>>=Array.isArray(data)?data as Array<Record<string,unknown>>:((data as {groups?:Array<Record<string,unknown>>}).groups??[]),metrics:KoreaMarketNewsletterMetric[]=[];let stamp='';if(Array.isArray(data)){stamp=String(rows[0]?.thistime??'')}else{const clock=JSON.parse(await this.text(NAVER.sectorClock,'KOREA_MARKET','naver:sector:clock',at,audit)) as {marketStatus?:string;localTradedAt?:string};if(clock.marketStatus!=='CLOSE')throw new Error('KOREA_SECTOR_MARKET_NOT_CLOSED');stamp=String(clock.localTradedAt??'');recordKoreaDate(audit,'naver:sector:clock','localTradedAt',stamp)}const date=koreaReferenceDate(stamp);for(const row of rows){const label=String(row.name??''),value=Number(row.changeRate);if(label&&Number.isFinite(value))metrics.push(kMetric('sector:'+metrics.length,'SECTOR',label,value,value,url));if(metrics.length===8)break}if(!metrics.length||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('KOREA_SECTOR_INCOMPLETE');recordKoreaDate(audit,'naver:sector',Array.isArray(data)?'thistime':'kospi.localTradedAt',stamp);return {date,metrics}}
+ /**
+  * Luin BLOCKING on bf1b9a5 (12/9): the KOSPI quote alone does not date the industry list. The list carries its own
+  * marketStatus, and each group's member rows carry localTradedAt (diag 86b5bfc, 12/9 15:31 KST: list OPEN, rows
+  * stamped 15:31). The list counts only when it says CLOSE and the leading group's rows were last traded in the KRX
+  * closing minute of the KOSPI session; otherwise the sector rows are dropped and the source is marked FAILED.
+  */
+ private async koreaSectorSession(list:{marketStatus?:string},rows:Array<Record<string,unknown>>,date:string,at:string,audit:InternalSourceAuditEntry[]){
+  if(list.marketStatus!=='CLOSE')throw new Error('KOREA_SECTOR_LIST_NOT_CLOSED');
+  const no=Number(rows[0]?.no);if(!Number.isInteger(no)||no<=0)throw new Error('KOREA_SECTOR_INCOMPLETE');
+  const detail=JSON.parse(await this.text(`https://m.stock.naver.com/api/stocks/industry/${no}?page=1&pageSize=5`,'KOREA_MARKET','naver:sector:rows',at,audit)) as {stocks?:Array<{localTradedAt?:string}>},stamps=(detail.stocks??[]).map(item=>String(item.localTradedAt??''));
+  // Review BLOCKER 12/9: a stamp after 15:30 is an NXT after-market print (diag 45994c6: 17:03 stamps, rate moved after the
+  // close), so only rows last traded in the KRX closing minute (15:30:00-15:30:59 KST) are KRX-only. Any later print rejects.
+  const krxCloseMinute=(value:string)=>{const instant=Date.parse(value);if(!Number.isFinite(instant))return false;const kst=new Date(instant+9*3600000);return kst.getUTCHours()===15&&kst.getUTCMinutes()===30};
+  const latest=[...stamps].sort().at(-1);recordKoreaDate(audit,'naver:sector:rows','stocks[].localTradedAt',latest);
+  const afterClose=(value:string)=>{const instant=Date.parse(value);if(!Number.isFinite(instant))return false;const kst=new Date(instant+9*3600000);return kst.getUTCHours()*60+kst.getUTCMinutes()>15*60+30};
+  if(!stamps.length||stamps.some(value=>koreaReferenceDate(value)!==date||!krxCloseMinute(value)&&!afterClose(value)))throw new Error('KOREA_SECTOR_ROWS_SESSION_MISMATCH');
+  // Same session, but last traded after the KRX close (NXT after-market): the designed exclusion, not a source fault.
+  if(stamps.some(value=>!krxCloseMinute(value)))throw new Error('KOREA_SECTOR_ROWS_AFTER_CLOSE');
+ }
+ private async koreaSectors(url:string,at:string,audit:InternalSourceAuditEntry[]){const raw=await this.text(url,'KOREA_MARKET','naver:sector',at,audit),data=JSON.parse(raw) as unknown,rows:Array<Record<string,unknown>>=Array.isArray(data)?data as Array<Record<string,unknown>>:((data as {groups?:Array<Record<string,unknown>>}).groups??[]),metrics:KoreaMarketNewsletterMetric[]=[];let stamp='';if(Array.isArray(data)){stamp=String(rows[0]?.thistime??'')}else{const clock=JSON.parse(await this.text(NAVER.sectorClock,'KOREA_MARKET','naver:sector:clock',at,audit)) as {marketStatus?:string;localTradedAt?:string};if(clock.marketStatus!=='CLOSE')throw new Error('KOREA_SECTOR_MARKET_NOT_CLOSED');stamp=String(clock.localTradedAt??'');recordKoreaDate(audit,'naver:sector:clock','localTradedAt',stamp)}const date=koreaReferenceDate(stamp);for(const row of rows){const label=String(row.name??''),value=Number(row.changeRate);if(label&&Number.isFinite(value))metrics.push(kMetric('sector:'+metrics.length,'SECTOR',label,value,value,url));if(metrics.length===8)break}if(!metrics.length||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('KOREA_SECTOR_INCOMPLETE');recordKoreaDate(audit,'naver:sector',Array.isArray(data)?'thistime':'kospi.localTradedAt',stamp);if(!Array.isArray(data))try{await this.koreaSectorSession(data as {marketStatus?:string},rows,date,at,audit)}catch(error){const entry=[...audit].reverse().find(item=>item.sourceId==='naver:sector');if(entry){entry.status='FAILED';entry.error=message(error);entry.recordCount=0}throw error};return {date,metrics}}
 
 }
 function ready(view:AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,render:DailyMasterRenderResult,observedDate:string,audit:InternalSourceAuditEntry[],at:string,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{const contentFingerprint=createHash('sha256').update(render.html).digest('hex'),unit:SplitPublicationUnit={publicationId:view.publicationId,category:view.category,observedDate,title:view.title,label:render.label,sourceCount:view.sources.length,itemCount:view.category==='AI_INTELLIGENCE'?view.issues.length:view.category==='US_MARKET'?view.marketHistory.series.length:view.indexMetrics.length+view.investorFlows.length+view.sectors.length+view.movers.length,readiness:'READY',readinessReasons:[],review:{state:'PENDING',reviewer:null,reviewedAt:null,history:[]},publicationState:'PREVIEW_READY',draftPostId:null,publicPostUrl:null,duplicateCount:0,contentFingerprint,render,viewModel:view};return {payload:{schemaVersion:'1.0',session:{state:'COMPLETED',observedDate,completedAt:at},unit},audit,crossVerification,state:'LIVE_READY',reason:null}}
@@ -352,12 +371,17 @@ function recordKoreaDate(audit:InternalSourceAuditEntry[],sourceId:string,dateFi
 }
 
 const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=10,AI_MAX_ISSUES=3;
-const AI_TYPE_WEIGHT:Record<AIEventType,number>={infrastructure:3,launch:3,partnership:3,investment:3,adoption:2,policy:2,security:2,education:1,research:1};
+const AI_TYPE_WEIGHT:Record<AIEventType,number>={infrastructure:3,launch:3,partnership:3,manufacturing:2,investment:3,adoption:2,policy:2,security:2,education:1,research:1};
 type SelectableAIEvent={topicId:string;publisher:string;publishedAt:string;basis:AIEvidenceBasis;eventType:AIEventType;richness?:number};
 /** Lead must rest on full first-party text; RSS-summary items may only support. One item per publisher first, then fill. */
-export function selectAIEvents<T extends SelectableAIEvent>(events:T[]):T[] {
- const score=(event:T)=>(event.basis==='OFFICIAL_PAGE'?4:0)+AI_TYPE_WEIGHT[event.eventType]+(event.richness??0)+Math.max(0,1-(Date.now()-Date.parse(event.publishedAt))/AI_WINDOW_MS);
- const ranked=[...events].sort((a,b)=>score(b)-score(a)),lead=ranked.find(event=>event.basis==='OFFICIAL_PAGE');
+// MOT (12/10 AI HOLD): a 3-day-old AWS regional-availability post outranked a same-day Google post on type weight alone
+// (launch 3 vs adoption 2, freshness worth at most 1), so the daily AI article led with news two editions old.
+const AI_FRESH_LEAD_MS=36*3600000;
+export function selectAIEvents<T extends SelectableAIEvent>(events:T[],now:number=Date.now()):T[] {
+ const score=(event:T)=>(event.basis==='OFFICIAL_PAGE'?4:0)+AI_TYPE_WEIGHT[event.eventType]+(event.richness??0)+Math.max(0,1-(now-Date.parse(event.publishedAt))/AI_WINDOW_MS);
+ const ranked=[...events].sort((a,b)=>score(b)-score(a)),fresh=(event:T)=>now-Date.parse(event.publishedAt)<=AI_FRESH_LEAD_MS;
+ // The lead is the best first-party page from the last 36 hours when there is one; older pages lead only when none is fresh.
+ const lead=ranked.find(event=>event.basis==='OFFICIAL_PAGE'&&fresh(event))??ranked.find(event=>event.basis==='OFFICIAL_PAGE');
  if(!lead)return [];
  const chosen=[lead];
  for(const event of ranked)if(chosen.length<AI_MAX_ISSUES&&!chosen.includes(event)&&!chosen.some(item=>item.publisher===event.publisher))chosen.push(event);
@@ -381,4 +405,17 @@ async function previouslyPublishedAILinks(operationsRoot:string):Promise<Set<str
   }
  }
  return links;
+}
+/**
+ * Audit rows for a preferred official adapter that was replaced by the secondary one. A SKIPPED row is a failure of the
+ * preferred source, except KRX's same-day 'not yet published' answer: KRX posts daily index data T+1, so a 17:10 KST
+ * request for today's rows says nothing about KRX health and is left out rather than counted as a failed source
+ * (Clark M10 12/9; review BLOCKER on 63f7857: the adapter's SKIPPED was turned back into FAILED here).
+ */
+// M10 (12/10): after #189 the evening run never has a KRX-only sector list (Naver keeps the list OPEN and stamps rows
+// with NXT prints until 20:00). These designed exclusions keep their own codes so a source-health check can tell them
+// from a real source fault (HTTP, parse, stale or intraday rows -> KOREA_SECTOR_ROWS_SESSION_MISMATCH and others).
+export const KOREA_SECTOR_BY_DESIGN:ReadonlySet<string>=new Set(['KOREA_SECTOR_LIST_NOT_CLOSED','KOREA_SECTOR_ROWS_AFTER_CLOSE']);
+export function fallbackOfficialAudit(items:Array<{sourceId:string;url:string;status:string;recordCount:number;error:string|null}>,at:string,observedDate:string):InternalSourceAuditEntry[]{
+ return items.filter(item=>!(item.status==='SKIPPED'&&item.error==='KRX_T_PLUS_ONE_NOT_YET_PUBLISHED')).map(item=>({sourceId:item.sourceId,category:'KOREA_MARKET' as const,url:item.url,status:item.status==='PASS'?'PASS' as const:'FAILED' as const,recordCount:item.recordCount,collectedAt:at,error:item.error,referenceDate:observedDate}));
 }
