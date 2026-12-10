@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:aae6cfa2d0e1ba3c7879d90e309b916ccdd9c7ea38e3a001b6f034e16a26bd15",
+  "articleFingerprint": "sha256:ed654f0a68b41a9d21496aa4b7af319287fedc403169e069e7424792012a463f",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-10T09:58:52.273Z",
-  "expiresAt": "2026-12-10T11:28:52.273Z",
+  "verifiedAt": "2026-12-10T11:35:00.849Z",
+  "expiresAt": "2026-12-10T13:05:00.849Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -55,7 +55,7 @@
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-09/stock-market-today-dow-s-p-live-updates",
-    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-10/warsh-calms-markets-after-hawkish-dots-3-minutes-mliv-video",
+    "market-research:article:https://www.bloomberg.com/news/newsletters/2026-12-10/don-t-count-on-kevin-warsh-to-stop-this-selloff-in-stocks",
     "market-research:article:https://www.cnbc.com/2026/12/07/prediction-markets-regulation-kalshi.html",
     "market-research:article:https://www.cnbc.com/2026/12/08/bond-investing-treasury-yields.html",
     "treasury:10y:2026",
@@ -63,7 +63,7 @@
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:a93c6a1c40da1f288175b6dd34a530e1f6c57bbdc865928cc4c4f6b057e2cf94",
+  "sourceAuditFingerprint": "sha256:b4a4f505c9781f661fb0726e55dcf3d7a4b3f17043532afbe0385a159c7dc1bd",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
