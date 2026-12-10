@@ -167,7 +167,7 @@ test('a single verified event still meets the production depth gate in the press
   assert.equal(result.state,'LIVE_READY');const quality=evaluateEditorialQuality(result.payload!.unit.title,result.payload!.unit.render.html);
   assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=500&&quality.proseBlockCount>=3,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
   // The method note ('공식 AI 채널 N곳에서 …') is not printed (2026-11-22 owner: no 작성 방법 안내문); the catalogue lines become one sentence.
-  assert.doesNotMatch(quality.visibleText,/공식 AI 채널 \d+곳/);assert.match(quality.visibleText,/원문에는 Blackwell과 카자흐스탄이 언급됐고 GPU 2,000개, 50메가와트 등의 수치가 제시됐다\./);
+  assert.doesNotMatch(quality.visibleText,/공식 AI 채널 \d+곳/);assert.match(quality.visibleText,/발표에는 GPU 2,000개, 50메가와트 등의 수치가 담겼다\./);assert.doesNotMatch(quality.visibleText,/원문에는/);
   // Luin 2026-12-01: depth is judged by meaning, not length alone. The article keeps (1) the stated facts, (2) the industrial
   // meaning, written as interpretation ('풀이된다'), after the facts, and (3) verifiable indicators to follow.
   const fact=quality.visibleText.indexOf('GPU 2,000개'),meaning=quality.visibleText.search(/전력·부지 확보[^.]*풀이된다\./),watch=quality.visibleText.search(/앞으로는 실제 가동 시점, 전력·부지 확보, 확보된 고객 계약과 가동률 자료가 관심이다\./);
