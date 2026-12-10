@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-09T05:00:59.058Z",
+  "updatedAt": "2026-12-10T09:01:05.315Z",
   "items": [
     {
-      "postId": "4133268685063899129",
-      "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
-      "title": "브로드컴 7.8% 급락…증권가가 짚은 AI 투자 쟁점",
+      "postId": "8509634760126767923",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-8-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 8일 국내 증시·미국 증시·AI 핵심 정리",
+      "labels": [
+        "리포트"
+      ],
+      "originalSha256": "sha256:6c5e1acd3a522306a7ee39b57da564ac0dab602aa9a59ea8865d1a746af5746d",
+      "proposedSha256": "sha256:3cd078f6df293aba54f3f6baa23dad3541c6bc642811c9a521823fdbf4f262d4",
+      "image": null,
+      "relatedCount": 6
+    },
+    {
+      "postId": "2992201149536905446",
+      "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+      "title": "엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:5cb1335e0dc429486e9081328e154fb949170b0761adb3ab0033348ba24028f8",
-      "proposedSha256": "sha256:a1a82ec426d08d33c81eab208b6d9e3c830f1e5e1d6af5ee1ee0c6520d2a65c4",
+      "originalSha256": "sha256:fada23e641570fef74f877a7b4beca89eac55dc2cd0844cb019d9a2e2606996d",
+      "proposedSha256": "sha256:045f28b52808029510c0e792825b832a08096c20b14f700322582553a33ae260",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "8329199566824547920",
-      "url": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
-      "title": "12월 7일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.5% 하락…테슬라 10% 급락",
+      "postId": "1374561016589031174",
+      "url": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+      "title": "12월 8일 뉴욕증시 마감, 3대 지수 상승…스페이스X 5.4% 급등",
       "labels": [
         "미국증시"
       ],
-      "originalSha256": "sha256:74fb9d5933ccab762363b2059628ba8bc03304fc7e77d1d6ef5d4437f6fe9ed9",
-      "proposedSha256": "sha256:f4972bf07cfe44c214bc20b54a6123409fa8348e7878bffacb23170f7570e463",
+      "originalSha256": "sha256:5f6b48556bfc629602ab3c74f84c7b97e676ecf185552bbe2f9b49dfc1c98f51",
+      "proposedSha256": "sha256:e157fb25cf515b4d128349d430ad61efa119386da6c4dc5e85226d89dd73d3ae",
       "image": null,
-      "relatedCount": 6
-    },
-    {
-      "postId": "471011440105028401",
-      "url": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
-      "title": "12월 8일 코스피 마감, 2.00% 올라 5,328.41…검색 1위 삼성전자 0.8% 상승",
-      "labels": [
-        "국내증시"
-      ],
-      "originalSha256": "sha256:4288c14bb00416b7caad7fc3bdb4eabaaaaefca97a331efb1411fd29fe80166b",
-      "proposedSha256": "sha256:d65e951ce38c8e4a961a750db18e8c3adf28459497689822a9df9ade6e3e99e1",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-804d74f6edea.png",
       "relatedCount": 6
     }
   ]
