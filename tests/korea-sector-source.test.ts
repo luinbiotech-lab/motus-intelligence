@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RepositoryInternalDailyBuilder } from '../src/operations/internal-live-daily.js';
+import { RepositoryInternalDailyBuilder, KOREA_SECTOR_BY_DESIGN } from '../src/operations/internal-live-daily.js';
 
 // MOT-066: sector rows come from the industry list (no per-row date); they count only when KOSPI basic says CLOSE.
 type Builder={koreaSectors(url:string,at:string,audit:unknown[]):Promise<{date:string;metrics:{label:string}[]}>};
@@ -44,9 +44,21 @@ test('rows stamped on another day or before the close fail closed',async()=>{
 test('review BLOCKER 12/9: an NXT after-market print (17:03, or 19:59 with the list CLOSE) is not the KRX session',async()=>{
  for(const stamp of ['2026-12-04T17:03:20+09:00','2026-12-04T19:59:58+09:00','2026-12-04T15:31:00+09:00']){
   const audit:Array<{sourceId:string;status:string;error:string|null}>=[];
-  await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00',stamp).koreaSectors(URL_,'2026-12-04T11:00:00Z',audit),/KOREA_SECTOR_ROWS_SESSION_MISMATCH/,stamp);
-  const entry=audit.find(item=>item.sourceId==='naver:sector')!;assert.equal(entry.status,'FAILED');assert.match(entry.error??'',/KOREA_SECTOR_ROWS_SESSION_MISMATCH/);
+  await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00',stamp).koreaSectors(URL_,'2026-12-04T11:00:00Z',audit),/KOREA_SECTOR_ROWS_AFTER_CLOSE/,stamp);
+  // M10 (12/10): the designed exclusion keeps its own code (FAILED, no sector rows published).
+  const entry=audit.find(item=>item.sourceId==='naver:sector')!;assert.equal(entry.status,'FAILED');assert.ok(KOREA_SECTOR_BY_DESIGN.has(entry.error??''));assert.match(entry.error??'',/KOREA_SECTOR_ROWS_AFTER_CLOSE/);
  }
  // One good row does not carry a group whose other row traded after the close.
- await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-04T15:30:05+09:00','CLOSE','2026-12-04T16:10:00+09:00').koreaSectors(URL_,'2026-12-04T11:00:00Z',[]),/KOREA_SECTOR_ROWS_SESSION_MISMATCH/);
+ await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-04T15:30:05+09:00','CLOSE','2026-12-04T16:10:00+09:00').koreaSectors(URL_,'2026-12-04T11:00:00Z',[]),/KOREA_SECTOR_ROWS_AFTER_CLOSE/);
+});
+
+test('M10 (12/10): OPEN list is a designed exclusion; a stale or intraday row is a source fault',async()=>{
+ const audit:Array<{sourceId:string;status:string;error:string|null}>=[];
+ await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00','2026-12-04T15:31:19+09:00','OPEN').koreaSectors(URL_,'2026-12-04T09:00:00Z',audit),/KOREA_SECTOR_LIST_NOT_CLOSED/);
+ assert.ok(KOREA_SECTOR_BY_DESIGN.has(audit.find(item=>item.sourceId==='naver:sector')!.error??''));
+ for(const stamp of ['2026-12-03T15:30:00+09:00','2026-12-04T14:02:00+09:00']){
+  const failed:Array<{sourceId:string;status:string;error:string|null}>=[];
+  await assert.rejects(builder('CLOSE','2026-12-04T20:15:00+09:00',stamp).koreaSectors(URL_,'2026-12-04T11:00:00Z',failed),/KOREA_SECTOR_ROWS_SESSION_MISMATCH/,stamp);
+  const entry=failed.find(item=>item.sourceId==='naver:sector')!;assert.equal(entry.status,'FAILED',stamp);assert.ok(!KOREA_SECTOR_BY_DESIGN.has(entry.error??''),stamp);
+ }
 });
