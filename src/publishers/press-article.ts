@@ -532,7 +532,9 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
     dek.push(`AI 대표 종목 ${sorted.length}개 중 ${mostlyDown?`${down}개 하락`:`${up}개 상승`}…${leaders.map(row=>`${row.name} ${pct2(row.change)}%`).join('·')} ${mostlyDown?'약세':'강세'}`);
     paragraphs.push(`${day}미국 증시에서 AI 대표 종목 ${sorted.length}개 가운데 ${mostlyDown?`${down}개가 내렸다`:up===sorted.length?'모두 올랐다':`${up}개가 올랐다`}. ${leaders.map((row,i)=>`${josa(row.name,i===0?'이':'이','가')} ${pct2(row.change)}%`).join(', ')} ${mostlyDown?'내렸고':'올랐고'}${mostlyDown&&strong.change>0?` ${josa(strong.name,'은','는')} ${pct2(strong.change)}% 올랐다.`:!mostlyDown&&sorted.at(-1)!.change<0?` ${josa(sorted.at(-1)!.name,'은','는')} ${pct2(sorted.at(-1)!.change)}% 내렸다.`:' 나머지 종목도 같은 방향으로 움직였다.'}`.replace(/올랐고 나머지/,'올랐고, 나머지').replace(/내렸고 나머지/,'내렸고, 나머지'));
   }
-  paragraphs.push(...quotes.slice(0,4));
+  // Quotes that name the title's stock come first, so the cause the title promises is never cut by the limit (review of PR #198).
+  const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
+  paragraphs.push(...(titleStock?[...quotes.filter(text=>text.includes(titleStock)),...quotes.filter(text=>!text.includes(titleStock))]:quotes).slice(0,4));
   const reports=aiReports(view);if(reports)paragraphs.push(reports);
   const companies=view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean);
   // The second dek line carries the brokers' reason for the title's mover when one is quoted (PR #198: the title promised a

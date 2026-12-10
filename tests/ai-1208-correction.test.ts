@@ -58,3 +58,12 @@ test('PR #198: a rating-only report is listed only when its title is about AI, a
   assert.match(text,/가전자\(A증권/);assert.match(text,/다반도체\(C증권/);assert.doesNotMatch(text,/나부품/);
   assert.deepEqual(composed.sources.map(item=>item.url).sort(),['https://example.com/000001','https://example.com/000003']);
 });
+
+test('PR #198 review: a quote naming the title stock is printed even when four other quotes come first',()=>{
+  const issue=view.deepSections!.find(item=>item.key==='ai-issue')!;
+  const others=['A증권','B증권','C증권','D증권'].map(name=>({text:`${name}은 「T」에서 “금리 인상 경계감에 기술주 전반이 약세를 보였다”라고 진단했다.`}));
+  const changed={...view,deepSections:view.deepSections!.map(item=>item===issue?{...item,paragraphs:[...others,{text:'KB증권은 “엔비디아 회계 우려와 목표주가 하향이 부담”이라고 경계했다.'}]}:item)} as AIIntelligenceDailyViewModel;
+  const html=renderAIPressArticle(changed).html;
+  assert.match(html,/엔비디아 회계 우려와 목표주가 하향이 부담/);
+  assert.ok(!evidencePromiseViolations(changed.title,html).some(reason=>reason.startsWith('title mover')));
+});

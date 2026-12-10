@@ -37,9 +37,13 @@ if('sha256:'+published.contentFingerprint!==last!.fingerprint)await stop('publis
 
 // The source audit of the run that published (or last republished) the post, as persisted to ops-data by that run.
 const git=(...argv:string[])=>execFileSync('git',argv,{encoding:'utf8',maxBuffer:64*1024*1024});
-const commit=git('log',ref,'--format=%H','-1','--grep',`^ops: persist ${last!.attemptId}/`).trim();
-if(!/^[0-9a-f]{40}$/.test(commit))await stop(`ops-data commit for run ${last!.attemptId} not found`);
-const show=(file:string)=>{try{return git('show',`${commit}:data/operations/${date}/${name}/${file}`)}catch{return null}};
+// A run can be re-run (attempt 2 re-collects and persists its own audit), so the commit is the one whose verification
+// carries the published article's fingerprint, not simply the newest commit of that run.
+const showAt=(sha:string,file:string)=>{try{return git('show',`${sha}:data/operations/${date}/${name}/${file}`)}catch{return null}};
+const candidates=git('log',ref,'--format=%H','--grep',`^ops: persist ${last!.attemptId}/`).split('\n').map(line=>line.trim()).filter(line=>/^[0-9a-f]{40}$/.test(line));
+const commit=candidates.find(sha=>{const text=showAt(sha,'verification.json');try{return text?(JSON.parse(text) as {articleFingerprint?:string}).articleFingerprint===last!.fingerprint:false}catch{return false}})??'';
+if(!commit)await stop(`ops-data commit of run ${last!.attemptId} with the published fingerprint not found`);
+const show=(file:string)=>showAt(commit,file);
 const auditText=show('live-source-audit.json');if(!auditText)await stop('source audit of the publishing run not found');
 const audit=JSON.parse(auditText!) as {entries?:InternalSourceAuditEntry[]};
 const crossText=category==='KOREA_MARKET'?show('cross-verification.json'):null,cross=crossText?JSON.parse(crossText) as KoreaCrossVerificationArtifact:null;
