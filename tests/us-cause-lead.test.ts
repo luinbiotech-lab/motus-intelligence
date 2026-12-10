@@ -43,6 +43,10 @@ test('review 71b0af78: a line that is not this session\'s US cause stays out of 
     'KB증권은 “고용지표 호조에 3대 지수 1% 내외 상승”이라고 진단했다.',
     'KB증권은 12월 9일 아침 리포트 「모닝코멘트」에서 “물가 부담에 3대 지수 1% 내외 하락”이라고 진단했다.',
     'KB증권은 “3대 지수 3% 하락”이라고 진단했다.',
+    // Review 2550fc6: a company name, and a line that points back with '이에'.
+    'KB증권은 “실적 부진에 다우케미칼 급락”이라고 진단했다.',
+    'KB증권은 “규제 우려에 나스닥 상장 중국 기업 급락”이라고 진단했다.',
+    'KB증권은 “이에 3대 지수 하락”이라고 진단했다.',
   ])assert.doesNotMatch(usPressText(withCause([text])).paragraphs[0]!,/"/,text);
   // The same reason dated the KST morning after the session does lead.
   assert.match(usPressText(withCause(['KB증권은 12월 11일 아침 리포트 「모닝코멘트」에서 “물가 부담에 3대 지수 3% 내외 하락”이라고 진단했다.'])).paragraphs[0]!,/KB증권은 11일 아침 보고서에서 "물가 부담에 3대 지수 3% 내외 하락"/);

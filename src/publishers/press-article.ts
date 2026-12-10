@@ -313,11 +313,13 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
 // A quote that states why the US indexes moved this session (review 71b0af78): it names a US index, gives a cause before it,
 // moves the same way as every one of the three indexes, is not about another market, and is not a forecast or a recap.
 // A dated quote counts only when it is dated the KST morning after the session.
-const US_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우|나스닥|S&P/;
+// '다우케미칼'·'나스닥 상장 …' name a company, not the index (review 2550fc6).
+const US_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰)|나스닥(?! ?상장)|S&P/;
 const US_CAUSE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|전망|예상|오늘 ?밤|금일|지난주|지난달|전일|전날|어제|이번 ?주|다음 ?주|가능성|할 것|여부|했으나|였으나|지만/;
 const US_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
 function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
-  const body=line.match(/"([^"]+)"/)?.[1];if(!body||US_CAUSE_REJECT.test(body)||/기대$/.test(body))return false;
+  // '이에 …' points back to a sentence the lead does not carry (review 2550fc6).
+  const body=line.match(/"([^"]+)"/)?.[1];if(!body||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
   const at=body.search(US_INDEX_WORD);if(at<=0)return false;
   // A cause clause ends before the index name: '…우려가 재부각되며 3대 지수', '…시사에 3대 지수'.
   if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(body.slice(0,at)+' '))return false;
