@@ -169,7 +169,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
-   const synthesized=selectAIEvents(events);if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
+   const synthesized=selectAIEvents(events,Date.parse(at));if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
    const corroboratingSources:NewsletterSourceLink[]=[];if(synthesized.some(item=>/베라 루빈/.test(item.topic))){try{const html=await this.text(AI_CORROBORATION.veraRubinGoogleCloud,'AI_INTELLIGENCE','ai:corroboration:google-cloud-vera-rubin',at,audit),plain=clean(html),lower=plain.toLowerCase();if(/vera\s+rubin/.test(lower)&&/a5x/.test(lower)){corroboratingSources.push(source('구글 클라우드 A5X·Vera Rubin 공식 발표',AI_CORROBORATION.veraRubinGoogleCloud,'Google Cloud'))}else throw new Error('AI_CORROBORATION_CONTENT_MISMATCH')}catch{}}
    const topics:VerifiedSearchTopic[]=synthesized.map(item=>({topicId:item.topicId,label:item.company,aliases:[item.publisher,item.topic],category:'AI_INTELLIGENCE',claimRefs:[item.link],sourceRefs:[item.link,...corroboratingSources.map(source=>source.url)],verificationStatus:'VERIFIED'})),searchContext=await collectPreRenderSearch(topics,at,this.environment),decision=buildAIEditorialDecision(synthesized,searchContext),observedDate=new Date(at).toISOString().slice(0,10),sources=dedupe([...decision.ordered.map(item=>source(item.company+' 공식 발표',item.link,item.publisher)),...corroboratingSources]);
    // The optional price section must never stop the AI article (e.g. an unverified calendar year only drops it).
@@ -371,9 +371,14 @@ const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=10,AI_MAX_ISSUES=3;
 const AI_TYPE_WEIGHT:Record<AIEventType,number>={infrastructure:3,launch:3,partnership:3,investment:3,adoption:2,policy:2,security:2,education:1,research:1};
 type SelectableAIEvent={topicId:string;publisher:string;publishedAt:string;basis:AIEvidenceBasis;eventType:AIEventType;richness?:number};
 /** Lead must rest on full first-party text; RSS-summary items may only support. One item per publisher first, then fill. */
-export function selectAIEvents<T extends SelectableAIEvent>(events:T[]):T[] {
- const score=(event:T)=>(event.basis==='OFFICIAL_PAGE'?4:0)+AI_TYPE_WEIGHT[event.eventType]+(event.richness??0)+Math.max(0,1-(Date.now()-Date.parse(event.publishedAt))/AI_WINDOW_MS);
- const ranked=[...events].sort((a,b)=>score(b)-score(a)),lead=ranked.find(event=>event.basis==='OFFICIAL_PAGE');
+// MOT (12/10 AI HOLD): a 3-day-old AWS regional-availability post outranked a same-day Google post on type weight alone
+// (launch 3 vs adoption 2, freshness worth at most 1), so the daily AI article led with news two editions old.
+const AI_FRESH_LEAD_MS=36*3600000;
+export function selectAIEvents<T extends SelectableAIEvent>(events:T[],now:number=Date.now()):T[] {
+ const score=(event:T)=>(event.basis==='OFFICIAL_PAGE'?4:0)+AI_TYPE_WEIGHT[event.eventType]+(event.richness??0)+Math.max(0,1-(now-Date.parse(event.publishedAt))/AI_WINDOW_MS);
+ const ranked=[...events].sort((a,b)=>score(b)-score(a)),fresh=(event:T)=>now-Date.parse(event.publishedAt)<=AI_FRESH_LEAD_MS;
+ // The lead is the best first-party page from the last 36 hours when there is one; older pages lead only when none is fresh.
+ const lead=ranked.find(event=>event.basis==='OFFICIAL_PAGE'&&fresh(event))??ranked.find(event=>event.basis==='OFFICIAL_PAGE');
  if(!lead)return [];
  const chosen=[lead];
  for(const event of ranked)if(chosen.length<AI_MAX_ISSUES&&!chosen.includes(event)&&!chosen.some(item=>item.publisher===event.publisher))chosen.push(event);

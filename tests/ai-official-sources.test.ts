@@ -225,3 +225,14 @@ test('screen diagnostics count why each publisher’s feed items were dropped be
   assert.ok((log['NVIDIA']!['KEPT']??0)>=1&&(log['Microsoft']!['KEPT']??0)>=1);
   assert.deepEqual(log['Meta'],{},'a publisher with no feed items is listed with no counts, so silence is visible');
 });
+
+test('MOT (12/10 AI HOLD): a same-day first-party page leads over an older higher-weight one',()=>{
+  // 12/10 12:30 KST run: AWS 'Claude Sonnet 5.5 … available in Japan' (12/7 08:00 GMT, launch) outranked Google
+  // 'Try your Google AI Ultra plan in eligible coding agents' (12/9 22:30 GMT, adoption).
+  const now=Date.parse('2026-12-10T03:33:00Z');
+  const aws={topicId:'aws',publisher:'Amazon AWS',publishedAt:'2026-12-07T08:00:00Z',basis:'OFFICIAL_PAGE' as const,eventType:'launch' as const,richness:2};
+  const google={topicId:'google',publisher:'Google AI',publishedAt:'2026-12-09T22:30:00Z',basis:'OFFICIAL_PAGE' as const,eventType:'adoption' as const,richness:2};
+  assert.deepEqual(selectAIEvents([aws,google],now).map(item=>item.topicId),['google','aws']);
+  // With no fresh first-party page, the older page still leads (no empty edition).
+  assert.deepEqual(selectAIEvents([aws,{...google,basis:'OFFICIAL_RSS_SUMMARY' as const}],now).map(item=>item.topicId),['aws','google']);
+});
