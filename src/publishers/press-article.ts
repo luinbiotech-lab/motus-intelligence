@@ -305,8 +305,13 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
     if(titled&&/증권|투자|리서치|자산/.test(titled[1]!)){const body=titled[3]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body)||out.some(line=>line.includes(body)))continue;
       out.push(`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`);}
   }
-  return [...new Set(out)].slice(0,2);
+  // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
+  // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
+  const unique=[...new Set(out)];
+  return [...unique.filter(line=>US_INDEX_CAUSE.test(line)),...unique.filter(line=>!US_INDEX_CAUSE.test(line))].slice(0,2);
 }
+// A quote that states why the indexes moved: it names an index (or the market) and carries a cause marker before the move.
+const US_INDEX_CAUSE=/"[^"]*(?:에|로|며|면서|으로|여파|영향|우려|부담|기대)[^"]*(?:3대 지수|지수|증시|뉴욕|다우|나스닥|S&P)[^"]*(?:하락|상승|급락|급등|반등|약세|강세|내림|오름)[^"]*"/;
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
  * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
@@ -425,7 +430,11 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     const policy=usPolicyEvent(view);
-    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
+    // Clark M5/M6 12/11: on a day an index moved 1% or more the wire and the top posts lead with the reason; the broker line
+    // that gives it sat three paragraphs down, so the lead read as prices only. That line now follows the first sentence.
+    const causeLead=main.some(item=>Math.abs(item.change)>=1)?quotes.find(line=>US_INDEX_CAUSE.test(line)):undefined;
+    if(causeLead)quotes.splice(quotes.indexOf(causeLead),1);
+    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${causeLead?` ${causeLead}`:''}${leadTail}`);
     const order=['dow-jones','sp500','nasdaq'].map(key=>main.find(item=>item.key===key)).filter((item):item is UsIndex=>Boolean(item));
     const clauses=order.map((item,i)=>`${i===0?`${josa(item.full,'은','는')} 전 거래일보다 `:`${josa(item.full,'은','는')} `}${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${fmt2(item.close)}${i<order.length-1?'에,':'에'}`);
     paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.`);
