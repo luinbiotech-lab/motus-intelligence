@@ -10,9 +10,9 @@ const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-2026120
 const withParagraphs=(texts:string[]):USMarketDailyViewModel=>({...view,deepSections:[{...view.deepSections![0]!,paragraphs:texts.map(text=>({...view.deepSections![0]!.paragraphs[0]!,text}))}]});
 
 test('Clark M5 (12/10): two brokers agreeing on the hike put the decision in the lead', () => {
-  assert.deepEqual(usPolicyEvent(view),{direction:'인상',level:'4.25',bp:25,upper:true});
+  assert.deepEqual(usPolicyEvent(view),{direction:'인상',level:'4.25',bp:null,upper:false});
   const lead=usPressText(view).paragraphs[0]!;
-  assert.match(lead,/^9일\(현지시간\) 미국 연방준비제도\(Fed\)가 기준금리를 상단 기준 4\.25%로 0\.25%포인트 인상한 가운데 뉴욕증시 3대 지수가 혼조세로 마감했다\./);
+  assert.match(lead,/^9일\(현지시간\) 미국 연방준비제도\(Fed\)가 기준금리를 4\.25%로 인상한 가운데 뉴욕증시 3대 지수가 혼조세로 마감했다\./);
 });
 
 test('Clark M5 (12/10): one broker alone, or brokers disagreeing, leave the lead as before', () => {
@@ -34,4 +34,33 @@ test('Clark M5 (12/10): a hold agreed by two brokers reads as 동결', () => {
   const v=withParagraphs(['KB증권은 「a」에서 “FOMC, 기준금리 4.25% 동결, 점도표 변화 없음”이라고 진단했다.','대신증권은 「b」에서 “美 연준 기준금리 4.25%로 만장일치로 동결 결정”이라고 진단했다.']);
   assert.deepEqual(usPolicyEvent(v),{direction:'동결',level:'4.25',bp:null,upper:false});
   assert.match(usPressText(v).paragraphs[0]!,/기준금리를 4\.25%로 동결한 가운데 뉴욕증시/);
+});
+
+const two=(a:string,b:string)=>withParagraphs([`KB증권은 「a」에서 “${a}”라고 진단했다.`,`대신증권 리서치센터는 「b」에서 “${b}”라고 진단했다.`]);
+
+test('PR #193 review: expectations, negations, recaps and other central banks are not a decision', () => {
+  for(const [a,b] of [
+    ['FOMC, 기준금리 4.25%로 25bp 인상 예상','연준, 기준금리 4.25%로 25bp 인상할 것으로 전망'],
+    ['연준 기준금리 4.25% 동결 가능성 높아','美 기준금리 4.25% 동결 전망 우세'],
+    ['연준 기준금리 4.25%로 인하 없이 동결','FOMC 기준금리 4.25%로 인하 대신 동결 선택'],
+    ['美 연준 동결 속 한은 기준금리 2.75%로 25bp 인하','미국 금리 경계 속 한국은행 기준금리 2.75%로 25bp 인하'],
+    ['ECB 기준금리 2.00%로 인하, 미국 증시 영향 제한','Fed 대기 속 ECB 기준금리 2.00%로 25bp 인하'],
+    ['지난주 FOMC, 기준금리를 4.25%로 25bp 인상','지난 10일 연준 기준금리 4.25%로 25bp 인상 이후 첫 CPI'],
+  ] as Array<[string,string]>)assert.equal(usPolicyEvent(two(a,b)),null,`${a} / ${b}`);
+});
+
+test('PR #193 review: one broker under two names, or a third broker disagreeing, gives no lead', () => {
+  const same=withParagraphs(['한국투자증권은 「a」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.','한국투자증권 리서치는 「b」에서 “美 기준금리 4.25%로 25bp 인상, 점도표 상향”이라고 진단했다.']);
+  assert.equal(usPolicyEvent(same),null);
+  const third=withParagraphs(['KB증권은 「a」에서 “美 기준금리 4.25%로 25bp 인상, 만장일치”라고 진단했다.','대신증권은 「b」에서 “美 기준금리 4.25%로 25bp 인상, 점도표 상향”이라고 진단했다.','NH투자증권은 「c」에서 “美 기준금리 4.50%로 50bp 인상, 시장 충격”이라고 진단했다.']);
+  assert.equal(usPolicyEvent(third),null);
+});
+
+test('PR #193 review: size and 상단 need two brokers; a non-Wednesday session gives no lead', () => {
+  assert.deepEqual(usPolicyEvent(two('美 기준금리 4.25%로 인상, 만장일치','美 기준금리 4.25%로 50bp 인상, 점도표 상향')),{direction:'인상',level:'4.25',bp:null,upper:false});
+  assert.deepEqual(usPolicyEvent(two('FOMC, 기준금리 상단 4.25%로 25bp 인상','美 기준금리 상단 4.25%로 25bp 인상. 만장일치')),{direction:'인상',level:'4.25',bp:25,upper:true});
+  assert.match(usPressText(two('FOMC, 기준금리 상단 4.25%로 25bp 인상','美 기준금리 상단 4.25%로 25bp 인상. 만장일치')).paragraphs[0]!,/기준금리를 상단 기준 4\.25%로 0\.25%포인트 인상한 가운데/);
+  const series=view.marketHistory.series.map(item=>item.key==='sp500'?{...item,dates:[...item.dates.slice(0,-1),'2026-12-10']}:item);
+  const thursday={...two('FOMC, 기준금리 상단 4.25%로 25bp 인상','美 기준금리 상단 4.25%로 25bp 인상. 만장일치'),marketHistory:{...view.marketHistory,series}};
+  assert.equal(usPolicyEvent(thursday),null);
 });

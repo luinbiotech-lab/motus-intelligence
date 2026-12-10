@@ -309,33 +309,43 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
 }
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
- * built from prices only and the decision sat in a broker quote further down. The decision is put in the lead only when
- * two different brokers' verbatim quotes in this run state the same direction and level (and the same size when given).
+ * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
+ * (a) the session is a Wednesday (scheduled FOMC decisions are announced on a Wednesday), (b) at least two different
+ * brokers' verbatim quotes name the US Fed as the subject of 기준금리 and state the decision as made (not expected, not
+ * a recap, no other central bank in the quote), and (c) no quote in the run disagrees on direction or level.
+ * The size and '상단' are printed only when two brokers state them the same way. Anything else: no lead claim.
  */
+type PolicyQuote={broker:string;direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean};
+const POLICY_FINAL=String.raw`(?=$|[.,;·)]|\s*(?:및|결정|했|단행|하며|하고|\(|,))`;
+const POLICY_MOVED=new RegExp(String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)`+POLICY_FINAL);
+const POLICY_HELD=new RegExp(String.raw`(?:FOMC|연준|Fed|美|미국)(?:,|은|는|이|가|의)? ?(?:연준 ?)?기준금리(?:를)?(?: (상단))? ?(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결`+POLICY_FINAL);
+const POLICY_REJECT=/한은|한국은행|ECB|유럽중앙은행|BOJ|일본은행|BOE|영란은행|중앙은행|지난|이후|앞서|전월|예상|전망|가능성|할 것|관측|기대|없이|대신/;
+function policyQuote(text:string):PolicyQuote|null {
+  // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
+  if(/요약:/.test(text))return null;
+  const m=text.match(/^(\S+(?: \S+)?)(?:은|는) [^“]*“([^”]{8,})”/);
+  const broker=m?.[1]!.split(' ').find(token=>/증권|투자|리서치|자산/.test(token));
+  if(!m||!broker)return null;
+  const body=m[2]!;
+  const moved=body.match(POLICY_MOVED),held=moved?null:body.match(POLICY_HELD);
+  if(!moved&&!held)return null;
+  // Expectation, recap or another central bank anywhere in the decision clause's quote: not a decided US fact.
+  const clause=body.slice(0,(moved??held)!.index!+(moved??held)![0].length+12);
+  if(POLICY_REJECT.test(clause))return null;
+  return moved?{broker,direction:moved[4] as '인상'|'인하',level:moved[2]!,bp:moved[3]?Number(moved[3]):null,upper:Boolean(moved[1])}
+    :{broker,direction:'동결',level:held![2]??null,bp:null,upper:Boolean(held![1])};
+}
 export function usPolicyEvent(view:USMarketDailyViewModel):{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean}|null {
-  const seen=new Map<string,{direction:'인상'|'인하'|'동결';level:string|null;bp:number|null;upper:boolean;brokers:Set<string>}>();
-  for(const section of view.deepSections??[])for(const p of section.paragraphs){
-    const m=p.text.match(/^(\S+(?: \S+)?)(?:은|는) [^“]*“([^”]{8,})”/);
-    // A broker 'summary' (요약: …) is not verbatim (Luin DISAGREE 2026-12-01), so it never backs a lead claim.
-    if(!m||/요약:/.test(p.text)||!/증권|투자|리서치|자산/.test(m[1]!))continue;
-    const body=m[2]!;
-    if(!/FOMC|연준|Fed|美|미국|연방/.test(body))continue;
-    const moved=body.match(/기준금리(?: 목표)?(?: 범위)?(?:를)?(?: (상단))? ?(\d\.\d{1,2})%로 ?(?:(\d{2})bp ?)?(인상|인하)/);
-    const held=moved?null:body.match(/기준금리(?:를)?(?: (상단))? ?(?:(\d\.\d{1,2})%(?:로|에서|를)? ?)?(?:만장일치로 )?동결/);
-    if(!moved&&!held)continue;
-    const event=moved?{direction:moved[4] as '인상'|'인하',level:moved[2]!,bp:moved[3]?Number(moved[3]):null,upper:Boolean(moved[1])}:{direction:'동결' as const,level:held![2]??null,bp:null,upper:Boolean(held![1])};
-    const key=`${event.direction}|${event.level??''}`;
-    const prev=seen.get(key)??{...event,brokers:new Set<string>()};
-    if(prev.bp!==null&&event.bp!==null&&prev.bp!==event.bp)return null;
-    prev.bp=prev.bp??event.bp;prev.upper=prev.upper||event.upper;prev.brokers.add(m[1]!.replace(/ 리서치센터$/,''));
-    seen.set(key,prev);
-  }
-  // Two brokers disagreeing on the decision means no lead claim at all.
-  if(new Set([...seen.values()].map(item=>item.direction)).size>1)return null;
-  const agreed=[...seen.values()].filter(item=>item.brokers.size>=2);
-  if(agreed.length!==1)return null;
-  const {direction,level,bp,upper}=agreed[0]!;
-  return {direction,level,bp,upper};
+  if(new Date(`${usSessionDate(view)}T12:00:00Z`).getUTCDay()!==3)return null;
+  const quotes:PolicyQuote[]=[];
+  for(const section of view.deepSections??[])for(const p of section.paragraphs){const q=policyQuote(p.text);if(q)quotes.push(q)}
+  if(!quotes.length)return null;
+  const directions=new Set(quotes.map(q=>q.direction)),levels=new Set(quotes.map(q=>q.level).filter(Boolean)),sizes=new Set(quotes.map(q=>q.bp).filter(v=>v!==null));
+  if(directions.size!==1||levels.size>1||sizes.size>1)return null;
+  const brokers=(pick:(q:PolicyQuote)=>boolean)=>new Set(quotes.filter(pick).map(q=>q.broker)).size;
+  if(brokers(()=>true)<2)return null;
+  const level=[...levels][0]??null;
+  return {direction:quotes[0]!.direction,level:level&&brokers(q=>q.level===level)>=2?level:null,bp:brokers(q=>q.bp!==null)>=2?[...sizes][0]!:null,upper:brokers(q=>q.upper)>=2};
 }
 function usPolicyClause(event:NonNullable<ReturnType<typeof usPolicyEvent>>):string {
   const level=event.level?`${event.upper?'상단 기준 ':''}${event.level}%`:'';
