@@ -311,6 +311,34 @@ const usPct=(value:number)=>pct2(value);
 const usUpDown=(value:number,form:'오른'|'올라'|'상승'|'올랐다')=>value>=0?form:({오른:'내린',올라:'내려',상승:'하락',올랐다:'내렸다'} as const)[form];
 const sinceStreak=(view:USMarketDailyViewModel)=>{const m=(view.narrative?.analysis??[]).join(' ').match(/S&P 500은 (\d+)거래일 연속 (상승|하락)/);return m?{days:Number(m[1]),up:m[2]==='상승'}:null};
 const fromPeak=(view:USMarketDailyViewModel)=>{const m=((view.narrative?.facts??[]).find(item=>item.startsWith('S&P 500'))??'').match(/최근 (\d+)거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);return m?{days:Number(m[1]),level:m[2]!,month:Number(m[3]),day:Number(m[4]),gap:Number(m[5])}:null};
+/**
+ * Clark M6 12/9: the top posts led with '3거래일 만에 반등' and '나스닥 24,000선 회복'; MOTUS had neither. From the
+ * session closes only: a turn after two or more sessions the other way, and a crossed round level (Dow·Nasdaq
+ * 1,000, S&P 500 500). Nothing is printed when the history does not end on the article's session.
+ */
+export function usTurnSentence(view:USMarketDailyViewModel):string|null {
+  const h=(view as unknown as {marketHistory?:{asOf?:string;series?:Array<{key:string;closes:number[];dates:string[]}>}}).marketHistory;if(!h?.series)return null;
+  const NAME:Record<string,[string,number]>={'dow-jones':['다우',1000],sp500:['S&P 500',500],nasdaq:['나스닥',1000]};
+  const turns=new Map<string,string[]>(),levels:string[]=[];
+  for(const key of ['dow-jones','sp500','nasdaq']){
+    const series=h.series.find(item=>item.key===key);if(!series||series.closes.length<4||series.dates.at(-1)!==h.asOf)continue;
+    const c=series.closes,today=Math.sign(c.at(-1)!-c.at(-2)!);if(!today)continue;
+    let run=0;for(let i=c.length-2;i>0;i--){if(Math.sign(c[i]!-c[i-1]!)===-today)run++;else break}
+    const [name,step]=NAME[key]!;
+    // A run that reaches the start of the series is only a lower bound; an exact count is never printed from it (review 12/9).
+    if(run>=2&&run<c.length-2){const label=`${run+1}거래일 만에 ${today>0?'반등':'반락'}`;turns.set(label,[...(turns.get(label)??[]),name])}
+    const before=Math.floor(c.at(-2)!/step),after=Math.floor(c.at(-1)!/step);
+    if(before!==after){const level=(today>0?after:before)*step;// '회복' only when an earlier close was at or above the level; a first crossing is '넘어섰다' (review 12/9).
+const regained=c.slice(0,-2).some(close=>close>=level);levels.push(`${josa(name,'은','는')} ${level.toLocaleString('en-US')}선${today>0?(regained?'을 회복했다':'을 넘어섰다'):' 아래로 내려갔다'}`)}
+  }
+  const out:string[]=[];
+  const groups=[...turns].map(([label,names])=>({days:label.split('거래일')[0]!,verb:label.endsWith('반등')?'반등':'반락',who:names.length>1?`${names.slice(0,-1).join('·')}${josa(names.slice(0,-1).join('·'),'과','와').slice(-1)} ${names.at(-1)}`:names[0]!}));
+  if(groups.length&&groups.every(g=>g.verb===groups[0]!.verb))out.push(`${groups.map(g=>`${josa(g.who,'은','는')} ${g.days}거래일 만에`).join(', ')} ${groups[0]!.verb}했다.`);
+  // Mixed directions keep each turn as its own clause instead of dropping both (review 12/9).
+  else if(groups.length)out.push(groups.map((g,i)=>`${josa(g.who,'은','는')} ${g.days}거래일 만에 ${g.verb}${i<groups.length-1?'했고':'했다.'}`).join(' '));
+  if(levels.length)out.push(levels.map((text,i)=>i<levels.length-1?text.replace(/다$/,'고'):text).join(', ')+'.');
+  return out.length?out.join(' '):null;
+}
 const dayWord=(days:number)=>({2:'이틀',3:'사흘',4:'나흘',5:'닷새'} as Record<number,string>)[days]??`${days}거래일`;
 
 /** Composer fact line in wire wording: '…과 비교하면 +26bp이다' → '…보다는 26bp 높다', '범위 a%~b%에서 하단이다' → '범위(a~b%)의 하단이다'. */
@@ -346,6 +374,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     if(russell)extra.push(`${josa(russell.full,'은','는')} ${usPct(russell.change)}% ${usUpDown(russell.change,'올랐다')}.`);
     const sox=usSox(view);
     if(sox)extra.push(`반도체 종목으로 구성된 필라델피아 반도체지수(SOX)는 ${usPct(sox.change)}% ${usUpDown(sox.change,'오른')} ${sox.level}에 마감했다.`);
+    const turn=usTurnSentence(view);if(turn)extra.unshift(turn);
     if(extra.length)paragraphs.push(extra.join(' '));
     void dow;
   }
