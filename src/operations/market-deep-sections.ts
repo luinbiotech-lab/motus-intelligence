@@ -5,7 +5,7 @@
  */
 import {josa} from './ai-generic-synthesis.js';
 import {analystLabel,koreanDateLabel,type BrokerBrief,type BrokerDigest,type BrokerReport,type BrokerResearchBundle} from './broker-briefs.js';
-import {displayName,moveWord,signedPct,absPct,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
+import {displayName,moveWord,signedPct,absPct,US_KOREAN_NAMES,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
 import type {WireReport} from './market-wire.js';
 import {pressEok,pressFlow,quotative} from './market-narrative.js';
 
@@ -50,6 +50,19 @@ const KOREA_MARKET=/코스피|KOSPI|양대 지수|코스닥|KOSDAQ|국내 증시
 const OTHER_FOR_KOREA=/뉴욕|미 증시|미국 증시|나스닥|S&P|다우|알파벳|마이크로소프트|\bMS\b|아마존|엔비디아|애플|메타|테슬라|인텔|구글|오라클|Oracle|Vertiv|Microsoft|Alphabet|Amazon|Nvidia|Apple|Tesla|Intel|Broadcom|\b[A-Z]{2,5}\(\+|\b[A-Z]{2,5}\(-|\b[A-Z]{2,5}\(시외/;
 
 /** Splits each broker's session commentary into drivers and cautions, one short quote per broker for each. */
+// Clark M5 12/9: a US close article quoted '자동차주 약세에 유럽 대표지수 0.3% 하락' (another market) and
+// '한- GDP, 미- 금리결정, FOMC 기자 회견' (an agenda list, not a sentence). Neither explains the session.
+const AGENDA_FRAGMENT=/(?:^|[\s,(])[가-힣A-Za-z]{1,3}-\s/;
+const OTHER_FOR_US=/유럽|유로존|유로스톡스|독일|영국|프랑스|일본|닛케이|중국|홍콩|항셍|상해|상하이|대만/;
+const US_MARKET_WORDS=/뉴욕|미국|美|미 증시|나스닥|S&P|다우|필라델피아|미 국채/;
+// A line naming a foreign index is about that market, whatever US words it also carries (review BLOCKER 12/9).
+const FOREIGN_INDEX=/닛케이|항셍|가권|유로스톡스|범유럽|DAX|상해종합|토픽스|CAC/;
+// Companies listed abroad first, and names that are also common words ('비자 면제'), do not make a line about the
+// US session; a name may be followed only by a particle ('엔비디아가'), never by more Hangul ('메타버스').
+const NOT_US_SIGNAL=new Set(['알리바바','니오','PDD','TSMC','ASML','노보노디스크','비자']);
+const US_NAMES=Object.values(US_KOREAN_NAMES).filter(name=>name.length>=2&&!NOT_US_SIGNAL.has(name)).map(name=>new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:(?![가-힣])|(?=(?:가|는|은|이|의|에|와|과|도|를|을|로|만)(?![가-힣])))'));
+// A foreign cause that moved a US stock ('중국 수출 규제에 엔비디아 하락') still explains the US session (review MINOR 12/9).
+const US_MARKET={test:(text:string)=>!FOREIGN_INDEX.test(text)&&(US_MARKET_WORDS.test(text)||US_NAMES.some(name=>name.test(text)))};
 function causes(briefs:BrokerBrief[],region:'US'|'KOREA'){
   const drivers:Pick[]=[],cautions:Pick[]=[];
   for(const brief of briefs){
@@ -57,7 +70,7 @@ function causes(briefs:BrokerBrief[],region:'US'|'KOREA'){
     // A report whose title names only the other market never explains this one.
     if(region==='KOREA'?/미국|뉴욕|美|해외 ?증시|US market/i.test(brief.report.title)&&!/코스피|코스닥|국내|KOSPI|한국/.test(brief.report.title):/코스피|코스닥|국내 ?증시|KOSPI|KOSDAQ/.test(brief.report.title)&&!/미국|뉴욕|美|글로벌/.test(brief.report.title))continue;
     // A line under a regional heading can still be about the other market; it never explains this one.
-    const items=brief.statements.filter(item=>item.region===region&&item.text.length<=130&&!(region==='KOREA'?OTHER_FOR_KOREA.test(item.text)&&!KOREA_MARKET.test(item.text):KOREA_MARKET.test(item.text)));
+    const items=brief.statements.filter(item=>item.region===region&&item.text.length<=130&&!AGENDA_FRAGMENT.test(item.text)&&!(region==='KOREA'?OTHER_FOR_KOREA.test(item.text)&&!KOREA_MARKET.test(item.text):KOREA_MARKET.test(item.text)||OTHER_FOR_US.test(item.text)&&!US_MARKET.test(item.text)));
     // The best explanation of the session is the driver whatever its direction (a bearish close explained by
     // 'concerns' is still the explanation); a caution is a different statement that flags a risk.
     // Only a statement that gives a reason counts; a restatement of index moves explains nothing.
@@ -414,7 +427,7 @@ export function composeRatesComment(input:{label?:string;points:RatePoint[];sess
   paragraphs.push({text:fact});
   // 2. Why: only a sourced sentence about rates. Broker statements first, then economy reports, then a wire sentence.
   const briefs=input.bundle?.briefs??[];
-  const statements=briefs.flatMap(brief=>brief.statements.filter(item=>item.region==='US'&&RATE_CORE.test(item.text)).map(item=>({text:item.text,report:brief.report})));
+  const statements=briefs.flatMap(brief=>brief.statements.filter(item=>item.region==='US'&&RATE_CORE.test(item.text)&&!AGENDA_FRAGMENT.test(item.text)).map(item=>({text:item.text,report:brief.report})));
   const economy=(input.bundle?.economy??[]).flatMap(report=>report.summary.filter(text=>RATE_CORE.test(text)).map(text=>({text,report})));
   const picks=[...new Map([...statements,...economy].map(item=>[item.text.replace(/\s+/g,' ').trim(),item])).values()].slice(0,2);
   if(picks.length)for(const pick of picks)paragraphs.push({text:`${subject(pick.report)} 「${pick.report.title}」에서 금리에 대해 ${said([quote(pick.text)])} 짚었다.`,source:reportSource(pick.report)});
