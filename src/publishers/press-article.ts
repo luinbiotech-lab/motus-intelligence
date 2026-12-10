@@ -10,7 +10,7 @@
  */
 import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
-import {josa} from '../operations/ai-generic-synthesis.js';
+import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
 import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
@@ -432,12 +432,20 @@ function aiStocks(view:AIIntelligenceDailyViewModel):{rows:AiStock[];session:str
   const session=section.intro?.match(/(\d{4}-\d{2}-\d{2})/)?.[1]??null;
   return {section,session,rows:section.bars!.filter(bar=>Number.isFinite(bar.value)).map(bar=>{const m=bar.label.match(/^(.*?)\s+([A-Z.\-]+)$/);return {name:(m?.[1]??bar.label).trim(),ticker:m?.[2]??'',change:Math.round(bar.value*100)/100}})};
 }
-/** A broker or wire sentence already in quoted wire form ('A는 …에서 “…”라고 진단했다'), shortened to the date and the quote. */
-function wireQuote(text:string):string|null {
-  const m=text.match(/^(\S+?)(?:은|는) (\d+)월 (\d+)일 (아침 )?(?:리포트|보고서) 「.+?」에서 “([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚)했다\.$/);
-  if(m){const body=m[5]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||body.length>160)return null;return `${josa(m[1]!,'은','는')} ${Number(m[3])}일 ${m[4]??''}보고서에서 "${body}"${quotative(body)} ${m[6]}했다.`.replace(/  +/g,' ')}
-  const n=text.match(/^(?:경계 요인도 제시됐다\. )?(\S+?)(?:은|는) “([^”]{8,})”(?:이라고|라고|고) (짚|진단|분석|평가)했다\.$/);
-  if(n){const body=n[2]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||body.length>160)return null;return `${josa(n[1]!,'은','는')} "${body}"${quotative(body)} ${n[3]==='짚'?'짚었다':`${n[3]}했다`}.`}
+/**
+ * A broker or wire sentence already in quoted wire form ('A는 …에서 “…”라고 진단했다'), shortened to the date and the quote.
+ * 2026-12-08 AI (PR #198 review): the composer also writes 'A는 「T」에서 “…”', 'A는 「T」 보고서에서 “…”' and '…라고 경계했다';
+ * none of them matched, so the brokers' explanation of the 5.7% drop in the title was dropped from the body.
+ */
+const QUOTE_VERB='진단했다|분석했다|전망했다|평가했다|설명했다|짚었다|경계했다|밝혔다';
+export function wireQuote(text:string):string|null {
+  const ok=(raw:string)=>{const body=raw.replace(/\.$/,'');return /\.\.|…/.test(body)||body.length>160?null:body};
+  const m=text.match(new RegExp(`^(\\S+?)(?:은|는) (\\d+)월 (\\d+)일 (아침 )?(?:리포트|보고서) 「.+?」에서 “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
+  if(m){const body=ok(m[5]!);return body?`${josa(m[1]!,'은','는')} ${Number(m[3])}일 ${m[4]??''}보고서에서 "${body}"${quotative(body)} ${m[6]}.`.replace(/  +/g,' '):null}
+  const t=text.match(new RegExp(`^(\\S+?)(?:은|는) (?:\\d+월 \\d+일 )?「.+?」(?: (?:아침 )?(?:리포트|보고서))?에서 “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
+  if(t){const body=ok(t[2]!);return body?`${josa(t[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} ${t[3]}.`:null}
+  const n=text.match(new RegExp(`^(?:경계 요인도 제시됐다\\. )?(\\S+?)(?:은|는) “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
+  if(n){const body=ok(n[2]!);return body?`${josa(n[1]!,'은','는')} "${body}"${quotative(body)} ${n[3]}.`:null}
   return null;
 }
 const COMPANY_PARTICLE=(name:string)=>josa(name,'은','는');
@@ -467,21 +475,23 @@ export function watchLine(watchFor:string):string|null {
   return `앞으로는 ${josa(what,'이','가')} 관심이다.`;
 }
 function announcement(issue:AIIntelligenceDailyViewModel['issues'][number],withReading=true,watch:string|null=null):string[] {
-  const first=issue.whatHappened[0]??'',rest=issue.whatHappened.slice(1).join(' ');
+  const first=issue.whatHappened[0]??'';
   const m=first.match(/^(.+?)(?:은|는) (\d{4})년 (\d+)월 (\d+)일(?:\(한국 시간\))? (.+?)에 「(.+?)」 제목의 (?:발표|글|공지)를 게시했다\.?$/);
   const factSource=m?[...issue.whatHappened.slice(1),issue.coreContent??'']:[...issue.whatHappened,issue.coreContent??''];
   const raw=[...new Set(factSource.flatMap(splitSentences).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)))];
   // The synthesis's catalogue lines (product, named party, figures) become one sentence instead of three '원문에는' lines.
-  const product=raw.map(text=>text.match(/^원문에서 언급된 제품·플랫폼은 (.+?)이다\.$/)?.[1]).find(Boolean),party=raw.map(text=>text.match(/^원문에서 함께 언급된 국가·기업은 (.+?)이다\.$/)?.[1]).find(Boolean),figures=raw.map(text=>text.match(/^원문은 (.+?) 등의 수치를 명시했다\.$/)?.[1]).find(Boolean);
-  const named=[product,party].filter((value):value is string=>Boolean(value)),catalogue=named.length||figures?`원문에는 ${named.length?`${named.length===2?`${josa(named[0]!,'과','와')} ${named[1]}`:named[0]}${josa(named.at(-1)!,'이','가').slice(-1)} 언급됐${figures?'고':'다.'}`:''}${figures?`${named.length?' ':''}${figures} 등의 수치가 제시됐다.`:''}`:'';
+  const figures=raw.map(text=>text.match(/^원문은 (.+?) 등의 수치를 명시했다\.$/)?.[1]).find(Boolean);
+  // PR #198 review (2026-12-08 AI): '원문에는 Cosmos가 언급됐다' tells the reader nothing and reads machine-made. Only stated
+  // figures are kept, as one sentence; bare product or party names are not printed.
+  const catalogue=figures?`발표에는 ${figures} 등의 수치가 담겼다.`:'';
   const facts=[...raw.filter(text=>!/^원문에서 언급된 제품·플랫폼은|^원문에서 함께 언급된 국가·기업은|^원문은 .+ 등의 수치를 명시했다/.test(text)).map(factLine),...(catalogue?[catalogue]:[])];
   const reading=!withReading?[]:splitSentences((issue.whyItMatters??'').replace(/^MOTUS 분석:\s*/,'')).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)&&!/다음 확인|확인해야|지켜봐야/.test(text)).map(hedge).filter((text):text is string=>Boolean(text)).map((text,i,all)=>i>0&&/풀이된다\.$/.test(all[i-1]!)&&/풀이된다\.$/.test(text)?text.replace(/풀이된다\.$/,'보인다.'):text);
   // Two interpretive endings in a row read machine-made (Luin L2, 2026-12-02): the second one becomes '보인다'.
   const out:string[]=[];
   if(m){
-    const product=rest.match(/발표의 중심 제품·플랫폼은 (.+?)(?:이다|다)\./)?.[1],topic=rest.match(/(?:원문 본문은|발표 제목과 본문은) (.+?)에 관한 내용을 다룬다/)?.[1];
-    const what=topic?`${product?`${product} 관련 `:''}${topic.replace(/ 공개$/,'')}`:null;
-    out.push(`${COMPANY_PARTICLE(m[1]!)} ${Number(m[4])}일(한국 시간) ${m[5]}에 「${m[6]}」 제목의 글을 올렸다.${what?` ${josa(what,'을','를')} 다룬 내용이다.`:''}`);
+    // The synthesis's topic ('AI 투자 확대를 다룬 내용이다') is a type label from keyword rules, not the post's content
+    // (PR #198: a supplier/manufacturing post was printed as 'AI 투자 확대'); it is not printed.
+    out.push(`${COMPANY_PARTICLE(m[1]!)} ${Number(m[4])}일(한국 시간) ${m[5]}에 「${m[6]}」 제목의 글을 올렸다.`);
   }
   if(facts.length)out.push(facts.join(' '));
   // Fact paragraphs first, then the interpretation paragraph, then the verifiable indicators to follow.
@@ -489,10 +499,14 @@ function announcement(issue:AIIntelligenceDailyViewModel['issues'][number],withR
   if(reading.length||close)out.push([...reading,...(close?[close]:[])].join(' '));
   return out;
 }
+const TYPE_LABEL=new RegExp(`, (?:${Object.values(AI_EVENT_TEMPLATES).map(item=>item.topic).join('|')})(?: 공개)?$`);
 const splitSentences=(text:string)=>text.split(/(?<=다\.)\s+/).map(item=>item.trim()).filter(Boolean);
 function aiReports(view:AIIntelligenceDailyViewModel):string|null {
   const text=(view.deepSections??[]).find(item=>item.key==='ai-broker-research')?.paragraphs.map(p=>p.text).find(item=>/투자의견만 공개된/.test(item));if(!text)return null;
-  const found=[...text.matchAll(/([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].slice(0,4).map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))}));
+  // PR #198: a report is printed only when its broker is among the article's sources (한화투자증권 on 한온시스템 was printed
+  // with no source, because the composer kept only the first listed report's link).
+  const cited=view.sources.map(source=>`${source.publisher??''} ${source.label}`).join('\n');
+  const found=[...text.matchAll(/([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))})).filter(item=>cited.includes(item.broker)).slice(0,4);
   const byBroker=new Map<string,typeof found>();for(const item of found)byBroker.set(item.broker,[...(byBroker.get(item.broker)??[]),item]);
   // One sentence per broker: 'iM증권은 LG유플러스와 SK텔레콤 목표주가를 각각 1만9천500원, 11만2천원으로 제시했다.'
   const items=[...byBroker].map(([broker,list])=>list.length===1?`${josa(broker,'은','는')} ${list[0]!.company} 목표주가로 ${list[0]!.target}을 제시했다.`:`${josa(broker,'은','는')} ${list.slice(0,-1).map(item=>josa(item.company,'과','와')).join(' ')} ${list.at(-1)!.company} 목표주가를 각각 ${list.map(item=>item.target).join(', ')}으로 제시했다.`);
@@ -506,7 +520,9 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   const watchFor=(issue:AIIntelligenceDailyViewModel['issues'][number])=>{const company=issue.headline.split(/,|…/)[0]!.trim();return view.whatToWatch.find(item=>company&&item.headline.includes(company))?.watchFor??null};
   // Two announcements of the same type share one type-level watch line; print it once (2026-12-08 AI HOLD: boilerplate prose repetition).
   const usedWatch=new Set<string>();
-  const news=view.issues.map(issue=>{const watch=watchFor(issue),line=watch?watchLine(watch):null;const keep=line&&!usedWatch.has(line)?watch:null;const list=announcement(issue,!issueLed,keep);if(keep&&line&&list.some(text=>text.includes(line)))usedWatch.add(line);return list}).filter(list=>list.length);
+  // PR #198: on a broker-led day announcements are facts only, so no forward line is printed for any of them (consistent
+  // across announcements); otherwise the type-level line is printed once (2026-12-08 boilerplate repetition HOLD).
+  const news=view.issues.map(issue=>{const watch=issueLed?null:watchFor(issue),line=watch?watchLine(watch):null;const keep=line&&!usedWatch.has(line)?watch:null;const list=announcement(issue,!issueLed,keep);if(keep&&line&&list.some(text=>text.includes(line)))usedWatch.add(line);return list}).filter(list=>list.length);
   const dek:string[]=[],paragraphs:string[]=[];
   if(sorted.length>=3){
     const up=sorted.filter(row=>row.change>0).length,down=sorted.filter(row=>row.change<0).length,weak=sorted.slice(-2).reverse(),strong=sorted[0]!;
@@ -516,10 +532,17 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
     dek.push(`AI 대표 종목 ${sorted.length}개 중 ${mostlyDown?`${down}개 하락`:`${up}개 상승`}…${leaders.map(row=>`${row.name} ${pct2(row.change)}%`).join('·')} ${mostlyDown?'약세':'강세'}`);
     paragraphs.push(`${day}미국 증시에서 AI 대표 종목 ${sorted.length}개 가운데 ${mostlyDown?`${down}개가 내렸다`:up===sorted.length?'모두 올랐다':`${up}개가 올랐다`}. ${leaders.map((row,i)=>`${josa(row.name,i===0?'이':'이','가')} ${pct2(row.change)}%`).join(', ')} ${mostlyDown?'내렸고':'올랐고'}${mostlyDown&&strong.change>0?` ${josa(strong.name,'은','는')} ${pct2(strong.change)}% 올랐다.`:!mostlyDown&&sorted.at(-1)!.change<0?` ${josa(sorted.at(-1)!.name,'은','는')} ${pct2(sorted.at(-1)!.change)}% 내렸다.`:' 나머지 종목도 같은 방향으로 움직였다.'}`.replace(/올랐고 나머지/,'올랐고, 나머지').replace(/내렸고 나머지/,'내렸고, 나머지'));
   }
-  paragraphs.push(...quotes.slice(0,3));
+  // Quotes that name the title's stock come first, so the cause the title promises is never cut by the limit (review of PR #198).
+  const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
+  paragraphs.push(...(titleStock?[...quotes.filter(text=>text.includes(titleStock)),...quotes.filter(text=>!text.includes(titleStock))]:quotes).slice(0,4));
   const reports=aiReports(view);if(reports)paragraphs.push(reports);
   const companies=view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean);
-  if(view.issues[0]){const issue=view.issues[0];dek.push(issue.headline.replace(/, /,', ').slice(0,40))}
+  // The second dek line carries the brokers' reason for the title's mover when one is quoted (PR #198: the title promised a
+  // cause the article never gave). A keyword-rule type label ('엔비디아, AI 투자 확대') is never shown as a dek line.
+  const focus=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
+  const reason=focus?quotes.map(text=>text.match(/^(\S+?)(?:은|는) (?:\d+일 (?:아침 )?)?(?:보고서에서 )?"([^"]+)"/)).filter((m):m is RegExpMatchArray=>Boolean(m&&m[2]!.includes(focus)&&m[2]!.length<=40)).sort((a,b)=>a[2]!.length-b[2]!.length)[0]:undefined;
+  if(reason)dek.push(`${reason[1]} "${reason[2]}"`);
+  else if(view.issues[0]&&!TYPE_LABEL.test(view.issues[0].headline))dek.push(view.issues[0].headline.slice(0,40));
   const newsHead=news.length?`${companies.slice(0,3).join('·')} 발표`:null;
   // Without market data the first announcement leads the article.
   if(!paragraphs.length&&news.length)paragraphs.push(...news.shift()!);
@@ -534,7 +557,9 @@ export function renderAIPressArticle(view:AIIntelligenceDailyViewModel):DailyMas
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
   if(rows.length>=3){
     const label=session?`${Number(session.slice(5,7))}월 ${Number(session.slice(8,10))}일`:'직전 정규장';
-    parts.push(figure('ai-stocks-figure',opsImage(section?.image)||divergingSvg(rows.map(row=>({label:row.name,value:row.change})),'AI 대표 종목 등락률',`${label}, %`),`미국 상장 AI 대표 종목 ${rows.length}개의 ${label}${session?'(현지시간)':''} 등락률. 자료: 야후 파이낸스`));
+    // PR #198: a stored chart's alt text may list only the top gainers; it is rebuilt from every bar.
+    const image=section?.image?{...section.image,alt:`${section.image.alt.split(':')[0]}: ${rows.map(row=>`${row.name} ${row.ticker} ${row.change>0?'+':''}${row.change.toFixed(2)}%`.replace(/  +/g,' ')).join(', ')}`}:undefined;
+    parts.push(figure('ai-stocks-figure',opsImage(image)||divergingSvg(rows.map(row=>({label:row.name,value:row.change})),'AI 대표 종목 등락률',`${label}, %`),`미국 상장 AI 대표 종목 ${rows.length}개의 ${label}${session?'(현지시간)':''} 등락률. 자료: 야후 파이낸스`));
   }
   if(text.newsHead&&text.newsParagraphs.length)parts.push(`<section data-section="ai-news">${H2(text.newsHead)}${text.newsParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   parts.push(related(view.relatedPosts,'AI 인텔리전스'));
