@@ -1,0 +1,15 @@
+{
+  "collectedAt": "2026-12-10T18:43:37.439Z",
+  "signalDate": null,
+  "provider": null,
+  "freshness": "NO_SEARCH_SIGNAL",
+  "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
+  "warnings": [],
+  "orderedTopicIds": [
+    "ai:1",
+    "ai:4"
+  ],
+  "selectedSecondaryTopicId": null,
+  "factsChanged": false,
+  "gateOverride": false
+}

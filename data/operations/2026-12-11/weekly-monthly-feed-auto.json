@@ -5,5 +5,12 @@
     "publicationId": "motus-live-2026-12-11:korea",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
     "publishedAt": "2026-12-10T17:15:06+09:00"
+  },
+  {
+    "idempotencyKey": "weekly:motus-live-2026-12-10:ai",
+    "category": "AI_INTELLIGENCE",
+    "publicationId": "motus-live-2026-12-10:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html",
+    "publishedAt": "2026-12-11T03:43:58+09:00"
   }
 ]

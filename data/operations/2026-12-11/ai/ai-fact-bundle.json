@@ -1,0 +1,105 @@
+{
+  "schema": "motus.ai-facts/1",
+  "bundleHash": "56004418a5ec2721",
+  "operationDate": "2026-12-10",
+  "sessionDate": null,
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "calendar",
+      "text": "기사 발행일은 2026-12-10이다.",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "F2",
+      "kind": "official",
+      "text": "구글은 2026년 12월 11일(한국 시간) 공식 블로그에 「New updates to SynthID Detector」 제목의 발표를 게시했다. 원문 본문은 AI 협력 확대에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 오픈AI, 엔비디아, 카카오이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+    },
+    {
+      "id": "F3",
+      "kind": "official",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 07일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 발표를 게시했다. Claude Sonnet 5.5는 이제 이용할 수 있다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
+    },
+    {
+      "id": "F4",
+      "kind": "price",
+      "text": "10개 종목 가운데 6개가 오르고 4개가 내렸다. AMD(AMD)가 +4.51%로 가장 많이 올랐고, 마이크로소프트(MSFT)는 -3.98%로 가장 많이 내렸다."
+    },
+    {
+      "id": "F5",
+      "kind": "price",
+      "text": "AMD AMD: 직전 정규장 등락 +4.51%"
+    },
+    {
+      "id": "F6",
+      "kind": "price",
+      "text": "엔비디아 NVDA: 직전 정규장 등락 +2.28%"
+    },
+    {
+      "id": "F7",
+      "kind": "price",
+      "text": "오라클 ORCL: 직전 정규장 등락 +2.23%"
+    },
+    {
+      "id": "F8",
+      "kind": "price",
+      "text": "팔란티어 PLTR: 직전 정규장 등락 +2.16%"
+    },
+    {
+      "id": "F9",
+      "kind": "price",
+      "text": "브로드컴 AVGO: 직전 정규장 등락 +1.39%"
+    },
+    {
+      "id": "F10",
+      "kind": "price",
+      "text": "TSMC TSM: 직전 정규장 등락 +1.12%"
+    },
+    {
+      "id": "F11",
+      "kind": "price",
+      "text": "알파벳 GOOGL: 직전 정규장 등락 -0.71%"
+    },
+    {
+      "id": "F12",
+      "kind": "price",
+      "text": "아마존 AMZN: 직전 정규장 등락 -0.72%"
+    },
+    {
+      "id": "F13",
+      "kind": "price",
+      "text": "메타 META: 직전 정규장 등락 -1.43%"
+    },
+    {
+      "id": "F14",
+      "kind": "price",
+      "text": "마이크로소프트 MSFT: 직전 정규장 등락 -3.98%"
+    },
+    {
+      "id": "F15",
+      "kind": "broker",
+      "text": "유안타증권은 「③ CPI 발표 임박, 헤드라인 -0.1% 전망」에서 “한국시간 12/10(목) 22:30 美 소비자물가지수(CPI) 발표 예정”, “브로드컴이 AI 칩 매출 245% 급증에 힘입어 실적 상회, 1분기 매출 전망치 상회 제시”, “마이크론이 S&P 500 상승 주도, 자사주 매입 락업 만료와 급락 후 반등 겹침”이라고 밝혔다.",
+      "publisher": "유안타증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/market/18/20261210_market_569297000.pdf"
+    },
+    {
+      "id": "F16",
+      "kind": "broker",
+      "text": "LG씨엔에스: 대신증권, 2026-12-10 리포트 「증가하는 AI 해킹, 외양간 고쳐드립니다」, 투자의견 Buy, 목표주가 110,000원.",
+      "publisher": "대신증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/company/15/20261210_company_346558000.pdf",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "F17",
+      "kind": "broker",
+      "text": "iM증권은 12월 10일 「삼성전자가 휴머노이드를 만드는 시대 (비어있는 공급망, 부품 업체들의 기회)」 산업 리포트에서 “삼성전자가 휴머노이드 사업 진출을 사실상 공식화했다”, “언론 보도에 따르면 삼성전자 이사회는 26.11.26 서울 R&D 캠퍼스의 RX 사업추진실을 찾아 약 1시간 30분간 휴머노이드 시연을 참관했고, 이를 거쳐 CES 2027공개를 최종 확정한 것으로 알려졌다”고 분석했다.",
+      "publisher": "iM증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/industry/61/20261210_industry_254285000.pdf"
+    }
+  ]
+}
