@@ -8,7 +8,9 @@ import type {AIIntelligenceDailyViewModel} from '../src/intelligence/daily-maste
 // MO-63 (12/7 AI article): 'SK증권은 돈 잘 버는 AI 목표주가로 1만4천500원을 제시했다' — the company is 매드업(0039P0),
 // 「돈 잘 버는 AI」 is the report title. The letter-bearing KRX code left the company null and the title stood in.
 const base=JSON.parse(readFileSync(new URL('../../tests/fixtures/ai-view-20261208.json',import.meta.url),'utf8')) as AIIntelligenceDailyViewModel;
-const withResearch=(text:string)=>({...base,deepSections:[...(base.deepSections??[]).filter(item=>item.key!=='ai-broker-research'),{key:'ai-broker-research',title:'증권가',paragraphs:[{text}]}]}) as unknown as AIIntelligenceDailyViewModel;
+// PR #198: a rating line is printed only when its broker is cited, so the brokers named here are given sources.
+const cited=[{label:'한화투자증권 「한온시스템」',url:'https://example.com/hanwha',publisher:'한화투자증권'},{label:'SK증권 「돈 잘 버는 AI」',url:'https://example.com/sk',publisher:'SK증권'}];
+const withResearch=(text:string)=>({...base,sources:[...base.sources,...cited],deepSections:[...(base.deepSections??[]).filter(item=>item.key!=='ai-broker-research'),{key:'ai-broker-research',title:'증권가',paragraphs:[{text}]}]}) as unknown as AIIntelligenceDailyViewModel;
 
 test('MO-63: a letter-bearing KRX code still yields the company', ()=>{
   const html='<table><tr><td>2026-12-02</td><td><a href="/analysis/downpdf?report_idx=1"><strong>매드업(0039P0) 돈 잘 버는 AI</strong></a></td><td>매수</td><td>14,500</td><td>홍길동</td><td>SK증권</td></tr></table>';
