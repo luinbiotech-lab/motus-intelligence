@@ -265,8 +265,19 @@ function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):s
 export const TELEGRAM_CHANNEL_URL='https://t.me/motus_briefing';
 // 2026-12-11: subscribers were 0 after 3 days with a small grey line; make it a visible box with a button-styled link.
 const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a></div>`;
+// 2026-12-11 (M6/AI tone): internal source labels such as 'YAHOO_FINANCE KOSPI' or '네이버금융 KOSPI 전일 마감' (on a same-day close)
+// leaked to readers. Rewrite them to the names a newsroom would print; only the visible text changes, URLs stay.
+const KR_FIELD:Record<string,string>={KOSPI:'코스피',KOSDAQ:'코스닥',USD_KRW:'원·달러 환율'};
+const SOURCE_PROVIDER:Record<string,string>={YAHOO_FINANCE:'야후 파이낸스',KRX:'한국거래소',BOK_ECOS:'한국은행 경제통계'};
+export function readerSourceLabel(label:string):string {
+  const official=label.match(/^(YAHOO_FINANCE|KRX|BOK_ECOS) (KOSPI|KOSDAQ|USD_KRW)$/);
+  if(official)return `${SOURCE_PROVIDER[official[1]!]} ${KR_FIELD[official[2]!]} 일별 ${official[2]==='USD_KRW'?'기준값':'종가'}`;
+  const naver=label.match(/^네이버금융 (KOSPI|KOSDAQ) 전일 마감$/);if(naver)return `네이버페이 증권 ${KR_FIELD[naver[1]!]} 일별 시세`;
+  if(label==='네이버금융 USD/KRW 현재가')return '네이버페이 증권 원·달러 환율';
+  return label.replace(/^네이버금융 /,'네이버페이 증권 ').replace(/ 공개 시장기사 \(/,' 시황 기사 (').replace(/^Yahoo Finance (?=\S)/,'야후 파이낸스 ').replace(/^FRED /,'미국 세인트루이스 연은(FRED) ').replace(/^U\.S\. Treasury U\.S\. 10Y Treasury Yield.*$/,'미국 재무부 10년물 국채금리');
+}
 function note(values:NewsletterSourceLink[],basis:string):string {
-  const unique=[...new Map(values.map(item=>[item.url,item])).values()];
+  const unique=[...new Map(values.map(item=>[item.url,{...item,label:readerSourceLabel(item.label)}])).values()];
   return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
 }
 
