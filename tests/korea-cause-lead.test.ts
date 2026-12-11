@@ -32,3 +32,9 @@ test('only a same-direction line that explains KOSPI after a cause clause, on a 
     ['저가 매수세 유입에 코스피가 하락폭을 줄였다',-2],['외국인 매도에 코스피가 하락 출발했다',-2],['변동성 확대에 코스피가 급등락했다',2],
   ] as const)assert.equal(koreaCauseLine(line,change),false,line);
 });
+
+test('korea cause lead: quoted size far from the close is rejected', () => {
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 1% 하락했다', -5.36), false);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 5% 넘게 하락했다', -5.36), true);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 5.36% 급락했다', -5.36), true);
+});

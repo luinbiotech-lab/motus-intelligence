@@ -119,7 +119,9 @@ export function koreaCauseLine(body:string,change:number):boolean {
   const m=body.match(KR_INDEX_WORD);if(!m||m.index===undefined||m.index<=0)return false;
   if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,m.index)+' '))return false;
   const tail=body.slice(m.index+m[0].length).trim();
-  return (change<0?KR_TAIL_DOWN:KR_TAIL_UP).test(tail);
+  if(!(change<0?KR_TAIL_DOWN:KR_TAIL_UP).test(tail))return false;
+  const pct=tail.match(/([\d.,]+)%/);
+  return !pct||Math.abs(Number((pct[1]??'').replace(/,/g,''))-Math.abs(change))<1;
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
