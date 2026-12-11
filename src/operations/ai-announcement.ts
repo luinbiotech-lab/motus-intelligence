@@ -124,7 +124,11 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const named=[...items.values()].filter(entry=>entry.facts.length||what.some(text=>text.includes(entry.name)));
   if(!what.length&&!named.length)return null;
   const timed=named.find(entry=>entry.when);
-  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} 공개`;
+  // 2026-12-11: "Claude Sonnet 5.5 … is now available in Japan" (AWS What's New) was headlined "AWS, Claude Sonnet 5.5 공개", as if AWS
+  // had released the model. When the only thing said about the named items is that they are now available, it is wider availability.
+  const announcedVerb=all.slice(0,4).some(sentence=>/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\b/i.test(sentence));
+  const onlyAvailable=!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
+  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
   const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
   const facts:string[]=[];
   if(what.length)facts.push(`이번 발표에서 ${what.map((text,i,list)=>i<list.length-1?text:josa(text,'을','를')).join(', ')} 내놓았다.`);
