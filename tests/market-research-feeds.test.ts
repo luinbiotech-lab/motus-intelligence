@@ -43,3 +43,18 @@ test('KB public report-card bullets become first-party evidence for the same dat
  assert.deepEqual(result.entries[0]?.evidence,['주식: 견조한 실적 흐름과 AI 투자','채권: 금리 변동성에 유의']);
  assert.equal(result.entries[0]?.publishedAt,'2026-10-21T00:00:00.000Z');
 });
+
+test('a feed item re-dated after an update keeps its first-publication day from the URL (CNBC 12/04 → 12/10 case)',()=>{
+ const cnbc='<rss><channel>'+
+ '<item><title>Junk bond yields top 18% as CCC stress grows. What it means for fund investors</title><link>https://news.example.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html</link><pubDate>Thu, 10 Dec 2026 12:42:37 GMT</pubDate></item>'+
+ '<item><title>Stocks slide as AI funding worries return</title><link>https://news.example.com/2026/12/10/stocks-ai-funding.html</link><pubDate>Thu, 10 Dec 2026 21:30:00 GMT</pubDate></item>'+
+ '</channel></rss>';
+ const result=selectMarketResearch(cnbc,feed,'2026-12-10T22:00:00Z');
+ assert.deepEqual(result.map(item=>item.url),['https://news.example.com/2026/12/10/stocks-ai-funding.html']);
+ assert.equal(result[0]?.publishedAt,'2026-12-10T21:30:00.000Z');
+});
+test('a URL date one day before the feed date inside the window is printed with the URL day',()=>{
+ const late='<rss><channel><item><title>Stocks fall into the close</title><link>https://news.example.com/2026/12/09/stocks-close.html</link><pubDate>Thu, 10 Dec 2026 02:00:00 GMT</pubDate></item></channel></rss>';
+ const result=selectMarketResearch(late,feed,'2026-12-10T22:00:00Z');
+ assert.equal(result[0]?.publishedAt.slice(0,10),'2026-12-09');
+});
