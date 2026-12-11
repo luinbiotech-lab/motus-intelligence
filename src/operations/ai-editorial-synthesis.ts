@@ -66,6 +66,8 @@ export function aiHeadline(input:KoreanAIEvent&{eventType?:string}):string {
   const event=input.eventType==='partnership'&&!/협력/.test(input.topic)?{...input,eventType:undefined}:input;
   const repeated=event.eventType?HEADLINE_IF_REPEATED[event.eventType]:undefined;
   if(repeated&&repeated.repeat.test(event.topic))return repeated.build(event.company,event.topic);
+  // Wider availability of someone else's model is not something the publisher "공개한" (12/11 AWS Claude Sonnet 5.5 case).
+  if(event.eventType==='launch'&&/이용 확대$/.test(event.topic))return `${event.company}의 ${event.topic}, 실제 도입으로 이어질까`;
   const build=event.eventType?HEADLINE_BY_TYPE[event.eventType]:undefined;
   return build?build(event.company,event.topic):`${josa(event.company,'이','가')} 공개한 ${event.topic}, 실제 산업 변화로 이어질까`;
 }
