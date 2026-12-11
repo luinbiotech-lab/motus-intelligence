@@ -149,38 +149,40 @@ export function usIndexPhrase(changes:Array<{name:string;value:number}>):string 
   return `${base}·${top.name} ${size.toFixed(size>=10?0:1)}% ${moveWord(top.value)}`;
 }
 
-const TITLE_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰)|나스닥(?! ?상장)|S&P/;
-const TITLE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|전망|예상|오늘 ?밤|금일|지난주|지난달|전일|전날|어제|이번 ?주|다음 ?주|가능성|할 것|여부|했으나|였으나|지만|완화|해소|진정|둔화|후퇴/;
+const TITLE_INDEX=String.raw`(?:3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰|[A-Za-z])|나스닥(?! ?상장)|S&P ?500(?! ?선물))`;
+// Checked with spaces removed, so '국내증시'·'국내 증시' are both caught (review 1d67696).
+const TITLE_REJECT=/코스피|코스닥|KOSPI|KOSDAQ|국내증시|한국증시|국내|한국|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|선물|운송|전망|예상|오늘밤|금일|지난주|지난달|지난\d|전일|전날|어제|이번주|다음주|올해|연초|이후|들어|가능성|할것|수있|여부|했으나|였으나|지만|완화|해소|진정|둔화|후퇴|에도|불식|보다|아닌|아니라|없는|약화|\?/i;
 const TITLE_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,TITLE_UP=/상승|급등|강세|반등|오름|올라/;
-/**
- * A two-word cause for the US title ('자금난 우려'), or null. Only on a day all three indexes moved the same way with one of
- * them 1%+; the line must name a US index after a cause clause, move the same way, and not be about another market, a
- * forecast, a recap or an easing ('우려 완화'). Negative nouns only on down days, positive ones only on up days.
- */
+// A word that ends like a verb, adjective or particle is not a noun ('커진 우려', '들어 관세 우려', '지표로 불거진 우려').
+const NOT_NOUN=/(?:[한된는은을를의적인던운로라어진질할될볼든서고며와과도면게에가이]|들어|이후)$/;
 /** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
 export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
   const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
   return withCause.length<=65?withCause:plain;
 }
+/**
+ * A short cause for the US title ('자금난 우려'), or null. Only on a day all three indexes moved the same way with one of
+ * them 1%+. The noun phrase must sit right before the index word — '…우려에 3대 지수', '…우려가 재부각되며 3대 지수' —
+ * so a concession or a negated cause earlier in the line ('우려에도 …', '우려가 아닌 …') can never be taken. The rest of the
+ * line must move the same way and not be about another market, a forecast, a recap, an easing or a question.
+ * Negative nouns only on down days, positive ones only on up days.
+ */
 export function usTitleCause(lines:string[],changes:number[]):string|null {
   if(changes.length!==3)return null;
   const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
   if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
   const noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
+  const word=String.raw`(?:[가-힣]{2,6}|[A-Z]{2,4})`;
+  const link=String.raw`(?:에|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
+  const shape=new RegExp(String.raw`(?:^|[\s,])(?:(${word}) )?(${word}) (${noun})${link} (${TITLE_INDEX})(.*)$`);
   for(const raw of lines){
     const text=raw.replace(/\s+/g,' ').trim();
-    if(!text||TITLE_REJECT.test(text))continue;
-    const at=text.search(TITLE_INDEX_WORD);if(at<=0)continue;
-    const move=text.slice(at);
+    if(!text||TITLE_REJECT.test(text.replace(/\s+/g,'')))continue;
+    const m=text.match(shape);if(!m)continue;
+    const move=m[5]!;
     if(down?!TITLE_DOWN.test(move)||TITLE_UP.test(move):!TITLE_UP.test(move)||TITLE_DOWN.test(move))continue;
-    const head=text.slice(0,at);
-    if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(head+' '))continue;
-    const found=[...head.matchAll(new RegExp(`(?<![가-힣A-Za-z])(?:([가-힣]{2,4}|[A-Z]{2,4}) )?([가-힣]{2,6}|[A-Z]{2,4}) (${noun})(?=[가-힣]{0,2}[\\s,])`,'g'))].at(-1);
-    if(!found)continue;
-    // '대한 우려', '커지는 우려' and the like are not a noun; a modifier word before the noun is kept only when it is a noun too.
-    const plain=(word?:string)=>Boolean(word)&&!/(?:한|된|는|은|을|를|의|적|인|던|운|에|고|며|서|가|이|과|와|도)$/.test(word!);
-    if(!plain(found[2]))continue;
-    return `${plain(found[1])?`${found[1]} `:''}${found[2]} ${found[3]}`;
+    if(NOT_NOUN.test(m[2]!))continue;
+    return `${m[1]&&!NOT_NOUN.test(m[1])?`${m[1]} `:''}${m[2]} ${m[3]}`;
   }
   return null;
 }
