@@ -41,3 +41,12 @@ test('review 4785d28: wrong month, recaps, other markets as subject, non-forecas
   const analyst='국내 시장 연결(증권사 아침 리포트 인용, MOTUS 전망 아님): 대신증권 이경민 연구원은 12월 11일 「모닝」에서 “미국 증시 급락에 코스피는 하락 출발할 것으로 예상된다”라고 짚었다.';
   assert.match(text(withLink(analyst)),/국내 증시와 관련해 대신증권 이경민 연구원은 보고서에서 "미국 증시 급락에 코스피는 하락 출발할 것으로 예상된다"/);
 });
+
+test('review 239eaee: a second subject or contrast clause after the Korean subject drops the line', () => {
+  for(const line of [
+    LINE(11,'코스피는 휴장한 가운데 미 증시는 하락 출발이 예상된다'),
+    LINE(11,'코스피는 강보합이나 나스닥은 하락 출발이 예상된다'),
+    LINE(11,'코스피가 오른 반면 인도 증시는 약세가 예상된다'),
+  ])assert.doesNotMatch(text(withLink(line)),/국내 증시와 관련해/,line);
+  assert.match(text(withLink(LINE(11,'미국 증시 급락 여파에 코스피는 하락 출발이 예상된다'))),/국내 증시와 관련해/);
+});

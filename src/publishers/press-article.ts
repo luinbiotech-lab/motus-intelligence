@@ -345,6 +345,10 @@ function usKoreaLink(view:USMarketDailyViewModel):string|null {
     const m=p.text.match(/^국내 시장 연결\([^)]*\): (\S+(?: \S+){0,2})(?:은|는) (\d+)월 (\d+)일 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) 짚었다\.$/);
     if(!m||Number(m[2])!==month||Number(m[3])!==day||!/증권|투자|리서치|자산/.test(m[1]!))continue;
     const body=m[5]!.replace(/\.$/,'').trim();
+    // Review 239eaee: nothing after the Korean subject may introduce another subject or a contrast clause ('…나스닥은 하락 출발이
+    // 예상된다', '…반면 인도 증시는 …'), so the forecast at the end is about the Korean market.
+    const subject=body.match(KOREA_SUBJECT),rest=subject?body.slice(subject[0].length).replace(KOREA_FORECAST_END,''):'';
+    if(/\S(?:은|는|이|가)\s|반면|가운데|이나\s|지만|나스닥|S&P|다우|증시/.test(rest))continue;
     if(!KOREA_SUBJECT.test(body)||!KOREA_FORECAST_END.test(body)||KOREA_LINK_REJECT.test(body)||/\.\.|…/.test(body)||truncatedClause(body))continue;
     return `국내 증시와 관련해 ${josa(m[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} 짚었다.`;
   }
