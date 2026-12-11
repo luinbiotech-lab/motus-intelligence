@@ -69,7 +69,10 @@ export async function collectUSDeep(input:{sessionDate:string;operationDate:stri
     // Owner 2026-11-05 (traffic analysis #97): '마감' is the word the top posts and searchers use.
     // Owner 2026-11-07 (traffic analysis #97): the session date leads the title ('11월 6일 뉴욕증시 마감, …'), as 7 of
     // the top 10 posts do. This replaces 루인's 10-21 no-date rule for market-close titles only (owner decision).
-    return {composition,title:composition.titleFocus?`${sessionDatePrefix(input.sessionDate)}뉴욕증시 마감, ${indexPhrase}…${composition.titleFocus}`:null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[])};
+    // Clark M6 (12/11): the top posts' titles lead with why the market moved ('AI 데이터센터 자금조달 우려…뉴욕증시 급락');
+    // the title here had prices only. A short cause noun from a broker/wire line that explains the index move goes first.
+    const titleCause=usTitleCause(commentary.split('\n'),input.indexChanges);
+    return {composition,title:composition.titleFocus?usTitle(sessionDatePrefix(input.sessionDate),titleCause,indexPhrase,composition.titleFocus):null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[])};
   }catch{return empty}
 }
 
@@ -145,6 +148,53 @@ export function usIndexPhrase(changes:Array<{name:string;value:number}>):string 
   if(!top.name||size<1)return base;
   return `${base}·${top.name} ${size.toFixed(size>=10?0:1)}% ${moveWord(top.value)}`;
 }
+
+const TITLE_INDEX=String.raw`(?:3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰|[A-Za-z])|나스닥(?! ?상장)|S&P ?500(?! ?선물))`;
+// Checked with spaces removed, so '국내증시'·'국내 증시' are both caught (review 1d67696).
+const TITLE_REJECT=/코스피|코스닥|KOSPI|KOSDAQ|국내증시|한국증시|국내|한국|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|선물|운송|전망|예상|오늘밤|금일|지난주|지난달|지난\d|전일|전날|어제|이번주|다음주|올해|연초|이후|들어|가능성|할것|수있|여부|했으나|였으나|지만|완화|해소|진정|둔화|후퇴|에도|불식|보다|아닌|아니라|없는|약화|\?/i;
+// A word that ends like a verb, adjective or particle is not a noun ('커진 우려', '들어 관세 우려', '지표로 불거진 우려').
+/** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
+export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
+  const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
+  return withCause.length<=65?withCause:plain;
+}
+/**
+ * A short cause for the US title ('자금난 우려'), or null. Only on a day all three indexes moved the same way with one of
+ * them 1%+. The noun phrase must sit right before the index word — '…우려에 3대 지수', '…우려가 재부각되며 3대 지수' —
+ * so a concession or a negated cause earlier in the line ('우려에도 …', '우려가 아닌 …') can never be taken. The rest of the
+ * line must move the same way and not be about another market, a forecast, a recap, an easing or a question.
+ * Negative nouns only on down days, positive ones only on up days.
+ */
+export function usTitleCause(lines:string[],changes:number[]):string|null {
+  if(changes.length!==3)return null;
+  const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
+  if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
+  const noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
+  // Only known US-session topics (re-review 64e84d0): an adverb, a time word or 'this/other' never leads the phrase.
+  const topic=String.raw`(?:금리 (?:인상|인하)|금리|긴축|관세|무역|인플레이션|인플레|물가|고용|경기 ?침체|침체|자금난|자금조달|부채|부채한도|재정|셧다운|실적|유가|국채|달러|AI ?버블|버블|감세|부양|지정학)`;
+  const link=String.raw`(?:에|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
+  // The word right before the topic must be a US subject or a connective; anything else ('日', '유로존', '작년') may make
+  // the cause another country's or a past one, so the line is dropped (re-review 888c0d9).
+  const before=String.raw`(?:^|,\s?|(?<![가-힣A-Za-z])(?:미국|美|미|연준|Fed|트럼프|대한|이은|이어진|[가-힣A-Za-z]+(?:에|며|면서|으로|로))\s)`;
+  const shape=new RegExp(String.raw`${before}(${topic}) (${noun})${link} ${TITLE_INDEX}(.*)$`);
+  // Only the move and how it closed may follow: '3% 내외 하락', '일제히 하락 마감했다' (no '하락할 듯', '하락 시 …', '하락 압력').
+  const tail=/^(?:가|이|는|은|도)?\s?(?:일제히 |동반 |모두 )?(?:[\d.,]+% ?(?:내외|가량|안팎|넘게|이상)? ?)?(하락|급락|약세|반락|상승|급등|강세|반등)(?:했다|하며 마감했다|해 마감했다|으로 마감했다|세로 마감했다| 마감했다| 마감)?\.?$/;
+  for(const raw of lines){
+    const text=raw.replace(/\s+/g,' ').trim();
+    if(!text||TITLE_REJECT.test(text.replace(/\s+/g,''))||TITLE_FOREIGN.test(text.replace(/\s+/g,'')))continue;
+    const m=text.match(shape);if(!m)continue;
+    // The cause clause must name something American (re-review 01a5d97: '헝다에 대한 부채 우려에', '노르웨이 중앙은행 결정에
+    // 금리 인상 우려에' passed with no US subject). The 12/10 KB line names 'AI 기업들'.
+    if(!TITLE_US_ANCHOR.test(text.slice(0,text.length-m[3]!.length)))continue;
+    const move=tail.exec(m[3]!.trim());if(!move)continue;
+    if(down!==/하락|급락|약세|반락/.test(move[1]!))continue;
+    return `${m[1]} ${m[2]}`;
+  }
+  return null;
+}
+const TITLE_US_ANCHOR=/미국|美|(?<![가-힣])미 |연준|Fed|FOMC|파월|트럼프|월가|AI|빅테크|기술주|반도체주|엔비디아|애플|마이크로소프트|테슬라|아마존|메타|알파벳|구글|미 국채|美 국채|CPI|PCE|ISM|고용지표|비농업|셧다운|부채한도|관세/;
+// A foreign country or a past date in the line makes the cause unsafe to print without it (re-review 64e84d0).
+const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|日|中|英|獨|佛|유로|홍콩|남미|중남미|캐나다|멕시코|브라질|이탈리아|스페인|호주|러시아|우크라이나|이스라엘|중동|신흥국|엔화|엔캐리|일銀|위안|대만|튀르키예|터키|아르헨|스위스|SNB|RBA|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거|\d+년|작년|지난해|당시|만약|1기|2기/i;
 
 /** '11월 6일 ' for the session date (the only calendar date a title may carry, and only before '코스피/뉴욕증시 마감'). */
 export function sessionDatePrefix(iso:string):string {
