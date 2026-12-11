@@ -23,4 +23,12 @@ test('only a same-direction line that explains KOSPI after a cause clause, on a 
   assert.equal(koreaCauseLine('CPI 충격에 뉴욕 증시와 코스피가 급락했다',-2),false);
   assert.equal(koreaCauseLine('전날 외국인 매도에 코스피가 하락했다',-2),false);
   assert.equal(koreaCauseLine('반도체 강세에 코스피가 2% 상승했다',2),true);
+  // review a8604af
+  for(const [line,change] of [
+    ['지난 9일 외국인 매도에 코스피가 급락했다',-2],['10일 외국인 매도에 코스피가 하락했다',-2],
+    ['외국인 매도에 코스피가 추가 하락할 수 있다',-2],['금리 부담에 코스피가 하락 압력을 받을 것으로 보인다',-2],
+    ['CPI 충격에 코스피가 하락세를 이어갈 우려가 크다',-2],['반도체 약세에 홍콩 증시와 코스피가 급락했다',-2],
+    ['금리 부담에 코스피200 선물이 급락했다',-2],['차익실현 매물에 코스피가 상승분 일부를 반납했다',2],
+    ['저가 매수세 유입에 코스피가 하락폭을 줄였다',-2],['외국인 매도에 코스피가 하락 출발했다',-2],['변동성 확대에 코스피가 급등락했다',2],
+  ] as const)assert.equal(koreaCauseLine(line,change),false,line);
 });

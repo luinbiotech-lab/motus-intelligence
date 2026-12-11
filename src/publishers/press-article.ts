@@ -107,16 +107,19 @@ function basisCaption(rows:Stock[]):string {
   const one=sharedBasis(rows),src=basisSources(rows);
   return `${one?`${one} 기준`:`종목별 기준: ${rows.map(row=>`${row.name} ${basisLabel(row)}`).join(', ')}`}${src?`, ${src}`:''}`;
 }
-const KR_INDEX_WORD=/코스피|국내 ?증시|한국 ?증시|국내 ?주식시장/;
-const KR_DOWN=/하락|급락|약세|내림|내렸|밀려|떨어|와르르|덮쳤|충격|폭락/,KR_UP=/상승|급등|강세|올랐|오름|반등|랠리/;
-const KR_CAUSE_REJECT=/전망|예상|가능성|할 것|여부|뉴욕|미 증시|미국 증시|나스닥|다우|S&P|일본|중국|대만|유럽|지난주|지난달|전일|전날|어제/;
-/** A quote that states why KOSPI moved this session: names the index after a cause clause and moves the same way. */
+const KR_INDEX_WORD=/(?:코스피(?! ?200)(?!\d)|국내 ?증시|한국 ?증시|국내 ?주식시장)/;
+// Review a8604af: only the session's own close may follow the index word ('코스피가 5% 넘게 급락했다', '코스피를 덮쳤다');
+// give-backs, the open, forecasts, other days and other markets are rejected.
+const KR_TAIL_DOWN=/^(?:가|는|도|를)?\s?(?:[\d.,]+% ?(?:대|넘게|가량|안팎|이상)? ?)?(?:급락했다|하락했다|하락 마감했다|내렸다|밀렸다|약세로 마감했다|덮쳤다|끌어내렸다)$/;
+const KR_TAIL_UP=/^(?:가|는|도|를)?\s?(?:[\d.,]+% ?(?:대|넘게|가량|안팎|이상)? ?)?(?:급등했다|상승했다|상승 마감했다|올랐다|강세로 마감했다|끌어올렸다|밀어올렸다)$/;
+const KR_CAUSE_REJECT=/전망|예상|가능성|할 것|것으로|[ㄹ을] 수|할 수|우려가 크|듯|관측|불가피|여부|뉴욕|미 증시|미국 증시|나스닥|다우|S&P|일본|중국|대만|유럽|홍콩|아시아|닛케이|항셍|선물|지난|이번 ?주|전일|전날|어제|\d+일|반납|줄였|출발|급등락/;
+/** A quote that states why KOSPI moved this session: names the index after a cause clause and ends with the same-direction close. */
 export function koreaCauseLine(body:string,change:number):boolean {
   if(Math.abs(change)<1||KR_CAUSE_REJECT.test(body))return false;
-  const at=body.search(KR_INDEX_WORD);if(at<=0)return false;
-  if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,at)+' '))return false;
-  const after=body.slice(at);
-  return change<0?KR_DOWN.test(after)&&!KR_UP.test(after):KR_UP.test(after)&&!KR_DOWN.test(after);
+  const m=body.match(KR_INDEX_WORD);if(!m||m.index===undefined||m.index<=0)return false;
+  if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,m.index)+' '))return false;
+  const tail=body.slice(m.index+m[0].length).trim();
+  return (change<0?KR_TAIL_DOWN:KR_TAIL_UP).test(tail);
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
