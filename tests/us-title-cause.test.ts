@@ -83,9 +83,23 @@ test('re-review 64e84d0: adverbs, time words, forecasts after the move, foreign 
     '지난밤 일본 금리 인상 우려에 미 증시 하락','아시아 증시 하락 부담에 미 증시 하락',
     '11월 관세 우려에 3대 지수 하락','지난 한 주 관세 우려에 3대 지수 하락',
   ])assert.equal(usTitleCause([line],D),null,line);
-  // An adverb is never part of the phrase; the topic and noun alone are printed.
-  for(const line of ['이날 관세 우려에 3대 지수 하락','특히 관세 우려에 3대 지수 하락','여전히 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),'관세 우려',line);
+  // An adverb before the topic is not a US subject or a connective, so the line is dropped (fail safe, re-review 888c0d9).
+  for(const line of ['이날 관세 우려에 3대 지수 하락','특히 관세 우려에 3대 지수 하락','여전히 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['과거 감세 기대감에 3대 지수 상승'],U),null);
   assert.equal(usTitleCause(['관세 우려에 3대 지수 일제히 하락 마감했다.'],D),'관세 우려');
   assert.equal(usTitleCause(['실적 우려에 뉴욕증시 2% 넘게 급락'],D),'실적 우려');
+});
+
+test('re-review 888c0d9: a foreign or past word before the topic drops the line; bare 인상/인하 is not a topic', () => {
+  const D=[-3.1,-2.9,-3.03],U=[1.2,1.5,1.9];
+  for(const line of [
+    '日 금리 인상 우려에 미 증시 하락','일銀 금리 인상 우려에 미 증시 하락','엔화 금리 인상 우려에 미 증시 하락','캐나다 금리 인상 우려에 미 증시 하락',
+    '中 경기 침체 우려에 뉴욕증시 하락','유로존 경기 침체 우려에 뉴욕증시 하락','英 국채 부담에 3대 지수 하락','홍콩 부채 우려에 3대 지수 하락',
+    '작년 관세 우려에 3대 지수 하락','지난해 관세 우려에 3대 지수 하락','2018년 관세 우려에 3대 지수 하락','당시 관세 우려에 3대 지수 하락',
+    '트럼프 1기 관세 우려에 3대 지수 하락','만약 관세 우려에 3대 지수 하락',
+    '임금 인상 우려에 3대 지수 하락','요금 인상 부담에 3대 지수 하락',
+  ])assert.equal(usTitleCause([line],D),null,line);
+  for(const line of ['中 부양 기대감에 3대 지수 상승','유로존 금리 인하 기대감에 3대 지수 상승','세율 인하 기대감에 3대 지수 상승'])assert.equal(usTitleCause([line],U),null,line);
+  assert.equal(usTitleCause(['연준 금리 인상 우려에 3대 지수 하락'],D),'금리 인상 우려');
+  assert.equal(usTitleCause(['관세 우려 속 실적 호재에 3대 지수 상승'],U),'실적 호재');
 });
