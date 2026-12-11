@@ -17,3 +17,25 @@ test('a title that names the partner still gives a partnership headline', () => 
   const event=synthesizeEvidenceBoundAIEvent(input('Google and OpenAI partner on content provenance'));
   assert.ok(event && /오픈AI와의 AI 협력/.test(event.headline), event?.headline);
 });
+
+import {readFileSync} from 'node:fs';
+import {evidenceBoundNullReason} from '../src/operations/ai-generic-synthesis.js';
+const official=JSON.parse(readFileSync(new URL('../../tests/fixtures/ai-20261202-official-evidence.json',import.meta.url),'utf8')) as {nvidia:string};
+
+test('a body-only partnership on a product title says "관련 소식", never a launch or a partner (Golden State 11/25 case)', () => {
+  const event=synthesizeEvidenceBoundAIEvent({...input("How Gemini is changing the game for Golden State's organization and fans."),evidence:body.replace('SynthID Detector','Gemini')});
+  assert.ok(event, 'kept');
+  assert.equal(event!.headline,'구글, Gemini 관련 소식');
+});
+
+test('the announcement path still wins when the body has partner words (12/2 NVIDIA fixture)', () => {
+  const evidence=official.nvidia.slice(0,600)+' We partner with leading robot makers and collaborate with partners across the industry. '+official.nvidia.slice(600);
+  const event=synthesizeEvidenceBoundAIEvent({topicId:'nv',publisher:'NVIDIA',sourceId:'nvidia-blog',title:'Robots rehearse delicate work in simulation',link:'https://blogs.nvidia.com/blog/x/',publishedAt:'2026-12-01T23:00:00Z',evidence,basis:'OFFICIAL_PAGE'});
+  assert.ok(event && !/협력/.test(event.headline), event?.headline);
+});
+
+test('a country in the title keeps the partner headline (11/10 "Korea … With NVIDIA" case) and the null reason is explicit', () => {
+  const korea=synthesizeEvidenceBoundAIEvent({...input('Korea Advances Physical AI Across Industries'),publisher:'NVIDIA',evidence:body.replace('SynthID Detector','physical AI').replace('OpenAI, NVIDIA and Kakao','Samsung and Hyundai')});
+  assert.ok(korea && /삼성과의 AI 협력/.test(korea.headline), korea?.headline);
+  assert.equal(evidenceBoundNullReason(input('New updates to SynthID Detector')),'PARTNER_NOT_IN_TITLE');
+});
