@@ -183,12 +183,16 @@ export function usTitleCause(lines:string[],changes:number[]):string|null {
     const text=raw.replace(/\s+/g,' ').trim();
     if(!text||TITLE_REJECT.test(text.replace(/\s+/g,''))||TITLE_FOREIGN.test(text.replace(/\s+/g,'')))continue;
     const m=text.match(shape);if(!m)continue;
+    // The cause clause must name something American (re-review 01a5d97: '헝다에 대한 부채 우려에', '노르웨이 중앙은행 결정에
+    // 금리 인상 우려에' passed with no US subject). The 12/10 KB line names 'AI 기업들'.
+    if(!TITLE_US_ANCHOR.test(text.slice(0,text.length-m[3]!.length)))continue;
     const move=tail.exec(m[3]!.trim());if(!move)continue;
     if(down!==/하락|급락|약세|반락/.test(move[1]!))continue;
     return `${m[1]} ${m[2]}`;
   }
   return null;
 }
+const TITLE_US_ANCHOR=/미국|美|(?<![가-힣])미 |연준|Fed|FOMC|파월|트럼프|월가|AI|빅테크|기술주|반도체주|엔비디아|애플|마이크로소프트|테슬라|아마존|메타|알파벳|구글|미 국채|美 국채|CPI|PCE|ISM|고용지표|비농업|셧다운|부채한도|관세/;
 // A foreign country or a past date in the line makes the cause unsafe to print without it (re-review 64e84d0).
 const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|日|中|英|獨|佛|유로|홍콩|남미|중남미|캐나다|멕시코|브라질|이탈리아|스페인|호주|러시아|우크라이나|이스라엘|중동|신흥국|엔화|엔캐리|일銀|위안|대만|튀르키예|터키|아르헨|스위스|SNB|RBA|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거|\d+년|작년|지난해|당시|만약|1기|2기/i;
 

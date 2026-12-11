@@ -29,12 +29,14 @@ test('negative cases: other market, forecast, recap, easing, non-noun, no cause 
 });
 
 test('up day takes a positive noun only', () => {
-  assert.equal(usTitleCause(['금리 인하 기대감에 3대 지수 동반 상승'],[1.1,1.4,1.2]),'금리 인하 기대감');
+  assert.equal(usTitleCause(['연준 금리 인하 기대감에 3대 지수 동반 상승'],[1.1,1.4,1.2]),'금리 인하 기대감');
+  // No American subject in the clause: a safe miss (re-review 01a5d97).
+  assert.equal(usTitleCause(['금리 인하 기대감에 3대 지수 동반 상승'],[1.1,1.4,1.2]),null);
   assert.equal(usTitleCause(['관세 우려에도 3대 지수 상승'],[1.1,1.4,1.2]),null);
 });
 
 test('a particle-ending word before the noun is dropped', () => {
-  assert.equal(usTitleCause(['실적에 대한 자금난 우려에 3대 지수 하락'],DOWN),'자금난 우려');
+  assert.equal(usTitleCause(['AI 실적에 대한 자금난 우려에 3대 지수 하락'],DOWN),'자금난 우려');
   assert.equal(usTitleCause(['연준 긴축 우려에 뉴욕증시 급락'],DOWN),'긴축 우려');
 });
 
@@ -87,7 +89,8 @@ test('re-review 64e84d0: adverbs, time words, forecasts after the move, foreign 
   for(const line of ['이날 관세 우려에 3대 지수 하락','특히 관세 우려에 3대 지수 하락','여전히 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['과거 감세 기대감에 3대 지수 상승'],U),null);
   assert.equal(usTitleCause(['관세 우려에 3대 지수 일제히 하락 마감했다.'],D),'관세 우려');
-  assert.equal(usTitleCause(['실적 우려에 뉴욕증시 2% 넘게 급락'],D),'실적 우려');
+  assert.equal(usTitleCause(['빅테크 실적 우려에 뉴욕증시 2% 넘게 급락'],D),null);
+  assert.equal(usTitleCause(['빅테크 실적에 실적 우려에 뉴욕증시 2% 넘게 급락'],D),'실적 우려');
 });
 
 test('re-review 888c0d9: a foreign or past word before the topic drops the line; bare 인상/인하 is not a topic', () => {
@@ -121,4 +124,9 @@ test('re-review 50086f1: noun connectives that can attach a foreign subject are 
   const D=[-3.1,-2.9,-3.03];
   for(const line of ['헝다 관련 부채 우려에 3대 지수 하락','노르웨이 및 금리 인상 우려에 3대 지수 하락','XX 등 재정 우려에 3대 지수 하락','XX와 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['파월 의장 발언에 금리 인상 우려에 3대 지수 하락'],D),'금리 인상 우려');
+});
+
+test('re-review 01a5d97: the cause clause must name something American', () => {
+  const D=[-3.1,-2.9,-3.03];
+  for(const line of ['헝다에 대한 부채 우려에 3대 지수 하락','헝다 파산에 부채 우려에 3대 지수 하락','노르웨이 중앙은행 결정에 금리 인상 우려에 3대 지수 하락','뉴질랜드 금리 결정으로 금리 인상 우려가 확산되며 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
 });
