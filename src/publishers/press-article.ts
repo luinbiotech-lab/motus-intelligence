@@ -332,6 +332,23 @@ function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
   if(dated){const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).getUTCDate();if(Number(dated[1])!==morning)return false}
   return true;
 }
+// Clark M6 (12/11): the top US-close stories end with what it means for Seoul ('韓, 하락 출발 전망'); MOTUS printed nothing.
+// Only a broker's own morning line that names the Korean market and looks ahead is carried, dated the KST morning after the
+// session, verbatim and attributed. A line about US chips or another market is not a Korea link.
+const KOREA_MARKET_WORD=/코스피|KOSPI|코스닥|KOSDAQ|국내 ?증시|한국 ?증시|국내 ?주식시장/;
+const KOREA_AHEAD=/출발|예상|전망|영향|부담|우호|연동|주목|관심|기대|할 것|될 것|가능성/;
+const KOREA_LINK_REJECT=/마감했|마감하였|(?:상승|하락|보합|혼조|강세|약세|급등|급락)\s*마감$|지난주|지난달|전일|전날|어제/;
+function usKoreaLink(view:USMarketDailyViewModel):string|null {
+  const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).getUTCDate();
+  for(const p of (view.deepSections??[]).filter(item=>item.key==='us-risks').flatMap(item=>item.paragraphs)){
+    const m=p.text.match(/^국내 시장 연결\([^)]*\): (\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) 짚었다\.$/);
+    if(!m||Number(m[3])!==morning)continue;
+    const body=m[5]!.replace(/\.$/,'');
+    if(!KOREA_MARKET_WORD.test(body)||!KOREA_AHEAD.test(body)||KOREA_LINK_REJECT.test(body)||/\.\.|…/.test(body)||truncatedClause(body))continue;
+    return `국내 증시와 관련해 ${josa(m[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} 짚었다.`;
+  }
+  return null;
+}
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
  * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
@@ -471,6 +488,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     void dow;
   }
   paragraphs.push(...quotes);
+  const koreaLink=usKoreaLink(view);if(koreaLink)paragraphs.push(koreaLink);
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
     const upCount=sectors.filter(item=>item.value>0).length;
