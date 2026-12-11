@@ -107,6 +107,17 @@ function basisCaption(rows:Stock[]):string {
   const one=sharedBasis(rows),src=basisSources(rows);
   return `${one?`${one} 기준`:`종목별 기준: ${rows.map(row=>`${row.name} ${basisLabel(row)}`).join(', ')}`}${src?`, ${src}`:''}`;
 }
+const KR_INDEX_WORD=/코스피|국내 ?증시|한국 ?증시|국내 ?주식시장/;
+const KR_DOWN=/하락|급락|약세|내림|내렸|밀려|떨어|와르르|덮쳤|충격|폭락/,KR_UP=/상승|급등|강세|올랐|오름|반등|랠리/;
+const KR_CAUSE_REJECT=/전망|예상|가능성|할 것|여부|뉴욕|미 증시|미국 증시|나스닥|다우|S&P|일본|중국|대만|유럽|지난주|지난달|전일|전날|어제/;
+/** A quote that states why KOSPI moved this session: names the index after a cause clause and moves the same way. */
+export function koreaCauseLine(body:string,change:number):boolean {
+  if(Math.abs(change)<1||KR_CAUSE_REJECT.test(body))return false;
+  const at=body.search(KR_INDEX_WORD);if(at<=0)return false;
+  if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,at)+' '))return false;
+  const after=body.slice(at);
+  return change<0?KR_DOWN.test(after)&&!KR_UP.test(after):KR_UP.test(after)&&!KR_DOWN.test(after);
+}
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
   const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view),fxv=fx(view),s=streak(view),high=tenDay(view);
@@ -142,7 +153,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const parts=[buyers.length?clause(buyers,'순매수했다.'):'',sellers.length?clause(sellers,'순매도했다.'):''].filter(Boolean);
     if(parts.length)paragraphs.push(`유가증권시장에서 ${parts.join(' ')}`);
   }
-  if(q)paragraphs.push(`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`);
+  // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
+  // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
+  if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
+    if(kospi&&kospi.change!==null&&koreaCauseLine(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;
