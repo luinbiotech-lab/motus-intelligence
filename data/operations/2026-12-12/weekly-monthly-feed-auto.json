@@ -5,5 +5,12 @@
     "publicationId": "motus-live-2026-12-11:ai",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
     "publishedAt": "2026-12-12T04:58:07+09:00"
+  },
+  {
+    "idempotencyKey": "weekly:motus-live-2026-12-11:us",
+    "category": "US_MARKET",
+    "publicationId": "motus-live-2026-12-11:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+    "publishedAt": "2026-12-12T06:47:22+09:00"
   }
 ]
