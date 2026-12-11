@@ -35,7 +35,7 @@ test('up day takes a positive noun only', () => {
 
 test('a particle-ending word before the noun is dropped', () => {
   assert.equal(usTitleCause(['실적에 대한 자금난 우려에 3대 지수 하락'],DOWN),'자금난 우려');
-  assert.equal(usTitleCause(['연준 긴축 우려에 뉴욕증시 급락'],DOWN),'연준 긴축 우려');
+  assert.equal(usTitleCause(['연준 긴축 우려에 뉴욕증시 급락'],DOWN),'긴축 우려');
 });
 
 test('12/10 title carries the cause and stays within 65 characters', async () => {
@@ -71,4 +71,21 @@ test('review 1d67696: broken Korean, concessions, recaps, forecasts and other ma
   ])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['금리 인하 기대감 약화에도 저가 매수에 3대 지수 상승'],U),null);
   assert.equal(usTitleCause(['관세 우려에 3대 지수 하락'],D),'관세 우려');
+});
+
+test('re-review 64e84d0: adverbs, time words, forecasts after the move, foreign causes and recaps give no cause', () => {
+  const D=[-3.1,-2.9,-3.03],U=[1.2,1.5,1.9];
+  for(const line of [
+    '간밤 관세 우려에 3대 지수 하락','지난 금요일 관세 우려에 3대 지수 하락','또 다른 우려에 3대 지수 하락',
+    '이런 우려에 3대 지수 하락','커다란 우려에 3대 지수 하락',
+    '관세 우려에 3대 지수 하락할 듯','관세 우려에 3대 지수 하락할까','관세 우려에 3대 지수 하락한다면',
+    '관세 우려에 3대 지수 하락 시 매수 기회','관세 우려에 3대 지수 하락 우려','관세 우려에 3대 지수 하락 압력',
+    '지난밤 일본 금리 인상 우려에 미 증시 하락','아시아 증시 하락 부담에 미 증시 하락',
+    '11월 관세 우려에 3대 지수 하락','지난 한 주 관세 우려에 3대 지수 하락',
+  ])assert.equal(usTitleCause([line],D),null,line);
+  // An adverb is never part of the phrase; the topic and noun alone are printed.
+  for(const line of ['이날 관세 우려에 3대 지수 하락','특히 관세 우려에 3대 지수 하락','여전히 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),'관세 우려',line);
+  assert.equal(usTitleCause(['과거 감세 기대감에 3대 지수 상승'],U),null);
+  assert.equal(usTitleCause(['관세 우려에 3대 지수 일제히 하락 마감했다.'],D),'관세 우려');
+  assert.equal(usTitleCause(['실적 우려에 뉴욕증시 2% 넘게 급락'],D),'실적 우려');
 });

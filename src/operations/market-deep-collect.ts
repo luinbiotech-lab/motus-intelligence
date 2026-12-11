@@ -152,9 +152,7 @@ export function usIndexPhrase(changes:Array<{name:string;value:number}>):string 
 const TITLE_INDEX=String.raw`(?:3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰|[A-Za-z])|나스닥(?! ?상장)|S&P ?500(?! ?선물))`;
 // Checked with spaces removed, so '국내증시'·'국내 증시' are both caught (review 1d67696).
 const TITLE_REJECT=/코스피|코스닥|KOSPI|KOSDAQ|국내증시|한국증시|국내|한국|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|선물|운송|전망|예상|오늘밤|금일|지난주|지난달|지난\d|전일|전날|어제|이번주|다음주|올해|연초|이후|들어|가능성|할것|수있|여부|했으나|였으나|지만|완화|해소|진정|둔화|후퇴|에도|불식|보다|아닌|아니라|없는|약화|\?/i;
-const TITLE_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,TITLE_UP=/상승|급등|강세|반등|오름|올라/;
 // A word that ends like a verb, adjective or particle is not a noun ('커진 우려', '들어 관세 우려', '지표로 불거진 우려').
-const NOT_NOUN=/(?:[한된는은을를의적인던운로라어진질할될볼든서고며와과도면게에가이]|들어|이후)$/;
 /** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
 export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
   const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
@@ -172,20 +170,24 @@ export function usTitleCause(lines:string[],changes:number[]):string|null {
   const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
   if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
   const noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
-  const word=String.raw`(?:[가-힣]{2,6}|[A-Z]{2,4})`;
+  // Only known US-session topics (re-review 64e84d0): an adverb, a time word or 'this/other' never leads the phrase.
+  const topic=String.raw`(?:(?:금리 )?(?:인상|인하)|금리|긴축|관세|무역|인플레이션|인플레|물가|고용|경기 ?침체|침체|자금난|자금조달|부채|부채한도|재정|셧다운|실적|유가|국채|달러|AI ?버블|버블|감세|부양|지정학)`;
   const link=String.raw`(?:에|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
-  const shape=new RegExp(String.raw`(?:^|[\s,])(?:(${word}) )?(${word}) (${noun})${link} (${TITLE_INDEX})(.*)$`);
+  const shape=new RegExp(String.raw`(?:^|[\s,])(${topic}) (${noun})${link} ${TITLE_INDEX}(.*)$`);
+  // Only the move and how it closed may follow: '3% 내외 하락', '일제히 하락 마감했다' (no '하락할 듯', '하락 시 …', '하락 압력').
+  const tail=/^(?:가|이|는|은|도)?\s?(?:일제히 |동반 |모두 )?(?:[\d.,]+% ?(?:내외|가량|안팎|넘게|이상)? ?)?(하락|급락|약세|반락|상승|급등|강세|반등)(?:했다|하며 마감했다|해 마감했다|으로 마감했다|세로 마감했다| 마감했다| 마감)?\.?$/;
   for(const raw of lines){
     const text=raw.replace(/\s+/g,' ').trim();
-    if(!text||TITLE_REJECT.test(text.replace(/\s+/g,'')))continue;
+    if(!text||TITLE_REJECT.test(text.replace(/\s+/g,''))||TITLE_FOREIGN.test(text.replace(/\s+/g,'')))continue;
     const m=text.match(shape);if(!m)continue;
-    const move=m[5]!;
-    if(down?!TITLE_DOWN.test(move)||TITLE_UP.test(move):!TITLE_UP.test(move)||TITLE_DOWN.test(move))continue;
-    if(NOT_NOUN.test(m[2]!))continue;
-    return `${m[1]&&!NOT_NOUN.test(m[1])?`${m[1]} `:''}${m[2]} ${m[3]}`;
+    const move=tail.exec(m[3]!.trim());if(!move)continue;
+    if(down!==/하락|급락|약세|반락/.test(move[1]!))continue;
+    return `${m[1]} ${m[2]}`;
   }
   return null;
 }
+// A foreign country or a past date in the line makes the cause unsafe to print without it (re-review 64e84d0).
+const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거/i;
 
 /** '11월 6일 ' for the session date (the only calendar date a title may carry, and only before '코스피/뉴욕증시 마감'). */
 export function sessionDatePrefix(iso:string):string {
