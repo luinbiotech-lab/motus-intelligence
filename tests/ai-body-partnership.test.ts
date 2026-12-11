@@ -39,3 +39,10 @@ test('a country in the title keeps the partner headline (11/10 "Korea … With N
   assert.ok(korea && /삼성과의 AI 협력/.test(korea.headline), korea?.headline);
   assert.equal(evidenceBoundNullReason(input('New updates to SynthID Detector')),'PARTNER_NOT_IN_TITLE');
 });
+
+test('a blocked partnership never says 협력 or lists the body companies anywhere (review ad02742 "Gemini in Chrome" case)', () => {
+  const event=synthesizeEvidenceBoundAIEvent(input('New updates to Gemini in Chrome'));
+  assert.ok(event, 'kept');
+  const all=[event!.headline,...event!.facts,event!.interpretation,event!.watch].join(' ');
+  assert.ok(!/협력|오픈AI|카카오/.test(all), all);
+});
