@@ -305,7 +305,31 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
     if(titled&&/증권|투자|리서치|자산/.test(titled[1]!)){const body=titled[3]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body)||out.some(line=>line.includes(body)))continue;
       out.push(`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`);}
   }
-  return [...new Set(out)].slice(0,2);
+  // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
+  // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
+  const unique=[...new Set(out)],cause=(line:string)=>usCauseLine(view,line);
+  return [...unique.filter(cause),...unique.filter(line=>!cause(line))].slice(0,2);
+}
+// A quote that states why the US indexes moved this session (review 71b0af78): it names a US index, gives a cause before it,
+// moves the same way as every one of the three indexes, is not about another market, and is not a forecast or a recap.
+// A dated quote counts only when it is dated the KST morning after the session.
+// '다우케미칼'·'나스닥 상장 …' name a company, not the index (review 2550fc6).
+const US_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰)|나스닥(?! ?상장)|S&P/;
+const US_CAUSE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|전망|예상|오늘 ?밤|금일|지난주|지난달|전일|전날|어제|이번 ?주|다음 ?주|가능성|할 것|여부|했으나|였으나|지만/;
+const US_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
+function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
+  // '이에 …' points back to a sentence the lead does not carry (review 2550fc6).
+  const body=line.match(/"([^"]+)"/)?.[1];if(!body||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
+  const at=body.search(US_INDEX_WORD);if(at<=0)return false;
+  // A cause clause ends before the index name: '…우려가 재부각되며 3대 지수', '…시사에 3대 지수'.
+  if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(body.slice(0,at)+' '))return false;
+  const move=body.slice(at);
+  const main=usIndexes(view).filter(item=>item.key!=='russell-2000');if(main.length!==3)return false;
+  const down=main.every(item=>item.change<0),up=main.every(item=>item.change>0);if(!down&&!up)return false;
+  if(down?!US_DOWN.test(move)||US_UP.test(move):!US_UP.test(move)||US_DOWN.test(move))return false;
+  const dated=line.match(/^\S+(?: \S+)? (\d{1,2})일 /);
+  if(dated){const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).getUTCDate();if(Number(dated[1])!==morning)return false}
+  return true;
 }
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
@@ -425,7 +449,11 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     if(second.length)dek.push(second.join(', '));
     const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     const policy=usPolicyEvent(view);
-    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${leadTail}`);
+    // Clark M5/M6 12/11: on a day an index moved 1% or more the wire and the top posts lead with the reason; the broker line
+    // that gives it sat three paragraphs down, so the lead read as prices only. That line now follows the first sentence.
+    const causeLead=main.some(item=>Math.abs(item.change)>=1)?quotes.find(line=>usCauseLine(view,line)):undefined;
+    if(causeLead)quotes.splice(quotes.indexOf(causeLead),1);
+    paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${causeLead?` ${causeLead}`:''}${leadTail}`);
     const order=['dow-jones','sp500','nasdaq'].map(key=>main.find(item=>item.key===key)).filter((item):item is UsIndex=>Boolean(item));
     const clauses=order.map((item,i)=>`${i===0?`${josa(item.full,'은','는')} 전 거래일보다 `:`${josa(item.full,'은','는')} `}${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${fmt2(item.close)}${i<order.length-1?'에,':'에'}`);
     paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.`);
