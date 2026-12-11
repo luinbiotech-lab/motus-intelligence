@@ -103,3 +103,15 @@ test('re-review 888c0d9: a foreign or past word before the topic drops the line;
   assert.equal(usTitleCause(['연준 금리 인상 우려에 3대 지수 하락'],D),'금리 인상 우려');
   assert.equal(usTitleCause(['관세 우려 속 실적 호재에 3대 지수 상승'],U),'실적 호재');
 });
+
+test('re-review c3ad937: a foreign name anywhere in the line, or 미 inside a word, drops the line', () => {
+  const D=[-3.1,-2.9,-3.03],U=[1.2,1.5,1.9];
+  for(const line of [
+    '남미 부채 우려에 3대 지수 하락','중남미 재정 우려에 뉴욕증시 하락','유로존 관련 금리 인상 우려에 3대 지수 하락','일銀 등 금리 인상 우려에 3대 지수 하락',
+    '유로존에서 금리 인상 우려에 3대 지수 하락','日 국채 금리 급등 속 금리 인상 우려에 3대 지수 하락','엔화 강세로 금리 인상 우려가 확산되며 3대 지수 하락',
+    '英 재정 불안 가운데 국채 부담에 3대 지수 하락','中 관련 부채 우려에 3대 지수 하락','홍콩 및 부채 우려에 3대 지수 하락',
+    '이탈리아 등 재정 우려에 3대 지수 하락','브라질과 재정 우려에 3대 지수 하락',
+  ])assert.equal(usTitleCause([line],D),null,line);
+  assert.equal(usTitleCause(['中 부양책에 이은 부양 기대감에 3대 지수 상승'],U),null);
+  assert.equal(usTitleCause(['미 관세 우려에 3대 지수 하락'],D),'관세 우려');
+});

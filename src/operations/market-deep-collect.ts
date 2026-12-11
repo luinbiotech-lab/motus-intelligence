@@ -175,7 +175,7 @@ export function usTitleCause(lines:string[],changes:number[]):string|null {
   const link=String.raw`(?:에|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
   // The word right before the topic must be a US subject or a connective; anything else ('日', '유로존', '작년') may make
   // the cause another country's or a past one, so the line is dropped (re-review 888c0d9).
-  const before=String.raw`(?:^|,\s?|(?:미국|美|미|연준|Fed|트럼프|대한|관련|및|등|속|가운데|이은|이어진|[가-힣A-Za-z]+(?:에|며|면서|고|와|과|으로|로|서))\s)`;
+  const before=String.raw`(?:^|,\s?|(?<![가-힣A-Za-z])(?:미국|美|미|연준|Fed|트럼프|대한|관련|및|등|속|가운데|이은|이어진|[가-힣A-Za-z]+(?:에|며|면서|고|와|과|으로|로|서))\s)`;
   const shape=new RegExp(String.raw`${before}(${topic}) (${noun})${link} ${TITLE_INDEX}(.*)$`);
   // Only the move and how it closed may follow: '3% 내외 하락', '일제히 하락 마감했다' (no '하락할 듯', '하락 시 …', '하락 압력').
   const tail=/^(?:가|이|는|은|도)?\s?(?:일제히 |동반 |모두 )?(?:[\d.,]+% ?(?:내외|가량|안팎|넘게|이상)? ?)?(하락|급락|약세|반락|상승|급등|강세|반등)(?:했다|하며 마감했다|해 마감했다|으로 마감했다|세로 마감했다| 마감했다| 마감)?\.?$/;
@@ -190,7 +190,7 @@ export function usTitleCause(lines:string[],changes:number[]):string|null {
   return null;
 }
 // A foreign country or a past date in the line makes the cause unsafe to print without it (re-review 64e84d0).
-const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거|\d+년|작년|지난해|당시|만약|1기|2기/i;
+const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|日|中|英|獨|佛|유로|홍콩|남미|중남미|캐나다|멕시코|브라질|이탈리아|스페인|호주|러시아|우크라이나|이스라엘|중동|신흥국|엔화|엔캐리|일銀|위안|대만|튀르키예|터키|아르헨|스위스|SNB|RBA|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거|\d+년|작년|지난해|당시|만약|1기|2기/i;
 
 /** '11월 6일 ' for the session date (the only calendar date a title may carry, and only before '코스피/뉴욕증시 마감'). */
 export function sessionDatePrefix(iso:string):string {
