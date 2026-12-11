@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:0c7c99956c6760fd3e895ebb586f290ef8750710ae455644acae6488a50c0dc6",
+  "articleFingerprint": "sha256:efa00c664fa9678e189d72f6bacdc98432aa14a9fd5b463f508c2d7d6b8f6cb8",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-11T11:11:49.138Z",
-  "expiresAt": "2026-12-11T12:41:49.138Z",
+  "verifiedAt": "2026-12-11T12:20:41.229Z",
+  "expiresAt": "2026-12-11T13:50:41.229Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -55,7 +55,7 @@
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-10/stock-market-today-dow-s-p-live-updates",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-11/us-stock-index-futures-drop-as-ai-selloff-extends-into-friday",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-11/treasuries-extend-gains-as-tech-stock-losses-fuel-haven-bids",
     "market-research:article:https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
     "market-research:article:https://www.cnbc.com/2026/12/08/bond-investing-treasury-yields.html",
     "treasury:10y:2026",
@@ -63,7 +63,7 @@
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:2eb3a743e859e9e414f90f18e41a5157bb9cb1ebecee0255e911a0f0c5e4922a",
+  "sourceAuditFingerprint": "sha256:03b66cfcfd8a740614fdfb87bb350726c64ca1b1820db69e5796ad3142c86b73",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
