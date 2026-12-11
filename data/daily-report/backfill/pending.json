@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-10T09:01:05.315Z",
+  "updatedAt": "2026-12-11T10:37:03.198Z",
   "items": [
     {
-      "postId": "8509634760126767923",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-8-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 8일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "8466175010063416943",
+      "url": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+      "title": "12월 9일 코스피 마감, 1.27% 내려 5,260.88…검색 1위 삼성전자 2.5% 하락",
+      "labels": [
+        "국내증시"
+      ],
+      "originalSha256": "sha256:eab981ed3821131aba31ed89827ce5bc3ede6374615a2986fec47f70a751654d",
+      "proposedSha256": "sha256:f91b01ebac901cc99185c3f07cf033441723f99fbe40d4bb10e91b42eaee86d0",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-7a6e4b6c89ef.png",
+      "relatedCount": 6
+    },
+    {
+      "postId": "8096710608174023037",
+      "url": "https://motusnova.blogspot.com/2026/12/2026-12-9-ai.html",
+      "title": "[데일리 리포트] 2026년 12월 9일 국내 증시·미국 증시·AI 핵심 정리",
       "labels": [
         "리포트"
       ],
-      "originalSha256": "sha256:6c5e1acd3a522306a7ee39b57da564ac0dab602aa9a59ea8865d1a746af5746d",
-      "proposedSha256": "sha256:3cd078f6df293aba54f3f6baa23dad3541c6bc642811c9a521823fdbf4f262d4",
+      "originalSha256": "sha256:40b7b843bdb25366f1807d36635285b29884d60c5b8557ad0979a44fa8787326",
+      "proposedSha256": "sha256:ce69cfe39e9db7ed5e62ad2ce9c432bd1506271d44043343107dfa0ab7d161a7",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "2992201149536905446",
-      "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
-      "title": "엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점",
+      "postId": "4762917867691972281",
+      "url": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+      "title": "아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:fada23e641570fef74f877a7b4beca89eac55dc2cd0844cb019d9a2e2606996d",
-      "proposedSha256": "sha256:045f28b52808029510c0e792825b832a08096c20b14f700322582553a33ae260",
-      "image": null,
-      "relatedCount": 6
-    },
-    {
-      "postId": "1374561016589031174",
-      "url": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
-      "title": "12월 8일 뉴욕증시 마감, 3대 지수 상승…스페이스X 5.4% 급등",
-      "labels": [
-        "미국증시"
-      ],
-      "originalSha256": "sha256:5f6b48556bfc629602ab3c74f84c7b97e676ecf185552bbe2f9b49dfc1c98f51",
-      "proposedSha256": "sha256:e157fb25cf515b4d128349d430ad61efa119386da6c4dc5e85226d89dd73d3ae",
+      "originalSha256": "sha256:d813817a66f112ec68c64f3a226c1a75e013a48e76c8fa78c5981de0f3b71657",
+      "proposedSha256": "sha256:51a674981a7f8b09297d200a4be4a7e8f57fd10bb6e68003b663aac803d9e29e",
       "image": null,
       "relatedCount": 6
     }
