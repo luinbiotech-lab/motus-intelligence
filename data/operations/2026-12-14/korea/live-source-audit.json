@@ -12,7 +12,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11",
       "referenceDate": "2026-12-11",
@@ -25,7 +25,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11",
       "referenceDate": "2026-12-11",
@@ -38,10 +38,10 @@
       "url": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "dateField": "exchangeInfo.localTradedAt",
-      "sourceTimestamp": "2026-12-11T17:10:13+09:00",
+      "sourceTimestamp": "2026-12-11T19:51:42+09:00",
       "observedDate": "2026-12-11",
       "referenceDate": "2026-12-11"
     },
@@ -51,7 +51,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSPI/trend",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "dateField": "bizdate",
       "sourceTimestamp": "20261211",
@@ -64,7 +64,7 @@
       "url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": "KOREA_SECTOR_LIST_NOT_CLOSED",
       "dateField": "kospi.localTradedAt",
       "sourceTimestamp": "2026-12-11T16:15:00+09:00",
@@ -77,7 +77,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSPI/basic",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "dateField": "localTradedAt",
       "sourceTimestamp": "2026-12-11T16:15:00+09:00",
@@ -90,10 +90,10 @@
       "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "dateField": "localTradedAt",
-      "sourceTimestamp": "2026-12-11T17:12:17+09:00",
+      "sourceTimestamp": "2026-12-11T19:54:23+09:00",
       "observedDate": "2026-12-11",
       "referenceDate": "2026-12-11"
     },
@@ -103,7 +103,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1796774400&period2=1797206400&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "referenceDate": "2026-12-11",
       "attempt": 1
@@ -112,36 +112,12 @@
       "sourceId": "yahoo-finance:kosdaq:query1.finance.yahoo.com",
       "category": "KOREA_MARKET",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796774400&period2=1797206400&interval=1d",
-      "status": "FAILED",
-      "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": "YAHOO_FINANCE_KOSDAQ_ROW_MISSING",
-      "referenceDate": "2026-12-11",
-      "attempt": 1,
-      "detail": "lastRow=2026-12-11;quoteTime=2026-12-10 15:00 KST;quotePrice=present"
-    },
-    {
-      "sourceId": "yahoo-finance:kosdaq:query2.finance.yahoo.com",
-      "category": "KOREA_MARKET",
-      "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796774400&period2=1797206400&interval=1d",
-      "status": "FAILED",
-      "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": "YAHOO_FINANCE_KOSDAQ_ROW_MISSING",
-      "referenceDate": "2026-12-11",
-      "attempt": 1,
-      "detail": "lastRow=2026-12-11;quoteTime=2026-12-10 15:00 KST;quotePrice=present"
-    },
-    {
-      "sourceId": "yahoo-finance:kosdaq:query1.finance.yahoo.com",
-      "category": "KOREA_MARKET",
-      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796774400&period2=1797206400&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "referenceDate": "2026-12-11",
-      "attempt": 2
+      "attempt": 1
     },
     {
       "sourceId": "market-research:KB증권 리서치",
@@ -149,17 +125,17 @@
       "url": "https://rc.kbsec.com/today/index.able",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
       "sourceId": "market-research:한국경제 증권",
       "category": "KOREA_MARKET",
       "url": "https://www.hankyung.com/feed/finance",
-      "status": "FAILED",
-      "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": "FEED_HTTP_403"
+      "status": "PASS",
+      "recordCount": 2,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null
     },
     {
       "sourceId": "market-research:매일경제 증권",
@@ -167,7 +143,7 @@
       "url": "https://www.mk.co.kr/rss/50200011/",
       "status": "PASS",
       "recordCount": 2,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
@@ -176,27 +152,47 @@
       "url": "https://rc.kbsec.com/detailView.able?documentid=20261130155544770K",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-11-30"
     },
     {
-      "sourceId": "market-research:article:https://www.mk.co.kr/news/stock/12232087",
+      "sourceId": "market-research:article:https://www.hankyung.com/article/202612102319i",
       "category": "KOREA_MARKET",
-      "url": "https://www.mk.co.kr/news/stock/12232087",
+      "url": "https://www.hankyung.com/article/202612102319i",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
     {
-      "sourceId": "market-research:article:https://www.mk.co.kr/news/economy/12232064",
+      "sourceId": "market-research:article:https://www.hankyung.com/article/2026121150951",
       "category": "KOREA_MARKET",
-      "url": "https://www.mk.co.kr/news/economy/12232064",
+      "url": "https://www.hankyung.com/article/2026121150951",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null,
+      "observedDate": "2026-12-11"
+    },
+    {
+      "sourceId": "market-research:article:https://www.mk.co.kr/news/world/12232318",
+      "category": "KOREA_MARKET",
+      "url": "https://www.mk.co.kr/news/world/12232318",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null,
+      "observedDate": "2026-12-11"
+    },
+    {
+      "sourceId": "market-research:article:https://www.mk.co.kr/news/stock/12232299",
+      "category": "KOREA_MARKET",
+      "url": "https://www.mk.co.kr/news/stock/12232299",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -206,34 +202,7 @@
       "url": "https://m.stock.naver.com/api/research/market?page=1&pageSize=60",
       "status": "PASS",
       "recordCount": 60,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:company",
-      "category": "KOREA_MARKET",
-      "url": "https://m.stock.naver.com/api/research/company?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:economy",
-      "category": "KOREA_MARKET",
-      "url": "https://m.stock.naver.com/api/research/economy?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 33,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:industry",
-      "category": "KOREA_MARKET",
-      "url": "https://m.stock.naver.com/api/research/industry?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
@@ -242,7 +211,16 @@
       "url": "https://m.stock.naver.com/api/research/invest?page=1&pageSize=60",
       "status": "PASS",
       "recordCount": 60,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:economy",
+      "category": "KOREA_MARKET",
+      "url": "https://m.stock.naver.com/api/research/economy?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 33,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
@@ -251,25 +229,25 @@
       "url": "https://consensus.hankyung.com/analysis/list?report_type=EC&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
       "status": "PASS",
       "recordCount": 3,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
-      "sourceId": "deep:consensus:list:market",
+      "sourceId": "deep:naver-research:list:industry",
       "category": "KOREA_MARKET",
-      "url": "https://consensus.hankyung.com/analysis/list?skinType=market&report_type=MK&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
+      "url": "https://m.stock.naver.com/api/research/industry?page=1&pageSize=60",
       "status": "PASS",
-      "recordCount": 46,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "recordCount": 60,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
-      "sourceId": "deep:consensus:list:industry",
+      "sourceId": "deep:naver-research:list:company",
       "category": "KOREA_MARKET",
-      "url": "https://consensus.hankyung.com/analysis/list?skinType=industry&report_type=IN&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
+      "url": "https://m.stock.naver.com/api/research/company?page=1&pageSize=60",
       "status": "PASS",
-      "recordCount": 52,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "recordCount": 60,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
@@ -278,7 +256,25 @@
       "url": "https://consensus.hankyung.com/analysis/list?skinType=business&report_type=CO&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
       "status": "PASS",
       "recordCount": 23,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:market",
+      "category": "KOREA_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=market&report_type=MK&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 46,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:industry",
+      "category": "KOREA_MARKET",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=industry&report_type=IN&sdate=2026-12-05&edate=2026-12-12&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 52,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null
     },
     {
@@ -287,7 +283,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/21/20261211_market_715310000.pdf",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": "NAVER_RESEARCH_EMPTY"
     },
     {
@@ -296,7 +292,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/18/20261211_market_364930000.pdf",
       "status": "PASS",
       "recordCount": 3,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -306,7 +302,7 @@
       "url": "https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20",
       "status": "PASS",
       "recordCount": 19,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -316,7 +312,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -326,7 +322,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -336,7 +332,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/0091L0.KS?range=5d&interval=1d",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": "KRX_CLOSE_NOT_PROVEN"
     },
     {
@@ -345,7 +341,7 @@
       "url": "https://m.stock.naver.com/api/stock/0091L0/price?pageSize=5&page=1",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -355,7 +351,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/009150.KS?range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -365,7 +361,7 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/034020.KS?range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -375,27 +371,19 @@
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
     {
-      "sourceId": "deep:wire:www.yna.co.kr/rss/market.xml",
+      "sourceId": "deep:wire:report:www.yna.co.kr/view/AKR20261211077151008",
       "category": "KOREA_MARKET",
-      "url": "https://www.yna.co.kr/rss/market.xml",
-      "status": "FAILED",
-      "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": "WIRE_FETCH_FAILED"
-    },
-    {
-      "sourceId": "deep:wire:www.yna.co.kr/rss/news.xml",
-      "category": "KOREA_MARKET",
-      "url": "https://www.yna.co.kr/rss/news.xml",
-      "status": "FAILED",
-      "recordCount": 0,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
-      "error": "WIRE_FETCH_FAILED"
+      "url": "https://www.yna.co.kr/view/AKR20261211077151008",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null,
+      "observedDate": "2026-12-11"
     },
     {
       "sourceId": "deep:wire:report:news.einfomax.co.kr/news/articleView.html?idxno=4449224",
@@ -403,7 +391,17 @@
       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449224",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
+      "error": null,
+      "observedDate": "2026-12-11"
+    },
+    {
+      "sourceId": "deep:wire:event:www.yna.co.kr/view/AKR20261211037800008",
+      "category": "KOREA_MARKET",
+      "url": "https://www.yna.co.kr/view/AKR20261211037800008",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -413,7 +411,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     },
@@ -423,7 +421,7 @@
       "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=3&page=1",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-11T08:12:14.974Z",
+      "collectedAt": "2026-12-11T10:54:34.820Z",
       "error": null,
       "observedDate": "2026-12-11"
     }
