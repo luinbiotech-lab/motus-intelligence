@@ -1,13 +1,13 @@
 {
-  "collectedAt": "2026-12-10T18:43:37.439Z",
+  "collectedAt": "2026-12-11T03:33:51.525Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
   "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
   "warnings": [],
   "orderedTopicIds": [
-    "ai:1",
-    "ai:4"
+    "ai:0",
+    "ai:6"
   ],
   "selectedSecondaryTopicId": null,
   "factsChanged": false,
