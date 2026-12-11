@@ -168,6 +168,6 @@ test('press articles end with the Telegram channel link, after (not inside) the 
   const htmls=[renderKoreaPressArticle(view()).html,renderUSPressArticle(us()).html,renderAIPressArticle(ai()).html];
   for(const html of htmls){
     const sources=html.slice(html.indexOf('data-section="sources"'));
-    assert.match(sources,/<\/section><p data-section="telegram"[^>]*>새 기사 알림은 <a href="https:\/\/t\.me\/motus_briefing"/);
+    assert.match(sources,/<\/section><div data-section="telegram"[^>]*>[\s\S]*?<a href="https:\/\/t\.me\/motus_briefing"[^>]*>텔레그램 채널 MOTUS 브리핑 구독하기<\/a><\/div>/);
   }
 });
