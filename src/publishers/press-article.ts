@@ -335,16 +335,17 @@ function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
 // Clark M6 (12/11): the top US-close stories end with what it means for Seoul ('韓, 하락 출발 전망'); MOTUS printed nothing.
 // Only a broker's own morning line that names the Korean market and looks ahead is carried, dated the KST morning after the
 // session, verbatim and attributed. A line about US chips or another market is not a Korea link.
-const KOREA_MARKET_WORD=/코스피|KOSPI|코스닥|KOSDAQ|국내 ?증시|한국 ?증시|국내 ?주식시장/;
-const KOREA_AHEAD=/출발|예상|전망|영향|부담|우호|연동|주목|관심|기대|할 것|될 것|가능성/;
-const KOREA_LINK_REJECT=/마감했|마감하였|(?:상승|하락|보합|혼조|강세|약세|급등|급락)\s*마감$|지난주|지난달|전일|전날|어제/;
+// Review 4785d28: the Korean market must be the subject and the line must end in a forecast; the full note date must match.
+const KOREA_SUBJECT=/^(?:[^,]*?\s)?(?:코스피|코스닥|KOSPI|KOSDAQ|국내 ?증시|한국 ?증시|국내 ?주식시장)(?:는|은|가|이|도)\s/;
+const KOREA_FORECAST_END=/(?:출발이 예상된다|출발할 것으로 예상된다|출발할 것으로 보인다|출발할 전망이다|출발 예상|출발 전망|예상된다|전망된다|전망이다|것으로 예상|것으로 전망|것으로 보인다)$/;
+const KOREA_LINK_REJECT=/마감했|마감하였|(?:상승|하락|보합|혼조|강세|약세|급등|급락)\s*마감|했다$|였다$|보였다$|일본|중국|대만|유럽|홍콩|닛케이|항셍|뉴욕 ?증시는|미국 ?증시는|美 ?증시는|지난주|지난달|전일|전날|어제/;
 function usKoreaLink(view:USMarketDailyViewModel):string|null {
-  const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).getUTCDate();
+  const next=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000),month=next.getUTCMonth()+1,day=next.getUTCDate();
   for(const p of (view.deepSections??[]).filter(item=>item.key==='us-risks').flatMap(item=>item.paragraphs)){
-    const m=p.text.match(/^국내 시장 연결\([^)]*\): (\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) 짚었다\.$/);
-    if(!m||Number(m[3])!==morning)continue;
-    const body=m[5]!.replace(/\.$/,'');
-    if(!KOREA_MARKET_WORD.test(body)||!KOREA_AHEAD.test(body)||KOREA_LINK_REJECT.test(body)||/\.\.|…/.test(body)||truncatedClause(body))continue;
+    const m=p.text.match(/^국내 시장 연결\([^)]*\): (\S+(?: \S+){0,2})(?:은|는) (\d+)월 (\d+)일 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) 짚었다\.$/);
+    if(!m||Number(m[2])!==month||Number(m[3])!==day||!/증권|투자|리서치|자산/.test(m[1]!))continue;
+    const body=m[5]!.replace(/\.$/,'').trim();
+    if(!KOREA_SUBJECT.test(body)||!KOREA_FORECAST_END.test(body)||KOREA_LINK_REJECT.test(body)||/\.\.|…/.test(body)||truncatedClause(body))continue;
     return `국내 증시와 관련해 ${josa(m[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} 짚었다.`;
   }
   return null;

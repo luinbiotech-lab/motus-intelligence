@@ -26,3 +26,18 @@ test('wrong date, recap, no Korean market word or no look-ahead: nothing is adde
     LINE(11,'코스피는 전날 2% 하락했다'),
   ])assert.doesNotMatch(text(withLink(line)),/국내 증시와 관련해/,line);
 });
+
+test('review 4785d28: wrong month, recaps, other markets as subject, non-forecast endings are not added; analyst subject is', () => {
+  const other=(text:string)=>`국내 시장 연결(증권사 아침 리포트 인용, MOTUS 전망 아님): 대신증권은 ${text}`;
+  for(const line of [
+    other('11월 11일 「모닝」에서 “미국 증시 급락 여파에 코스피는 하락 출발이 예상된다”라고 짚었다.'),
+    other('1월 11일 「모닝」에서 “미국 증시 급락 여파에 코스피는 하락 출발이 예상된다”라고 짚었다.'),
+    LINE(11,'코스피는 미국 증시 영향으로 1.2% 하락했다'),
+    LINE(11,'코스피는 금리 인하 기대감에 2% 상승했다'),
+    LINE(11,'외국인 매도 부담에 코스피는 약세를 보였다'),
+    LINE(11,'일본 증시는 코스피 대비 강세 출발이 예상된다'),
+    LINE(11,'국내 증시 투자자들은 오늘 밤 엔비디아 실적에 주목할 것'),
+  ])assert.doesNotMatch(text(withLink(line)),/국내 증시와 관련해/,line);
+  const analyst='국내 시장 연결(증권사 아침 리포트 인용, MOTUS 전망 아님): 대신증권 이경민 연구원은 12월 11일 「모닝」에서 “미국 증시 급락에 코스피는 하락 출발할 것으로 예상된다”라고 짚었다.';
+  assert.match(text(withLink(analyst)),/국내 증시와 관련해 대신증권 이경민 연구원은 보고서에서 "미국 증시 급락에 코스피는 하락 출발할 것으로 예상된다"/);
+});
