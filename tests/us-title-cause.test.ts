@@ -101,7 +101,8 @@ test('re-review 888c0d9: a foreign or past word before the topic drops the line;
   ])assert.equal(usTitleCause([line],D),null,line);
   for(const line of ['中 부양 기대감에 3대 지수 상승','유로존 금리 인하 기대감에 3대 지수 상승','세율 인하 기대감에 3대 지수 상승'])assert.equal(usTitleCause([line],U),null,line);
   assert.equal(usTitleCause(['연준 금리 인상 우려에 3대 지수 하락'],D),'금리 인상 우려');
-  assert.equal(usTitleCause(['관세 우려 속 실적 호재에 3대 지수 상승'],U),'실적 호재');
+  // '속' is no longer a connective (re-review 50086f1): a safe miss.
+  assert.equal(usTitleCause(['관세 우려 속 실적 호재에 3대 지수 상승'],U),null);
 });
 
 test('re-review c3ad937: a foreign name anywhere in the line, or 미 inside a word, drops the line', () => {
@@ -114,4 +115,10 @@ test('re-review c3ad937: a foreign name anywhere in the line, or 미 inside a wo
   ])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['中 부양책에 이은 부양 기대감에 3대 지수 상승'],U),null);
   assert.equal(usTitleCause(['미 관세 우려에 3대 지수 하락'],D),'관세 우려');
+});
+
+test('re-review 50086f1: noun connectives that can attach a foreign subject are not accepted', () => {
+  const D=[-3.1,-2.9,-3.03];
+  for(const line of ['헝다 관련 부채 우려에 3대 지수 하락','노르웨이 및 금리 인상 우려에 3대 지수 하락','XX 등 재정 우려에 3대 지수 하락','XX와 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
+  assert.equal(usTitleCause(['파월 의장 발언에 금리 인상 우려에 3대 지수 하락'],D),'금리 인상 우려');
 });
