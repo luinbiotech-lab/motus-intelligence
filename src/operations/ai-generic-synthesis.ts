@@ -243,8 +243,17 @@ export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisN
 export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
-  const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
+  const text=`${input.title}. ${input.evidence.slice(0,1500)}`;
+  let classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
   if(!classified)return null;
+  // 2026-12-11 (12/10 AI article): Google's "New updates to SynthID Detector" became "구글, 오픈AI와의 AI 협력" because the body
+  // used partner words and named OpenAI. A partnership read only from the body is not a partnership headline unless the title
+  // names the partner; with a product in the title it is a product update, otherwise there is no headline to state.
+  if(classified.type==='partnership'&&!classified.fromTitle&&!COMPANIES.some(([pattern,name])=>name!==companyKorean(input.publisher)&&pattern.test(input.title))){
+    const fallback=productTitleFallback(input);
+    if(!fallback||fallback.type==='partnership')return null;
+    classified=fallback;
+  }
   const company=companyKorean(input.publisher),type=TYPE_KO[classified.type];
   const places=findAll(text,PLACES),orgs=findAll(withoutApiMentions(text),COMPANIES).filter(name=>name!==company&&!company.startsWith(name)&&!name.startsWith(company));
   const rawProduct=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
