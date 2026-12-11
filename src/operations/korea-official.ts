@@ -3,7 +3,7 @@ export type KoreaComparedField='KOSPI'|'KOSDAQ'|'USD_KRW';
 export type KoreaMetricBasis='SESSION_CLOSE'|'CURRENT_AT_COLLECTION'|'REFERENCE_RATE';
 export interface KoreaPrimaryMarketSnapshot {observedDate:string;values:Partial<Record<KoreaComparedField,number>>;sourceUrls:string[];metricBasis?:Partial<Record<KoreaComparedField,KoreaMetricBasis>>}
 export interface KoreaOfficialObservation {field:KoreaComparedField;observedDate:string;value:number;provider:'KRX'|'BOK_ECOS'|'YAHOO_FINANCE';sourceUrl:string;metricBasis?:KoreaMetricBasis}
-export interface KoreaOfficialAudit {sourceId:string;url:string;status:'PASS'|'FAILED'|'SKIPPED';recordCount:number;error:string|null;requestedDate?:string;availableDates?:string[];attempt?:number;detail?:string}
+export interface KoreaOfficialAudit {sourceId:string;url:string;status:'PASS'|'FAILED'|'SKIPPED'|'SUPERSEDED';recordCount:number;error:string|null;requestedDate?:string;availableDates?:string[];attempt?:number;detail?:string}
 export interface KoreaOfficialFetchResult {observations:KoreaOfficialObservation[];audit:KoreaOfficialAudit[];requiredProviderAvailable:boolean;reasonCode:string|null;phase?:'PRE_PUBLICATION'|'POST_PUBLICATION_RECONCILIATION'}
 export interface KoreaOfficialSourceAdapter {readonly adapterId:string;fetch(observedDate:string,collectedAt:string):Promise<KoreaOfficialFetchResult>}
 export interface KoreaFieldComparison {field:KoreaComparedField;primaryValue:number;independentValue:number;difference:number;tolerance:number;result:'PASS'|'FAIL';primarySourceUrl:string;independentSourceUrl:string;metricBasis?:KoreaMetricBasis|undefined}
@@ -100,6 +100,8 @@ export class YahooKoreaSecondarySourceAdapter implements KoreaOfficialSourceAdap
     }
     }
     if(!accepted)throw new Error(lastCode);
+    // Clark M10 (12/11): a late-row retry that later passed (query1 attempt 2) left query2's attempt-1 miss as FAILED every day.
+    for(const item of audit)if(item.status==='FAILED'&&item.sourceId.startsWith('yahoo-finance:'+field.toLowerCase()+':')){item.status='SUPERSEDED';item.detail=[item.detail,'supersededBy='+accepted.url].filter(Boolean).join(';')}
     observations.push({field,observedDate,value:accepted.value,provider:'YAHOO_FINANCE',sourceUrl:accepted.url,metricBasis:'SESSION_CLOSE'});
    }
    return {observations,audit,requiredProviderAvailable:true,reasonCode:null,phase:'PRE_PUBLICATION'};

@@ -5,7 +5,7 @@ import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaSearchTop,col
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
-interface AuditSink {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string}
+interface AuditSink {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED'|'SUPERSEDED'|'NOT_USED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string}
 export interface DeepCollection {composition:DeepComposition;title:string|null;sources:Array<{label:string;url:string;publisher:string}>;driver?:{publisher:string;text:string}|null}
 
 /** Reports cited from a fetched consensus list (not opened as PDFs) are verified as listed on that page; the audit keeps each report's own date. */
