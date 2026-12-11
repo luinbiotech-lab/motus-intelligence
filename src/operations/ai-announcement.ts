@@ -126,8 +126,11 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const timed=named.find(entry=>entry.when);
   // 2026-12-11: "Claude Sonnet 5.5 … is now available in Japan" (AWS What's New) was headlined "AWS, Claude Sonnet 5.5 공개", as if AWS
   // had released the model. When the only thing said about the named items is that they are now available, it is wider availability.
-  const announcedVerb=all.slice(0,4).some(sentence=>/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\b/i.test(sentence));
-  const onlyAvailable=!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
+  const announcedVerb=/^(?:introducing|announcing|meet|launching)\b/i.test(input.title.trim())||all.slice(0,4).some(sentence=>/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
+  // Only a rollout to more places (a region, GovCloud, cross-Region) is "이용 확대"; a first-party GA ("Gemini 5 is now available in
+  // the Gemini app") stays a release (review be2e86e: GPT-6, Gemini 5, Nova 3).
+  const regional=/\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(`${input.title} ${all.slice(0,3).join(' ')}`);
+  const onlyAvailable=regional&&!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
   const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
   const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
   const facts:string[]=[];

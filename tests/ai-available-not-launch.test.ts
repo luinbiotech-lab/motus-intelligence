@@ -21,3 +21,16 @@ test('a real release sentence still reads 공개/발표', () => {
   const s=summarizeAnnouncement({title:'Introducing Nova Pro',evidence:'Today we announced Nova Pro, a new reasoning model. Nova Pro is now available in Amazon Bedrock.'});
   assert.ok(s && /발표|공개/.test(s.headline), s?.headline);
 });
+
+test('first-party GA posts without an announce verb stay releases (review be2e86e)', () => {
+  for (const [t,e] of [
+    ['Introducing GPT-6','Today we are releasing GPT-6, our most capable model yet. GPT-6 is now available in ChatGPT and in the API.'],
+    ['Gemini 5 is here','Gemini 5 is now available in the Gemini app and the Gemini API. Gemini 5 is our most intelligent model.'],
+    ['Amazon Nova 3 is now generally available','Amazon Nova 3 is now generally available in Amazon Bedrock. Amazon Nova 3 delivers better reasoning at lower cost.'],
+  ] as const) {
+    const s=summarizeAnnouncement({title:t,evidence:e});
+    assert.ok(!s || !/이용 확대/.test(s.headline), `${t}: ${s?.headline}`);
+  }
+  const gov=summarizeAnnouncement({title:'Claude Fable 5.2 is now available on AWS GovCloud (US)',evidence:'Claude Fable 5.2 is now available in the AWS GovCloud (US-West) Region. Customers can use it through Amazon Bedrock.'});
+  assert.ok(gov && /이용 확대/.test(gov.headline), gov?.headline);
+});
