@@ -12,7 +12,7 @@ test('11/19: both Yahoo hosts 429 → U.S. index closes come from Daum with the 
  const audit:InternalSourceAuditEntry[]=[],result=await builder(fetcher).yahooUsIndex('^GSPC','S&P 500','sp500','2026-11-18T23:46:00Z',audit,'2026-11-18');
  assert.match(result.url,/finance\.daum\.net\/api\/quote\/US\.SP500\/days/);
  assert.equal(result.points.at(-1)?.date,'2026-11-18');assert.equal(result.points.at(-1)?.value,7300);assert.ok(result.points[0]!.date<result.points.at(-1)!.date);
- assert.deepEqual(audit.map(item=>[item.sourceId,item.status]),[['yahoo-us:sp500','FAILED'],['yahoo-us:sp500:query2','FAILED'],['daum-us:sp500','PASS']]);
+ assert.deepEqual(audit.map(item=>[item.sourceId,item.status]),[['yahoo-us:sp500','SUPERSEDED'],['yahoo-us:sp500:query2','SUPERSEDED'],['daum-us:sp500','PASS']]);
 });
 
 test('Daum never supplies a stale U.S. session or a short history',async()=>{
