@@ -332,6 +332,28 @@ function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
   if(dated){const morning=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).getUTCDate();if(Number(dated[1])!==morning)return false}
   return true;
 }
+// Clark M6 (12/11): the top US-close stories end with what it means for Seoul ('韓, 하락 출발 전망'); MOTUS printed nothing.
+// Only a broker's own morning line that names the Korean market and looks ahead is carried, dated the KST morning after the
+// session, verbatim and attributed. A line about US chips or another market is not a Korea link.
+// Review 4785d28: the Korean market must be the subject and the line must end in a forecast; the full note date must match.
+const KOREA_SUBJECT=/^(?:[^,]*?\s)?(?:코스피|코스닥|KOSPI|KOSDAQ|국내 ?증시|한국 ?증시|국내 ?주식시장)(?:는|은|가|이|도)\s/;
+const KOREA_FORECAST_END=/(?:출발이 예상된다|출발할 것으로 예상된다|출발할 것으로 보인다|출발할 전망이다|출발 예상|출발 전망|예상된다|전망된다|전망이다|것으로 예상|것으로 전망|것으로 보인다)$/;
+const KOREA_LINK_REJECT=/마감했|마감하였|(?:상승|하락|보합|혼조|강세|약세|급등|급락)\s*마감|했다$|였다$|보였다$|일본|중국|대만|유럽|홍콩|닛케이|항셍|뉴욕 ?증시는|미국 ?증시는|美 ?증시는|지난주|지난달|전일|전날|어제/;
+function usKoreaLink(view:USMarketDailyViewModel):string|null {
+  const next=new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000),month=next.getUTCMonth()+1,day=next.getUTCDate();
+  for(const p of (view.deepSections??[]).filter(item=>item.key==='us-risks').flatMap(item=>item.paragraphs)){
+    const m=p.text.match(/^국내 시장 연결\([^)]*\): (\S+(?: \S+){0,2})(?:은|는) (\d+)월 (\d+)일 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) 짚었다\.$/);
+    if(!m||Number(m[2])!==month||Number(m[3])!==day||!/증권|투자|리서치|자산/.test(m[1]!))continue;
+    const body=m[5]!.replace(/\.$/,'').trim();
+    // Review 239eaee: nothing after the Korean subject may introduce another subject or a contrast clause ('…나스닥은 하락 출발이
+    // 예상된다', '…반면 인도 증시는 …'), so the forecast at the end is about the Korean market.
+    const subject=body.match(KOREA_SUBJECT),rest=subject?body.slice(subject[0].length).replace(KOREA_FORECAST_END,''):'';
+    if(/\S(?:은|는|이|가)\s|반면|가운데|이나\s|지만|나스닥|S&P|다우|증시/.test(rest))continue;
+    if(!KOREA_SUBJECT.test(body)||!KOREA_FORECAST_END.test(body)||KOREA_LINK_REJECT.test(body)||/\.\.|…/.test(body)||truncatedClause(body))continue;
+    return `국내 증시와 관련해 ${josa(m[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} 짚었다.`;
+  }
+  return null;
+}
 /**
  * Clark M5/M6/M9 (12/10): on an FOMC day the wire and the top posts lead with the rate decision, while the lead here was
  * built from prices only and the decision sat in a broker quote further down. The decision goes in the lead only when
@@ -471,6 +493,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     void dow;
   }
   paragraphs.push(...quotes);
+  const koreaLink=usKoreaLink(view);if(koreaLink)paragraphs.push(koreaLink);
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
     const upCount=sectors.filter(item=>item.value>0).length;
