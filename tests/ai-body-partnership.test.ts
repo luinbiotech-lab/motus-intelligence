@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {synthesizeEvidenceBoundAIEvent} from '../src/operations/ai-generic-synthesis.js';
+import {aiHeadline} from '../src/operations/ai-editorial-synthesis.js';
 
 const body='Today we are sharing new updates to SynthID Detector. We are working with partners across the industry, and our partners can now verify content. '+
  'Media organisations partnered with us to test detection, and we collaborate with OpenAI, NVIDIA and Kakao on content provenance standards so that people can understand where content comes from. '+
@@ -45,4 +46,12 @@ test('a blocked partnership never says 협력 or lists the body companies anywhe
   assert.ok(event, 'kept');
   const all=[event!.headline,...event!.facts,event!.interpretation,event!.watch].join(' ');
   assert.ok(!/협력|오픈AI|카카오/.test(all), all);
+});
+
+test('the article title of a blocked partnership has no partnership wording (review 68d0293)', () => {
+  const event=synthesizeEvidenceBoundAIEvent(input('New updates to Gemini in Chrome'))!;
+  const title=aiHeadline(event);
+  assert.ok(!/협력/.test(title), title);
+  const real=synthesizeEvidenceBoundAIEvent({...input('Korea Advances Physical AI Across Industries'),publisher:'NVIDIA',evidence:body.replace('SynthID Detector','physical AI').replace('OpenAI, NVIDIA and Kakao','Samsung and Hyundai')})!;
+  assert.ok(/협력/.test(aiHeadline(real)), aiHeadline(real));
 });

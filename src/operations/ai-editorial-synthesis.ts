@@ -61,7 +61,9 @@ const HEADLINE_IF_REPEATED:Record<string,{repeat:RegExp;build:(company:string,to
   policy:{repeat:/정책/,build:(company,topic)=>`${company}의 ${topic}, AI 산업에 미칠 영향`},
   education:{repeat:/인재|교육/,build:(company,topic)=>`${company}의 ${topic}, 다음 경쟁 무대`},
 };
-export function aiHeadline(event:KoreanAIEvent&{eventType?:string}):string {
+export function aiHeadline(input:KoreanAIEvent&{eventType?:string}):string {
+  // A partnership blocked to "… 관련 소식" (partner only in the body, #209) must not get partnership wording in the title.
+  const event=input.eventType==='partnership'&&!/협력/.test(input.topic)?{...input,eventType:undefined}:input;
   const repeated=event.eventType?HEADLINE_IF_REPEATED[event.eventType]:undefined;
   if(repeated&&repeated.repeat.test(event.topic))return repeated.build(event.company,event.topic);
   const build=event.eventType?HEADLINE_BY_TYPE[event.eventType]:undefined;
