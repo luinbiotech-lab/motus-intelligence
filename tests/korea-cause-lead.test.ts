@@ -37,4 +37,9 @@ test('korea cause lead: quoted size far from the close is rejected', () => {
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 1% 하락했다', -5.36), false);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 5% 넘게 하락했다', -5.36), true);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 5.36% 급락했다', -5.36), true);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 4% 넘게 하락했다', -5.36), true);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 5%대 하락했다', -5.36), true);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 6% 하락했다', -5.36), false);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 2% 이상 하락했다', -1.2), false);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 4%대 하락했다', -5.36), false);
 });
