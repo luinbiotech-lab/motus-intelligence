@@ -69,7 +69,10 @@ export async function collectUSDeep(input:{sessionDate:string;operationDate:stri
     // Owner 2026-11-05 (traffic analysis #97): '마감' is the word the top posts and searchers use.
     // Owner 2026-11-07 (traffic analysis #97): the session date leads the title ('11월 6일 뉴욕증시 마감, …'), as 7 of
     // the top 10 posts do. This replaces 루인's 10-21 no-date rule for market-close titles only (owner decision).
-    return {composition,title:composition.titleFocus?`${sessionDatePrefix(input.sessionDate)}뉴욕증시 마감, ${indexPhrase}…${composition.titleFocus}`:null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[])};
+    // Clark M6 (12/11): the top posts' titles lead with why the market moved ('AI 데이터센터 자금조달 우려…뉴욕증시 급락');
+    // the title here had prices only. A short cause noun from a broker/wire line that explains the index move goes first.
+    const titleCause=usTitleCause(commentary.split('\n'),input.indexChanges);
+    return {composition,title:composition.titleFocus?usTitle(sessionDatePrefix(input.sessionDate),titleCause,indexPhrase,composition.titleFocus):null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[])};
   }catch{return empty}
 }
 
@@ -144,6 +147,42 @@ export function usIndexPhrase(changes:Array<{name:string;value:number}>):string 
   const base=ups===changes.length?'3대 지수 상승':'3대 지수 하락',top=[...changes].sort((a,b)=>Math.abs(b.value)-Math.abs(a.value))[0]!,size=Math.abs(top.value);
   if(!top.name||size<1)return base;
   return `${base}·${top.name} ${size.toFixed(size>=10?0:1)}% ${moveWord(top.value)}`;
+}
+
+const TITLE_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰)|나스닥(?! ?상장)|S&P/;
+const TITLE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|전망|예상|오늘 ?밤|금일|지난주|지난달|전일|전날|어제|이번 ?주|다음 ?주|가능성|할 것|여부|했으나|였으나|지만|완화|해소|진정|둔화|후퇴/;
+const TITLE_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,TITLE_UP=/상승|급등|강세|반등|오름|올라/;
+/**
+ * A two-word cause for the US title ('자금난 우려'), or null. Only on a day all three indexes moved the same way with one of
+ * them 1%+; the line must name a US index after a cause clause, move the same way, and not be about another market, a
+ * forecast, a recap or an easing ('우려 완화'). Negative nouns only on down days, positive ones only on up days.
+ */
+/** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
+export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
+  const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
+  return withCause.length<=65?withCause:plain;
+}
+export function usTitleCause(lines:string[],changes:number[]):string|null {
+  if(changes.length!==3)return null;
+  const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
+  if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
+  const noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
+  for(const raw of lines){
+    const text=raw.replace(/\s+/g,' ').trim();
+    if(!text||TITLE_REJECT.test(text))continue;
+    const at=text.search(TITLE_INDEX_WORD);if(at<=0)continue;
+    const move=text.slice(at);
+    if(down?!TITLE_DOWN.test(move)||TITLE_UP.test(move):!TITLE_UP.test(move)||TITLE_DOWN.test(move))continue;
+    const head=text.slice(0,at);
+    if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(head+' '))continue;
+    const found=[...head.matchAll(new RegExp(`(?<![가-힣A-Za-z])(?:([가-힣]{2,4}|[A-Z]{2,4}) )?([가-힣]{2,6}|[A-Z]{2,4}) (${noun})(?=[가-힣]{0,2}[\\s,])`,'g'))].at(-1);
+    if(!found)continue;
+    // '대한 우려', '커지는 우려' and the like are not a noun; a modifier word before the noun is kept only when it is a noun too.
+    const plain=(word?:string)=>Boolean(word)&&!/(?:한|된|는|은|을|를|의|적|인|던|운|에|고|며|서|가|이|과|와|도)$/.test(word!);
+    if(!plain(found[2]))continue;
+    return `${plain(found[1])?`${found[1]} `:''}${found[2]} ${found[3]}`;
+  }
+  return null;
 }
 
 /** '11월 6일 ' for the session date (the only calendar date a title may carry, and only before '코스피/뉴욕증시 마감'). */
