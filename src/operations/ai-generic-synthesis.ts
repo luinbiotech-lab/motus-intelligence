@@ -226,7 +226,17 @@ export function kstDateLabel(iso:string):string {
 /** Minimum official text before an evidence-bound item is attempted (internal-live-daily uses the same numbers). */
 export function evidenceBoundMinimumChars(basis:AIEvidenceBasis):number {return basis==='OFFICIAL_PAGE'?200:100}
 
-export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
+export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL'|'PARTNER_NOT_IN_TITLE';
+/**
+ * 2026-12-11 (12/10 AI article): Google's "New updates to SynthID Detector" became "구글, 오픈AI와의 AI 협력" because the body used
+ * partner words and named OpenAI. A partnership read only from the body may not name a partner in the headline unless the title
+ * names another company or a country/region; the announcement path (what the text says was announced) is unaffected.
+ */
+export function partnerNotInTitle(input:{title:string;publisher:string},classified:{type:AIEventType;fromTitle:boolean}):boolean {
+  if(classified.type!=='partnership'||classified.fromTitle)return false;
+  const own=companyKorean(input.publisher);
+  return !COMPANIES.some(([pattern,name])=>name!==own&&!own.startsWith(name)&&pattern.test(input.title))&&!PLACES.some(([pattern])=>pattern.test(input.title));
+}
 /**
  * MO-33 (2026-11-30, re-ported 2026-12-07 after #169): why an official candidate did not become an event. Diagnostics
  * only, written to the run log so a Monday/holiday HOLD can be traced; it never changes a gate. It calls the synthesis
@@ -237,7 +247,9 @@ export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
 export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisNullReason|null {
   if(input.evidence.length<evidenceBoundMinimumChars(input.basis))return 'EVIDENCE_SHORT';
   if(synthesizeEvidenceBoundAIEvent(input))return null;
-  return (classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input))?'NO_DETAIL':'NO_TYPE';
+  const classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
+  if(!classified)return 'NO_TYPE';
+  return partnerNotInTitle(input,classified)?'PARTNER_NOT_IN_TITLE':'NO_DETAIL';
 }
 
 export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
@@ -245,6 +257,7 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
   if(!classified)return null;
+  const partnerBlocked=partnerNotInTitle(input,classified);
   const company=companyKorean(input.publisher),type=TYPE_KO[classified.type];
   const places=findAll(text,PLACES),orgs=findAll(withoutApiMentions(text),COMPANIES).filter(name=>name!==company&&!company.startsWith(name)&&!name.startsWith(company));
   const rawProduct=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
@@ -258,6 +271,7 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   const newProduct=productInTitle&&(/^(?:introducing|meet|announcing|launching)\b/i.test(input.title)||Boolean(subject?.announced));
   const topic=classified.type==='launch'&&productInTitle?(subject?.feature?`${named} ${subject.feature}`:newProduct?`${named}`:subject?.available?`${named} 이용 확대`:`${named} 신규 기능`)
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
+    :partnerBlocked?(productInTitle?`${named} 관련 소식`:'')
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
     :classified.type==='research'?(()=>{const task=researchTask(input.title);return productInTitle?`${named} ${task?`${task} 연구`:'연구 성과'}`:task?`${task} AI 연구`:type.topic})()
@@ -265,10 +279,10 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     :type.topic;
   const channel=channelLabel(input.link,input.sourceId);
   const facts:string[]=[`${josa(company,'은','는')} ${kstDateLabel(input.publishedAt)}(한국 시간) 공식 ${channel}에 「${input.title}」 제목의 발표를 게시했다.`];
-  const subjects=[...places.slice(0,3),...orgs.slice(0,3)],detail=[`${classified.fromTitle?'발표 제목과 본문은':'원문 본문은'} ${type.topic}${classified.type==='launch'?' 공개':''}에 관한 내용을 다룬다.`];
+  const subjects=[...places.slice(0,3),...(partnerBlocked?[]:orgs.slice(0,3))],detail=partnerBlocked?[]:[`${classified.fromTitle?'발표 제목과 본문은':'원문 본문은'} ${type.topic}${classified.type==='launch'?' 공개':''}에 관한 내용을 다룬다.`];
   if(product)detail.push(productInTitle?`발표의 중심 제품·플랫폼은 ${product}이다.`:`원문에서 언급된 제품·플랫폼은 ${product}이다.`);
   if(subjects.length)detail.push(`원문에서 함께 언급된 국가·기업은 ${subjects.join(', ')}이다.`);
-  facts.push(detail.join(' '));
+  if(detail.length)facts.push(detail.join(' '));
   if(figures.length)facts.push(`원문은 ${figures.join(', ')} 등의 수치를 명시했다.`);
   if(input.basis==='OFFICIAL_PAGE_SUMMARY')facts.push(`원문 페이지에서 기사 본문을 추출하지 못해 이 항목은 ${company} 공식 페이지의 요약 설명을 근거로 정리했다.`);
   else if(input.basis!=='OFFICIAL_PAGE')facts.push(`${input.fallbackReason==='PAGE_TEXT_INSUFFICIENT'?'원문 페이지에서 본문을 충분히 추출하지 못해':'원문 페이지가 자동 수집을 허용하지 않아'} 이 항목은 ${company} 공식 RSS에 게시된 ${input.basis==='OFFICIAL_RSS_FULLTEXT'?'본문':'요약'}을 근거로 정리했으며, 발표일은 공식 RSS 기록으로 확인했다.`);
@@ -289,7 +303,10 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
       facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
   }
-  return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation,watch:type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
+  if(partnerBlocked&&!topic)return null;
+  // A blocked partnership must not reappear in the analysis: neutral text, no partner list (review ad02742).
+  const neutral=partnerBlocked?{interpretation:`MOTUS 분석: ${product??company} 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.`,watch:'후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.'}:null;
+  return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation:neutral?.interpretation??interpretation,watch:neutral?.watch??type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
 /** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */
 export const AI_EVENT_TEMPLATES:Readonly<typeof TYPE_KO>=TYPE_KO;
