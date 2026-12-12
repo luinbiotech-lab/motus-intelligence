@@ -251,3 +251,11 @@ test('Clark M6 (12/7): a 3%+ KOSPI move on the last session is named after the w
   const noKosdaq=evidence({quotes}).quotes.filter(item=>item.label!=='코스닥');
   assert.doesNotMatch(buildWeeklyArticle(evidence({quotes:noKosdaq})).lead,/주 마지막 거래일인/,'no weekly KOSPI line, no last-day sentence');
 });
+
+test('review a37d777: a daily report is left out of the daily-article list; the articles stay', () => {
+  const posts=[{title:'코스피 반등',url:'https://motusnova.blogspot.com/2026/10/k.html',publishedAt:'2026-10-27T08:10:00Z',category:'KOREA_MARKET' as const},
+    {title:'[데일리 리포트] 2026년 10월 27일 국내 증시·미국 증시·AI 핵심 정리',url:'https://motusnova.blogspot.com/2026/10/r.html',publishedAt:'2026-10-27T20:40:00Z',category:'DAILY_REPORT' as const}];
+  const article=buildWeeklyArticle(evidence({posts}));
+  const section=article.sections.find(item=>item.key==='weekly-daily')!;
+  assert.deepEqual(section.links!.map(link=>[link.label,link.meta]),[['코스피 반등','10월 27일(화) · 국내증시']]);
+});
