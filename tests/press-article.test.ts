@@ -74,7 +74,8 @@ const us=():USMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests
 test('US close reads as a wire close report built only from the published figures',()=>{
   const t=usPressText(us());
   assert.deepEqual(t.dek,['3대 지수 혼조…나스닥 0.62% 하락','오라클 5% 넘게 급락, 10년물 금리 4.85%로 하락']);
-  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. S&P 500 업종 ETF 11종 가운데 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
+  // Clark M5 (12/12): a mixed day names which indexes rose and which fell before the sectors.
+  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. 다우지수는 0.33% 올랐고, S&P 500지수와 나스닥지수는 각각 0.25%, 0.62% 내렸다. 업종별로는 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
   assert.equal(t.paragraphs[1],'뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.33% 오른 50,182.95에, S&P 500지수는 0.25% 내린 7,182.78에, 기술주 중심의 나스닥 종합지수는 0.62% 내린 23,585.80에 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'S&P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 8.14% 낮은 수준이다.');
   assert.match(t.sectorParagraphs[1]!,/^시가총액 상위 종목 가운데 오라클\(ORCL\)은 5\.13% 내린 103\.88달러에 마감했다\./);
