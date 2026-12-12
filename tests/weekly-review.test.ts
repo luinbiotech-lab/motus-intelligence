@@ -68,6 +68,16 @@ test('the week\'s own MOTUS daily articles are linked; the weekly itself is not'
   assert.deepEqual(posts.map(item=>[item.title,item.category]),[['코스피 반등','KOREA_MARKET'],['뉴욕증시 3대 지수 하락…인텔 29% 급락','US_MARKET']]);
 });
 
+test('Clark M5 (12/13): the post\'s own label decides its category; a daily report is not an AI article', () => {
+  const entry=(title:string,published:string,url:string,term:string)=>({title:{$t:title},published:{$t:published},link:[{rel:'alternate',href:url}],category:[{term}]});
+  const posts=parseMotusFeed({feed:{entry:[
+    entry('[데일리 리포트] 2026년 12월 1일 국내 증시·미국 증시·AI 핵심 정리','2026-10-27T05:40:00+09:00','https://motusnova.blogspot.com/2026/10/r.html','리포트'),
+    entry('뉴욕증시 마감…엔비디아 AI 칩 우려에 급락','2026-10-28T06:45:00+09:00','https://motusnova.blogspot.com/2026/10/u.html','미국증시'),
+    entry('코스피 마감, AI 반도체 강세','2026-10-28T17:10:00+09:00','https://motusnova.blogspot.com/2026/10/k2.html','국내증시'),
+    entry('브로드컴 3.8% 상승…증권가가 짚은 AI 투자 쟁점','2026-10-29T12:30:00+09:00','https://motusnova.blogspot.com/2026/10/a.html','AI 인텔리전스')]}},weekWindow('2026-11-01'));
+  assert.deepEqual(posts.map(item=>item.category),['DAILY_REPORT','US_MARKET','KOREA_MARKET','AI_INTELLIGENCE']);
+});
+
 const q=(label:string,group:WeeklyQuote['group'],changePct:number,weekClose:number,unit:WeeklyQuote['unit']='index',symbol=label):WeeklyQuote=>({symbol,label,group,unit,weekClose,weekCloseDate:'2026-10-30',priorClose:weekClose/(1+changePct/100),priorCloseDate:'2026-10-23',changePct,changeBp:unit==='yield'?-5:null,daily:[{date:'2026-10-29',close:weekClose*0.99},{date:'2026-10-30',close:weekClose}]});
 function evidence(overrides:Partial<WeeklyEvidence>={}):WeeklyEvidence {
   return {window:weekWindow('2026-11-01'),collectedAt:'2026-11-01T11:40:00Z',audit:[],posts:[],
