@@ -34,10 +34,10 @@
 · 다음에 볼 것: 미국 10년물 금리가 주요 지수 방향을 확인하는지 점검
 → 전체 분석: https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html
 
-3. AI 산업·AI주 — 구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까
+3. AI 산업·AI주 — 구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까
 · AI 대표 종목: AMD +4.51%, 마이크로소프트 -3.98%.
-· 구글, 오픈AI와의 AI 협력.
-· 아마존웹서비스(AWS), Claude Sonnet 5.5 공개.
+· 구글, SynthID Detector 관련 소식.
+· 아마존웹서비스(AWS), Claude Sonnet 5.5 이용 확대.
 · 미국 증시에서 AI 대표 종목 10개 가운데 6개가 올랐다. AMD가 4.51%, 엔비디아가 2.28% 올랐고 마이크로소프트는 3.98% 내렸다.
 → 전체 분석: https://motusnova.blogspot.com/2026/12/ai-ai-ai.html
 
