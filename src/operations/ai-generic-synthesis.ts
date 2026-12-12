@@ -131,6 +131,8 @@ export function availabilityAnalysis(product:string,place:string|null=null):stri
   const where=place?`${place}에서도`:'더 많은 지역에서',who=place?`${place} 기업이`:'새로 제공되는 지역의 기업이';
   return `MOTUS 분석: 이미 공개된 ${josa(product,'을','를')} ${where} 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. ${who} 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.`;
 }
+/** The launch analysis as the generator writes it; product only when the title is about it (#212). */
+export function launchAnalysis(product:string|null):string {return TYPE_KO.launch.analysis({place:null,product,orgs:null})}
 /** A partnership found only in the body (#209): neutral analysis and watch text, no partner list. */
 export function blockedPartnerText(subject:string):{interpretation:string;watch:string} {
   return {interpretation:`MOTUS 분석: ${subject} 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.`,watch:'후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.'};
