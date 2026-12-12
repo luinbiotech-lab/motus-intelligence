@@ -503,7 +503,11 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     const second=[big?`${big.name} ${Math.floor(Math.abs(big.change))>=1?`${Math.floor(Math.abs(big.change))}% 넘게`:`${usPct(big.change)}%`} ${big.change>=0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}`:'',rate&&!staleRate?`10년물 금리 ${rate.level}%${rate.bp===0?' 보합':`로 ${rate.down?'하락':'상승'}`}`:''].filter(Boolean);
     const soxDek=usSox(view);if(soxDek&&Math.abs(soxDek.change)>=2)second.push(`필라델피아 반도체지수 ${usPct(soxDek.change)}% ${soxDek.change>=0?(Math.abs(soxDek.change)>=5?'급등':'상승'):(Math.abs(soxDek.change)>=5?'급락':'하락')}`);
     if(second.length)dek.push(second.join(', '));
-    const leadTail=weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
+    // Clark M5 (12/12): on a mixed day the lead said only '혼조세로 마감했다' and went to sector ETFs; the wire names which
+    // index rose and which fell, and the group that stood out. Only measured moves are paired ('…강세를 보인 가운데'),
+    // never a cause, and the chip clause appears only when SOX moved 2%+ in the Nasdaq's direction.
+    const mixedSplit=main.length===3&&ups&&downs?usMixedSplit(main,usSox(view),big):'';
+    const leadTail=mixedSplit?mixedSplit+(weakest&&strongest?` 업종별로는 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:''):weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     const policy=usPolicyEvent(view);
     // Clark M5/M6 12/11: on a day an index moved 1% or more the wire and the top posts lead with the reason; the broker line
     // that gives it sat three paragraphs down, so the lead read as prices only. That line now follows the first sentence.
@@ -572,6 +576,19 @@ function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:
 
 const US_METRIC:Record<string,string>={VIX:'VIX (변동성지수)',DXY:'DXY (달러인덱스)'};
 /** SOX metric from the session (collector only adds it when its date equals the session date). */
+/** Mixed session lead: ' 반도체주가 강세를 보인 가운데 나스닥지수는 1.09% 올랐고, 다우지수는 0.31% 내렸다.' Facts only, no cause. */
+export function usMixedSplit(main:Array<{key:string;short:string;change:number}>,sox:{change:number}|null,big:{name:string;change:number}|undefined):string {
+  const name=(key:string,short:string)=>key==='dow-jones'?'다우지수':key==='sp500'?'S&P 500지수':key==='nasdaq'?'나스닥지수':short;
+  const up=main.filter(item=>item.change>0),down=main.filter(item=>item.change<0);if(!up.length||!down.length)return '';
+  const join=(items:typeof main,verb:string)=>{const names=items.map(item=>name(item.key,item.short));return items.length===1?`${josa(names[0]!,'은','는')} ${usPct(items[0]!.change)}% ${verb}`:`${names.slice(0,-1).map(n=>josa(n,'과','와')).join(' ')} ${josa(names.at(-1)!,'은','는')} 각각 ${items.map(item=>`${usPct(item.change)}%`).join(', ')} ${verb}`};
+  const nas=main.find(item=>item.key==='nasdaq');
+  let driver='';
+  if(nas&&sox&&Math.abs(sox.change)>=2&&(sox.change>0)===(nas.change>0)){
+    const chip=big&&Math.abs(big.change)>=3&&(big.change>0)===(sox.change>0)&&/브로드컴|엔비디아|AMD|마이크론|TSMC|인텔|퀄컴|ASML|Broadcom|NVIDIA/i.test(big.name)?`${josa(big.name,'이','가')} ${Math.floor(Math.abs(big.change))}% 넘게 ${big.change>0?(Math.abs(big.change)>=5?'급등':'상승'):(Math.abs(big.change)>=5?'급락':'하락')}하는 등 `:'';
+    driver=` ${chip}반도체주가 ${sox.change>0?'강세':'약세'}를 보인 가운데`;
+  }
+  return `${driver} ${join(up,'올랐고')}, ${join(down,'내렸다')}.`.replace(/^ {2,}/,' ');
+}
 function usSox(view:USMarketDailyViewModel):{change:number;level:string}|null {const metric=view.supportingMetrics.find(item=>/^SOX\b/.test(item.label.trim()));const change=Number(String(metric?.change??'').replace(/[%+\s]/g,'').replace('−','-'));return metric&&Number.isFinite(change)&&/\d/.test(String(metric.change))?{change,level:metric.value}:null}
 const PROVIDER:Record<string,string>={'Yahoo Finance':'야후 파이낸스','Federal Reserve Bank of St. Louis':'세인트루이스 연방준비은행(FRED)','FRED':'세인트루이스 연방준비은행(FRED)','U.S. Department of the Treasury':'미국 재무부','U.S. Treasury':'미국 재무부','Daum Finance':'다음 금융','Twelve Data':'Twelve Data'};
 /** Price providers actually used by the index series and the 10-year yield (never a fixed list). */
