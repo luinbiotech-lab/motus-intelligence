@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-11T10:37:03.198Z",
+  "updatedAt": "2026-12-12T10:44:33.869Z",
   "items": [
     {
-      "postId": "8466175010063416943",
-      "url": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
-      "title": "12월 9일 코스피 마감, 1.27% 내려 5,260.88…검색 1위 삼성전자 2.5% 하락",
+      "postId": "5626391656093221220",
+      "url": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+      "title": "12월 10일 코스피 마감, 1.71% 올라 5,351.09…검색 1위 삼성전자 2.5% 상승",
       "labels": [
         "국내증시"
       ],
-      "originalSha256": "sha256:eab981ed3821131aba31ed89827ce5bc3ede6374615a2986fec47f70a751654d",
-      "proposedSha256": "sha256:f91b01ebac901cc99185c3f07cf033441723f99fbe40d4bb10e91b42eaee86d0",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-7a6e4b6c89ef.png",
+      "originalSha256": "sha256:e16b9ea1dcce925ff964c8f57931a29bf337b952ceafd94b126927e9554f3719",
+      "proposedSha256": "sha256:e78199472d7521af9e6e94d3359bebb11ec1dde7ce1daffd426d4ecf122e2816",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-2f86b3d7cf43.png",
       "relatedCount": 6
     },
     {
-      "postId": "8096710608174023037",
-      "url": "https://motusnova.blogspot.com/2026/12/2026-12-9-ai.html",
-      "title": "[데일리 리포트] 2026년 12월 9일 국내 증시·미국 증시·AI 핵심 정리",
+      "postId": "5021035023190655944",
+      "url": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+      "title": "12월 9일 뉴욕증시 마감, 3대 지수 혼조…AMD 4.5% 상승",
       "labels": [
-        "리포트"
+        "미국증시"
       ],
-      "originalSha256": "sha256:40b7b843bdb25366f1807d36635285b29884d60c5b8557ad0979a44fa8787326",
-      "proposedSha256": "sha256:ce69cfe39e9db7ed5e62ad2ce9c432bd1506271d44043343107dfa0ab7d161a7",
+      "originalSha256": "sha256:71b1ff682a54f4912b50773a806a21e0b1ad78e71e0d8e2ab09b01b9fcd67289",
+      "proposedSha256": "sha256:51df8ffdade49b564d5dc55933fd3938ed3e9a5d9f69865fe065099cd31540b3",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "4762917867691972281",
-      "url": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
-      "title": "아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기",
+      "postId": "7131596245155859245",
+      "url": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+      "title": "12월 10일 뉴욕증시 마감, 3대 지수 하락·다우 3.1% 하락…캐터필러 7.8% 급락",
       "labels": [
-        "AI 인텔리전스"
+        "미국증시"
       ],
-      "originalSha256": "sha256:d813817a66f112ec68c64f3a226c1a75e013a48e76c8fa78c5981de0f3b71657",
-      "proposedSha256": "sha256:51a674981a7f8b09297d200a4be4a7e8f57fd10bb6e68003b663aac803d9e29e",
+      "originalSha256": "sha256:5a570af84d88af8fde09c29c1fd2dd0f9b3f6a15f0aa51b79202d83e47d4cb44",
+      "proposedSha256": "sha256:7fd8b695f4d199d3095639f4e3455b2f36228c2495ccdda92c69ae21c437bb9d",
       "image": null,
       "relatedCount": 6
     }
