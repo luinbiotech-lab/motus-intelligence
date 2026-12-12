@@ -90,6 +90,20 @@ const COUNT_NOUNS:Array<[RegExp,string,string]>=[
 
 // -ng also closes the syllable when read in Korean (삼성 Samsung, 보잉 Boeing).
 function stem(word:string):string {return word.trim().replace(/\s*\([^()]*\)$/u,'').replace(/[)\]」』"'”’.,]+$/u,'')}
+const asciiDashes=(text:string)=>text.replace(/[\u2010-\u2015\u2212]/g,'-');
+/**
+ * The thing a release title says was released, read only from the title: 'Introducing GPT-6.3 Astra', 'Amazon Neptune
+ * announces NeptuneMemory, open source …', 'Amazon SES introduces Autonomous Replies to enable …'. At most five words,
+ * starting with a capital or digit; nothing is translated.
+ */
+export function titleNamedProduct(title:string):string|null {
+  const text=asciiDashes(title).trim();
+  const match=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?(.+?)(?=\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now)\s|$)/i.exec(text)
+    ??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?(.+?)(?=\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now)\s|$)/i.exec(text);
+  const name=match?.[1]?.trim().replace(/[.!?]$/,'');
+  if(!name||!/^[A-Z0-9]/.test(name)||name.split(/\s+/).length>5||/^(?:a|an|our|new|support|general|improved|more|faster|AI)\b/i.test(name))return null;
+  return name;
+}
 /** The product a post's title is about, if it names a known one. */
 export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
 /** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
@@ -263,7 +277,9 @@ export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisN
   return partnerNotInTitle(input,classified)?'PARTNER_NOT_IN_TITLE':'NO_DETAIL';
 }
 
-export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
+export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
+  // 12/12: 'GPT‑6.3' (U+2011) did not match 'GPT-\d', so a body product (Gemini 4) stood in for OpenAI's own model.
+  const input={...original,title:asciiDashes(original.title),evidence:asciiDashes(original.evidence)};
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
@@ -274,9 +290,13 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   const rawProduct=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
   const place=places[0]??null,org=orgs[0]??null;
   // MO-24: the subject is read from the title as written, so the headline names what was actually announced.
-  const subject=rawProduct?titleSubject(input.title,rawProduct):null;
+  const catalogued=rawProduct?titleSubject(input.title,rawProduct):null,titled=titleNamedProduct(input.title);
+  // 12/12: a title that names its own (uncatalogued) product — 'Amazon Neptune announces NeptuneMemory' — is about that
+  // product, never about a catalogued one that only the body mentions (Kiro). A longer title name keeps the catalogued
+  // one inside it ('GPT-6.3 Astra').
+  const subject=titled&&(!catalogued||titled.includes(catalogued.name))?{name:titled,announced:true}:catalogued;
   const productInTitle=Boolean(subject);
-  const product=subject?.name??rawProduct;
+  const product=subject?.name??(titled?null:rawProduct);
   const owner=rawProduct?productOwner(rawProduct):null;
   const named=product&&productInTitle&&owner&&owner!==company&&!company.startsWith(owner)?`${owner} ${product}`:product;
   const newProduct=productInTitle&&(/^(?:introducing|meet|announcing|launching)\b/i.test(input.title)||Boolean(subject?.announced));
@@ -303,7 +323,8 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   // Too little first-party detail to state anything beyond the headline: not an article item.
   const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
   if(richness===0&&!announced)return null;
-  const interpretation=type.analysis({place,product,orgs:orgs.slice(0,2).join('·')||null});
+  // Only a product the title is about is named in the analysis ('Gemini 4 같은 제품' under an OpenAI post, 12/12).
+  const interpretation=type.analysis({place,product:productInTitle?product:null,orgs:orgs.slice(0,2).join('·')||null});
   // Luin DISAGREE 2026-12-02 (BLOCKING 2): when the official text says what was announced, that is the headline and the
   // facts; the keyword type ('AI 컴퓨팅 인프라 확충' from background figures) is no longer the news.
   if(announced){
