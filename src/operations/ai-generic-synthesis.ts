@@ -99,20 +99,29 @@ const asciiDashes=(text:string)=>text.replace(/[\u2010-\u2015\u2212]/g,'-');
  * publisher itself into a product, so such captures are rejected and the caller keeps its previous behavior.
  */
 const TITLE_STOP=/\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now|is|are|at|by|from|of|and|as|into|across|via|through)\s/i;
-const GENERIC_TITLE_WORD=/^(?:partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|program)$/i;
+const GENERIC_TITLE_WORD=/^(?:partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|alliances?|datacenters?|data|centers?|labs?|campus|facilit(?:y|ies)|institutes?|foundation|council)$/i;
 export function titleNamedProduct(title:string,publisher=''):string|null {
   const text=asciiDashes(title).trim();
-  const start=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?/i.exec(text)??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?/i.exec(text);
+  const leading=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?/i.exec(text);
+  const start=leading??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?/i.exec(text);
   if(!start)return null;
   const rest=text.slice(start.index+start[0].length),stop=TITLE_STOP.exec(rest);
-  let words=(stop?rest.slice(0,stop.index):rest).trim().replace(/[.!?]$/,'').split(/\s+/).filter(Boolean);
-  // The publisher's own name is not the product ('Introducing OpenAI for Countries'); 'OpenAI o3' keeps 'o3'.
+  // '<name> as Chairman', '<name> returns as CEO', '<name> joins …': a person, not a product (re-review 5ac446b).
+  if(/^\s*(?:as|returns|joins|named|appointed|to lead|steps)\b/i.test(stop?rest.slice(stop.index):'')||/\b(?:returns|joins|named|appointed)\b/i.test(rest.split(/\s*[:,|]/)[0]!))return null;
+  const original=(stop?rest.slice(0,stop.index):rest).trim().replace(/[.!?]$/,'').split(/\s+/).filter(Boolean);
+  let words=[...original];
+  // The publisher's own name alone is not the product ('Introducing OpenAI for Countries'); 'AWS Assurance' stays.
   const own=companyKorean(publisher),ownPatterns=COMPANIES.filter(([,name])=>name===own||own.startsWith(name)).map(([pattern])=>pattern);
-  const ownLead=ownPatterns.map(pattern=>new RegExp(`^(?:${pattern.source})\\s*`).exec(words.join(' '))).find(Boolean);
-  if(ownLead)words=words.join(' ').slice(ownLead[0].length).split(/\s+/).filter(Boolean);
+  if(ownPatterns.some(pattern=>new RegExp(`^(?:${pattern.source})$`).test(words.join(' '))))return null;
   while(words.length&&/^[a-z]+$/.test(words[words.length-1]!))words.pop(); // 'Gemini 5 family', 'Copilot features'
-  if(!words.length||words.length>5||!/^[A-Z0-9]|\d/.test(words[0]!))return null;
+  // 'SageMaker AI optimizer' must not become 'SageMaker AI' (the product itself launched): a dropped lowercase noun
+  // after a catalogued name means a feature of it, which the catalogued subject already handles ('… 신규 기능').
+  if(words.length<original.length&&PRODUCT.test(words.join(' '))&&words.join(' ')===words.join(' ').match(PRODUCT)?.[0])return null;
+  if(!words.length||words.length>5||!(/^[A-Z0-9]/.test(words[0]!)||/^[a-z]+\d/.test(words[0]!)))return null;
   if(words.some(word=>GENERIC_TITLE_WORD.test(word.replace(/[^A-Za-z]/g,'')))||/^(?:a|an|our|new|more|faster|improved|AI)$/i.test(words[0]!))return null;
+  // Without 'Introducing/Announcing/Meet', a plain Title Case phrase may be a person or a program; only a name that looks
+  // like a product (CamelCase, a digit, a hyphen or an acronym) is taken.
+  if(!leading&&!words.some(word=>/[a-z][A-Z]|\d|-|^[A-Z]{2,}$/.test(word)))return null;
   return words.join(' ');
 }
 /** The product a post's title is about, if it names a known one. */
