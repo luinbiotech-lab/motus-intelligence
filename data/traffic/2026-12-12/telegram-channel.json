@@ -1,0 +1,8 @@
+{
+ "state": "MEASURED",
+ "channel": "@motus_briefing",
+ "memberCount": 2,
+ "subscribers": 0,
+ "note": "ESTIMATE: subscribers = memberCount - owner - announcing bot (assumes both are counted; check once against the Telegram app)",
+ "at": "2026-12-12T04:47:42.006Z"
+}
