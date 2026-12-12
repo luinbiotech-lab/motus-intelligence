@@ -54,21 +54,23 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
     // #212 (12/11 AI article): a body product ('원문에서 언급된 제품·플랫폼은 Gemini 4') stood in for the product the
     // title names ('Introducing GPT‑6.3 Astra'). The title's product replaces it; without one, the analysis drops it.
     const mentioned=issue.whatHappened.join(' ').match(/원문에서 언급된 제품·플랫폼은 (.+?)이다\./)?.[1];
-    if(item.eventType==='launch'&&title&&mentioned&&!title.replace(/[\u2010-\u2015\u2212]/g,'-').includes(mentioned)){
+    // Only the generic launch topic carries the stored body product; a research or other '… 공개' item is left alone.
+    if(item.eventType==='launch'&&item.topic==='신규 AI 제품·기능'&&title&&mentioned&&!title.replace(/[\u2010-\u2015\u2212]/g,'-').includes(mentioned)){
       const named=publisher?titleNamedProduct(title,publisher):null;
       const fix=(text:string)=>text.replace(`원문에서 언급된 제품·플랫폼은 ${mentioned}이다.`,named?`발표의 중심 제품·플랫폼은 ${named}이다.`:'').replace(/\s{2,}/g,' ').trim();
       const whatHappened=[issue.whatHappened[0]!,...issue.whatHappened.slice(1).map(fix).filter(Boolean)];
-      item.analysis=launchAnalysis(named);
-      if(named&&item.topic==='신규 AI 제품·기능'){
+      if(named){
+        item.analysis=launchAnalysis(named);
         const headline=`${item.company}, ${named} 공개`;
         changes.push({kind:'RENAMED_TITLE_PRODUCT',before:issue.headline,after:headline,evidence:item.ref});
         item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};item.topic=named;kept.push(item);continue;
       }
       // Without a title product only the analysis changes, and only when it actually named the body product.
       const namedInAnalysis=[issue.whyItMatters??'',...view.industryConnections.filter(entry=>entry.evidenceRefs.includes(item.ref)).map(entry=>entry.explanation)].some(text=>text.includes(`${mentioned} 같은 제품`));
-      if(!named&&!namedInAnalysis){kept.push(item);continue}
+      if(!namedInAnalysis){kept.push(item);continue}
+      item.analysis=launchAnalysis(null);
       changes.push({kind:'NEUTRAL_BODY_PRODUCT_ANALYSIS',before:issue.headline,after:issue.headline,evidence:item.ref});
-      item.issue={...issue,whatHappened:named?whatHappened:issue.whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};kept.push(item);continue;
+      item.issue={...issue,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};kept.push(item);continue;
     }
     kept.push(item);
   }

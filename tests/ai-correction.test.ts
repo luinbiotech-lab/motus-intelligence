@@ -103,3 +103,15 @@ test('12/11 AI correction: the product the title names replaces a body product (
   const html=renderAIEditorialArticle(result.view).html.replace(/<[^>]+>/g,' ');
   assert.ok(!/Gemini 4|Kiro/.test(html));
 });
+
+test('a research item whose headline ends in 공개 is not treated as a product launch (follow-up to #214 review)', () => {
+  const R='https://openai.com/index/introducing-astra-reasoning-study';
+  const analysis='MOTUS 분석: 연구 성과는 실제 제품에 적용될 때 의미가 커진다. Gemini 4 같은 제품과의 비교는 후속 평가가 필요하다.';
+  const view={...published(),title:'오픈AI가 공개한 AI 연구 성과, 실제 제품으로 이어질까',
+    todayCore:{headline:'오픈AI, AI 연구 성과 공개',summary:'… 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 9건을 확인했고, 원문 출처와 발표일이 검증된 1건을 골라 정리했다.',bullets:[]},
+    issues:[issue('오픈AI, AI 연구 성과 공개',['오픈AI는 2026년 12월 11일(한국 시간) 공식 블로그에 「Introducing GPT‑6.3 Astra reasoning study」 제목의 발표를 게시했다.','원문에서 언급된 제품·플랫폼은 Gemini 4이다.'],analysis,R)],
+    industryConnections:[{title:'x',explanation:analysis,connectedCompanies:[],connectedIndustries:[],evidenceRefs:[R],optionalWatchPoint:''}],
+    whatToWatch:[{headline:'오픈AI AI 연구 성과',watchFor:'w',validityHorizon:'NEXT_30_DAYS'}],
+    sources:[{label:'a',url:R,publisher:'OpenAI'}]} as unknown as AIIntelligenceDailyViewModel;
+  assert.equal(correctAIView(view),null,'only the generic launch topic is corrected; research analysis is left as published');
+});
