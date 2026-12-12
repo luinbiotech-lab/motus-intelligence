@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {correctAIView} from '../src/operations/ai-correction.js';
 import {synthesizeEvidenceBoundAIEvent} from '../src/operations/ai-generic-synthesis.js';
 import type {AIIntelligenceDailyViewModel} from '../src/intelligence/daily-masters.js';
+import {renderAIEditorialArticle} from '../src/publishers/editorial-article.js';
 
 const G='https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/',A='https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/';
 const issue=(headline:string,facts:string[],why:string,ref:string)=>({headline,whatHappened:facts,coreContent:'',whyItMatters:why,relatedCompaniesIndustries:[headline.split(', ')[0]!,'AI 산업'],marketConnection:'시장 평가는 …',institutionView:null,evidenceRefs:[ref]});
@@ -32,6 +33,28 @@ test('12/10 AI correction: body-only partnership and regional availability are c
   assert.equal(view.issues.length,2);
   assert.equal(view.sources.length,2);
   assert.deepEqual(view.whatToWatch.map(entry=>entry.headline),['구글 SynthID Detector 관련 소식','아마존웹서비스(AWS) Claude Sonnet 5.5 이용 확대']);
+  assert.equal(view.issues[1]!.whatHappened[1],'Claude Sonnet 5.5는 이제 일본에서도 이용할 수 있다.');
+});
+
+test('the correction reaches the rendered article: place and availability analysis survive the press renderer (review 6dee069)', () => {
+  const view={...published(),heroImage:{url:'https://example.invalid/hero.png',alt:'구글의 오픈AI와의 AI 협력',width:1200,height:630}} as AIIntelligenceDailyViewModel;
+  const corrected=correctAIView(view)!.view;
+  assert.equal((corrected as {heroImage?:unknown}).heroImage,undefined);
+  const text=renderAIEditorialArticle(corrected).html.replace(/<[^>]+>/g,' ');
+  assert.match(text,/이제 일본에서도 이용할 수 있다/);
+  assert.match(text,/일본에서도 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다/);
+  assert.match(text,/일본 기업이 데이터 보관/);
+  assert.ok(!/협력|오픈AI|카카오|신규 기능 공개|해당 지역/.test(text),text);
+});
+
+test('a title naming a removed second item is rebuilt (review 6dee069)', () => {
+  const view=published();
+  view.issues.reverse();view.sources.reverse();view.industryConnections.reverse();view.whatToWatch.reverse();
+  view.title='아마존웹서비스(AWS)가 공개한 Claude Sonnet 5.5, 구글 움직임까지 읽기';
+  view.issues[1]!.whatHappened[0]='구글은 2026년 12월 11일(한국 시간) 공식 블로그에 「What we learned this year」 제목의 발표를 게시했다.';
+  const result=correctAIView(view)!;
+  assert.equal(result.view.issues.length,1);
+  assert.ok(!/구글/.test(result.view.title),result.view.title);
 });
 
 test('a body-only partnership with no product anywhere is removed, and the count follows', () => {

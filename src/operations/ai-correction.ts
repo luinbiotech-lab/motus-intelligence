@@ -12,7 +12,7 @@
 import type {AIIntelligenceDailyViewModel} from '../intelligence/daily-masters.js';
 import {aiHeadline,aiLeadSubject} from './ai-editorial-synthesis.js';
 import {availabilityAnalysis,blockedPartnerText,partnerNotInTitle,titleProduct} from './ai-generic-synthesis.js';
-import {hasAnnounceVerb,isRegionalRollout} from './ai-announcement.js';
+import {hasAnnounceVerb,isRegionalRollout,rolloutPlace} from './ai-announcement.js';
 
 export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY';before:string;after:string|null;evidence:string}
 export interface AICorrectionResult {view:AIIntelligenceDailyViewModel;changes:AICorrectionChange[];titleBefore:string;titleAfter:string}
@@ -46,7 +46,10 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
     if(item.eventType==='launch'&&title&&facts.length&&facts.every(fact=>AVAILABLE.test(fact))&&isRegionalRollout(title)&&!hasAnnounceVerb(title,[])){
       const headline=`${item.company}, ${item.topic} 이용 확대`;
       changes.push({kind:'RENAMED_REGIONAL_AVAILABILITY',before:issue.headline,after:headline,evidence:item.ref});
-      item.issue={...issue,headline,whyItMatters:availabilityAnalysis(item.topic)};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
+      const place=rolloutPlace(title);
+      // The stored fact ('X는 이제 이용할 수 있다.') read like a general release; the place from the title is added (review 6dee069).
+      const whatHappened=place?[issue.whatHappened[0]!,...facts.map(fact=>fact.replace(/ 이제 (정식으로 )?이용할 수 있다\.$/,(_,ga)=>` 이제 ${place}에서도 ${ga??''}이용할 수 있다.`))]:issue.whatHappened;
+      item.issue={...issue,headline,whatHappened,whyItMatters:availabilityAnalysis(item.topic,place)};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
     }
     kept.push(item);
   }
@@ -57,8 +60,8 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
   const first=kept[0]!,titleBefore=view.title;
   // The title is rebuilt only when it was about an item that changed; otherwise the published title stays.
   // As in decideAIEditorial: an item summarized from the announcement text is titled by its headline, others by aiHeadline.
-  if(changes.some(change=>change.evidence===input.issues[0]?.evidenceRefs[0]))
-    view.title=first.announced?first.issue.headline:aiHeadline({topicId:'',publisher:'',company:first.company,topic:first.topic,headline:first.issue.headline,facts:[],interpretation:'',watch:'',link:first.ref,publishedAt:'',...(first.eventType?{eventType:first.eventType}:{})});
+  // Rebuilt on any change, so a title naming a removed second item cannot survive (review 6dee069).
+  view.title=first.announced?first.issue.headline:aiHeadline({topicId:'',publisher:'',company:first.company,topic:first.topic,headline:first.issue.headline,facts:[],interpretation:'',watch:'',link:first.ref,publishedAt:'',...(first.eventType?{eventType:first.eventType}:{})});
   const tail=view.todayCore.summary.match(/공식 AI 채널 .+$/)?.[0]?.replace(/검증된 \d+건/,`검증된 ${kept.length}건`)??'';
   const others=kept.slice(1).map(item=>`${item.company}의 ${item.topic}`);
   view.todayCore={headline:first.issue.headline,bullets:kept.map(item=>item.issue.headline),
@@ -68,5 +71,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
   if(view.whatToWatch.length===input.issues.length)view.whatToWatch=kept.map(item=>({...view.whatToWatch[item.watchIndex]!,headline:`${item.company} ${item.topic}`,
     ...(item.eventType===undefined&&/관련 소식$/.test(item.topic)?{watchFor:blockedPartnerText(item.topic).watch}:{})}));
   view.sources=view.sources.filter(source=>!dropped.has(source.url));
+  // The hero image carries the old title as text; summaries and daily reports read it from the unit (review 6dee069).
+  if(view.title!==titleBefore)delete (view as {heroImage?:unknown}).heroImage;
   return {view,changes,titleBefore,titleAfter:view.title};
 }

@@ -9,7 +9,7 @@
  */
 import type {KoreanAIEvent} from './ai-editorial-synthesis.js';
 import type {AIEvidenceBasis} from './ai-sources.js';
-import {summarizeAnnouncement} from './ai-announcement.js';
+import {rolloutPlace,summarizeAnnouncement} from './ai-announcement.js';
 
 export interface EvidenceBoundAIInput {
   topicId:string;publisher:string;sourceId:string;title:string;link:string;publishedAt:string;
@@ -93,8 +93,9 @@ function stem(word:string):string {return word.trim().replace(/\s*\([^()]*\)$/u,
 /** The product a post's title is about, if it names a known one. */
 export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
 /** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
-export function availabilityAnalysis(product:string):string {
-  return `MOTUS 분석: 이미 공개된 ${josa(product,'을','를')} 더 많은 지역에서 쓸 수 있게 한 것으로, 새 제품 출시와는 성격이 다르다. 해당 지역 기업의 데이터 보관·응답 속도 요건이 풀리면서 실제 사용량이 늘어나는지가 의미를 판단하는 기준이 된다.`;
+export function availabilityAnalysis(product:string,place:string|null=null):string {
+  const where=place?`${place}에서도`:'더 많은 지역에서',who=place?`${place} 기업이`:'새로 제공되는 지역의 기업이';
+  return `MOTUS 분석: 이미 공개된 ${josa(product,'을','를')} ${where} 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. ${who} 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.`;
 }
 /** A partnership found only in the body (#209): neutral analysis and watch text, no partner list. */
 export function blockedPartnerText(subject:string):{interpretation:string;watch:string} {
@@ -310,7 +311,7 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     // Figures are kept unless an announcement sentence exists: then they are usually background ($600 billion invested).
     const notes=facts.slice(2).filter(text=>!announced.what.length||!/^원문은 .+ 등의 수치를 명시했다\.$/.test(text));
     return {topicId:input.topicId,publisher:input.publisher,company,topic:announced.headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${announced.headline}`,
-      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
+      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead,rolloutPlace(input.title)):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
   }
   if(partnerBlocked&&!topic)return null;

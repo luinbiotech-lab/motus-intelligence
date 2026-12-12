@@ -147,3 +147,9 @@ export function hasAnnounceVerb(title:string,sentences:string[]):boolean {
 }
 /** A rollout to more places (a region, GovCloud, cross-Region), as opposed to a first-party general availability (#210). */
 export function isRegionalRollout(text:string):boolean {return /\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(text)}
+const ROLLOUT_PLACES:Record<string,string>={Japan:'일본',Korea:'한국',India:'인도',Europe:'유럽','the EU':'유럽연합',Canada:'캐나다',Australia:'호주',Brazil:'브라질',Singapore:'싱가포르',Indonesia:'인도네시아',Taiwan:'대만',Mexico:'멕시코','the UK':'영국',Germany:'독일',France:'프랑스',Spain:'스페인',Italy:'이탈리아','the Middle East':'중동','Asia Pacific':'아시아·태평양'};
+/** The Korean name of the place a rollout notice names ('… is now available in Japan' → '일본'), if one. */
+export function rolloutPlace(text:string):string|null {
+  const match=text.match(new RegExp(`\\b(?:available|expand\\w*) (?:in|to) (${Object.keys(ROLLOUT_PLACES).join('|')})\\b`,'i'));
+  return match?Object.entries(ROLLOUT_PLACES).find(([name])=>name.toLowerCase()===match[1]!.toLowerCase())?.[1]??null:null;
+}
