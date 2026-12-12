@@ -38,7 +38,8 @@ test('the announcement path still wins when the body has partner words (12/2 NVI
 test('a country in the title keeps the partner headline (11/10 "Korea … With NVIDIA" case) and the null reason is explicit', () => {
   const korea=synthesizeEvidenceBoundAIEvent({...input('Korea Advances Physical AI Across Industries'),publisher:'NVIDIA',evidence:body.replace('SynthID Detector','physical AI').replace('OpenAI, NVIDIA and Kakao','Samsung and Hyundai')});
   assert.ok(korea && /삼성과의 AI 협력/.test(korea.headline), korea?.headline);
-  assert.equal(evidenceBoundNullReason(input('New updates to SynthID Detector')),'PARTNER_NOT_IN_TITLE');
+  // 12/12: SynthID Detector is now a known product, so that post is kept as '구글, SynthID Detector 관련 소식' (ai-correction test).
+  assert.equal(evidenceBoundNullReason(input('New updates to our detection tools')),'PARTNER_NOT_IN_TITLE');
 });
 
 test('a blocked partnership never says 협력 or lists the body companies anywhere (review ad02742 "Gemini in Chrome" case)', () => {

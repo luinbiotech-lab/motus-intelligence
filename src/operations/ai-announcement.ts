@@ -126,10 +126,10 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const timed=named.find(entry=>entry.when);
   // 2026-12-11: "Claude Sonnet 5.5 … is now available in Japan" (AWS What's New) was headlined "AWS, Claude Sonnet 5.5 공개", as if AWS
   // had released the model. When the only thing said about the named items is that they are now available, it is wider availability.
-  const announcedVerb=/^(?:introducing|announcing|meet|launching)\b/i.test(input.title.trim())||all.slice(0,4).some(sentence=>/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
+  const announcedVerb=hasAnnounceVerb(input.title,all.slice(0,4));
   // Only a rollout to more places (a region, GovCloud, cross-Region) is "이용 확대"; a first-party GA ("Gemini 5 is now available in
   // the Gemini app") stays a release (review be2e86e: GPT-6, Gemini 5, Nova 3).
-  const regional=/\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(`${input.title} ${all.slice(0,3).join(' ')}`);
+  const regional=isRegionalRollout(`${input.title} ${all.slice(0,3).join(' ')}`);
   const onlyAvailable=regional&&!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
   const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
   const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
@@ -139,4 +139,17 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   for(const entry of named)facts.push(...entry.facts);
   const openItems=named.filter(entry=>entry.open).map(entry=>entry.name),watchParts=[openItems.length?`${openItems.join('·')}의 실제 공개 범위`:'',timed?`${timed.name}의 출시 일정`:''].filter(Boolean);
   return {what,items:named,purpose,headline,facts,watch:watchParts.length?`${josa(watchParts.map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' '),'을','를')} 확인할 필요가 있다.`:null,sources:used};
+}
+
+/** Announcement wording in the title or the opening sentences: the post is a release, not a rollout notice (#210). */
+export function hasAnnounceVerb(title:string,sentences:string[]):boolean {
+  return /^(?:introducing|announcing|meet|launching)\b/i.test(title.trim())||sentences.some(sentence=>/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
+}
+/** A rollout to more places (a region, GovCloud, cross-Region), as opposed to a first-party general availability (#210). */
+export function isRegionalRollout(text:string):boolean {return /\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(text)}
+const ROLLOUT_PLACES:Record<string,string>={Japan:'일본',Korea:'한국',India:'인도',Europe:'유럽','the EU':'유럽연합',Canada:'캐나다',Australia:'호주',Brazil:'브라질',Singapore:'싱가포르',Indonesia:'인도네시아',Taiwan:'대만',Mexico:'멕시코','the UK':'영국',Germany:'독일',France:'프랑스',Spain:'스페인',Italy:'이탈리아','the Middle East':'중동','Asia Pacific':'아시아·태평양'};
+/** The Korean name of the place a rollout notice names ('… is now available in Japan' → '일본'), if one. */
+export function rolloutPlace(text:string):string|null {
+  const match=text.match(new RegExp(`\\b(?:available|expand\\w*) (?:in|to) (${Object.keys(ROLLOUT_PLACES).join('|')})\\b`,'i'));
+  return match?Object.entries(ROLLOUT_PLACES).find(([name])=>name.toLowerCase()===match[1]!.toLowerCase())?.[1]??null:null;
 }
