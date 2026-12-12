@@ -715,7 +715,8 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
   paragraphs.push(...(titleStock?[...quotes.filter(text=>text.includes(titleStock)),...quotes.filter(text=>!text.includes(titleStock))]:quotes).slice(0,4));
   const reports=aiReports(view);if(reports)paragraphs.push(reports);
-  const companies=view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean);
+  // One name per company: two announcements from the same company printed '엔비디아·엔비디아 발표' (12/9, MO-70).
+  const companies=[...new Set(view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean))];
   // The second dek line carries the brokers' reason for the title's mover when one is quoted (PR #198: the title promised a
   // cause the article never gave). A keyword-rule type label ('엔비디아, AI 투자 확대') is never shown as a dek line.
   const focus=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
