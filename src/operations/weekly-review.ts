@@ -468,8 +468,9 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   // 6) Brokers on last week.
   if(reviews.length)sections.push({key:'weekly-broker-review',title:'증권가가 본 지난주',intro:'증권사가 지난주 말 공개한 주간 리포트의 요약문을 그대로 인용했다.',paragraphs:reviews.slice(0,5).map(item=>cite(item,'진단했다'))});
   // 7) What happened, day by day, through last week's own articles.
-  const posts=evidence.posts.filter(item=>item.category!=='OTHER');
-  if(posts.length)sections.push({key:'weekly-daily',title:'지난주 시장을 움직인 장면',intro:'MOTUS가 지난주 발행한 데일리 기사 제목으로 한 주를 되짚었다. 제목을 누르면 그날의 원인 분석과 증권가 해석을 볼 수 있다.',links:posts.map(item=>({label:item.title,url:item.url,meta:`${dayLabel(new Date(Date.parse(item.publishedAt)+9*3600000).toISOString().slice(0,10))} · ${item.category==='US_MARKET'?'미국증시':item.category==='KOREA_MARKET'?'국내증시':item.category==='DAILY_REPORT'?'데일리 리포트':'AI 인텔리전스'}`}))});
+  // Review a37d777: a daily report repeats that day's own articles, so the list of daily articles leaves it out.
+  const posts=evidence.posts.filter(item=>item.category!=='OTHER'&&item.category!=='DAILY_REPORT');
+  if(posts.length)sections.push({key:'weekly-daily',title:'지난주 시장을 움직인 장면',intro:'MOTUS가 지난주 발행한 데일리 기사 제목으로 한 주를 되짚었다. 제목을 누르면 그날의 원인 분석과 증권가 해석을 볼 수 있다.',links:posts.map(item=>({label:item.title,url:item.url,meta:`${dayLabel(new Date(Date.parse(item.publishedAt)+9*3600000).toISOString().slice(0,10))} · ${item.category==='US_MARKET'?'미국증시':item.category==='KOREA_MARKET'?'국내증시':'AI 인텔리전스'}`}))});
   const sourceList:Array<[string,{label:string;url:string}]>=[...evidence.broker.map(item=>[item.url,{label:`${item.broker} ${item.title} (${koreanDateLabel(item.date)})`,url:item.url}] as [string,{label:string;url:string}]),['yahoo',{label:'Yahoo Finance 일별 종가 (지수·금리·환율·종목)',url:'https://finance.yahoo.com/markets/'}]];
   if(evidence.calendar.some(item=>!item.source))sourceList.push(['ff',{label:'Forex Factory 경제 캘린더',url:FF_CALENDAR_PAGE}]);
   if(evidence.calendar.some(item=>item.source==='BOK'))sourceList.push(['bok',BOK_MPC_SOURCE]);
