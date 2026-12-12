@@ -115,3 +115,15 @@ test('a research item whose headline ends in 공개 is not treated as a product 
     sources:[{label:'a',url:R,publisher:'OpenAI'}]} as unknown as AIIntelligenceDailyViewModel;
   assert.equal(correctAIView(view),null,'only the generic launch topic is corrected; research analysis is left as published');
 });
+
+test('review 784640b: a connection shared by two items is judged by the same ref the rewrite uses (idempotent)', () => {
+  const A='https://example.com/a',B='https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies/';
+  const fact=(c:string,t:string,p:string)=>[`${c}는 2026년 12월 11일(한국 시간) 공식 블로그에 「${t}」 제목의 발표를 게시했다.`,`발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 ${p}이다.`];
+  const view={...published(),title:'t',todayCore:{headline:'h',summary:'… 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 9건을 확인했고, 원문 출처와 발표일이 검증된 2건을 골라 정리했다.',bullets:[]},
+    issues:[issue('구글, AI 연구 성과 공개',['구글은 2026년 12월 11일(한국 시간) 공식 블로그에 「Research note」 제목의 발표를 게시했다.'],'MOTUS 분석: 연구 …',A),issue('아마존웹서비스(AWS), 신규 AI 제품·기능 공개',fact('아마존웹서비스(AWS)','Amazon SES introduces Autonomous Replies to enable AI-powered email conversations','Kiro'),'',B)],
+    industryConnections:[{title:'x',explanation:'MOTUS 분석: Kiro 같은 제품이 …',connectedCompanies:[],connectedIndustries:[],evidenceRefs:[A,B],optionalWatchPoint:''}],
+    whatToWatch:[0,1].map(()=>({headline:'x',watchFor:'w',validityHorizon:'NEXT_30_DAYS'})),
+    sources:[{label:'a',url:A,publisher:'Google AI'},{label:'b',url:B,publisher:'Amazon AWS'}]} as unknown as AIIntelligenceDailyViewModel;
+  const first=correctAIView(view);
+  assert.equal(first===null?null:correctAIView(first.view),null,'a second run finds nothing left to change');
+});

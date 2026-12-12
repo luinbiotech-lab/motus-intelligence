@@ -66,7 +66,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
         item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};item.topic=named;kept.push(item);continue;
       }
       // Without a title product only the analysis changes, and only when it actually named the body product.
-      const namedInAnalysis=[issue.whyItMatters??'',...view.industryConnections.filter(entry=>entry.evidenceRefs.includes(item.ref)).map(entry=>entry.explanation)].some(text=>text.includes(`${mentioned} 같은 제품`));
+      const namedInAnalysis=[issue.whyItMatters??'',...view.industryConnections.filter(entry=>(entry.evidenceRefs[0]??"")===item.ref).map(entry=>entry.explanation)].some(text=>text.includes(`${mentioned} 같은 제품`));
       if(!namedInAnalysis){kept.push(item);continue}
       item.analysis=launchAnalysis(null);
       changes.push({kind:'NEUTRAL_BODY_PRODUCT_ANALYSIS',before:issue.headline,after:issue.headline,evidence:item.ref});
