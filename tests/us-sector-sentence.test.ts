@@ -9,6 +9,7 @@ test('sector paragraph reads correctly on all-down, all-up, mixed and flat days'
   assert.equal(usSectorSentence([{label:'필수소비재',value:-0.2},{label:'기술',value:-1},{label:'에너지',value:-3}],0),'S&P 500 업종 ETF 3종이 모두 내렸다. 필수소비재가 0.20% 내려 하락 폭이 가장 작았고 에너지는 3.00% 내려 가장 약했다.');
   assert.equal(usSectorSentence([{label:'기술',value:2},{label:'금융',value:1},{label:'에너지',value:0.1}],3),'S&P 500 업종 ETF 3종이 모두 올랐다. 기술이 2.00% 올라 가장 강했고 금융(1.00%)도 올랐다. 에너지는 0.10% 올라 상승 폭이 가장 작았다.');
   assert.equal(usSectorSentence([{label:'기술',value:2},{label:'금융',value:-1},{label:'에너지',value:-2}],1),'S&P 500 업종 ETF 3종 가운데 1종이 올랐다. 기술이 2.00% 올라 가장 강했다. 반면 에너지는 2.00% 내렸다.');
-  assert.equal(usSectorSentence([{label:'기술',value:0},{label:'금융',value:-1},{label:'에너지',value:-2}],0),'S&P 500 업종 ETF 3종이 하나도 오르지 못했다. 기술이 보합으로 가장 선방했고 에너지는 2.00% 내려 가장 약했다.');
+  assert.equal(usSectorSentence([{label:'기술',value:0},{label:'금융',value:-1},{label:'에너지',value:-2}],0),'S&P 500 업종 ETF 3종이 하나도 오르지 못했다. 기술이 보합에 머물렀고 에너지는 2.00% 내려 가장 약했다.');
+  assert.equal(usSectorSentence([{label:'a',value:0},{label:'b',value:0},{label:'c',value:0}],0),'S&P 500 업종 ETF 3종이 모두 보합으로 마감했다.');
   for(const text of [usSectorSentence([{label:'a',value:-0.1},{label:'b',value:-0.3},{label:'c',value:-1}],0)])assert.doesNotMatch(text,/0종이|내려 가장 강했고|\(0\.30%\)/);
 });

@@ -581,7 +581,8 @@ const US_METRIC:Record<string,string>={VIX:'VIX (변동성지수)',DXY:'DXY (달
  */
 export function usSectorSentence(sectors:Array<{label:string;value:number}>,upCount:number):string {
   const n=sectors.length,s=sectors[0]!,w=sectors.at(-1)!;
-  if(upCount===0)return `S&P 500 업종 ETF ${n}종이 모두 내렸다. ${josa(s.label,'이','가')} ${s.value<0?`${usPct(s.value)}% 내려 하락 폭이 가장 작았고`:'보합으로 가장 선방했고'} ${josa(w.label,'은','는')} ${usPct(w.value)}% 내려 가장 약했다.`.replace('모두 내렸다',sectors.every(item=>item.value<0)?'모두 내렸다':'하나도 오르지 못했다');
+  if(sectors.every(item=>item.value===0))return `S&P 500 업종 ETF ${n}종이 모두 보합으로 마감했다.`;
+  if(upCount===0)return `S&P 500 업종 ETF ${n}종이 모두 내렸다. ${josa(s.label,'이','가')} ${s.value<0?`${usPct(s.value)}% 내려 하락 폭이 가장 작았고`:'보합에 머물렀고'} ${josa(w.label,'은','는')} ${usPct(w.value)}% 내려 가장 약했다.`.replace('모두 내렸다',sectors.every(item=>item.value<0)?'모두 내렸다':'하나도 오르지 못했다');
   const runners=sectors.slice(1,3).filter(item=>item.value>0&&item!==w);
   const tail=runners.length?` ${runners.map(item=>`${item.label}(${usPct(item.value)}%)`).join('·')}도 올랐다.`:'';
   const lead=`${josa(s.label,'이','가')} ${usPct(s.value)}% 올라 가장 강했${runners.length?'고':'다.'}`;
