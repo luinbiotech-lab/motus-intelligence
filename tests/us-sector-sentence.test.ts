@@ -13,3 +13,14 @@ test('sector paragraph reads correctly on all-down, all-up, mixed and flat days'
   assert.equal(usSectorSentence([{label:'a',value:0},{label:'b',value:0},{label:'c',value:0}],0),'S&P 500 업종 ETF 3종이 모두 보합으로 마감했다.');
   for(const text of [usSectorSentence([{label:'a',value:-0.1},{label:'b',value:-0.3},{label:'c',value:-1}],0)])assert.doesNotMatch(text,/0종이|내려 가장 강했고|\(0\.30%\)/);
 });
+
+import {readFileSync} from 'node:fs';
+import {usPressText} from '../src/publishers/press-article.js';
+import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
+test('review dc44a4e: a flat sector is 보합 in the sector headline, not 상승', () => {
+  const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261211.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
+  const flat={...view,deepSections:view.deepSections!.map(s=>s.key==='us-sectors-stocks'?{...s,bars:(s.bars??[]).map(bar=>({...bar,value:0}))}:s)} as USMarketDailyViewModel;
+  const head=usPressText(flat).sectorHead!;
+  assert.match(head,/보합·.+ 보합…업종 \d+개 중 0개 상승$/);
+  assert.match(usPressText(view).sectorHead!,/커뮤니케이션 상승·에너지 하락/);
+});
