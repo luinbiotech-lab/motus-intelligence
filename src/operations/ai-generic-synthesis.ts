@@ -80,7 +80,7 @@ const PLACES:Array<[RegExp,string]>=[
   [/\bSoutheast Asia\b/,'동남아시아'],[/\bEurope(?:an Union)?\b|\bEU\b/,'유럽'],[/\bMiddle East\b/,'중동'],[/\bAfrica\b/,'아프리카'],[/\bLatin America\b/,'중남미'],
 ];
 
-const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro)\b/;
+const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
 
 const COUNT_NOUNS:Array<[RegExp,string,string]>=[
   [/GPUs?/i,'GPU','개'],[/chips?/i,'칩','개'],[/countries/i,'국가','개국'],[/languages/i,'언어','개'],[/customers/i,'고객','곳'],[/users/i,'이용자','명'],[/developers/i,'개발자','명'],
@@ -90,6 +90,16 @@ const COUNT_NOUNS:Array<[RegExp,string,string]>=[
 
 // -ng also closes the syllable when read in Korean (삼성 Samsung, 보잉 Boeing).
 function stem(word:string):string {return word.trim().replace(/\s*\([^()]*\)$/u,'').replace(/[)\]」』"'”’.,]+$/u,'')}
+/** The product a post's title is about, if it names a known one. */
+export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
+/** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
+export function availabilityAnalysis(product:string):string {
+  return `MOTUS 분석: 이미 공개된 ${josa(product,'을','를')} 더 많은 지역에서 쓸 수 있게 한 것으로, 새 제품 출시와는 성격이 다르다. 해당 지역 기업의 데이터 보관·응답 속도 요건이 풀리면서 실제 사용량이 늘어나는지가 의미를 판단하는 기준이 된다.`;
+}
+/** A partnership found only in the body (#209): neutral analysis and watch text, no partner list. */
+export function blockedPartnerText(subject:string):{interpretation:string;watch:string} {
+  return {interpretation:`MOTUS 분석: ${subject} 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.`,watch:'후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.'};
+}
 export function josa(word:string,withBatchim:string,withoutBatchim:string):string {
   // A trailing ticker or note in parentheses is not read aloud before the particle: 샌디스크(SNDK)는.
   const last=word.trim().replace(/\s*\([^()]*\)$/u,'').replace(/[)\]」』"'”’.,]+$/u,'').slice(-1);
@@ -300,12 +310,12 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     // Figures are kept unless an announcement sentence exists: then they are usually background ($600 billion invested).
     const notes=facts.slice(2).filter(text=>!announced.what.length||!/^원문은 .+ 등의 수치를 명시했다\.$/.test(text));
     return {topicId:input.topicId,publisher:input.publisher,company,topic:announced.headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${announced.headline}`,
-      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
+      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
   }
   if(partnerBlocked&&!topic)return null;
   // A blocked partnership must not reappear in the analysis: neutral text, no partner list (review ad02742).
-  const neutral=partnerBlocked?{interpretation:`MOTUS 분석: ${product??company} 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.`,watch:'후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.'}:null;
+  const neutral=partnerBlocked?blockedPartnerText(product??company):null;
   return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation:neutral?.interpretation??interpretation,watch:neutral?.watch??type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
 /** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */

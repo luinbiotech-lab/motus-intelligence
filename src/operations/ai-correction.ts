@@ -1,0 +1,72 @@
+/**
+ * Owner-requested correction of an already published AI article (12/10 AI, 루치오 12/12): apply the rules added after
+ * publication (#209 body-only partnership, #210 regional availability) to the STORED view model, so that the same post
+ * can be republished in place without collecting again. Only what the stored facts prove is changed:
+ *  - a "X, Y와의 AI 협력" item whose partner is named only in the body (the English title quoted in the first fact names
+ *    no other company or place) becomes "X, <product> 관련 소식" when the facts or the title name a product, otherwise it
+ *    is removed;
+ *  - a "X, Y 공개" item whose only facts are "Y는 이제 이용할 수 있다" and whose title is a regional rollout without an
+ *    announcement verb becomes "X, Y 이용 확대".
+ * Everything built from the items (title, lead, bullets, connections, watch list, sources) is rebuilt from what remains.
+ */
+import type {AIIntelligenceDailyViewModel} from '../intelligence/daily-masters.js';
+import {aiHeadline,aiLeadSubject} from './ai-editorial-synthesis.js';
+import {availabilityAnalysis,blockedPartnerText,partnerNotInTitle,titleProduct} from './ai-generic-synthesis.js';
+import {hasAnnounceVerb,isRegionalRollout} from './ai-announcement.js';
+
+export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY';before:string;after:string|null;evidence:string}
+export interface AICorrectionResult {view:AIIntelligenceDailyViewModel;changes:AICorrectionChange[];titleBefore:string;titleAfter:string}
+
+const englishTitle=(fact:string|undefined)=>fact?.match(/「(.+?)」/)?.[1]??null;
+const AVAILABLE=/ 이제 (?:정식으로 )?이용할 수 있다\.$/;
+type Issue=AIIntelligenceDailyViewModel['issues'][number];
+interface Item {issue:Issue;company:string;topic:string;eventType?:string|undefined;ref:string;watchIndex:number;announced?:boolean}
+
+function parse(issue:Issue,index:number):Item {
+  const [company,...rest]=issue.headline.split(', '),body=rest.join(', ');
+  const launch=/ 공개$/.test(body),partnership=/[와과]의 AI 협력$/.test(body);
+  return {issue,company:company!,topic:launch?body.replace(/ 공개$/,''):body,eventType:launch?'launch':partnership?'partnership':undefined,ref:issue.evidenceRefs[0]??'',watchIndex:index};
+}
+
+/** Returns null when the stored article already follows the current rules. Throws when nothing would be left. */
+export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionResult|null {
+  const view=structuredClone(input),changes:AICorrectionChange[]=[],kept:Item[]=[],dropped=new Set<string>();
+  for(const [index,issue] of view.issues.entries()){
+    const item=parse(issue,index),title=englishTitle(issue.whatHappened[0]),publisher=view.sources.find(source=>source.url===item.ref)?.publisher;
+    const bodyOnly=item.eventType==='partnership'&&issue.whatHappened.some(fact=>/^원문 본문은 AI 협력 확대에 관한 내용을 다룬다\./.test(fact));
+    if(bodyOnly&&title&&publisher&&partnerNotInTitle({title,publisher},{type:'partnership',fromTitle:false})){
+      const product=issue.whatHappened.join(' ').match(/발표의 중심 제품·플랫폼은 (.+?)이다\./)?.[1]??titleProduct(title);
+      if(!product){changes.push({kind:'REMOVED_BODY_ONLY_PARTNERSHIP',before:issue.headline,after:null,evidence:item.ref});dropped.add(item.ref);continue}
+      const text=blockedPartnerText(product),headline=`${item.company}, ${product} 관련 소식`;
+      changes.push({kind:'RENAMED_BODY_ONLY_PARTNERSHIP',before:issue.headline,after:headline,evidence:item.ref});
+      item.issue={...issue,headline,whatHappened:[issue.whatHappened[0]!,`발표의 중심 제품·플랫폼은 ${product}이다.`],whyItMatters:text.interpretation};
+      item.topic=`${product} 관련 소식`;item.eventType=undefined;kept.push(item);continue;
+    }
+    const facts=issue.whatHappened.slice(1);
+    if(item.eventType==='launch'&&title&&facts.length&&facts.every(fact=>AVAILABLE.test(fact))&&isRegionalRollout(title)&&!hasAnnounceVerb(title,[])){
+      const headline=`${item.company}, ${item.topic} 이용 확대`;
+      changes.push({kind:'RENAMED_REGIONAL_AVAILABILITY',before:issue.headline,after:headline,evidence:item.ref});
+      item.issue={...issue,headline,whyItMatters:availabilityAnalysis(item.topic)};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
+    }
+    kept.push(item);
+  }
+  if(!changes.length)return null;
+  if(!kept.length)throw new Error('correction would leave no AI item; the article must be withdrawn by hand, not republished');
+  const changed=new Map(kept.map(item=>[item.ref,item]));
+  view.issues=kept.map(item=>item.issue);
+  const first=kept[0]!,titleBefore=view.title;
+  // The title is rebuilt only when it was about an item that changed; otherwise the published title stays.
+  // As in decideAIEditorial: an item summarized from the announcement text is titled by its headline, others by aiHeadline.
+  if(changes.some(change=>change.evidence===input.issues[0]?.evidenceRefs[0]))
+    view.title=first.announced?first.issue.headline:aiHeadline({topicId:'',publisher:'',company:first.company,topic:first.topic,headline:first.issue.headline,facts:[],interpretation:'',watch:'',link:first.ref,publishedAt:'',...(first.eventType?{eventType:first.eventType}:{})});
+  const tail=view.todayCore.summary.match(/공식 AI 채널 .+$/)?.[0]?.replace(/검증된 \d+건/,`검증된 ${kept.length}건`)??'';
+  const others=kept.slice(1).map(item=>`${item.company}의 ${item.topic}`);
+  view.todayCore={headline:first.issue.headline,bullets:kept.map(item=>item.issue.headline),
+    summary:`${aiLeadSubject(first)} 오늘 AI 산업의 핵심이다.${others.length?` ${others.join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.${tail?` ${tail}`:''}`};
+  view.industryConnections=view.industryConnections.filter(entry=>!entry.evidenceRefs.some(ref=>dropped.has(ref))).map(entry=>{const item=changed.get(entry.evidenceRefs[0]??'');return item?{...entry,explanation:item.issue.whyItMatters??entry.explanation}:entry});
+  // The watch list was built one entry per item in the same order (evidence-bound articles); otherwise it is generic.
+  if(view.whatToWatch.length===input.issues.length)view.whatToWatch=kept.map(item=>({...view.whatToWatch[item.watchIndex]!,headline:`${item.company} ${item.topic}`,
+    ...(item.eventType===undefined&&/관련 소식$/.test(item.topic)?{watchFor:blockedPartnerText(item.topic).watch}:{})}));
+  view.sources=view.sources.filter(source=>!dropped.has(source.url));
+  return {view,changes,titleBefore,titleAfter:view.title};
+}
