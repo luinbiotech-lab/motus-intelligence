@@ -2,7 +2,7 @@
   "publicationId": "motus-live-2026-12-10:ai",
   "category": "AI_INTELLIGENCE",
   "observedDate": "2026-12-10",
-  "title": "구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까",
+  "title": "구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까",
   "label": "AI 인텔리전스",
   "sourceCount": 6,
   "itemCount": 2,
@@ -18,9 +18,9 @@
   "draftPostId": null,
   "publicPostUrl": null,
   "duplicateCount": 0,
-  "contentFingerprint": "c63704ca6030f2db448630b5ed88b0aa23911a5c43ba4954fae7802af0617d9b",
+  "contentFingerprint": "c58bb7bb2adad4625a6555274f053d82d162d4eec0966ed90a061789526cf9db",
   "render": {
-    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 6개 상승…AMD 4.51%·엔비디아 2.28% 강세</p><p style=\"margin:0\">구글, 오픈AI와의 AI 협력</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.10</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 6개가 올랐다. AMD가 4.51%, 엔비디아가 2.28% 올랐고 마이크로소프트는 3.98% 내렸다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-11/ai/chart-dbd951e81781.png\" alt=\"AI 인텔리전스 2026년 12월 10일 AI 대표 종목의 주가 흐름: AMD AMD +4.51%, 엔비디아 NVDA +2.28%, 오라클 ORCL +2.23%, 팔란티어 PLTR +2.16%, 브로드컴 AVGO +1.39%, TSMC TSM +1.12%, 알파벳 GOOGL -0.71%, 아마존 AMZN -0.72%, 메타 META -1.43%, 마이크로소프트 MSFT -3.98%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">구글·아마존웹서비스(AWS) 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 11일(한국 시간) 공식 블로그에 「New updates to SynthID Detector」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">협력 발표는 실제 공동 고객과 매출로 이어질 때 의미가 커지는 것으로 풀이된다. 오픈AI·엔비디아 등이 함께 언급된 만큼, 각 사의 제품이 어떤 고객층에 함께 공급되는지가 후속 판단의 기준이 되는 것으로 보인다. 앞으로는 협력의 계약 기간과 범위, 공동 고객 사례와 매출 기여가 공개되는지가 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 7일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">Claude Sonnet 5.5는 이제 이용할 수 있다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달린 것으로 풀이된다. Claude Sonnet 5.5 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다. 앞으로는 제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점이 관심이다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 10일 코스피 마감, 1.71% 올라 5,351.09…검색 1위 삼성전자 2.5% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 9일 뉴욕증시 마감, 3대 지수 혼조…AMD 4.5% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 9일 코스피 마감, 1.27% 내려 5,260.88…검색 1위 삼성전자 2.5% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 6건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261210_market_569297000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.10)」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/company/15/20261210_company_346558000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">대신증권 「증가하는 AI 해킹, 외양간 고쳐드립니다」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/industry/61/20261210_industry_254285000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「삼성전자가 휴머노이드를 만드는 시대 (비어있는 공급망, 부품 업체들의 기회)」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Yahoo Finance AI 대표 종목 일별 종가</a></li></ul></details></section><p data-section=\"telegram\" style=\"font-size:13px;color:#666;margin:14px 0 0\">새 기사 알림은 <a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"color:#555;text-decoration:underline\">텔레그램 채널 MOTUS 브리핑</a>에서 받아볼 수 있다.</p></article></body></html>",
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 6개 상승…AMD 4.51%·엔비디아 2.28% 강세</p><p style=\"margin:0\">구글, SynthID Detector 관련 소식</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.10</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 6개가 올랐다. AMD가 4.51%, 엔비디아가 2.28% 올랐고 마이크로소프트는 3.98% 내렸다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-11/ai/chart-dbd951e81781.png\" alt=\"AI 인텔리전스 2026년 12월 10일 AI 대표 종목의 주가 흐름: AMD AMD +4.51%, 엔비디아 NVDA +2.28%, 오라클 ORCL +2.23%, 팔란티어 PLTR +2.16%, 브로드컴 AVGO +1.39%, TSMC TSM +1.12%, 알파벳 GOOGL -0.71%, 아마존 AMZN -0.72%, 메타 META -1.43%, 마이크로소프트 MSFT -3.98%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">구글·아마존웹서비스(AWS) 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 11일(한국 시간) 공식 블로그에 「New updates to SynthID Detector」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앞으로는 후속 이용 지표와 적용 사례가 공개되는지가 관심이다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 7일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">Claude Sonnet 5.5는 이제 일본에서도 이용할 수 있다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">이미 공개된 Claude Sonnet 5.5를 일본에서도 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. 일본 기업이 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다. 앞으로는 제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점이 관심이다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 10일 코스피 마감, 1.71% 올라 5,351.09…검색 1위 삼성전자 2.5% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 9일 뉴욕증시 마감, 3대 지수 혼조…AMD 4.5% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 9일 코스피 마감, 1.27% 내려 5,260.88…검색 1위 삼성전자 2.5% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%A6%AC%ED%8F%AC%ED%8A%B8\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">리포트</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 6건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261210_market_569297000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.10)」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/company/15/20261210_company_346558000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">대신증권 「증가하는 AI 해킹, 외양간 고쳐드립니다」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/industry/61/20261210_industry_254285000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「삼성전자가 휴머노이드를 만드는 시대 (비어있는 공급망, 부품 업체들의 기회)」 (2026-12-10)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 AI 대표 종목 일별 종가</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
     "renderedSections": [
       "press-head",
       "lead",
@@ -35,28 +35,28 @@
     "publicationId": "motus-live-2026-12-10:ai",
     "issueDate": "2026-12-10",
     "issueNumber": 20261210,
-    "title": "구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까",
+    "title": "구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까",
     "subtitle": "공식 원문에서 확인한 사실과 MOTUS 해석을 구분해 읽는 AI 산업",
     "category": "AI_INTELLIGENCE",
     "canonicalLabel": "AI Intelligence",
     "displayLabel": "AI 인텔리전스 (AI Intelligence)",
     "todayCore": {
-      "headline": "구글, 오픈AI와의 AI 협력",
-      "summary": "구글이 공개한 오픈AI와의 AI 협력이 오늘 AI 산업의 핵심이다. 아마존웹서비스(AWS)의 Claude Sonnet 5.5 발표도 함께 정리했다. 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 27건을 확인했고, 원문 출처와 발표일이 검증된 2건을 골라 정리했다.",
+      "headline": "구글, SynthID Detector 관련 소식",
       "bullets": [
-        "구글, 오픈AI와의 AI 협력",
-        "아마존웹서비스(AWS), Claude Sonnet 5.5 공개"
-      ]
+        "구글, SynthID Detector 관련 소식",
+        "아마존웹서비스(AWS), Claude Sonnet 5.5 이용 확대"
+      ],
+      "summary": "구글의 SynthID Detector 관련 소식이 오늘 AI 산업의 핵심이다. 아마존웹서비스(AWS)의 Claude Sonnet 5.5 이용 확대 발표도 함께 정리했다. 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 27건을 확인했고, 원문 출처와 발표일이 검증된 2건을 골라 정리했다."
     },
     "issues": [
       {
-        "headline": "구글, 오픈AI와의 AI 협력",
+        "headline": "구글, SynthID Detector 관련 소식",
         "whatHappened": [
           "구글은 2026년 12월 11일(한국 시간) 공식 블로그에 「New updates to SynthID Detector」 제목의 발표를 게시했다.",
-          "원문 본문은 AI 협력 확대에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 오픈AI, 엔비디아, 카카오이다."
+          "발표의 중심 제품·플랫폼은 SynthID Detector이다."
         ],
         "coreContent": "",
-        "whyItMatters": "MOTUS 분석: 협력 발표는 실제 공동 고객과 매출로 이어질 때 의미가 커진다. 오픈AI·엔비디아 등이 함께 언급된 만큼, 각 사의 제품이 어떤 고객층에 함께 공급되는지가 후속 판단의 기준이 된다.",
+        "whyItMatters": "MOTUS 분석: SynthID Detector 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.",
         "relatedCompaniesIndustries": [
           "구글",
           "AI 산업"
@@ -68,13 +68,13 @@
         ]
       },
       {
-        "headline": "아마존웹서비스(AWS), Claude Sonnet 5.5 공개",
+        "headline": "아마존웹서비스(AWS), Claude Sonnet 5.5 이용 확대",
         "whatHappened": [
           "아마존웹서비스(AWS)는 2026년 12월 07일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan」 제목의 발표를 게시했다.",
-          "Claude Sonnet 5.5는 이제 이용할 수 있다."
+          "Claude Sonnet 5.5는 이제 일본에서도 이용할 수 있다."
         ],
         "coreContent": "",
-        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Claude Sonnet 5.5 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "whyItMatters": "MOTUS 분석: 이미 공개된 Claude Sonnet 5.5를 일본에서도 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. 일본 기업이 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.",
         "relatedCompaniesIndustries": [
           "아마존웹서비스(AWS)",
           "AI 산업"
@@ -197,7 +197,7 @@
     "industryConnections": [
       {
         "title": "구글 발표의 산업 연결",
-        "explanation": "MOTUS 분석: 협력 발표는 실제 공동 고객과 매출로 이어질 때 의미가 커진다. 오픈AI·엔비디아 등이 함께 언급된 만큼, 각 사의 제품이 어떤 고객층에 함께 공급되는지가 후속 판단의 기준이 된다.",
+        "explanation": "MOTUS 분석: SynthID Detector 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.",
         "connectedCompanies": [
           "구글"
         ],
@@ -211,7 +211,7 @@
       },
       {
         "title": "아마존웹서비스(AWS) 발표의 산업 연결",
-        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Claude Sonnet 5.5 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "explanation": "MOTUS 분석: 이미 공개된 Claude Sonnet 5.5를 일본에서도 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. 일본 기업이 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.",
         "connectedCompanies": [
           "아마존웹서비스(AWS)"
         ],
@@ -226,12 +226,12 @@
     ],
     "whatToWatch": [
       {
-        "headline": "구글 오픈AI와의 AI 협력",
-        "watchFor": "협력의 계약 기간과 범위, 공동 고객 사례와 매출 기여가 공개되는지 확인할 필요가 있다.",
+        "headline": "구글 SynthID Detector 관련 소식",
+        "watchFor": "후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.",
         "validityHorizon": "NEXT_30_DAYS"
       },
       {
-        "headline": "아마존웹서비스(AWS) Claude Sonnet 5.5",
+        "headline": "아마존웹서비스(AWS) Claude Sonnet 5.5 이용 확대",
         "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
         "validityHorizon": "NEXT_30_DAYS"
       }
@@ -309,12 +309,6 @@
         "label": "AI 인텔리전스",
         "published": "2026-12-01"
       }
-    ],
-    "heroImage": {
-      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-11/ai/hero-bdb10711c9d7.png",
-      "alt": "AI 인텔리전스 2026년 12월 10일: 구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까",
-      "width": 1200,
-      "height": 630
-    }
+    ]
   }
 }

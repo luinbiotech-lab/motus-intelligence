@@ -1,14 +1,32 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-11",
-  "observedDate": "2026-12-11",
+  "observedDate": "2026-12-10",
   "category": "AI_INTELLIGENCE",
-  "state": "HOLD",
-  "reasonCode": "independent source diversity failed; production provenance audit failed; editorial quality: publisher concentration requires editorial review",
-  "verification": "REVIEW_REQUIRED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "state": "LIVE_READY",
+  "reasonCode": null,
+  "verification": "VERIFIED",
+  "sourceRun": "48619409892",
+  "sourceCommit": "c45221cc6b36fe369f86e2c9abeff2f73039568e",
+  "previousFingerprint": "sha256:c63704ca6030f2db448630b5ed88b0aa23911a5c43ba4954fae7802af0617d9b",
+  "fingerprint": "sha256:c58bb7bb2adad4625a6555274f053d82d162d4eec0966ed90a061789526cf9db",
+  "correction": {
+    "titleBefore": "구글의 오픈AI와의 AI 협력, AI 시장 구도를 바꿀까",
+    "titleAfter": "구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까",
+    "changes": [
+      {
+        "kind": "RENAMED_BODY_ONLY_PARTNERSHIP",
+        "before": "구글, 오픈AI와의 AI 협력",
+        "after": "구글, SynthID Detector 관련 소식",
+        "evidence": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+      },
+      {
+        "kind": "RENAMED_REGIONAL_AVAILABILITY",
+        "before": "아마존웹서비스(AWS), Claude Sonnet 5.5 공개",
+        "after": "아마존웹서비스(AWS), Claude Sonnet 5.5 이용 확대",
+        "evidence": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
+      }
+    ]
+  },
+  "publishCallCount": 0
 }
