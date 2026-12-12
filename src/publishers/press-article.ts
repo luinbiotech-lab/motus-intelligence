@@ -507,7 +507,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     // index rose and which fell, and the group that stood out. Only measured moves are paired ('…강세를 보인 가운데'),
     // never a cause, and the chip clause appears only when SOX moved 2%+ in the Nasdaq's direction.
     const mixedSplit=main.length===3&&ups&&downs?usMixedSplit(main,usSox(view),big):'';
-    const leadTail=mixedSplit?mixedSplit+(weakest&&strongest?` 업종별로는 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} ${strongest.value>=0?'가장 강했고':'하락 폭이 가장 작았고'} ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} ${weakest.value<0?'가장 약했다':'상승 폭이 가장 작았다'}.`:''):weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} 가장 약했다.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
+    const leadTail=mixedSplit?mixedSplit+(weakest&&strongest?` 업종별로는 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} ${strongest.value>=0?'가장 강했고':'하락 폭이 가장 작았고'} ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} ${weakest.value<0?'가장 약했다':'상승 폭이 가장 작았다'}.`:''):weakest&&strongest&&ups!==main.length&&downs!==main.length?` S&P 500 업종 ETF ${sectors.length}종 가운데 ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} ${strongest.value>=0?'가장 강했고':'하락 폭이 가장 작았고'} ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올라')} ${weakest.value<0?'가장 약했다':'상승 폭이 가장 작았다'}.`:big?` 시가총액 상위 종목 가운데 ${josa(big.name,'은','는')} ${usPct(big.change)}% ${usUpDown(big.change,'올랐다')}.`:'';
     const policy=usPolicyEvent(view);
     // Clark M5/M6 12/11: on a day an index moved 1% or more the wire and the top posts lead with the reason; the broker line
     // that gives it sat three paragraphs down, so the lead read as prices only. That line now follows the first sentence.
@@ -535,7 +535,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   if(sectors.length>=3&&strongest&&weakest){
     const upCount=sectors.filter(item=>item.value>0).length;
     sectorHead=`${strongest.label} ${usUpDown(strongest.value,'상승')}·${weakest.label} ${usUpDown(weakest.value,'상승')}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
-    sectorParagraphs.push(`S&P 500 업종 ETF ${sectors.length}종 가운데 ${upCount}종이 올랐다. ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${sectors[1]?`${sectors[1].label}(${usPct(sectors[1].value)}%)·`:''}${sectors[2]?`${sectors[2].label}(${usPct(sectors[2].value)}%)${sectors[2].value>=0?'도 올랐다':'가 뒤를 이었다'}.`:''} 반면 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올랐다')}.`.replace(/\. 반면 /,'. 반면 '));
+    sectorParagraphs.push(usSectorSentence(sectors,upCount));
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
       const large=movers.filter(item=>/시가총액 상위/.test(item.tags)),others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)>=5);
@@ -575,6 +575,20 @@ function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:
 }
 
 const US_METRIC:Record<string,string>={VIX:'VIX (변동성지수)',DXY:'DXY (달러인덱스)'};
+/**
+ * Sector paragraph (sectors sorted strongest first). On a day every sector fell the old text said '0종이 올랐다', called the
+ * least-down sector '가장 강했고' and listed falling runners-up without a sign; each case now reads as a wire would.
+ */
+export function usSectorSentence(sectors:Array<{label:string;value:number}>,upCount:number):string {
+  const n=sectors.length,s=sectors[0]!,w=sectors.at(-1)!;
+  if(upCount===0)return `S&P 500 업종 ETF ${n}종이 모두 내렸다. ${josa(s.label,'이','가')} ${s.value<0?`${usPct(s.value)}% 내려 하락 폭이 가장 작았고`:'보합으로 가장 선방했고'} ${josa(w.label,'은','는')} ${usPct(w.value)}% 내려 가장 약했다.`.replace('모두 내렸다',sectors.every(item=>item.value<0)?'모두 내렸다':'하나도 오르지 못했다');
+  const runners=sectors.slice(1,3).filter(item=>item.value>0&&item!==w);
+  const tail=runners.length?` ${runners.map(item=>`${item.label}(${usPct(item.value)}%)`).join('·')}도 올랐다.`:'';
+  const lead=`${josa(s.label,'이','가')} ${usPct(s.value)}% 올라 가장 강했${runners.length?'고':'다.'}`;
+  const first=runners.length?`${lead}${tail.replace(/^ /,' ')}`:lead;
+  const last=upCount===n?` ${josa(w.label,'은','는')} ${usPct(w.value)}% 올라 상승 폭이 가장 작았다.`:` 반면 ${josa(w.label,'은','는')} ${w.value<0?`${usPct(w.value)}% 내렸다`:'보합에 머물렀다'}.`;
+  return `S&P 500 업종 ETF ${upCount===n?`${n}종이 모두 올랐다`:`${n}종 가운데 ${upCount}종이 올랐다`}. ${first}${last}`;
+}
 /** Mixed session lead: ' 반도체주가 강세를 보인 가운데 나스닥지수는 1.09% 올랐고, 다우지수는 0.31% 내렸다.' Facts only, no cause. */
 export function usMixedSplit(main:Array<{key:string;short:string;change:number}>,sox:{change:number}|null,big:{name:string;change:number}|undefined):string {
   const name=(key:string,short:string)=>key==='dow-jones'?'다우지수':key==='sp500'?'S&P 500지수':key==='nasdaq'?'나스닥지수':short;
