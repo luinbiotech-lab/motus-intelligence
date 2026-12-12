@@ -31,3 +31,13 @@ test('title product extraction reads only the title and stays conservative', () 
   assert.equal(titleNamedProduct('Introducing a new way to build agents'),null);
   assert.equal(titleNamedProduct('Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan'),null);
 });
+
+test('Title Case newsroom titles do not turn generic nouns or the publisher into a product (review b5d504e)', () => {
+  for(const [title,publisher] of [['NVIDIA Announces New Planned Investments in Korean Startups at the MSIT-NVIDIA AI Startup Partnership Forum','NVIDIA'],['NVIDIA Announces Partnership With Samsung to Build AI Factories','NVIDIA'],['NVIDIA Announces Financial Results for Third Quarter Fiscal 2027','NVIDIA'],['NVIDIA Announces Upcoming Events for Financial Community','NVIDIA'],['NVIDIA Unveils Research to Advance Physical AI','NVIDIA'],['Introducing OpenAI for Countries','OpenAI']] as const)
+    assert.equal(titleNamedProduct(title,publisher),null,title);
+  assert.equal(titleNamedProduct('AWS announces Claude Opus 5 is now generally available in Amazon Bedrock','Amazon AWS'),'Claude Opus 5');
+  assert.equal(titleNamedProduct('Meta announces Llama API at LlamaCon','Meta'),'Llama API');
+  assert.equal(titleNamedProduct('Introducing the Gemini 5 family','Google AI'),'Gemini 5');
+  const investment=make('NVIDIA Announces New Planned Investments in Korean Startups at the MSIT-NVIDIA AI Startup Partnership Forum','NVIDIA','NVIDIA announced planned investments in Korean startups together with the Ministry of Science and ICT.','https://nvidianews.nvidia.com/news/korea-startups');
+  assert.ok(!investment||!/Planned Investments/.test([investment.headline,...investment.facts].join(' ')),investment?.headline);
+});

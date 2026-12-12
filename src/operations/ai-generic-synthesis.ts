@@ -93,16 +93,27 @@ function stem(word:string):string {return word.trim().replace(/\s*\([^()]*\)$/u,
 const asciiDashes=(text:string)=>text.replace(/[\u2010-\u2015\u2212]/g,'-');
 /**
  * The thing a release title says was released, read only from the title: 'Introducing GPT-6.3 Astra', 'Amazon Neptune
- * announces NeptuneMemory, open source …', 'Amazon SES introduces Autonomous Replies to enable …'. At most five words,
- * starting with a capital or digit; nothing is translated.
+ * announces NeptuneMemory, open source …', 'Amazon SES introduces Autonomous Replies to enable …'. Nothing is translated.
+ * Conservative (review b5d504e): Title Case newsroom titles ('NVIDIA Announces Financial Results …', '… Partnership With
+ * Samsung', '… New Planned Investments …', 'Introducing OpenAI for Countries') must not turn a generic noun or the
+ * publisher itself into a product, so such captures are rejected and the caller keeps its previous behavior.
  */
-export function titleNamedProduct(title:string):string|null {
+const TITLE_STOP=/\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now|is|are|at|by|from|of|and|as|into|across|via|through)\s/i;
+const GENERIC_TITLE_WORD=/^(?:partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|program)$/i;
+export function titleNamedProduct(title:string,publisher=''):string|null {
   const text=asciiDashes(title).trim();
-  const match=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?(.+?)(?=\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now)\s|$)/i.exec(text)
-    ??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?(.+?)(?=\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now)\s|$)/i.exec(text);
-  const name=match?.[1]?.trim().replace(/[.!?]$/,'');
-  if(!name||!/^[A-Z0-9]/.test(name)||name.split(/\s+/).length>5||/^(?:a|an|our|new|support|general|improved|more|faster|AI)\b/i.test(name))return null;
-  return name;
+  const start=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?/i.exec(text)??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?/i.exec(text);
+  if(!start)return null;
+  const rest=text.slice(start.index+start[0].length),stop=TITLE_STOP.exec(rest);
+  let words=(stop?rest.slice(0,stop.index):rest).trim().replace(/[.!?]$/,'').split(/\s+/).filter(Boolean);
+  // The publisher's own name is not the product ('Introducing OpenAI for Countries'); 'OpenAI o3' keeps 'o3'.
+  const own=companyKorean(publisher),ownPatterns=COMPANIES.filter(([,name])=>name===own||own.startsWith(name)).map(([pattern])=>pattern);
+  const ownLead=ownPatterns.map(pattern=>new RegExp(`^(?:${pattern.source})\\s*`).exec(words.join(' '))).find(Boolean);
+  if(ownLead)words=words.join(' ').slice(ownLead[0].length).split(/\s+/).filter(Boolean);
+  while(words.length&&/^[a-z]+$/.test(words[words.length-1]!))words.pop(); // 'Gemini 5 family', 'Copilot features'
+  if(!words.length||words.length>5||!/^[A-Z0-9]|\d/.test(words[0]!))return null;
+  if(words.some(word=>GENERIC_TITLE_WORD.test(word.replace(/[^A-Za-z]/g,'')))||/^(?:a|an|our|new|more|faster|improved|AI)$/i.test(words[0]!))return null;
+  return words.join(' ');
 }
 /** The product a post's title is about, if it names a known one. */
 export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
@@ -290,13 +301,13 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   const rawProduct=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
   const place=places[0]??null,org=orgs[0]??null;
   // MO-24: the subject is read from the title as written, so the headline names what was actually announced.
-  const catalogued=rawProduct?titleSubject(input.title,rawProduct):null,titled=titleNamedProduct(input.title);
+  const catalogued=rawProduct?titleSubject(input.title,rawProduct):null,titled=titleNamedProduct(input.title,input.publisher);
   // 12/12: a title that names its own (uncatalogued) product — 'Amazon Neptune announces NeptuneMemory' — is about that
   // product, never about a catalogued one that only the body mentions (Kiro). A longer title name keeps the catalogued
   // one inside it ('GPT-6.3 Astra').
   const subject=titled&&(!catalogued||titled.includes(catalogued.name))?{name:titled,announced:true}:catalogued;
   const productInTitle=Boolean(subject);
-  const product=subject?.name??(titled?null:rawProduct);
+  const product=subject?.name??rawProduct;
   const owner=rawProduct?productOwner(rawProduct):null;
   const named=product&&productInTitle&&owner&&owner!==company&&!company.startsWith(owner)?`${owner} ${product}`:product;
   const newProduct=productInTitle&&(/^(?:introducing|meet|announcing|launching)\b/i.test(input.title)||Boolean(subject?.announced));
