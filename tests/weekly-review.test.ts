@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
-import {officialSchedule,earlyCloseKst} from '../src/operations/official-schedule.js';
+import {officialSchedule,earlyCloseKst,secondThursday} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
 
 test('a weekend or weekday run reviews the last completed Monday-Friday week', () => {
@@ -177,7 +177,7 @@ test('MO-29: the 11/23 week table shows 금통위·휴장·조기 마감 and nam
     {title:'Core PCE Price Index m/m',country:'USD',date:'2026-11-25T10:00:00-05:00',impact:'High',forecast:'0.2%',previous:'0.2%'}];
   const audit:Parameters<typeof withOfficialSchedule>[2]=[];
   const calendar=withOfficialSchedule(parseForexFactory(raw,window).events,window,audit);
-  assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.count]),[['bok:mpc-schedule','PASS',1],['nyse:holiday-calendar','PASS',2]]);
+  assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.count]),[['bok:mpc-schedule','PASS',1],['nyse:holiday-calendar','PASS',2],['krx:derivatives-schedule','PASS',0]]);
   const article=buildWeeklyArticle(evidence({window,calendar}));
   const table=article.sections.find(item=>item.key==='weekly-calendar')!.table!;
   const rows=table.rows.map(row=>row.slice(0,2).join(' | '));
@@ -196,7 +196,41 @@ test('MO-29: official rows survive the 20-row cap, and an uncovered year is a FA
   assert.equal(kept.length,20);assert.equal(kept.filter(item=>item.source).length,3);
   const later=weekWindow('2029-01-07'),audit:Parameters<typeof withOfficialSchedule>[2]=[];
   assert.deepEqual(withOfficialSchedule([],later,audit),[]);
-  assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.error]),[['bok:mpc-schedule','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12'],['nyse:holiday-calendar','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12']]);
+  assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.error]),[['bok:mpc-schedule','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12'],['nyse:holiday-calendar','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12'],['krx:derivatives-schedule','FAILED','SCHEDULE_NOT_COVERED 2029-01-08~2029-01-12']]);
+});
+
+// MO-57: the 12/7~11 weekly had no 12/10 선물·옵션 동시만기 and no 12/11 코스피200 정기변경 (top '주간 증시 전망' posts had both).
+test('MO-57: second-Thursday expiry and the KOSPI200 rebalance come from KRX rules, with no guess outside the checked months', () => {
+  assert.deepEqual(['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05'].map(secondThursday),['2026-12-10','2027-01-14','2027-02-11','2027-03-11','2027-04-08','2027-05-13']);
+  const week=officialSchedule('2026-12-07','2026-12-11');
+  assert.deepEqual(week.uncovered,[]);
+  assert.deepEqual(week.items.map(item=>[item.date,item.kind,item.koreanTitle]),[['2026-12-10','KRX_EXPIRY','코스피200 선물·옵션 동시만기'],['2026-12-11','KOSPI200_REBALANCE','코스피200 정기변경 적용']]);
+  assert.deepEqual(officialSchedule('2027-01-11','2027-01-15').items.map(item=>[item.date,item.kind,item.koreanTitle]),[['2027-01-14','BOK_MPC','한은 금통위 기준금리 결정'],['2027-01-14','KRX_EXPIRY','코스피200 옵션 만기']],'a non-quarterly month is options only');
+  assert.deepEqual(officialSchedule('2027-03-08','2027-03-12').items.map(item=>item.koreanTitle),['코스피200 선물·옵션 동시만기']);
+  // 2027-05-13 is 부처님오신날: KRX gives no holiday rule for monthly options, so May 2027 is reported as uncovered, not guessed.
+  const may=officialSchedule('2027-05-10','2027-05-14');
+  assert.equal(may.items.some(item=>item.kind==='KRX_EXPIRY'),false);
+  assert.deepEqual(may.uncovered.filter(item=>item.source==='KRX'),[{source:'KRX',from:'2027-05-10',to:'2027-05-14'}]);
+  assert.deepEqual(officialSchedule('2026-11-30','2026-12-04').items,[],'a week with none of them is still empty');
+});
+
+test('MO-57: the 12/7 week table shows 동시만기 and 정기변경 as official rows with the KRX note and sources', () => {
+  const window=weekWindow('2026-12-06');
+  assert.equal(window.nextStart,'2026-12-07');
+  const raw=[{title:'CPI m/m',country:'USD',date:'2026-12-10T08:30:00-05:00',impact:'High',forecast:'0.3%',previous:'0.3%'}];
+  const audit:Parameters<typeof withOfficialSchedule>[2]=[];
+  const calendar=withOfficialSchedule(parseForexFactory(raw,window).events,window,audit);
+  assert.deepEqual(audit.map(item=>[item.sourceId,item.status,item.count]),[['bok:mpc-schedule','PASS',0],['nyse:holiday-calendar','PASS',0],['krx:derivatives-schedule','PASS',2]]);
+  const article=buildWeeklyArticle(evidence({window,calendar}));
+  const table=article.sections.find(item=>item.key==='weekly-calendar')!.table!;
+  const rows=table.rows.map(row=>row.slice(0,2).join(' | '));
+  assert.ok(rows.includes('12/10(목) | 한국 코스피200 선물·옵션 동시만기'),rows.join('\n'));
+  assert.ok(rows.includes('12/11(금) | 한국 코스피200 정기변경 적용'),rows.join('\n'));
+  assert.ok(rows.indexOf('12/10(목) | 한국 코스피200 선물·옵션 동시만기')<rows.indexOf('12/11(금) | 한국 코스피200 정기변경 적용'));
+  assert.match(table.note!,/한국거래소 규정·발표 기준/);
+  assert.ok(article.sources.some(item=>/krx\.co\.kr/.test(item.url)));assert.ok(article.sources.some(item=>/mtn\.co\.kr/.test(item.url)));
+  assert.doesNotMatch(article.title,/만기|정기변경/,'title priority is unchanged (Medium rows never lead)');
+  assert.ok(calendarRows(calendar).filter(item=>item.source==='KRX').length===2);
 });
 
 test('MO-45: the weekly title leads with an earnings name Korean readers know, and English names read cleanly', () => {
