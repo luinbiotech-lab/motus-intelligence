@@ -534,7 +534,8 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
     const upCount=sectors.filter(item=>item.value>0).length;
-    sectorHead=`${strongest.label} ${usUpDown(strongest.value,'상승')}·${weakest.label} ${usUpDown(weakest.value,'상승')}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
+    const move=(value:number)=>value===0?'보합':usUpDown(value,'상승');
+    sectorHead=`${strongest.label} ${move(strongest.value)}·${weakest.label} ${move(weakest.value)}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
     sectorParagraphs.push(usSectorSentence(sectors,upCount));
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
