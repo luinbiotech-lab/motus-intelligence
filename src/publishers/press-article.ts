@@ -529,9 +529,18 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   const koreaLink=usKoreaLink(view);if(koreaLink)paragraphs.push(koreaLink);
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
-    const upCount=sectors.filter(item=>item.value>0).length;
+    const upCount=sectors.filter(item=>item.value>0).length,downCount=sectors.filter(item=>item.value<0).length;
+    // MO-76: when every sector moved the same way, 'X 하락·Y 하락' and 'X가 1.62% 내려 가장 강했고' misread a fall as strength.
+    if(downCount===sectors.length){
+      sectorHead=`업종 ${sectors.length}개 모두 하락…${weakest.label} ${usPct(weakest.value)}% 하락 가장 커`;
+      sectorParagraphs.push(`S&P 500 업종 ETF ${sectors.length}종이 모두 내렸다. ${josa(weakest.label,'이','가')} ${usPct(weakest.value)}% 내려 가장 많이 내렸고 ${josa(strongest.label,'은','는')} ${usPct(strongest.value)}% 내려 하락 폭이 가장 작았다.`);
+    }else if(upCount===sectors.length){
+      sectorHead=`업종 ${sectors.length}개 모두 상승…${strongest.label} ${usPct(strongest.value)}% 상승 가장 커`;
+      sectorParagraphs.push(`S&P 500 업종 ETF ${sectors.length}종이 모두 올랐다. ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% 올라 가장 많이 올랐고 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% 올라 상승 폭이 가장 작았다.`);
+    }else{
     sectorHead=`${strongest.label} ${usUpDown(strongest.value,'상승')}·${weakest.label} ${usUpDown(weakest.value,'상승')}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
     sectorParagraphs.push(`S&P 500 업종 ETF ${sectors.length}종 가운데 ${upCount}종이 올랐다. ${josa(strongest.label,'이','가')} ${usPct(strongest.value)}% ${usUpDown(strongest.value,'올라')} 가장 강했고 ${sectors[1]?`${sectors[1].label}(${usPct(sectors[1].value)}%)·`:''}${sectors[2]?`${sectors[2].label}(${usPct(sectors[2].value)}%)${sectors[2].value>=0?'도 올랐다':'가 뒤를 이었다'}.`:''} 반면 ${josa(weakest.label,'은','는')} ${usPct(weakest.value)}% ${usUpDown(weakest.value,'올랐다')}.`.replace(/\. 반면 /,'. 반면 '));
+    }
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
       const large=movers.filter(item=>/시가총액 상위/.test(item.tags)),others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)>=5);
