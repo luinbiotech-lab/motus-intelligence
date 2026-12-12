@@ -82,3 +82,24 @@ test('the generator now names the SynthID product and gives availability its own
     evidence:'We are expanding SynthID Detector. We are working with partners including OpenAI, NVIDIA and Kakao to watermark AI-generated content with SynthID.',basis:'OFFICIAL_PAGE'});
   if(event){assert.ok(!/협력|오픈AI/.test(event.headline),event.headline);assert.ok(!/오픈AI|협력/.test(event.interpretation),event.interpretation)}
 });
+
+test('12/11 AI correction: the product the title names replaces a body product (#212)', () => {
+  const O='https://openai.com/index/introducing-gpt-6-3-astra',N='https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/',S='https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies/';
+  const analysis=(p:string)=>`MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. ${p} 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.`;
+  const fact=(c:string,t:string,p:string)=>[`${c}는 2026년 12월 11일(한국 시간) 공식 블로그에 「${t}」 제목의 발표를 게시했다.`,`발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 ${p}이다.`];
+  const view={...published(),title:'오픈AI가 공개한 신규 AI 제품·기능, 실제 도입으로 이어질까',
+    todayCore:{headline:'오픈AI, 신규 AI 제품·기능 공개',summary:'오픈AI가 공개한 신규 AI 제품·기능이 오늘 AI 산업의 핵심이다. … 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 31건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.',bullets:[]},
+    issues:[issue('오픈AI, 신규 AI 제품·기능 공개',fact('오픈AI','Introducing GPT‑6.3 Astra','Gemini 4'),analysis('Gemini 4'),O),issue('아마존웹서비스(AWS), 신규 AI 제품·기능 공개',fact('아마존웹서비스(AWS)','Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents','Kiro'),'',N),issue('아마존웹서비스(AWS), 신규 AI 제품·기능 공개',fact('아마존웹서비스(AWS)','Amazon SES introduces Autonomous Replies to enable AI-powered email conversations','Amazon Bedrock AgentCore'),'',S)],
+    industryConnections:[O,N,S].map((ref,i)=>({title:'x',explanation:analysis(['Gemini 4','Kiro','Amazon Bedrock AgentCore'][i]!),connectedCompanies:[],connectedIndustries:[],evidenceRefs:[ref],optionalWatchPoint:''})),
+    whatToWatch:[0,1,2].map(()=>({headline:'x 신규 AI 제품·기능',watchFor:'w',validityHorizon:'NEXT_30_DAYS'})),
+    sources:[{label:'a',url:O,publisher:'OpenAI'},{label:'b',url:N,publisher:'Amazon AWS'},{label:'c',url:S,publisher:'Amazon AWS'}]} as unknown as AIIntelligenceDailyViewModel;
+  const result=correctAIView(view)!;
+  assert.equal(result.view.title,'오픈AI가 공개한 GPT-6.3 Astra, 실제 도입으로 이어질까');
+  assert.deepEqual(result.view.todayCore.bullets,['오픈AI, GPT-6.3 Astra 공개','아마존웹서비스(AWS), NeptuneMemory 공개','아마존웹서비스(AWS), 신규 AI 제품·기능 공개']);
+  const text=JSON.stringify(result.view);
+  assert.ok(!/Gemini 4|Kiro|AgentCore 같은/.test(text),text);
+  assert.equal(result.view.issues[1]!.whyItMatters,'','a withheld repeated analysis stays withheld');
+  assert.equal(correctAIView(result.view),null,'idempotent');
+  const html=renderAIEditorialArticle(result.view).html.replace(/<[^>]+>/g,' ');
+  assert.ok(!/Gemini 4|Kiro/.test(html));
+});
