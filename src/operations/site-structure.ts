@@ -19,7 +19,7 @@ const esc=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 const kst=(iso:string)=>{const t=Date.parse(iso);return Number.isFinite(t)?new Date(t+9*3600_000):null};
 
 export function buildArchivePage(posts:LivePost[],generatedAt:string):{html:string;count:number}{
-  const articles=posts.filter(post=>!post.labels.includes(REPORT_LABEL)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||a.url.localeCompare(b.url));
+  const articles=posts.filter(post=>!post.labels.includes(REPORT_LABEL)).sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0)||a.url.localeCompare(b.url));
   const groups=new Map<string,LivePost[]>();
   for(const post of articles){const category=CATEGORIES.find(name=>post.labels.includes(name))??'기타';groups.set(category,[...(groups.get(category)??[]),post])}
   const order=[...CATEGORIES,'기타'].filter(name=>groups.has(name));
