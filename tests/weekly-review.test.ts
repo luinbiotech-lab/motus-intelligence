@@ -268,6 +268,7 @@ test('12/13 weekly draft: the earnings table follows Korean time, so a US pre-ma
     ...day('2026-12-17',[{symbol:'MU',name:'Micron Technology, Inc.',marketCap:'$804,000,000,000',time:'time-after-hours',fiscalQuarterEnding:'Nov/2026'},
       {symbol:'ACN',name:'Accenture plc',marketCap:'$161,000,000,000',time:'time-pre-market',fiscalQuarterEnding:'Nov/2026'}])];
   assert.deepEqual(earningsTableOrder(rows).map(item=>item.symbol),['ORCL','BHP','ACN','MU']);
+  assert.equal(earningsName(rows.find(item=>item.symbol==='ACN')!),'액센추어','12/13: Korean readers know Accenture by its Korean name');
   assert.equal(fiscalQuarterLabel('Nov/2026'),'2026년 11월 마감');
   assert.equal(fiscalQuarterLabel(''),'-');
   assert.equal(fiscalQuarterLabel('FY2026'),'FY2026');
