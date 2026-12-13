@@ -351,6 +351,21 @@ export function titleEarnings(earnings:readonly EarningsEvent[]):EarningsEvent[]
   const known=(item:EarningsEvent)=>item.koreanName?1:0;
   return [...earnings].sort((a,b)=>known(b)-known(a)||b.marketCapUsd-a.marketCapUsd);
 }
+/*
+ * 12/13 weekly draft: the earnings table listed Micron (Korea 12/18 morning) above Accenture (Korea 12/17 night)
+ * because both are US 12/17 and the tie broke on market cap. Rows now follow the Korean-time order the first column
+ * shows: US date, then before the open, time unknown, after the close; market cap only breaks a remaining tie.
+ */
+const TIMING_ORDER:Record<EarningsEvent['timing'],number>={BMO:0,UNKNOWN:1,AMC:2};
+export function earningsTableOrder(earnings:readonly EarningsEvent[]):EarningsEvent[] {
+  return [...earnings].sort((a,b)=>a.date.localeCompare(b.date)||TIMING_ORDER[a.timing]-TIMING_ORDER[b.timing]||b.marketCapUsd-a.marketCapUsd);
+}
+const MONTHS:Record<string,number>={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+/** Nasdaq's 'Nov/2026' fiscal-quarter label in Korean ('2026년 11월 마감'); anything else is kept as given. */
+export function fiscalQuarterLabel(value:string):string {
+  const match=/^([A-Za-z]{3})\/(\d{4})$/.exec(value.trim()),month=match?MONTHS[match[1]!.toLowerCase()]:undefined;
+  return match&&month?`${match[2]}년 ${month}월 마감`:value.trim()||'-';
+}
 export async function collectEarnings(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[]):Promise<EarningsEvent[]> {
   const out:EarningsEvent[]=[];
   for(let day=window.nextStart;day<=window.nextEnd;day=addDays(day,1)){
@@ -455,7 +470,7 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   // 1) The week ahead: economic calendar.
   if(evidence.calendar.length)sections.push({key:'weekly-calendar',title:`이번 주 주요 일정 (${nextRange})`,table:{headers:['한국시간','일정','예상 / 이전'],rows:calendarRows(evidence.calendar).map(item=>[item.kstLabel,`${item.countryLabel} ${item.koreanTitle??item.title}${item.impact==='High'?' ★':''}`,item.forecast||item.previous?`${item.forecast||'-'} / ${item.previous||'-'}`:'-']),note:calendarNote(evidence.calendar)}});
   // 2) The week ahead: large-cap earnings.
-  if(earnings.length)sections.push({key:'weekly-earnings',title:`이번 주 주요 실적 발표 (${nextRange})`,intro:`시가총액 ${capText(EARNINGS_MIN_CAP)} 이상 미국 기업의 실적 발표 예정일이다.`,table:{headers:['한국시간','기업','시가총액','분기'],rows:earnings.slice(0,12).map(item=>[item.kstLabel,`${earningsName(item)}(${item.symbol})`,capText(item.marketCapUsd),item.fiscalQuarter||'-']),note:'발표일·시각은 Nasdaq 실적 캘린더의 회사 예정 기준이며 바뀔 수 있다. 한국시간은 미국 장 마감 후 발표를 다음 날 오전으로 표기했다.'}});
+  if(earnings.length)sections.push({key:'weekly-earnings',title:`이번 주 주요 실적 발표 (${nextRange})`,intro:`시가총액 ${capText(EARNINGS_MIN_CAP)} 이상 미국 기업의 실적 발표 예정일이다.`,table:{headers:['한국시간','기업','시가총액','분기'],rows:earningsTableOrder(earnings).slice(0,12).map(item=>[item.kstLabel,`${earningsName(item)}(${item.symbol})`,capText(item.marketCapUsd),fiscalQuarterLabel(item.fiscalQuarter)]),note:'발표일·시각은 Nasdaq 실적 캘린더의 회사 예정 기준이며 바뀔 수 있다. 한국시간은 미국 장 마감 후 발표를 다음 날 오전으로 표기했다.'}});
   // 3) The week ahead: what brokers say to watch.
   if(outlooks.length)sections.push({key:'weekly-broker-outlook',title:'증권가가 꼽은 이번 주 변수',paragraphs:outlooks.slice(0,5).map(item=>cite(item,'짚었다'))});
   // 4) Last week in numbers.
