@@ -49,7 +49,7 @@ if(settings.cleanReportLinks===true){
   const ledgerFile=join(root,'ledger.jsonl'),targets=new Set<string>();
   if(existsSync(ledgerFile))for(const line of (await readFile(ledgerFile,'utf8')).split('\n').filter(Boolean)){try{const entry=JSON.parse(line) as {event?:string;url?:string};if(entry.event==='REVERTED_TO_DRAFT'&&entry.url)targets.add(entry.url)}catch{/* skip */}}
   const liveUrls=new Set(live.map(post=>post.url));for(const url of [...targets])if(liveUrls.has(url))targets.delete(url);
-  const cleaned:string[]=[],errors:string[]=[];let scanned=0;
+  const cleaned:string[]=[],errors:string[]=[],skipped:string[]=[];let scanned=0;
   if(targets.size){
     await mkdir(join(root,'link-cleanup'),{recursive:true});
     for(const post of live){
@@ -57,17 +57,20 @@ if(settings.cleanReportLinks===true){
       try{
         const before=await google.readPost(post.postId,config);scanned++;
         if(before.status!=='PUBLISHED'||!linksTo(before.content,targets))continue;
+        // The Blogger patch keeps only <article>…</article>; a post stored without it is left as is (recorded once).
+        if(!/<article\b[^>]*>[\s\S]*<\/article>/i.test(before.content)){skipped.push(post.url);continue}
         const next=removeLinksTo(before.content,targets);
         const backup=join(root,'link-cleanup',`${post.postId}.json`);
         if(!existsSync(backup))await writeFile(backup,JSON.stringify({postId:post.postId,url:before.url,title:before.title,labels:before.labels,content:before.content,at:new Date().toISOString()},null,1)+'\n','utf8');
         const after=await google.patchPostContent(post.postId,{title:before.title,content:next.html,labels:before.labels},config);
-        if(after.status!=='PUBLISHED'||after.url!==before.url||after.title!==before.title||linksTo(after.content,targets))throw new Error('readback differs (status, permalink, title or links still present)');
+        const norm=(html:string)=>html.replaceAll('&amp;','&').replace(/>\s+</g,'><').replace(/\s+/g,' ').trim();
+        if(after.status!=='PUBLISHED'||after.url!==before.url||after.title!==before.title||linksTo(after.content,targets)||norm(after.content)!==norm(next.html))throw new Error('readback differs (status, permalink, title, body or links still present)');
         await appendFile(join(root,'ledger.jsonl'),JSON.stringify({at:new Date().toISOString(),event:'REPORT_LINKS_REMOVED',postId:post.postId,url:post.url,removed:next.removed,attemptId:process.env.GITHUB_RUN_ID??'LOCAL'})+'\n','utf8');
         cleaned.push(post.url);
       }catch(error){errors.push(`${post.postId}: ${String(error instanceof Error?error.message:error).slice(0,160)}`)}
     }
   }
-  result.linkCleanup={targets:targets.size,scanned,patched:cleaned.length,errors};
+  result.linkCleanup={targets:targets.size,scanned,patched:cleaned.length,skippedNoArticle:skipped,errors};
   if(errors.length)failed=true;
 }
 if(settings.archivePage===true){

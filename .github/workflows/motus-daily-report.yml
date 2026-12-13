@@ -203,9 +203,7 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-        run: |
-          node dist/src/motus-backfill-cli.js --execute || echo '::warning title=Backfill::execute failed'
-          node dist/src/motus-backfill-cli.js --plan --limit "$LIMIT" || echo '::warning title=Backfill::plan failed'
+        run: node dist/src/motus-backfill-cli.js --execute || echo '::warning title=Backfill::execute failed'
       # Indexing fix 2026-12-14 (config/site-structure.json): once a day at 05:40 return the '리포트' posts to draft
       # (bodies backed up under data/daily-report/site-structure/reverted/) and refresh the crawlable archive page.
       - name: Site structure (report consolidation, archive page)
@@ -222,6 +220,18 @@ jobs:
           out=$(node dist/src/motus-site-structure-cli.js --execute) || echo '::warning title=Site structure::failed'
           echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s.trim().split("\n").pop());delete r.robotsTxt;console.log("### Site structure\n```\n"+JSON.stringify(r,null,1)+"\n```")}catch{console.log("### Site structure\nno result")}})' >> "$GITHUB_STEP_SUMMARY"
           echo "$out" | tail -c 3000
+      - name: Plan the next backfilled posts (after the site structure step, so a plan never predates its cleanup)
+        if: ${{ !cancelled() && steps.backfill.outputs.on == 'true' }}
+        shell: bash
+        env:
+          MOTUS_BACKFILL_ENABLED: 'true'
+          MOTUS_HERO_IMAGE: 'on'
+          LIMIT: ${{ steps.backfill.outputs.limit }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: node dist/src/motus-backfill-cli.js --plan --limit "$LIMIT" || echo '::warning title=Backfill::plan failed'
       - name: Revert one backfilled post
         if: github.event_name == 'workflow_dispatch' && inputs.backfill_revert_post_id != ''
         shell: bash
