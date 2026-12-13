@@ -4,10 +4,15 @@ on:
     branches: [main]
 permissions:
   contents: read
+# 12/13 Actions budget (Clark OS room): a newer push to the same PR cancels the run it supersedes; the check still
+# runs on every PR head before merge. Typical run is about 3.5 minutes, so the cap is 8.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
