@@ -7,6 +7,7 @@
  */
 export type RelatedPost={title:string;url:string;label:string;published:string};
 export const MOTUS_BLOG_ORIGIN='https://motusnova.blogspot.com';
+export const WEEKLY_RELATED_LABEL='주간 증시';
 export const RELATED_CANONICAL_LABELS=['국내증시','미국증시','AI 인텔리전스','주간 증시','리포트'] as const;
 /** Posts read from the public feed; the window covers the whole archive (51 posts on 2026-11-11). */
 export const RELATED_FEED_URL=`${MOTUS_BLOG_ORIGIN}/feeds/posts/summary?alt=json&max-results=150`;
@@ -26,6 +27,11 @@ export function pickRelatedPosts(all:RelatedPost[],label:string,operationDate:st
   const posts=[...all].filter(post=>!(post.label===label&&post.published>=operationDate)).sort((a,b)=>b.published.localeCompare(a.published));
   const picked:RelatedPost[]=[],has=(post:RelatedPost)=>picked.some(item=>item.url===post.url),perLabel=new Map<string,number>();
   for(const post of posts){if(picked.length>=3)break;const count=perLabel.get(post.label)??0;if(count>=2)continue;perLabel.set(post.label,count+1);picked.push(post)}
+  // M7 (12/13, inflow): '주간 증시 전망' is the format search readers look for (traffic.ts keywords), yet daily articles
+  // linked it only when it happened to be among the three newest posts. This week's outlook (published within 7 days)
+  // now takes the third newest slot, so the four links an article shows always include it.
+  const weekly=label===WEEKLY_RELATED_LABEL?undefined:posts.find(post=>post.label===WEEKLY_RELATED_LABEL&&post.published<=operationDate&&Date.parse(operationDate)-Date.parse(post.published)<=7*86400000);
+  if(weekly&&!has(weekly)){if(picked.length>=3)picked.pop();picked.push(weekly)}
   const previous=posts.find(post=>post.label===label);
   if(previous&&!has(previous))picked.push(previous);
   const archive=posts.slice(12).filter(post=>!has(post));
