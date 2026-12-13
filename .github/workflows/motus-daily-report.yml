@@ -159,11 +159,24 @@ jobs:
           for d in $READY; do
             flags=(--date "$d" --execute); [[ "$PARTIAL" == "true" ]] && flags+=(--final-attempt); [[ "$REPLACE" == "true" ]] && flags+=(--replace)
             MOTUS_LIVE_PUBLISH_ENABLED=true node dist/src/motus-daily-report-cli.js "${flags[@]}" || status=1
-            node -e 'const r=require(process.argv[1]);console.log("### MOTUS daily report "+r.date+"\n- State: **"+r.state+"**\n- Title: "+(r.title??"")+(r.publicPostUrl?"\n- URL: "+r.publicPostUrl:"")+(r.reason?"\n- Reason: "+r.reason:""))' "$PWD/data/daily-report/$d/daily-report.json" >> "$GITHUB_STEP_SUMMARY" || true
+            node -e 'const r=require(process.argv[1]);console.log("### MOTUS daily report "+r.date+"\n- State: **"+r.state+"**\n- Title: "+(r.title??"")+(r.publicPostUrl?"\n- URL: "+r.publicPostUrl:"")+(r.pdf?"\n- PDF: "+r.pdf:"")+(r.reason?"\n- Reason: "+r.reason:""))' "$PWD/data/daily-report/$d/daily-report.json" >> "$GITHUB_STEP_SUMMARY" || true
           done
           # A date that failed its readiness check fails the run too, even when another date was published.
           [[ "${{ steps.check.outputs.check_status }}" == "1" ]] && status=1
           exit $status
+      # 2026-12-13 (indexing fix): with config/daily-report.json blogPost=false the report is a PDF only, so it is
+      # announced once in the Telegram channel (title + PDF link). Only a run that just made the PDF (state PDF_ONLY)
+      # announces; telegram-announce.json is persisted to ops-data, so a later run does not announce again.
+      - name: Announce the daily report PDF in the Telegram channel
+        if: steps.check.outputs.ready != '' && env.LIVE == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          READY: ${{ steps.check.outputs.ready }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+        run: |
+          for d in $READY; do [[ -f "data/daily-report/$d/daily-report.json" ]] && node scripts/telegram-announce.mjs "data/daily-report/$d" daily-report; done; exit 0
       # Naver blog summary (owner decision 2026-11-11): written on every run for every date that has published
       # articles, so the fixed link always shows the latest day even when the report itself was already published.
       # Reads hydrated files only; never blocks the report.
