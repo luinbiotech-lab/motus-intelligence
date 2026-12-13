@@ -7,10 +7,11 @@
 import {appendFile,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {GoogleBloggerApiAdapter,type BloggerPublishingConfig} from './services/blogger.js';
-import {ARCHIVE_MARKER,ARCHIVE_TITLE,buildArchivePage,consolidationCandidates} from './operations/site-structure.js';
+import {ARCHIVE_MARKER,ARCHIVE_TITLE,buildArchivePage,consolidationCandidates,linksTo,removeLinksTo} from './operations/site-structure.js';
+import {existsSync} from 'node:fs';
 
 const execute=process.argv.includes('--execute')&&process.env.MOTUS_LIVE_PUBLISH_ENABLED==='true';
-const settings=JSON.parse(await readFile(resolve('config/site-structure.json'),'utf8')) as {revertReportPosts?:boolean;archivePage?:boolean;maxReverts?:number};
+const settings=JSON.parse(await readFile(resolve('config/site-structure.json'),'utf8')) as {revertReportPosts?:boolean;archivePage?:boolean;maxReverts?:number;cleanReportLinks?:boolean;maxLinkPatches?:number};
 const root=join('data','daily-report','site-structure'),at=new Date().toISOString();
 const result:Record<string,unknown>={at,execute,settings:{revertReportPosts:settings.revertReportPosts===true,archivePage:settings.archivePage===true}};
 const finish=async(code=0)=>{if(execute){await mkdir(root,{recursive:true});await writeFile(join(root,'last-run.json'),JSON.stringify(result,null,1)+'\n','utf8')}console.log(JSON.stringify(result));process.exit(code)};
@@ -42,6 +43,35 @@ if(settings.revertReportPosts===true){
   result.consolidation={candidates:candidates.length,reverted:reverted.length,errors};
   if(errors.length)failed=true;
   if(reverted.length)live=await google.listLivePosts(config);
+}
+// Internal 404s (coordinator 2026-12-14): drop links to the reverted report posts from every live post, with a backup.
+if(settings.cleanReportLinks===true){
+  const ledgerFile=join(root,'ledger.jsonl'),targets=new Set<string>();
+  if(existsSync(ledgerFile))for(const line of (await readFile(ledgerFile,'utf8')).split('\n').filter(Boolean)){try{const entry=JSON.parse(line) as {event?:string;url?:string};if(entry.event==='REVERTED_TO_DRAFT'&&entry.url)targets.add(entry.url)}catch{/* skip */}}
+  const liveUrls=new Set(live.map(post=>post.url));for(const url of [...targets])if(liveUrls.has(url))targets.delete(url);
+  const cleaned:string[]=[],errors:string[]=[],skipped:string[]=[];let scanned=0;
+  if(targets.size){
+    await mkdir(join(root,'link-cleanup'),{recursive:true});
+    for(const post of live){
+      if(cleaned.length>=Math.max(0,settings.maxLinkPatches??150))break;
+      try{
+        const before=await google.readPost(post.postId,config);scanned++;
+        if(before.status!=='PUBLISHED'||!linksTo(before.content,targets))continue;
+        // The Blogger patch keeps only <article>…</article>; a post stored without it is left as is (recorded once).
+        if(!/<article\b[^>]*>[\s\S]*<\/article>/i.test(before.content)){skipped.push(post.url);continue}
+        const next=removeLinksTo(before.content,targets);
+        const backup=join(root,'link-cleanup',`${post.postId}.json`);
+        if(!existsSync(backup))await writeFile(backup,JSON.stringify({postId:post.postId,url:before.url,title:before.title,labels:before.labels,content:before.content,at:new Date().toISOString()},null,1)+'\n','utf8');
+        const after=await google.patchPostContent(post.postId,{title:before.title,content:next.html,labels:before.labels},config);
+        const norm=(html:string)=>html.replaceAll('&amp;','&').replace(/>\s+</g,'><').replace(/\s+/g,' ').trim();
+        if(after.status!=='PUBLISHED'||after.url!==before.url||after.title!==before.title||linksTo(after.content,targets)||norm(after.content)!==norm(next.html))throw new Error('readback differs (status, permalink, title, body or links still present)');
+        await appendFile(join(root,'ledger.jsonl'),JSON.stringify({at:new Date().toISOString(),event:'REPORT_LINKS_REMOVED',postId:post.postId,url:post.url,removed:next.removed,attemptId:process.env.GITHUB_RUN_ID??'LOCAL'})+'\n','utf8');
+        cleaned.push(post.url);
+      }catch(error){errors.push(`${post.postId}: ${String(error instanceof Error?error.message:error).slice(0,160)}`)}
+    }
+  }
+  result.linkCleanup={targets:targets.size,scanned,patched:cleaned.length,skippedNoArticle:skipped,errors};
+  if(errors.length)failed=true;
 }
 if(settings.archivePage===true){
   try{
