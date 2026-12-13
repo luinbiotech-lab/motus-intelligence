@@ -43,3 +43,11 @@ test('korea cause lead: quoted size far from the close is rejected', () => {
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 2% 이상 하락했다', -1.2), false);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 4%대 하락했다', -5.36), false);
 });
+
+test('12/11 down day: the "도 지수보다 많이 내렸다" group follows the lead decliners, before the stocks that fell less', () => {
+  const body=koreaPressText(view).stockParagraphs.join(' ');
+  const more=body.indexOf('삼성전자(-5.89%)도 지수보다 많이 내렸다'),less=body.indexOf('지수보다 덜 내렸다');
+  assert.ok(more>0&&less>more,body);
+  assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 8\.21% 내린 89만5천원, SK하이닉스가 8\.12% 내린 116만5천원에 거래를 마쳤다\. 삼성전자\(-5\.89%\)도/);
+  assert.match(body,/엔키화이트햇\(\+230\.30%, 넥스트레이드 포함 17시 13분 시세\)은 정규장 종가가 아니다\./);
+});
