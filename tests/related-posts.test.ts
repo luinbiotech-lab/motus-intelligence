@@ -38,7 +38,9 @@ test('rendered block links up to six posts plus category pages, current category
   assert.match(html,/data-section="category-hubs"/);
   const hubs=[...html.matchAll(/href="(https:\/\/motusnova\.blogspot\.com\/search\/label\/[^"]+)"/g)].map(m=>decodeURIComponent(m[1]!.split('/label/')[1]!));
   assert.deepEqual(hubs,['미국증시','국내증시','AI 인텔리전스','주간 증시']);
-  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','주간 증시']);
+  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','주간 증시','전체 기사 모음']);
+  assert.ok(html.includes('href="https://motusnova.blogspot.com/p/motus-archive.html"'),'crawlable archive hub');
+  assert.ok(html.includes('>전체 기사 모음</a>')&&!html.includes('전체 기사 모음 전체 보기'));
   assert.equal(relatedPosts([], '미국증시'),'');
 });
 

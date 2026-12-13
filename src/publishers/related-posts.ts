@@ -44,6 +44,8 @@ export function pickRelatedPosts(all:RelatedPost[],label:string,operationDate:st
 }
 
 /** Category (label) pages: the hubs a crawler follows to reach every post of a category. 12/13: the weekly outlook hub joins them. */
+/** Crawlable archive of every article (2026-12-14): label pages live under /search/, which robots.txt disallows. */
+export const ARCHIVE_PAGE_URL=`${MOTUS_BLOG_ORIGIN}/p/motus-archive.html`;
 export function relatedCategoryHubs(current:string):Array<{label:string;url:string}>{
-  return ['국내증시','미국증시','AI 인텔리전스','주간 증시'].sort((a,b)=>Number(b===current)-Number(a===current)).map(label=>({label,url:`${MOTUS_BLOG_ORIGIN}/search/label/${encodeURIComponent(label)}`}));
+  return [...['국내증시','미국증시','AI 인텔리전스','주간 증시'].sort((a,b)=>Number(b===current)-Number(a===current)).map(label=>({label,url:`${MOTUS_BLOG_ORIGIN}/search/label/${encodeURIComponent(label)}`})),{label:'전체 기사 모음',url:ARCHIVE_PAGE_URL}];
 }
