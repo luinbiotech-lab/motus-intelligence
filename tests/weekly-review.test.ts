@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
@@ -258,4 +258,20 @@ test('review a37d777: a daily report is left out of the daily-article list; the 
   const article=buildWeeklyArticle(evidence({posts}));
   const section=article.sections.find(item=>item.key==='weekly-daily')!;
   assert.deepEqual(section.links!.map(link=>[link.label,link.meta]),[['코스피 반등','10월 27일(화) · 국내증시']]);
+});
+
+test('12/13 weekly draft: the earnings table follows Korean time, so a US pre-market release precedes a same-day after-close one', () => {
+  const day=(date:string,rows:Array<Record<string,string>>)=>parseNasdaqEarnings({data:{rows}},date);
+  const rows=[
+    ...day('2026-12-14',[{symbol:'ORCL',name:'Oracle Corporation',marketCap:'$292,600,000,000',time:'time-after-hours',fiscalQuarterEnding:'Nov/2026'}]),
+    ...day('2026-12-15',[{symbol:'BHP',name:'BHP Group Limited',marketCap:'$190,300,000,000',time:'time-not-supplied',fiscalQuarterEnding:'Sep/2026'}]),
+    ...day('2026-12-17',[{symbol:'MU',name:'Micron Technology, Inc.',marketCap:'$804,000,000,000',time:'time-after-hours',fiscalQuarterEnding:'Nov/2026'},
+      {symbol:'ACN',name:'Accenture plc',marketCap:'$161,000,000,000',time:'time-pre-market',fiscalQuarterEnding:'Nov/2026'}])];
+  assert.deepEqual(earningsTableOrder(rows).map(item=>item.symbol),['ORCL','BHP','ACN','MU']);
+  assert.equal(fiscalQuarterLabel('Nov/2026'),'2026년 11월 마감');
+  assert.equal(fiscalQuarterLabel(''),'-');
+  assert.equal(fiscalQuarterLabel('FY2026'),'FY2026');
+  const html=renderWeeklyEditorialArticle(buildWeeklyArticle(evidence({earnings:rows}))).html;
+  assert.ok(html.indexOf('ACN')<html.indexOf('(MU)'),'Accenture (Korea 12/17 night) is listed before Micron (Korea 12/18 morning)');
+  assert.match(html,/2026년 11월 마감/);assert.doesNotMatch(html,/Nov\/2026/);
 });
