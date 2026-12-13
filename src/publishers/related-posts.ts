@@ -43,7 +43,7 @@ export function pickRelatedPosts(all:RelatedPost[],label:string,operationDate:st
   return picked.slice(0,6);
 }
 
-/** Category (label) pages: the hubs a crawler follows to reach every post of a category. */
+/** Category (label) pages: the hubs a crawler follows to reach every post of a category. 12/13: the weekly outlook hub joins them. */
 export function relatedCategoryHubs(current:string):Array<{label:string;url:string}>{
-  return ['국내증시','미국증시','AI 인텔리전스','리포트'].sort((a,b)=>Number(b===current)-Number(a===current)).map(label=>({label,url:`${MOTUS_BLOG_ORIGIN}/search/label/${encodeURIComponent(label)}`}));
+  return ['국내증시','미국증시','AI 인텔리전스','주간 증시','리포트'].sort((a,b)=>Number(b===current)-Number(a===current)).map(label=>({label,url:`${MOTUS_BLOG_ORIGIN}/search/label/${encodeURIComponent(label)}`}));
 }
