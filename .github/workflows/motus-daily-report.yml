@@ -206,6 +206,22 @@ jobs:
         run: |
           node dist/src/motus-backfill-cli.js --execute || echo '::warning title=Backfill::execute failed'
           node dist/src/motus-backfill-cli.js --plan --limit "$LIMIT" || echo '::warning title=Backfill::plan failed'
+      # Indexing fix 2026-12-14 (config/site-structure.json): once a day at 05:40 return the '리포트' posts to draft
+      # (bodies backed up under data/daily-report/site-structure/reverted/) and refresh the crawlable archive page.
+      - name: Site structure (report consolidation, archive page)
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        continue-on-error: true
+        shell: bash
+        env:
+          MOTUS_LIVE_PUBLISH_ENABLED: 'true'
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          out=$(node dist/src/motus-site-structure-cli.js --execute) || echo '::warning title=Site structure::failed'
+          echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s.trim().split("\n").pop());delete r.robotsTxt;console.log("### Site structure\n```\n"+JSON.stringify(r,null,1)+"\n```")}catch{console.log("### Site structure\nno result")}})' >> "$GITHUB_STEP_SUMMARY"
+          echo "$out" | tail -c 3000
       - name: Revert one backfilled post
         if: github.event_name == 'workflow_dispatch' && inputs.backfill_revert_post_id != ''
         shell: bash

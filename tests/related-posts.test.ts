@@ -37,8 +37,8 @@ test('rendered block links up to six posts plus category pages, current category
   const count=(html.match(/<li /g)??[]).length;assert.ok(count>=5&&count<=6,String(count));
   assert.match(html,/data-section="category-hubs"/);
   const hubs=[...html.matchAll(/href="(https:\/\/motusnova\.blogspot\.com\/search\/label\/[^"]+)"/g)].map(m=>decodeURIComponent(m[1]!.split('/label/')[1]!));
-  assert.deepEqual(hubs,['미국증시','국내증시','AI 인텔리전스','주간 증시','리포트']);
-  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','주간 증시','리포트']);
+  assert.deepEqual(hubs,['미국증시','국내증시','AI 인텔리전스','주간 증시']);
+  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','주간 증시']);
   assert.equal(relatedPosts([], '미국증시'),'');
 });
 
