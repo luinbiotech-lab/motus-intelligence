@@ -168,7 +168,7 @@ jobs:
       # announced once in the Telegram channel (title + PDF link). Only a run that just made the PDF (state PDF_ONLY)
       # announces; telegram-announce.json is persisted to ops-data, so a later run does not announce again.
       - name: Announce the daily report PDF in the Telegram channel
-        if: steps.check.outputs.ready != '' && env.LIVE == 'true'
+        if: ${{ !cancelled() && steps.check.outputs.ready != '' && env.LIVE == 'true' }}
         continue-on-error: true
         shell: bash
         env:
