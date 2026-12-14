@@ -167,7 +167,7 @@ test('a single verified event still meets the production depth gate in the press
   assert.equal(result.state,'LIVE_READY');const quality=evaluateEditorialQuality(result.payload!.unit.title,result.payload!.unit.render.html);
   assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=500&&quality.proseBlockCount>=3,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
   // The method note ('공식 AI 채널 N곳에서 …') is not printed (2026-11-22 owner: no 작성 방법 안내문); the catalogue lines become one sentence.
-  assert.doesNotMatch(quality.visibleText,/공식 AI 채널 \d+곳/);assert.match(quality.visibleText,/원문에는 Blackwell과 카자흐스탄이 언급됐고 GPU 2,000개, 50메가와트 등의 수치가 제시됐다\./);
+  assert.doesNotMatch(quality.visibleText,/공식 AI 채널 \d+곳/);assert.match(quality.visibleText,/발표에는 GPU 2,000개, 50메가와트 등의 수치가 담겼다\./);assert.doesNotMatch(quality.visibleText,/원문에는/);
   // Luin 2026-12-01: depth is judged by meaning, not length alone. The article keeps (1) the stated facts, (2) the industrial
   // meaning, written as interpretation ('풀이된다'), after the facts, and (3) verifiable indicators to follow.
   const fact=quality.visibleText.indexOf('GPU 2,000개'),meaning=quality.visibleText.search(/전력·부지 확보[^.]*풀이된다\./),watch=quality.visibleText.search(/앞으로는 실제 가동 시점, 전력·부지 확보, 확보된 고객 계약과 가동률 자료가 관심이다\./);
@@ -224,4 +224,15 @@ test('screen diagnostics count why each publisher’s feed items were dropped be
   assert.equal(log['NVIDIA']!['ALREADY_PUBLISHED'],1);assert.equal(log['Microsoft']!['OFF_DOMAIN'],1);
   assert.ok((log['NVIDIA']!['KEPT']??0)>=1&&(log['Microsoft']!['KEPT']??0)>=1);
   assert.deepEqual(log['Meta'],{},'a publisher with no feed items is listed with no counts, so silence is visible');
+});
+
+test('MOT (12/10 AI HOLD): a same-day first-party page leads over an older higher-weight one',()=>{
+  // 12/10 12:30 KST run: AWS 'Claude Sonnet 5.5 … available in Japan' (12/7 08:00 GMT, launch) outranked Google
+  // 'Try your Google AI Ultra plan in eligible coding agents' (12/9 22:30 GMT, adoption).
+  const now=Date.parse('2026-12-10T03:33:00Z');
+  const aws={topicId:'aws',publisher:'Amazon AWS',publishedAt:'2026-12-07T08:00:00Z',basis:'OFFICIAL_PAGE' as const,eventType:'launch' as const,richness:2};
+  const google={topicId:'google',publisher:'Google AI',publishedAt:'2026-12-09T22:30:00Z',basis:'OFFICIAL_PAGE' as const,eventType:'adoption' as const,richness:2};
+  assert.deepEqual(selectAIEvents([aws,google],now).map(item=>item.topicId),['google','aws']);
+  // With no fresh first-party page, the older page still leads (no empty edition).
+  assert.deepEqual(selectAIEvents([aws,{...google,basis:'OFFICIAL_RSS_SUMMARY' as const}],now).map(item=>item.topicId),['aws','google']);
 });

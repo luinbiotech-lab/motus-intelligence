@@ -32,13 +32,13 @@ for(const [http,code,reason] of [[404,404,'DATA_NOT_FOUND'],[403,403,'ACCESS_DEN
   await assert.rejects(()=>provider.fetchSeries({symbol:'RUT',count:63,requestedAt:at}),(error:Error)=>{assert.match(error.message,new RegExp(reason));assert.match(error.message,/symbol=RUT endpoint=\/time_series/);assert.doesNotMatch(error.message,/sentinel-secret|apikey=/);return true;});
  });
 }
-test('optional Russell and DXY failures fall back only to the same exact index on Yahoo, never a proxy (MOT-067)',async()=>{
+test('Russell and DXY are read only as the same exact index on Yahoo, never a proxy, and Twelve Data is no longer asked (MOT-067, Clark M10 12/11)',async()=>{
  const seen:string[]=[],fetched:string[]=[];
  const provider={providerId:'test',async fetchSeries(request:{symbol:string}){seen.push(request.symbol);throw new Error('TWELVE_DATA_DATA_NOT_FOUND symbol='+request.symbol);}};
  const result=await new RepositoryInternalDailyBuilder((async(input:RequestInfo|URL)=>{fetched.push(String(input));throw Error('unexpected fallback')}) as typeof fetch,{},undefined,provider).build('US_MARKET',at);
  const yahoo=fetched.filter(url=>url.includes('finance.yahoo.com/v8/finance/chart/')).map(url=>decodeURIComponent(url.split('/chart/')[1]!.split('?')[0]!));
  assert.ok(yahoo.includes('^RUT')&&yahoo.includes('DX-Y.NYB'));assert.ok(yahoo.every(symbol=>['^RUT','DX-Y.NYB','^GSPC','^IXIC','^DJI','^VIX','^SOX'].includes(symbol)),yahoo.join(','));
- assert.equal(result.state,'HOLD');assert.equal(result.payload,null);assert.deepEqual(seen,['RUT','DXY']);const twelve=result.audit.filter(entry=>entry.sourceId.startsWith('twelve:'));assert.equal(twelve.length,2);assert.ok(twelve.every(entry=>entry.status==='FAILED'));
+ assert.equal(result.state,'HOLD');assert.equal(result.payload,null);assert.deepEqual(seen,[]);assert.equal(result.audit.filter(entry=>entry.sourceId.startsWith('twelve:')).length,0);
 });
 test('Korea reference dates use KST for offset timestamps, preserve explicit provider dates',()=>{
  assert.equal(koreaReferenceDate('2026-10-13T18:03:00Z'),'2026-10-14');

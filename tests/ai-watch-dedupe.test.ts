@@ -9,10 +9,16 @@ import type {AIIntelligenceDailyViewModel} from '../src/intelligence/daily-maste
 // '앞으로는 제공 지역과 가격, …이 관심이다.', which the editorial gate rejects as boilerplate repetition.
 const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/ai-view-20261208.json',import.meta.url),'utf8')) as AIIntelligenceDailyViewModel;
 
-test('AI 12/8: a shared watch line is printed once across announcements', () => {
+test('AI 12/8: on a broker-led day no announcement gets a forward line (PR #198: printed for some announcements, not others)', () => {
+  assert.ok((view.deepSections??[]).some(item=>item.key==='ai-issue'));
   const text=aiPressText(view).newsParagraphs.join(' ');
-  const count=(text.match(/앞으로는 제공 지역과 가격/g)??[]).length;
-  assert.equal(count,1);
+  assert.equal((text.match(/앞으로는/g)??[]).length,0);
+});
+
+test('AI: without a broker-led issue a shared watch line is still printed once across announcements', () => {
+  const plain={...view,deepSections:(view.deepSections??[]).filter(item=>item.key!=='ai-issue')};
+  const text=aiPressText(plain).newsParagraphs.join(' ');
+  assert.equal((text.match(/앞으로는 제공 지역과 가격/g)??[]).length,1);
 });
 
 test('AI 12/8: the article passes the editorial repetition gate', () => {

@@ -53,7 +53,9 @@ export function parseConsensusList(html:string,kind:BrokerReportKind):BrokerRepo
     const brokerIndex=texts.findIndex((text,index)=>index>0&&BROKER.test(text));if(brokerIndex<0)continue;
     const broker=texts[brokerIndex]!,analysts=texts[brokerIndex-1]??'';
     const target=texts.find(text=>/^\d{1,3}(?:,\d{3})+$|^\d{4,}$/.test(text))??null,rating=texts.find(text=>RATING.test(text))??null;
-    const company=title.match(/^(.+?)\((\d{6})\)/);
+    // KRX codes since 2024 can carry letters ('매드업(0039P0)'); a digits-only match left the company null and the
+    // title was then printed as the company (MO-63, 12/7 AI article).
+    const company=title.match(/^([^()]+?)\(((?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d))\)/);
     reports.push({kind,date,title,broker,analysts:analysts&&!/^-$/.test(analysts)?analysts:'',url:consensusPdfUrl(idx),summary,targetPrice:target,rating,stockCode:company?.[2]??null,company:company?.[1]?.trim()??null});
   }
   return reports;
