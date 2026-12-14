@@ -172,8 +172,8 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
      evidence=fallback.text;basis=fallback.basis;
      audit.push({sourceId:'ai:rss-evidence:'+(index+1),category:'AI_INTELLIGENCE',url:item.link,status:'PASS',recordCount:1,collectedAt:at,error:null,observedDate:publishedAt.slice(0,10),sourceTimestamp:publishedAt,dateField:'rss.pubDate'});
     }
-    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':!isAIRelevant(title,evidence)?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':null;
-    if(drop){candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:drop});continue}
+    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':!isAIRelevant(title,evidence,{publisher:source.publisher,link:item.link})?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':null;
+    if(drop){candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:drop,...(title?{title}:{}),evidenceChars:evidence.length});continue}
     const topicId=`ai:${index}`,legacy=synthesizeKoreanAIEvent({topicId,publisher:source.publisher,title,pageEvidence:evidence,link:item.link,publishedAt});
     const event=legacy?{...legacy,basis,eventType:'launch' as const,evidenceBound:false,richness:2}:evidence.length>=evidenceBoundMinimumChars(basis)?synthesizeEvidenceBoundAIEvent({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis,...(basis==='OFFICIAL_PAGE'||basis==='OFFICIAL_PAGE_SUMMARY'?{}:{fallbackReason})}):null;
     if(event)events.push(event);
