@@ -146,11 +146,12 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    }).sort((a,b)=>(Date.parse(b.item.publishedAt)||0)-(Date.parse(a.item.publishedAt)||0));
    // Round-robin across publishers so one prolific channel cannot crowd out the others.
    const byPublisher=new Map<string,typeof screened>();for(const entry of screened){const list=byPublisher.get(entry.source.publisher)??[];list.push(entry);byPublisher.set(entry.source.publisher,list)}
-   const order:typeof screened=[];for(let round=0;order.length<AI_MAX_PAGE_FETCHES&&[...byPublisher.values()].some(list=>list.length>round);round++)for(const list of byPublisher.values())if(list[round]&&order.length<AI_MAX_PAGE_FETCHES)order.push(list[round]!);
+   const order:typeof screened=[];for(let round=0;order.length<AI_MAX_PAGE_FETCHES_CAP&&[...byPublisher.values()].some(list=>list.length>round);round++)for(const list of byPublisher.values())if(list[round]&&order.length<AI_MAX_PAGE_FETCHES_CAP)order.push(list[round]!);
    const events:Array<NonNullable<ReturnType<typeof synthesizeKoreanAIEvent>>&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:boolean;richness:number}>=[];
    // Diagnostics (MOT-033): why each fetched candidate did or did not become an event; logged, never gated on.
    const candidateLog:Array<Record<string,unknown>>=[];
    for(const [index,{source,item}] of order.entries()){
+    if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>event.publisher)).size>=2)break;
     const pageId='ai:page:'+(index+1);let title=item.title,publishedAt=item.publishedAt,evidence='',basis:AIEvidenceBasis|null=null,fallbackReason:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT'='PAGE_BLOCKED';
     try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
@@ -382,7 +383,10 @@ function recordKoreaDate(audit:InternalSourceAuditEntry[],sourceId:string,dateFi
  return observedDate;
 }
 
-const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=10,AI_MAX_ISSUES=3;
+// AI_MAX_PAGE_FETCHES is the normal budget. 12/14 (Monday HOLD, 3 of the last 5 Mondays): 16 candidates passed the
+// screen but only 10 pages were fetched, 7 of them rejected (date mismatch, off-domain, outside window), so 6 kept
+// candidates were never read. When fewer than two publishers have produced an event, fetching continues up to the cap.
+const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=10,AI_MAX_PAGE_FETCHES_CAP=20,AI_MAX_ISSUES=3;
 const AI_TYPE_WEIGHT:Record<AIEventType,number>={infrastructure:3,launch:3,partnership:3,manufacturing:2,investment:3,adoption:2,policy:2,security:2,education:1,research:1};
 type SelectableAIEvent={topicId:string;publisher:string;publishedAt:string;basis:AIEvidenceBasis;eventType:AIEventType;richness?:number};
 /** Lead must rest on full first-party text; RSS-summary items may only support. One item per publisher first, then fill. */
