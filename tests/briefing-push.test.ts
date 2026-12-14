@@ -16,6 +16,8 @@ async function browserSubscription(endpoint:string){
 }
 const post=(path:string,body:unknown,origin='https://h.example')=>new Request('https://push.example'+path,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
 
+// createECDH().getPrivateKey() drops leading zero bytes (~1/256 keys are 31 bytes), which made the /health test flaky.
+const pad32=(k:Buffer)=>Buffer.concat([Buffer.alloc(Math.max(0,32-k.length)),k]);
 test('only the briefing site may subscribe, and only a well-formed https subscription is stored', async () => {
   const e=await env(),sub=await browserSubscription('https://fcm.googleapis.com/fcm/send/abc');
   assert.equal((await handleRequest(post('/subscribe',sub,'https://evil.example'),e)).status,403);
@@ -51,7 +53,7 @@ test('no summary means no notification', async () => {
 
 test('vapidPairReady: true only for a matching key pair; missing or foreign private key is not ready',async()=>{
  const {createECDH}=await import('node:crypto');
- const pair=()=>{const e=createECDH('prime256v1');e.generateKeys();return {pub:e.getPublicKey().toString('base64url'),priv:e.getPrivateKey().toString('base64url')}};
+ const pair=()=>{const e=createECDH('prime256v1');e.generateKeys();return {pub:e.getPublicKey().toString('base64url'),priv:pad32(e.getPrivateKey()).toString('base64url')}};
  const a=pair(),b=pair();
  const {vapidPairReady}=await import('../src/push/briefing-push.js');
  assert.equal(await vapidPairReady({VAPID_PUBLIC_KEY:a.pub,VAPID_PRIVATE_KEY:a.priv}),true);
@@ -62,7 +64,7 @@ test('vapidPairReady: true only for a matching key pair; missing or foreign priv
 
 test('/health answers only a yes/no and never echoes key material',async()=>{
  const {createECDH}=await import('node:crypto');const e=createECDH('prime256v1');e.generateKeys();
- const pub=e.getPublicKey().toString('base64url'),priv=e.getPrivateKey().toString('base64url');
+ const pub=e.getPublicKey().toString('base64url'),priv=pad32(e.getPrivateKey()).toString('base64url');
  const {handleRequest}=await import('../src/push/briefing-push.js');
  const kv={get:async()=>null,put:async()=>{},delete:async()=>{},list:async()=>({keys:[],list_complete:true})};
  const res=await handleRequest(new Request('https://w.example/health'),{SUBSCRIPTIONS:kv as never,VAPID_PUBLIC_KEY:pub,VAPID_PRIVATE_KEY:priv,VAPID_SUBJECT:'https://x/',SITE_ORIGIN:'https://luinbiotech-lab.github.io/motus-intelligence/',SUMMARY_URL:'https://x/s'});

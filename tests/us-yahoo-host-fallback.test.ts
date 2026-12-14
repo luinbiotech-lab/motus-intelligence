@@ -10,7 +10,7 @@ test('U.S. Yahoo path falls back to the second public host and keeps identical s
  const builder=new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())) as unknown as YahooReader,audit:InternalSourceAuditEntry[]=[];
  const result=await builder.yahooUsIndex('^GSPC','S&P 500','sp500','2026-10-29T22:00:00Z',audit,'2026-10-29');
  assert.deepEqual(calls,['query1.finance.yahoo.com','query2.finance.yahoo.com']);assert.match(result.url,/query2\.finance\.yahoo\.com/);
- assert.deepEqual(audit.map(item=>item.status),['FAILED','PASS']);
+ assert.deepEqual(audit.map(item=>item.status),['SUPERSEDED','PASS']);
 });
 
 test('the second host never accepts a different session than the one requested',async()=>{

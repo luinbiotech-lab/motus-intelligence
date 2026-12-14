@@ -148,3 +148,10 @@ test('MO-37: a 429 from the blog itself is RATE_LIMITED and the summary counts m
   assert.deepEqual(chainMeasurement([{status:429,location:null}],'https://motusnova.blogspot.com/'),{measurement:'RATE_LIMITED',reason:'HTTP_429'});
   assert.deepEqual(chainSummary([{measurement:'MEASURED'},{measurement:'RATE_LIMITED'},{measurement:'RATE_LIMITED'},{error:'timeout'}]),{total:4,measured:1,rateLimited:2,errors:1});
 });
+
+test('canonical is read in either attribute order (Blogger writes href first)', async () => {
+  const {canonicalHref}=await import('../src/operations/traffic.js');
+  assert.equal(canonicalHref(`<link href="https://motusnova.blogspot.com/2026/11/3-70.html" rel="canonical">`),'https://motusnova.blogspot.com/2026/11/3-70.html');
+  assert.equal(canonicalHref(`<link rel='canonical' href='https://a.example/x'/>`),'https://a.example/x');
+  assert.equal(canonicalHref(`<link rel="alternate" href="https://a.example/feed">`),null);
+});

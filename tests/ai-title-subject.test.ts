@@ -17,7 +17,8 @@ test('a feature introduced in a product is named in the topic (11/20 "Gemini 공
 test('an availability post keeps the app word and reads as wider access, not a new feature (11/19)',()=>{
   const event=make('Google AI','google-ai','The Gemini app is now available on lower-memory Android devices.','The Gemini app now runs on Android phones with less memory, so more people can use it.')!;
   assert.equal(event.topic,'Gemini app 이용 확대');
-  assert.match(headline(event),/^구글이 공개한 Gemini app 이용 확대/);
+  // 12/11: availability is not something the publisher "공개한" (AWS Claude Sonnet 5.5 case).
+  assert.match(headline(event),/^구글의 Gemini app 이용 확대/);
 });
 
 test('a longer product name in the title is not cut to the catalogued word (11/18 Copilotforce)',()=>{

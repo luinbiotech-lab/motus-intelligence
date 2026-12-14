@@ -127,7 +127,8 @@ export async function attachChartImages(sections:Array<{title:string;bars?:Array
       const rel=join('data','operations',context.storeDate,context.category,chartFileName(input));
       await mkdir(join(options.root??process.cwd(),'data','operations',context.storeDate,context.category),{recursive:true});
       await writeFile(join(options.root??process.cwd(),rel),bytes);
-      section.image={url:HERO_BASE_URL+rel.split(/[\\/]/).join('/'),alt:`${HERO_LABEL[context.category]} ${dateKo(context.issueDate)} ${section.title}: ${section.bars!.slice(0,4).map(row=>`${row.label} ${pct(row.value)}`).join(', ')}`,width:HERO_WIDTH,height:HERO_HEIGHT};
+      // PR #198: the alt text names every bar (it listed the top four gainers only, leaving out the decliners in the title).
+      section.image={url:HERO_BASE_URL+rel.split(/[\\/]/).join('/'),alt:`${HERO_LABEL[context.category]} ${dateKo(context.issueDate)} ${section.title}: ${section.bars!.map(row=>`${row.label} ${pct(row.value)}`).join(', ')}`,width:HERO_WIDTH,height:HERO_HEIGHT};
       count++;
     }catch(error){console.log(`::warning title=Chart image::${String(error instanceof Error?error.message:error).slice(0,200)}`)}
   }

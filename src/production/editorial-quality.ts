@@ -17,8 +17,33 @@ export function evaluateEditorialQuality(title:string,html:string):EditorialQual
   const koreanTextRatio=bodyKorean/Math.max(bodyKorean+bodyLatin,1),englishCopiedTextRatio=bodyLatin/Math.max(bodyKorean+bodyLatin,1);
   if(koreanTextRatio<0.43||englishCopiedTextRatio>0.57)reasons.push('body contains excessive English copied text');
   if(/(?:&(?:amp;){1,3}lt;|&lt;)\s*(?:script|style|img|a)\b/i.test(html))reasons.push('double-encoded markup present');
+  reasons.push(...evidencePromiseViolations(title,withoutCode));
   if(reasons.length===0&&latin>korean)notes.push('English company or product names are concentrated; Korean-first context retained');
   return {pass:reasons.length===0,reasons:[...new Set(reasons)],notes,visibleText:visible,proseBlockCount:blocks.length,koreanTextRatio,englishCopiedTextRatio};
+}
+
+const BROKER_SUBJECT=/([가-힣A-Za-z]+(?:투자증권|증권))(?:은|는) /g;
+const BROKER_SAYS=/(?:투자증권|증권)(?:은|는) .*?(?:진단했다|분석했다|전망했다|평가했다|설명했다|짚었다|경계했다|밝혔다)/;
+/**
+ * PR #198 (2026-12-08 AI 「엔비디아 5.7% 급락…증권가가 짚은 AI 투자 쟁점」): the title promised a cause and a broker view that the
+ * body never gave, and a broker named in the body had no source. Checked on the article body (before related posts and sources):
+ * - every broker named as a subject in the body is listed in the sources section (all categories);
+ * - AI: a title that names a stock move needs a body sentence where a broker explains that stock;
+ * - AI: '증권가가 짚은' in the title needs at least one attributed broker view (진단·분석·전망…했다) in the body.
+ */
+export function evidencePromiseViolations(title:string,raw:string):string[] {
+  const out:string[]=[],html=decodeRepeated(raw);
+  const cut=html.search(/data-section="(?:related|sources)"/),body=cut>=0?html.slice(0,cut):html,sourcesAt=html.indexOf('data-section="sources"');
+  const blocks=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(match=>match[1]!.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+  if(sourcesAt>=0){const cited=html.slice(sourcesAt).replace(/<[^>]+>/g,' ');
+    const missing=[...new Set(blocks.flatMap(text=>[...text.matchAll(BROKER_SUBJECT)].map(m=>m[1]!)))].filter(name=>!cited.includes(name));
+    if(missing.length)out.push(`broker cited in body is missing from sources: ${missing.join(', ')}`)}
+  if(/data-product="motus-ai-intelligence"/.test(html)){
+    const focus=title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d+(?:\.\d+)?% (?:급락|급등|폭락|폭등|하락|상승)/)?.[1];
+    if(focus&&!blocks.some(text=>text.includes(focus)&&BROKER_SAYS.test(text)))out.push(`title mover ${focus} has no stated cause in the body`);
+    if(/증권가가 짚은/.test(title)&&!blocks.some(text=>BROKER_SAYS.test(text)))out.push('title promises a broker view the body does not give');
+  }
+  return out;
 }
 
 /** Owner 2026-11-07 (#97): a market-close title may lead with its session date, '11월 6일 코스피 마감, …'. Nothing else. */

@@ -74,7 +74,8 @@ const us=():USMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests
 test('US close reads as a wire close report built only from the published figures',()=>{
   const t=usPressText(us());
   assert.deepEqual(t.dek,['3대 지수 혼조…나스닥 0.62% 하락','오라클 5% 넘게 급락, 10년물 금리 4.85%로 하락']);
-  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. S&P 500 업종 ETF 11종 가운데 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
+  // Clark M5 (12/12): a mixed day names which indexes rose and which fell before the sectors.
+  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. 다우지수는 0.33% 올랐고, S&P 500지수와 나스닥지수는 각각 0.25%, 0.62% 내렸다. 업종별로는 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
   assert.equal(t.paragraphs[1],'뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.33% 오른 50,182.95에, S&P 500지수는 0.25% 내린 7,182.78에, 기술주 중심의 나스닥 종합지수는 0.62% 내린 23,585.80에 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'S&P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 8.14% 낮은 수준이다.');
   assert.match(t.sectorParagraphs[1]!,/^시가총액 상위 종목 가운데 오라클\(ORCL\)은 5\.13% 내린 103\.88달러에 마감했다\./);
@@ -102,7 +103,9 @@ test('AI daily reads as a news report: stock moves, broker quotes, then the offi
   assert.equal(t.dek[0],'AI 대표 종목 10개 중 8개 하락…오라클 5.13%·엔비디아 3.91% 약세');
   assert.equal(t.paragraphs[0],'25일(현지시간) 미국 증시에서 AI 대표 종목 10개 가운데 8개가 내렸다. 오라클이 5.13%, 엔비디아가 3.91% 내렸고 메타는 3.40% 올랐다.');
   assert.ok(t.paragraphs.includes('SK증권은 26일 아침 보고서에서 "AI 회의론 속 저가 매수 유입에 혼조 마감"이라고 진단했다.'));
-  assert.ok(t.paragraphs.some(p=>p.includes('iM증권은 LG유플러스와 SK텔레콤 목표주가를 각각 1만9천500원, 11만2천원으로 제시했다.')));
+  assert.ok(t.paragraphs.some(p=>p.includes('IBK투자증권은 아모텍 목표주가로 2만5천원을 제시했다.')));
+  // PR #198: iM증권's reports were listed with no source in this article, so they are not printed.
+  assert.ok(!t.paragraphs.some(p=>p.includes('iM증권')));
   assert.match(t.newsParagraphs[0]!,/^오픈AI는 24일\(한국 시간\) 공식 블로그에 「GPT-6 models demonstrate intrinsic protein-design capabilities」 제목의 글을 올렸다\./);
   // Market issue day: the template readings of each announcement are not printed.
   assert.ok(!t.newsParagraphs.some(p=>/과금 구조|매출로 이어지지는/.test(p)));
@@ -149,5 +152,23 @@ test('Luin L2 2026-12-02: one reading paragraph never repeats the same interpret
     const issue={headline:'엔비디아, 발표',whatHappened:['엔비디아는 2026년 11월 24일(한국 시간) 공식 블로그에 「T」 제목의 발표를 게시했다.'],coreContent:'',whyItMatters:'MOTUS 분석: '+template.analysis({place:'카자흐스탄',product:'Amazon Bedrock',orgs:'폭스바겐·마이크로소프트'} as never),relatedCompaniesIndustries:[],marketConnection:null,institutionView:null,evidenceRefs:[]};
     const html=render({...ai(),deepSections:[],issues:[issue],whatToWatch:[{headline:'엔비디아 발표',watchFor:template.watch,validityHorizon:'NEXT_30_DAYS'}]} as never).html;
     for(const p of html.match(/<p\b[^>]*>[^<]*<\/p>/g)??[])assert.ok((p.match(/풀이된다/g)??[]).length<=1,`${type}: ${p}`);
+  }
+});
+
+test('US close names the Philadelphia Semiconductor index when the collector supplied it for the session (Clark M6)',()=>{
+  const view=us();
+  const withSox={...view,supportingMetrics:[...view.supportingMetrics,{label:'SOX (필라델피아 반도체지수)',value:'7,012.34',change:'-6.40%',direction:'DOWN' as const}]};
+  const text=usPressText(withSox);
+  assert.match(text.paragraphs.join(' '),/필라델피아 반도체지수\(SOX\)는 6\.40% 내린 7,012\.34에 마감했다/);
+  assert.match(text.dek.join(' '),/필라델피아 반도체지수 6\.40% 급락/);
+  assert.doesNotMatch(usPressText(view).paragraphs.join(' '),/SOX/);
+});
+
+// Owner request 2026-12-08 (blog promotion): every press article ends with the Telegram channel link.
+test('press articles end with the Telegram channel link, after (not inside) the sources section',()=>{
+  const htmls=[renderKoreaPressArticle(view()).html,renderUSPressArticle(us()).html,renderAIPressArticle(ai()).html];
+  for(const html of htmls){
+    const sources=html.slice(html.indexOf('data-section="sources"'));
+    assert.match(sources,/<\/section><div data-section="telegram"[^>]*>[\s\S]*?<a href="https:\/\/t\.me\/motus_briefing"[^>]*>텔레그램 채널 MOTUS 브리핑 구독하기<\/a><\/div>/);
   }
 });

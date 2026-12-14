@@ -16,7 +16,7 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
+import {canonicalHref,articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
 import {sitemapFreshness} from './production/run-record.js';
 import {carriedIndexedUrls,inspectionUrlOrder,type PriorCapture} from './operations/index-sample.js';
 
@@ -131,7 +131,7 @@ try{
         if(response.status>=300&&response.status<400&&location&&!isGoogleBotCheck(location,next)){next=new URL(location,next).href;continue}
         const measured=chainMeasurement(hops,url);
         const html=response.status===200&&measured.measurement==='MEASURED'?await response.text():'';
-        chains.push({url,agent,hops,finalUrl:next,...measured,canonical:measured.measurement==='MEASURED'?html.match(/<link[^>]+rel=['"]canonical['"][^>]*href=['"]([^'"]+)/i)?.[1]??null:null});break}
+        chains.push({url,agent,hops,finalUrl:next,...measured,canonical:measured.measurement==='MEASURED'?canonicalHref(html):null});break}
     }catch(error){chains.push({url,agent,error:error instanceof Error?error.message:String(error)})}
   }
   // MO-9: a sitemap Google has not downloaded for 48 hours is flagged here and in the daily status.

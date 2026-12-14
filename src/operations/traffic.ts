@@ -153,3 +153,9 @@ export function summarizeInspections(inspections:Array<{error?:string;attempts?:
   }
   return {total:inspections.length,measured,unmeasured:inspections.length-measured,byReason,retried,recoveredByRetry:recovered};
 }
+
+/** rel=canonical href in either attribute order (Blogger writes href before rel; the old pattern read null on every page). */
+export function canonicalHref(html:string):string|null {
+  for(const tag of html.match(/<link\b[^>]*>/gi)??[]){if(/\brel=['"]canonical['"]/i.test(tag))return tag.match(/\bhref=['"]([^'"]+)['"]/i)?.[1]??null}
+  return null;
+}

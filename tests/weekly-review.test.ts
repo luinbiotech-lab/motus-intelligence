@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
@@ -58,7 +58,7 @@ test('the economic calendar is kept only once it is on next week, in KST, with K
   assert.equal(events[1]!.kstLabel,'11/6(금) 22:30');
   assert.deepEqual(headlineEvents(events),['미국 ISM 지수','미국 고용보고서']);
   assert.equal(joinEvents(headlineEvents(events)),'미국 ISM 지수와 고용보고서');
-  assert.deepEqual(koreanEventName('Core CPI m/m'),{name:'근원 소비자물가(CPI)',group:'CPI'});
+  assert.deepEqual(koreanEventName('Core CPI m/m'),{name:'근원 소비자물가(CPI·전월비)',group:'CPI'});
   assert.deepEqual(koreanEventName('10-y Bond Auction'),{name:'10년물 국채 입찰',group:null});
 });
 
@@ -66,6 +66,16 @@ test('the week\'s own MOTUS daily articles are linked; the weekly itself is not'
   const entry=(title:string,published:string,url:string,term:string)=>({title:{$t:title},published:{$t:published},link:[{rel:'alternate',href:url}],category:[{term}]});
   const posts=parseMotusFeed({feed:{entry:[entry('뉴욕증시 3대 지수 하락…인텔 29% 급락','2026-10-31T09:22:42+09:00','https://motusnova.blogspot.com/2026/10/286-10-3.html','미국증시'),entry('[주간 증시] 지난주','2026-10-25T20:40:00+09:00','https://motusnova.blogspot.com/2026/10/w.html','주간 증시'),entry('코스피 반등','2026-10-26T06:30:00+09:00','https://motusnova.blogspot.com/2026/10/k.html','국내증시'),entry('오래된 글','2026-10-20T06:30:00+09:00','https://motusnova.blogspot.com/2026/10/o.html','국내증시')]}},weekWindow('2026-11-01'));
   assert.deepEqual(posts.map(item=>[item.title,item.category]),[['코스피 반등','KOREA_MARKET'],['뉴욕증시 3대 지수 하락…인텔 29% 급락','US_MARKET']]);
+});
+
+test('Clark M5 (12/13): the post\'s own label decides its category; a daily report is not an AI article', () => {
+  const entry=(title:string,published:string,url:string,term:string)=>({title:{$t:title},published:{$t:published},link:[{rel:'alternate',href:url}],category:[{term}]});
+  const posts=parseMotusFeed({feed:{entry:[
+    entry('[데일리 리포트] 2026년 12월 1일 국내 증시·미국 증시·AI 핵심 정리','2026-10-27T05:40:00+09:00','https://motusnova.blogspot.com/2026/10/r.html','리포트'),
+    entry('뉴욕증시 마감…엔비디아 AI 칩 우려에 급락','2026-10-28T06:45:00+09:00','https://motusnova.blogspot.com/2026/10/u.html','미국증시'),
+    entry('코스피 마감, AI 반도체 강세','2026-10-28T17:10:00+09:00','https://motusnova.blogspot.com/2026/10/k2.html','국내증시'),
+    entry('브로드컴 3.8% 상승…증권가가 짚은 AI 투자 쟁점','2026-10-29T12:30:00+09:00','https://motusnova.blogspot.com/2026/10/a.html','AI 인텔리전스')]}},weekWindow('2026-11-01'));
+  assert.deepEqual(posts.map(item=>item.category),['DAILY_REPORT','US_MARKET','KOREA_MARKET','AI_INTELLIGENCE']);
 });
 
 const q=(label:string,group:WeeklyQuote['group'],changePct:number,weekClose:number,unit:WeeklyQuote['unit']='index',symbol=label):WeeklyQuote=>({symbol,label,group,unit,weekClose,weekCloseDate:'2026-10-30',priorClose:weekClose/(1+changePct/100),priorCloseDate:'2026-10-23',changePct,changeBp:unit==='yield'?-5:null,daily:[{date:'2026-10-29',close:weekClose*0.99},{date:'2026-10-30',close:weekClose}]});
@@ -181,7 +191,7 @@ test('MO-29: the 11/23 week table shows 금통위·휴장·조기 마감 and nam
   const article=buildWeeklyArticle(evidence({window,calendar}));
   const table=article.sections.find(item=>item.key==='weekly-calendar')!.table!;
   const rows=table.rows.map(row=>row.slice(0,2).join(' | '));
-  assert.deepEqual(rows,['11/25(수) 22:30 | 미국 국내총생산(GDP, 잠정치) ★','11/25(수) 22:30 | 미국 GDP 물가지수','11/26(목) | 한국 한은 금통위 기준금리 결정 ★','11/26(목) 00:00 | 미국 근원 PCE 물가 ★','11/26(목) 미국 현지 | 미국 뉴욕증시 휴장(추수감사절)','11/28(토) 03:00 | 미국 뉴욕증시 조기 마감(추수감사절 다음 날, 현지 13:00)']);
+  assert.deepEqual(rows,['11/25(수) 22:30 | 미국 국내총생산(GDP, 잠정치) ★','11/25(수) 22:30 | 미국 GDP 물가지수','11/26(목) | 한국 한은 금통위 기준금리 결정 ★','11/26(목) 00:00 | 미국 근원 PCE 물가(전월비) ★','11/26(목) 미국 현지 | 미국 뉴욕증시 휴장(추수감사절)','11/28(토) 03:00 | 미국 뉴욕증시 조기 마감(추수감사절 다음 날, 현지 13:00)']);
   assert.equal(new Set(rows.map(row=>row.split(' | ')[1])).size,rows.length,'no two rows read the same');
   assert.match(table.note!,/한국은행 발표 일정/);assert.match(table.note!,/NYSE 공식 일정/);
   assert.ok(article.sources.some(item=>/bok\.or\.kr/.test(item.url)));assert.ok(article.sources.some(item=>/theice\.com/.test(item.url)));
@@ -219,4 +229,50 @@ test('MO-45: the weekly title leads with an earnings name Korean readers know, a
   assert.match(html,/Royal Bank of Canada\(RY\)/);assert.doesNotMatch(html,/\(The\)|Bank Of /);
   // With no known name the order stays market cap.
   assert.deepEqual(titleEarnings(rows.filter(item=>!item.koreanName)).map(item=>item.symbol).slice(0,2),['RY','TD']);
+});
+
+test('Clark M5 (12/7): CPI m/m and y/y rows say which is which, and FOMC projections read in Korean', () => {
+  assert.equal(koreanEventName('CPI m/m').name,'소비자물가(CPI·전월비)');
+  assert.equal(koreanEventName('CPI y/y').name,'소비자물가(CPI·전년비)');
+  assert.equal(koreanEventName('Core CPI y/y').name,'근원 소비자물가(CPI·전년비)');
+  assert.equal(koreanEventName('Prelim GDP q/q').name,'국내총생산(GDP, 잠정치)');
+  assert.deepEqual(koreanEventName('FOMC Economic Projections'),{name:'FOMC 경제전망(점도표)',group:'FOMC'});
+});
+
+test('Clark M6 (12/7): a 3%+ KOSPI move on the last session is named after the weekly figure', () => {
+  const kospi:WeeklyQuote={...q('코스피','KOREA_INDEX',6.63,5241.55),daily:[{date:'2026-12-03',close:5517.98},{date:'2026-12-04',close:5241.55}]};
+  const quotes=evidence().quotes.map(item=>item.label==='코스피'?kospi:item);
+  assert.match(buildWeeklyArticle(evidence({quotes})).lead,/다만 코스피는 주 마지막 거래일인 12월 4일 하루에만 5\.01% 내렸다\./);
+  assert.doesNotMatch(buildWeeklyArticle(evidence()).lead,/주 마지막 거래일인/,'a 1% last-day move is not singled out');
+  const down:WeeklyQuote={...kospi,changePct:-6.2};
+  const lead=buildWeeklyArticle(evidence({quotes:evidence().quotes.map(item=>item.label==='코스피'?down:item)})).lead;
+  assert.match(lead,/특히 코스피는 주 마지막 거래일인/,'same direction as the week is not a contrast');
+  assert.doesNotMatch(lead,/다만 코스피는/);
+  const noKosdaq=evidence({quotes}).quotes.filter(item=>item.label!=='코스닥');
+  assert.doesNotMatch(buildWeeklyArticle(evidence({quotes:noKosdaq})).lead,/주 마지막 거래일인/,'no weekly KOSPI line, no last-day sentence');
+});
+
+test('review a37d777: a daily report is left out of the daily-article list; the articles stay', () => {
+  const posts=[{title:'코스피 반등',url:'https://motusnova.blogspot.com/2026/10/k.html',publishedAt:'2026-10-27T08:10:00Z',category:'KOREA_MARKET' as const},
+    {title:'[데일리 리포트] 2026년 10월 27일 국내 증시·미국 증시·AI 핵심 정리',url:'https://motusnova.blogspot.com/2026/10/r.html',publishedAt:'2026-10-27T20:40:00Z',category:'DAILY_REPORT' as const}];
+  const article=buildWeeklyArticle(evidence({posts}));
+  const section=article.sections.find(item=>item.key==='weekly-daily')!;
+  assert.deepEqual(section.links!.map(link=>[link.label,link.meta]),[['코스피 반등','10월 27일(화) · 국내증시']]);
+});
+
+test('12/13 weekly draft: the earnings table follows Korean time, so a US pre-market release precedes a same-day after-close one', () => {
+  const day=(date:string,rows:Array<Record<string,string>>)=>parseNasdaqEarnings({data:{rows}},date);
+  const rows=[
+    ...day('2026-12-14',[{symbol:'ORCL',name:'Oracle Corporation',marketCap:'$292,600,000,000',time:'time-after-hours',fiscalQuarterEnding:'Nov/2026'}]),
+    ...day('2026-12-15',[{symbol:'BHP',name:'BHP Group Limited',marketCap:'$190,300,000,000',time:'time-not-supplied',fiscalQuarterEnding:'Sep/2026'}]),
+    ...day('2026-12-17',[{symbol:'MU',name:'Micron Technology, Inc.',marketCap:'$804,000,000,000',time:'time-after-hours',fiscalQuarterEnding:'Nov/2026'},
+      {symbol:'ACN',name:'Accenture plc',marketCap:'$161,000,000,000',time:'time-pre-market',fiscalQuarterEnding:'Nov/2026'}])];
+  assert.deepEqual(earningsTableOrder(rows).map(item=>item.symbol),['ORCL','BHP','ACN','MU']);
+  assert.equal(earningsName(rows.find(item=>item.symbol==='ACN')!),'액센추어','12/13: Korean readers know Accenture by its Korean name');
+  assert.equal(fiscalQuarterLabel('Nov/2026'),'2026년 11월 마감');
+  assert.equal(fiscalQuarterLabel(''),'-');
+  assert.equal(fiscalQuarterLabel('FY2026'),'FY2026');
+  const html=renderWeeklyEditorialArticle(buildWeeklyArticle(evidence({earnings:rows}))).html;
+  assert.ok(html.indexOf('ACN')<html.indexOf('(MU)'),'Accenture (Korea 12/17 night) is listed before Micron (Korea 12/18 morning)');
+  assert.match(html,/2026년 11월 마감/);assert.doesNotMatch(html,/Nov\/2026/);
 });

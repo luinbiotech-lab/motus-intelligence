@@ -22,7 +22,7 @@ export interface WeeklyBrokerQuote {broker:string;title:string;date:string;url:s
 export interface CalendarEvent {at:string;kstLabel:string;country:string;countryLabel:string;title:string;koreanTitle:string|null;group:string|null;impact:'High'|'Medium';forecast:string;previous:string;
   /** Absent = Forex Factory. BOK·NYSE rows come from the institutions' published schedules (official-schedule.ts). */
   source?:'BOK'|'NYSE'}
-export interface MotusWeekPost {title:string;url:string;publishedAt:string;category:'US_MARKET'|'KOREA_MARKET'|'AI_INTELLIGENCE'|'OTHER'}
+export interface MotusWeekPost {title:string;url:string;publishedAt:string;category:'US_MARKET'|'KOREA_MARKET'|'AI_INTELLIGENCE'|'DAILY_REPORT'|'OTHER'}
 export interface WeeklyAudit {sourceId:string;url:string;status:'PASS'|'FAILED';count:number;error:string|null}
 /** A large-cap US earnings release in the previewed week (Nasdaq earnings calendar; the date is the company's expected date). */
 export interface EarningsEvent {date:string;symbol:string;name:string;koreanName:string|null;marketCapUsd:number;timing:'BMO'|'AMC'|'UNKNOWN';kstLabel:string;fiscalQuarter:string}
@@ -193,7 +193,7 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^Final Manufacturing PMI/i,'S&P 글로벌 제조업 PMI(확정)',''],[/^Final Services PMI/i,'S&P 글로벌 서비스업 PMI(확정)',''],[/^Flash Manufacturing PMI/i,'제조업 PMI(예비)',''],[/^Flash Services PMI/i,'서비스업 PMI(예비)',''],
   [/^Core CPI/i,'근원 소비자물가(CPI)','CPI'],[/^CPI/i,'소비자물가(CPI)','CPI'],[/^Core PPI/i,'근원 생산자물가(PPI)','PPI'],[/^PPI/i,'생산자물가(PPI)','PPI'],
   [/^Core PCE Price Index/i,'근원 PCE 물가','PCE 물가'],[/^PCE Price Index/i,'PCE 물가','PCE 물가'],[/GDP Price Index/i,'GDP 물가지수',''],[/^Advance GDP/i,'국내총생산(GDP, 속보치)','GDP'],[/^Prelim GDP/i,'국내총생산(GDP, 잠정치)','GDP'],[/^Final GDP/i,'국내총생산(GDP, 확정치)','GDP'],[/GDP/i,'국내총생산(GDP)','GDP'],
-  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
+  [/^Federal Funds Rate/i,'FOMC 기준금리 결정','FOMC'],[/^FOMC Statement/i,'FOMC 성명','FOMC'],[/^FOMC Press Conference/i,'FOMC 기자회견','FOMC'],[/^FOMC Economic Projections/i,'FOMC 경제전망(점도표)','FOMC'],[/^FOMC Meeting Minutes/i,'FOMC 의사록','FOMC 의사록'],
   [/^Fed Chair .* Speaks/i,'연준 의장 발언','연준 의장 발언'],[/^FOMC Member (.+) Speaks/i,'연준 위원 발언',''],
   [/^Core Retail Sales/i,'근원 소매판매','소매판매'],[/^Retail Sales/i,'소매판매','소매판매'],
   [/^Prelim UoM Consumer Sentiment/i,'미시간대 소비자심리지수(예비)','소비심리'],[/^Revised UoM Consumer Sentiment/i,'미시간대 소비자심리지수(확정)',''],[/UoM Inflation Expectations/i,'미시간대 기대인플레이션',''],[/^CB Consumer Confidence/i,'콘퍼런스보드 소비자신뢰지수','소비심리'],
@@ -205,9 +205,18 @@ const EVENT_NAMES:Array<[RegExp,string,string]>=[
   [/^BOJ Policy Rate/i,'일본은행 기준금리 결정','일본은행'],[/^Main Refinancing Rate/i,'ECB 기준금리 결정','ECB'],[/^Official Bank Rate/i,'영란은행 기준금리 결정','영란은행'],[/^Cash Rate/i,'호주중앙은행 기준금리 결정','호주중앙은행'],
   [/^Monetary Policy Statement/i,'통화정책 성명',''],[/^BOE Monetary Policy Report/i,'영란은행 통화정책 보고서',''],[/^Overnight Rate/i,'캐나다중앙은행 기준금리 결정',''],
 ];
+/** Clark M5 (12/7): CPI m/m and y/y printed as two identical '소비자물가(CPI)' rows; the basis is now named. */
+// q/q is left unnamed: U.S. GDP q/q is an annualised rate, so '전분기비' would misstate it.
+const BASIS:Record<string,string>={m:'전월비',y:'전년비'};
+function withBasis(name:string,suffix:string|undefined):string {
+  const basis=suffix?BASIS[suffix[0]!.toLowerCase()]:undefined;
+  if(!basis)return name;
+  return name.endsWith(')')?`${name.slice(0,-1)}·${basis})`:`${name}(${basis})`;
+}
 export function koreanEventName(title:string):{name:string|null;group:string|null} {
+  const suffix=title.trim().match(/\s([mqy])\/[mqy]$/i)?.[1];
   const clean=title.replace(/\s+[mqy]\/[mqy]$/i,'').trim();
-  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:name.replace('$1',match[1]??''),group:group||null}}
+  for(const [pattern,name,group] of EVENT_NAMES){const match=clean.match(pattern);if(match)return {name:withBasis(name.replace('$1',match[1]??''),suffix),group:group||null}}
   return {name:null,group:null};
 }
 const KEPT=new Set(['USD','CNY','JPY','EUR','GBP']);
@@ -267,7 +276,12 @@ export function parseMotusFeed(body:unknown,window:WeekWindow):MotusWeekPost[] {
     const title=entry.title?.$t?.trim()??'',published=entry.published?.$t??'',url=entry.link?.find(link=>link.rel==='alternate')?.href??'',terms=(entry.category??[]).map(item=>item.term??'').join(' ');
     const time=Date.parse(published);if(!title||!/^https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[^?#]+\.html$/.test(url)||!Number.isFinite(time)||time<from||time>to)continue;
     if(/주간|weekly/i.test(terms+' '+title))continue;
-    const text=terms+' '+title,category=/AI|인공지능/.test(text)?'AI_INTELLIGENCE':/미국|뉴욕|나스닥|S&P|다우|us-market/i.test(text)?'US_MARKET':/국내|코스피|코스닥|korea/i.test(text)?'KOREA_MARKET':'OTHER';
+    // Clark M5 (12/13): the 12/7 weekly listed '[데일리 리포트] … 국내 증시·미국 증시·AI 핵심 정리' as 'AI 인텔리전스' because
+    // the title words were matched before the post's own label. The Blogger category label decides; the words are a fallback
+    // for posts published before the labels were settled.
+    const labels=(entry.category??[]).map(item=>item.term??''),text=terms+' '+title;
+    const category:MotusWeekPost['category']=labels.includes('리포트')||/^\[데일리 리포트\]/.test(title)?'DAILY_REPORT':labels.some(term=>term.startsWith('AI 인텔리전스'))?'AI_INTELLIGENCE':labels.some(term=>term.startsWith('미국증시'))?'US_MARKET':labels.some(term=>term.startsWith('국내증시'))?'KOREA_MARKET'
+      :/AI|인공지능/.test(text)?'AI_INTELLIGENCE':/미국|뉴욕|나스닥|S&P|다우|us-market/i.test(text)?'US_MARKET':/국내|코스피|코스닥|korea/i.test(text)?'KOREA_MARKET':'OTHER';
     posts.push({title,url,publishedAt:new Date(time).toISOString(),category});
   }
   return posts.sort((a,b)=>a.publishedAt.localeCompare(b.publishedAt));
@@ -336,6 +350,21 @@ export function earningsName(item:EarningsEvent):string {
 export function titleEarnings(earnings:readonly EarningsEvent[]):EarningsEvent[] {
   const known=(item:EarningsEvent)=>item.koreanName?1:0;
   return [...earnings].sort((a,b)=>known(b)-known(a)||b.marketCapUsd-a.marketCapUsd);
+}
+/*
+ * 12/13 weekly draft: the earnings table listed Micron (Korea 12/18 morning) above Accenture (Korea 12/17 night)
+ * because both are US 12/17 and the tie broke on market cap. Rows now follow the Korean-time order the first column
+ * shows: US date, then before the open, time unknown, after the close; market cap only breaks a remaining tie.
+ */
+const TIMING_ORDER:Record<EarningsEvent['timing'],number>={BMO:0,UNKNOWN:1,AMC:2};
+export function earningsTableOrder(earnings:readonly EarningsEvent[]):EarningsEvent[] {
+  return [...earnings].sort((a,b)=>a.date.localeCompare(b.date)||TIMING_ORDER[a.timing]-TIMING_ORDER[b.timing]||b.marketCapUsd-a.marketCapUsd);
+}
+const MONTHS:Record<string,number>={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+/** Nasdaq's 'Nov/2026' fiscal-quarter label in Korean ('2026년 11월 마감'); anything else is kept as given. */
+export function fiscalQuarterLabel(value:string):string {
+  const match=/^([A-Za-z]{3})\/(\d{4})$/.exec(value.trim()),month=match?MONTHS[match[1]!.toLowerCase()]:undefined;
+  return match&&month?`${match[2]}년 ${month}월 마감`:value.trim()||'-';
 }
 export async function collectEarnings(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[]):Promise<EarningsEvent[]> {
   const out:EarningsEvent[]=[];
@@ -431,13 +460,17 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   if(ahead)leadParts.push(`이번 주(${nextRange})에는 ${josa(ahead,'이','가')} 예정돼 있다.`);
   if(sp&&nasdaq&&dow)leadParts.push(`지난주(${range}) 뉴욕증시는 S&P 500 ${signedPct(sp.changePct)}, 나스닥 ${signedPct(nasdaq.changePct)}, 다우존스 ${signedPct(dow.changePct)}로 마감했다.`);
   if(kospi&&kosdaq)leadParts.push(`국내 증시는 코스피가 주간 ${signedPct(kospi.changePct)}(${fmt(kospi.weekClose)}), 코스닥이 ${signedPct(kosdaq.changePct)}(${fmt(kosdaq.weekClose)})를 기록했다.`);
+  // Clark M6 (12/7): the top posts led with Friday's 5% KOSPI fall; a weekly gain hid it. A last-session move of 3% or more is named.
+  const lastDay=kospi?.daily.at(-1),dayBefore=kospi?.daily.at(-2);
+  // Review MINOR: contrast word only when the day runs against the week; the sentence needs the weekly KOSPI line before it.
+  if(kospi&&kosdaq&&lastDay&&dayBefore){const move=(lastDay.close-dayBefore.close)/dayBefore.close*100;const lead=Math.sign(move)!==Math.sign(kospi.changePct)?'다만':'특히';if(Math.abs(move)>=3)leadParts.push(`${lead} 코스피는 주 마지막 거래일인 ${koreanDateLabel(lastDay.date)} 하루에만 ${Math.abs(move).toFixed(2)}% ${move<0?'내렸다':'올랐다'}.`)}
   if(tenYear){const bp=tenYear.changeBp!,rate=`미국 10년물 국채금리는 ${fmt(tenYear.weekClose)}%로 한 주 사이 ${bp===0?'보합이었다':`${Math.abs(bp)}bp ${bp>0?'올랐다':'내렸다'}`}.`;leadParts.push(krw?`${rate} 원·달러 환율은 ${fmt(krw.weekClose)}원으로 주간 ${Math.abs(krw.changePct).toFixed(2)}% ${krw.changePct>0?'올랐다(원화 약세)':krw.changePct<0?'내렸다(원화 강세)':'보합이었다'}.`:rate)}
   const sections:WeeklySection[]=[];
   const cite=(item:WeeklyBrokerQuote,verb:string)=>({text:`${josa(item.broker,'은','는')} ${koreanDateLabel(item.date)} 「${item.title}」에서 ${said(quote(item.sentence))} ${verb}.`,source:{label:`${item.broker} ${item.title} (${koreanDateLabel(item.date)})`,url:item.url}});
   // 1) The week ahead: economic calendar.
   if(evidence.calendar.length)sections.push({key:'weekly-calendar',title:`이번 주 주요 일정 (${nextRange})`,table:{headers:['한국시간','일정','예상 / 이전'],rows:calendarRows(evidence.calendar).map(item=>[item.kstLabel,`${item.countryLabel} ${item.koreanTitle??item.title}${item.impact==='High'?' ★':''}`,item.forecast||item.previous?`${item.forecast||'-'} / ${item.previous||'-'}`:'-']),note:calendarNote(evidence.calendar)}});
   // 2) The week ahead: large-cap earnings.
-  if(earnings.length)sections.push({key:'weekly-earnings',title:`이번 주 주요 실적 발표 (${nextRange})`,intro:`시가총액 ${capText(EARNINGS_MIN_CAP)} 이상 미국 기업의 실적 발표 예정일이다.`,table:{headers:['한국시간','기업','시가총액','분기'],rows:earnings.slice(0,12).map(item=>[item.kstLabel,`${earningsName(item)}(${item.symbol})`,capText(item.marketCapUsd),item.fiscalQuarter||'-']),note:'발표일·시각은 Nasdaq 실적 캘린더의 회사 예정 기준이며 바뀔 수 있다. 한국시간은 미국 장 마감 후 발표를 다음 날 오전으로 표기했다.'}});
+  if(earnings.length)sections.push({key:'weekly-earnings',title:`이번 주 주요 실적 발표 (${nextRange})`,intro:`시가총액 ${capText(EARNINGS_MIN_CAP)} 이상 미국 기업의 실적 발표 예정일이다.`,table:{headers:['한국시간','기업','시가총액','분기'],rows:earningsTableOrder(earnings).slice(0,12).map(item=>[item.kstLabel,`${earningsName(item)}(${item.symbol})`,capText(item.marketCapUsd),fiscalQuarterLabel(item.fiscalQuarter)]),note:'발표일·시각은 Nasdaq 실적 캘린더의 회사 예정 기준이며 바뀔 수 있다. 한국시간은 미국 장 마감 후 발표를 다음 날 오전으로 표기했다.'}});
   // 3) The week ahead: what brokers say to watch.
   if(outlooks.length)sections.push({key:'weekly-broker-outlook',title:'증권가가 꼽은 이번 주 변수',paragraphs:outlooks.slice(0,5).map(item=>cite(item,'짚었다'))});
   // 4) Last week in numbers.
@@ -450,7 +483,8 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   // 6) Brokers on last week.
   if(reviews.length)sections.push({key:'weekly-broker-review',title:'증권가가 본 지난주',intro:'증권사가 지난주 말 공개한 주간 리포트의 요약문을 그대로 인용했다.',paragraphs:reviews.slice(0,5).map(item=>cite(item,'진단했다'))});
   // 7) What happened, day by day, through last week's own articles.
-  const posts=evidence.posts.filter(item=>item.category!=='OTHER');
+  // Review a37d777: a daily report repeats that day's own articles, so the list of daily articles leaves it out.
+  const posts=evidence.posts.filter(item=>item.category!=='OTHER'&&item.category!=='DAILY_REPORT');
   if(posts.length)sections.push({key:'weekly-daily',title:'지난주 시장을 움직인 장면',intro:'MOTUS가 지난주 발행한 데일리 기사 제목으로 한 주를 되짚었다. 제목을 누르면 그날의 원인 분석과 증권가 해석을 볼 수 있다.',links:posts.map(item=>({label:item.title,url:item.url,meta:`${dayLabel(new Date(Date.parse(item.publishedAt)+9*3600000).toISOString().slice(0,10))} · ${item.category==='US_MARKET'?'미국증시':item.category==='KOREA_MARKET'?'국내증시':'AI 인텔리전스'}`}))});
   const sourceList:Array<[string,{label:string;url:string}]>=[...evidence.broker.map(item=>[item.url,{label:`${item.broker} ${item.title} (${koreanDateLabel(item.date)})`,url:item.url}] as [string,{label:string;url:string}]),['yahoo',{label:'Yahoo Finance 일별 종가 (지수·금리·환율·종목)',url:'https://finance.yahoo.com/markets/'}]];
   if(evidence.calendar.some(item=>!item.source))sourceList.push(['ff',{label:'Forex Factory 경제 캘린더',url:FF_CALENDAR_PAGE}]);
