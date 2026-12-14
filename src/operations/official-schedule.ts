@@ -1,7 +1,8 @@
 /**
  * Official market schedules the Forex Factory feed does not carry (MO-29, MOT-058):
  * - Bank of Korea monetary policy (통화정책방향 결정) meetings,
- * - NYSE holidays and early closes.
+ * - NYSE holidays and early closes,
+ * - KRX KOSPI200 derivatives expiry (옵션 만기, quarterly 선물·옵션 동시만기) and the KOSPI200 periodic rebalance (MO-57).
  *
  * Both are published once a year by the institution, so they are kept here as dated tables with their source.
  * A week outside the covered range is reported as NOT covered (never guessed): the caller writes a FAILED audit row
@@ -32,15 +33,40 @@ export const NYSE_EARLY_CLOSES:ReadonlyArray<readonly [string,string]>=[
 ];
 export const NYSE_COVERAGE={from:'2026-01-01',to:'2028-12-31'};
 
+/**
+ * KRX: KOSPI200 monthly options' last trading day is the second Thursday of the contract month (KRX KOSPI 200 Options
+ * product page). March·June·September·December are also the KOSPI200 futures' months, so those days are 선물·옵션 동시만기.
+ * KRX gives no holiday rule for the monthly contract, so the table only covers months whose second Thursday was checked
+ * against the Korean public holidays (2026: none of 11/12·12/10; 2027: 1/14·2/11·3/11·4/8 — 설 연휴 2/6~2/9). 2027-05-13 is
+ * 부처님오신날 on a second Thursday and is NOT guessed: May 2027 is outside the coverage until the KRX notice is checked.
+ */
+export const KRX_DERIVATIVES_SOURCE={label:'한국거래소 KOSPI200 옵션 상품 명세(최종거래일: 결제월 두 번째 목요일)',url:'https://global.krx.co.kr/contents/GLB/02/0201/0201040202/GLB0201040202.jsp'};
+export const KRX_DERIVATIVES_COVERAGE={from:'2026-11-01',to:'2027-04-30'};
+/**
+ * KOSPI200 periodic rebalance (정기변경) effective dates, from KRX's announcement as reported: 2026-12-11 (머니투데이방송
+ * 2026-11-18 「효성·대덕전자 코스피200 편입…내달 11일 적용」). The review runs twice a year (June·December), so no other
+ * rebalance falls inside the coverage; the June 2027 date is added only once KRX announces it.
+ */
+export const KOSPI200_REBALANCE_SOURCE={label:'한국거래소 코스피200 정기변경 발표(2026-11-18)',url:'https://news.mtn.co.kr/article/2026111816262536506'};
+export const KOSPI200_REBALANCE_DATES:readonly string[]=['2026-12-11'];
+export const KOSPI200_REBALANCE_COVERAGE={from:'2026-11-18',to:'2027-04-30'};
+const QUARTERLY_MONTHS=new Set([3,6,9,12]);
+/** Second Thursday of a month (YYYY-MM), as YYYY-MM-DD. */
+export function secondThursday(month:string):string {
+  const first=new Date(`${month}-01T00:00:00Z`).getUTCDay(),day=1+((4-first+7)%7)+7;
+  return `${month}-${String(day).padStart(2,'0')}`;
+}
+
 export interface OfficialScheduleItem {
   /** Calendar date in the institution's own zone (KST for BOK, ET for NYSE). */
   date:string;
-  kind:'BOK_MPC'|'NYSE_HOLIDAY'|'NYSE_EARLY_CLOSE';
+  kind:'BOK_MPC'|'NYSE_HOLIDAY'|'NYSE_EARLY_CLOSE'|'KRX_EXPIRY'|'KOSPI200_REBALANCE';
   koreanTitle:string;
   /** For an early close: the 13:00 ET close in KST, e.g. '11/28(토) 03:00'. */
   kstClose:string|null;
 }
-export interface OfficialSchedule {items:OfficialScheduleItem[];uncovered:Array<{source:'BOK_MPC'|'NYSE';from:string;to:string}>}
+export type OfficialScheduleSource='BOK_MPC'|'NYSE'|'KRX';
+export interface OfficialSchedule {items:OfficialScheduleItem[];uncovered:Array<{source:OfficialScheduleSource;from:string;to:string}>}
 
 const inRange=(date:string,range:{from:string;to:string})=>date>=range.from&&date<=range.to;
 const WEEKDAY=['일','월','화','수','목','금','토'];
@@ -65,16 +91,25 @@ export function earlyCloseKst(date:string):string {
 /** Official schedule items whose date falls in [from, to] (inclusive), plus the parts of that range no table covers. */
 export function officialSchedule(from:string,to:string):OfficialSchedule {
   const items:OfficialScheduleItem[]=[],uncovered:OfficialSchedule['uncovered']=[];
-  const check=(source:'BOK_MPC'|'NYSE',range:{from:string;to:string})=>{
+  const check=(source:OfficialScheduleSource,range:{from:string;to:string})=>{
     if(from<range.from)uncovered.push({source,from,to:to<range.from?to:prevDay(range.from)});
     if(to>range.to)uncovered.push({source,from:from>range.to?from:nextDay(range.to),to});
   };
   check('BOK_MPC',BOK_MPC_COVERAGE);check('NYSE',NYSE_COVERAGE);
+  // One KRX audit: the narrower of the two KRX tables decides what is covered.
+  check('KRX',{from:KRX_DERIVATIVES_COVERAGE.from>KOSPI200_REBALANCE_COVERAGE.from?KRX_DERIVATIVES_COVERAGE.from:KOSPI200_REBALANCE_COVERAGE.from,to:KRX_DERIVATIVES_COVERAGE.to<KOSPI200_REBALANCE_COVERAGE.to?KRX_DERIVATIVES_COVERAGE.to:KOSPI200_REBALANCE_COVERAGE.to});
   for(const date of BOK_MPC_DATES)if(date>=from&&date<=to&&inRange(date,BOK_MPC_COVERAGE))items.push({date,kind:'BOK_MPC',koreanTitle:'한은 금통위 기준금리 결정',kstClose:null});
   for(const [date,name] of NYSE_HOLIDAYS)if(date>=from&&date<=to)items.push({date,kind:'NYSE_HOLIDAY',koreanTitle:`뉴욕증시 휴장(${name})`,kstClose:null});
   for(const [date,name] of NYSE_EARLY_CLOSES)if(date>=from&&date<=to)items.push({date,kind:'NYSE_EARLY_CLOSE',koreanTitle:`뉴욕증시 조기 마감(${name}, 현지 13:00)`,kstClose:earlyCloseKst(date)});
+  for(let month=from.slice(0,7);month<=to.slice(0,7);month=nextMonth(month)){
+    const date=secondThursday(month);
+    if(date<from||date>to||!inRange(date,KRX_DERIVATIVES_COVERAGE))continue;
+    items.push({date,kind:'KRX_EXPIRY',koreanTitle:QUARTERLY_MONTHS.has(Number(month.slice(5,7)))?'코스피200 선물·옵션 동시만기':'코스피200 옵션 만기',kstClose:null});
+  }
+  for(const date of KOSPI200_REBALANCE_DATES)if(date>=from&&date<=to&&inRange(date,KOSPI200_REBALANCE_COVERAGE))items.push({date,kind:'KOSPI200_REBALANCE',koreanTitle:'코스피200 정기변경 적용',kstClose:null});
   items.sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind));
   return {items,uncovered};
 }
+function nextMonth(month:string):string {const y=Number(month.slice(0,4)),m=Number(month.slice(5,7));return m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,'0')}`}
 function nextDay(date:string):string {return new Date(Date.parse(`${date}T00:00:00Z`)+86400000).toISOString().slice(0,10)}
 function prevDay(date:string):string {return new Date(Date.parse(`${date}T00:00:00Z`)-86400000).toISOString().slice(0,10)}
