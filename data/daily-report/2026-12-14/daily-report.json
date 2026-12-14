@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-14",
+  "at": "2026-12-14T08:42:31.800Z",
+  "state": "HOLD",
+  "reasons": [
+    "UNVERIFIED_DATA_FOR_KOREA"
+  ],
+  "verification": {
+    "korea": "CONTENT_MISMATCH",
+    "ai": "VERIFIED_SNAPSHOT"
+  },
+  "publishCallCount": 0
+}
