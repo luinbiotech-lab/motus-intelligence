@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0",
+  "sourceMode": "internal",
+  "category": "AI_INTELLIGENCE",
+  "operationDate": "2026-12-15",
+  "status": "SKIP",
+  "reasonCode": "AI_VERIFIED_EVENTS_INSUFFICIENT",
+  "entries": [
+    {
+      "sourceId": "openai",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "google-ai",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "google-deepmind",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "nvidia",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://blogs.nvidia.com/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "nvidia-newsroom",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "microsoft",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://blogs.microsoft.com/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "microsoft-source",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://news.microsoft.com/source/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "aws-news",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://aws.amazon.com/blogs/aws/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "aws-whats-new",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "meta",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://about.fb.com/news/feed/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "anthropic",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://www.anthropic.com/news",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null
+    },
+    {
+      "sourceId": "ai:page:1",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    },
+    {
+      "sourceId": "ai:page:2",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null,
+      "observedDate": "2026-12-14",
+      "sourceTimestamp": "2026-12-14T17:00:57.000Z",
+      "dateField": "page.datePublished"
+    },
+    {
+      "sourceId": "ai:page:3",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://www.microsoft.com/en-us/research/event/neurips-2026/",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    },
+    {
+      "sourceId": "ai:page:4",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null,
+      "observedDate": "2026-12-11",
+      "sourceTimestamp": "2026-12-11T15:00:00.000Z",
+      "dateField": "page.datePublished"
+    },
+    {
+      "sourceId": "ai:page:5",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null,
+      "observedDate": "2026-12-10",
+      "sourceTimestamp": "2026-12-10T00:00:00.000Z",
+      "dateField": "page.datePublished"
+    },
+    {
+      "sourceId": "ai:page:6",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/index/meet-skydive",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    },
+    {
+      "sourceId": "ai:page:7",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null,
+      "observedDate": "2026-12-02",
+      "sourceTimestamp": "2026-12-02T00:00:00.000Z",
+      "dateField": "page.datePublished"
+    },
+    {
+      "sourceId": "ai:page:8",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    },
+    {
+      "sourceId": "ai:page:9",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://www.anthropic.com/news/security",
+      "status": "PASS",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": null,
+      "observedDate": "2026-12-02",
+      "sourceTimestamp": "2026-12-02T12:00:00.000Z",
+      "dateField": "page.datePublished"
+    },
+    {
+      "sourceId": "ai:page:10",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-14T19:52:34.439Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    }
+  ]
+}
