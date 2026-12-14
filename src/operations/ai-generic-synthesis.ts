@@ -262,6 +262,18 @@ export function titleQuotedSubject(title:string):string|null {
   // A bare 'AI' or a 1–2 letter quote names nothing ('The ‘AI’ race' would read 'AI 관련 AI 인프라').
   return phrase.length<3||/^ai$/i.test(phrase)?null:phrase;
 }
+/**
+ * 12/14: Google's 'Our work with the Farm Bureau to support U.S. farmers' became '구글, AI 협력 확대' because the
+ * counterpart is not a catalogued company. The organisation a title names after 'with' ('Farm Bureau') is the partner.
+ * Null when the title names none, or only the publisher, a product or a generic word.
+ */
+export function titlePartner(title:string,publisher:string):string|null {
+  const match=asciiDashes(title).match(/\bwith (?:the )?((?:[A-Z][\w&.'’-]*)(?: (?:of |for |and |& )?[A-Z][\w&.'’-]*){0,4})/);
+  const name=match?.[1]?.replace(/[.,]+$/,'').trim()??'';
+  if(name.length<3||/^(?:AI|Gemini|Copilot|ChatGPT|GPT|Claude|Llama|Our|Us|You|Your|New|Help)\b/i.test(name))return null;
+  const own=publisher.toLowerCase().split(/\s+/)[0]!;
+  return name.toLowerCase().includes(own)?null:name;
+}
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
@@ -365,6 +377,7 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
     :partnerBlocked?(productInTitle?`${named} 관련 소식`:'')
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
+    :classified.type==='partnership'&&titlePartner(input.title,input.publisher)?`${josa(titlePartner(input.title,input.publisher)!,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
     :classified.type==='research'?(()=>{const task=researchTask(input.title);return productInTitle?`${named} ${task?`${task} 연구`:'연구 성과'}`:task?`${task} AI 연구`:type.topic})()
     :productInTitle?`${named} 관련 ${type.short}`
