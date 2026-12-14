@@ -43,3 +43,18 @@ test('korea cause lead: quoted size far from the close is rejected', () => {
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 2% 이상 하락했다', -1.2), false);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 4%대 하락했다', -5.36), false);
 });
+
+test('12/11 down day: the "도 지수보다 많이 내렸다" group follows the lead decliners, before the stocks that fell less', () => {
+  const body=koreaPressText(view).stockParagraphs.join(' ');
+  const more=body.indexOf('삼성전자(-5.89%)도 지수보다 많이 내렸다'),less=body.indexOf('지수보다 덜 내렸다');
+  assert.ok(more>0&&less>more,body);
+  assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 8\.21% 내린 89만5천원, SK하이닉스가 8\.12% 내린 116만5천원에 거래를 마쳤다\. 삼성전자\(-5\.89%\)도/);
+  assert.match(body,/엔키화이트햇\(\+230\.30%, 넥스트레이드 포함 17시 13분 시세\)은 정규장 종가가 아니다\./);
+});
+
+test('12/14: a bond-market wire is not quoted as the stock cause; the next equity quote is used', () => {
+  const view14=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261214.json',import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
+  const text=koreaPressText(view14).paragraphs.join(' ');
+  assert.doesNotMatch(text,/국고채 금리/);
+  assert.match(text,/연합인포맥스는 "지수는 이번 주 마이크론·오라클 실적을 앞두고 관망세에 5,100선 위에서 소폭 등락했다"고 전했다\./);
+});

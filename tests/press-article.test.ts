@@ -30,6 +30,19 @@ test('Korean money and price wording follows press style',()=>{
   assert.equal(ro('5,221.17'),'5,221.17로');assert.equal(ro('6,803.90'),'6,803.90으로');assert.equal(ro('736.53'),'736.53으로');assert.equal(ro('삼성전자'),'삼성전자로');
 });
 
+test('a round trillion never prints as "1조억원" (MO-68, 12/8 국내 글 외국인 -10,064억원)',()=>{
+  assert.equal(eokWon(10000),'1조원');assert.equal(eokWon(-20000),'2조원');assert.equal(eokWon(10064),'1조64억원');assert.equal(eokWon(20064),'2조64억원');
+  assert.equal(eokWonRounded(10064),'1조원');assert.equal(eokWonRounded(10500),'1조원');assert.equal(eokWonRounded(11000),'1조1천억원');assert.equal(eokWonRounded(20064),'2조원');assert.equal(eokWonRounded(9999),'9천900억원');
+  // Flows of the 2026-12-08 close article as published (ops-data data/operations/2026-12-09/korea/published-unit.json).
+  const flows=[{factId:'a',group:'FLOW',label:'개인',displayValue:'-2,172억원',direction:'DOWN',source:src},{factId:'b',group:'FLOW',label:'외국인',displayValue:'-10,064억원',direction:'DOWN',source:src},{factId:'c',group:'FLOW',label:'기관',displayValue:'+3,078억원',direction:'UP',source:src}];
+  const t=koreaPressText(view({investorFlows:flows} as Partial<KoreaMarketDailyViewModel>));
+  const all=[...t.dek,...t.paragraphs].join(' ');
+  assert.doesNotMatch(all,/조억원/);
+  assert.match(t.paragraphs[0]!,/외국인이 1조원 넘게 판 가운데/);
+  assert.match(all,/외국인과 개인은 각각 1조64억원, 2천172억원어치를 순매도했다/);
+  assert.doesNotMatch(renderKoreaPressArticle(view({investorFlows:flows} as Partial<KoreaMarketDailyViewModel>)).html,/조억원/);
+});
+
 test('the 11/30 close reads as a wire report: lead, index, flows, one complete quote, stocks, FX (owner card 2026-12-01)',()=>{
   const t=koreaPressText(view());
   assert.deepEqual(t.dek,['외국인 2조9천억원 순매수…사흘째 올라 10거래일 중 최고치','삼성전기·SK하이닉스 11%대 올라 지수 웃돌아']);
@@ -74,7 +87,8 @@ const us=():USMarketDailyViewModel=>JSON.parse(readFileSync(new URL('../../tests
 test('US close reads as a wire close report built only from the published figures',()=>{
   const t=usPressText(us());
   assert.deepEqual(t.dek,['3대 지수 혼조…나스닥 0.62% 하락','오라클 5% 넘게 급락, 10년물 금리 4.85%로 하락']);
-  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. S&P 500 업종 ETF 11종 가운데 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
+  // Clark M5 (12/12): a mixed day names which indexes rose and which fell before the sectors.
+  assert.equal(t.paragraphs[0],'25일(현지시간) 뉴욕증시 3대 지수가 혼조세로 마감했다. 다우지수는 0.33% 올랐고, S&P 500지수와 나스닥지수는 각각 0.25%, 0.62% 내렸다. 업종별로는 소재가 2.07% 올라 가장 강했고 기술은 0.83% 내려 가장 약했다.');
   assert.equal(t.paragraphs[1],'뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.33% 오른 50,182.95에, S&P 500지수는 0.25% 내린 7,182.78에, 기술주 중심의 나스닥 종합지수는 0.62% 내린 23,585.80에 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'S&P 500지수는 이틀 연속 내렸고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 8.14% 낮은 수준이다.');
   assert.match(t.sectorParagraphs[1]!,/^시가총액 상위 종목 가운데 오라클\(ORCL\)은 5\.13% 내린 103\.88달러에 마감했다\./);

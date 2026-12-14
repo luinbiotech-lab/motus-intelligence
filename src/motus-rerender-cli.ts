@@ -47,6 +47,10 @@ if(!commit)await stop(`ops-data commit of run ${last!.attemptId} with the publis
 const show=(file:string)=>showAt(commit,file);
 const auditText=show('live-source-audit.json');if(!auditText)await stop('source audit of the publishing run not found');
 const audit=JSON.parse(auditText!) as {entries?:InternalSourceAuditEntry[]};
+// 12/14: a correction is judged fresh at the time the article was first verified, not today. Otherwise a post
+// older than the 2-day AI (4-day market) window can never be corrected ('stale or future observed date').
+const originalVerifiedAt=(()=>{try{return (JSON.parse(show('verification.json')??'{}') as {verifiedAt?:string}).verifiedAt??null}catch{return null}})();
+if(!originalVerifiedAt||!Number.isFinite(Date.parse(originalVerifiedAt)))await stop('verification time of the publishing run not found');
 const crossText=category==='KOREA_MARKET'?show('cross-verification.json'):null,cross=crossText?JSON.parse(crossText) as KoreaCrossVerificationArtifact:null;
 
 // 12/12 (12/10 AI article): the rules added after publication (#209 body-only partnership, #210 regional availability)
@@ -59,7 +63,7 @@ const render:DailyMasterRenderResult=category==='AI_INTELLIGENCE'?renderAIEditor
 // itself, so the published unit's readiness is kept (the two-item rule is for new articles only).
 const corrected=correction?{title:view.title,itemCount:(view as AIIntelligenceDailyViewModel).issues.length,sourceCount:new Set(view.sources.map(source=>source.url)).size,viewModel:structuredClone(view)}:{};
 const unit:SplitPublicationUnit={...structuredClone(published),...corrected,render,contentFingerprint:createHash('sha256').update(render.html).digest('hex'),publicationState:'PREVIEW_READY',publicPostUrl:null,draftPostId:null};
-const verification=buildProductionVerification({schemaVersion:'1.0',session:{state:'COMPLETED',observedDate:unit.observedDate,completedAt:at},unit},'internal',audit.entries??[],at,cross,date);
+const verification=buildProductionVerification({schemaVersion:'1.0',session:{state:'COMPLETED',observedDate:unit.observedDate,completedAt:at},unit},'internal',audit.entries??[],at,cross,date,originalVerifiedAt!);
 const writes=[writeFile(join(root,'live-unit.json'),JSON.stringify(unit,null,2)+'\n','utf8'),writeFile(join(root,'live-source-audit.json'),auditText!,'utf8'),writeFile(join(root,'verification.json'),JSON.stringify(verification,null,2)+'\n','utf8')];
 if(crossText)writes.push(writeFile(join(root,'cross-verification.json'),crossText,'utf8'));
 await Promise.all(writes);

@@ -130,7 +130,7 @@ test('12/1 re-collected: proven KRX closes are written with prices, the unproven
   const v=view([rec('삼성전기','009150',941000,2.84,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('현대차','005380',280000,-0.71,'KRX_REGULAR_CLOSE'),{...rec('삼성SDI','006400',474500,0.85,'INTEGRATED_DAILY'),observedAt:'2026-12-01T17:12:00+09:00'}]);
   const body=koreaPressText(v).stockParagraphs.join(' ');
   assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
-  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가를 확인하지 못한 수치다\./);
+  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가가 아니다\./);
   assert.doesNotMatch(body,/47만4천500원/);
 });
 
