@@ -4,8 +4,10 @@
   "operationDate": "2026-12-12",
   "observedDate": "2026-12-11",
   "sourceMode": "internal",
-  "verification": "VERIFIED",
-  "unresolvedConflicts": [],
+  "verification": "REVIEW_REQUIRED",
+  "unresolvedConflicts": [
+    "stale or future observed date"
+  ],
   "provenancePass": true,
   "sourceDiversityPass": true,
   "sourceLinksPass": true,
@@ -14,10 +16,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:2b7adb3343a9851bed06729fc282f9da87b6c6d4988adcbbb1af95544d8cc1bc",
+  "articleFingerprint": "sha256:036f1fe94a52917eb6036bed0a31b4a60c14f7232054df30452ee57676c90c47",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-11T19:57:50.738Z",
-  "expiresAt": "2026-12-11T21:27:50.738Z",
+  "verifiedAt": "2026-12-14T07:39:31.987Z",
+  "expiresAt": "2026-12-14T09:09:31.987Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:10",
