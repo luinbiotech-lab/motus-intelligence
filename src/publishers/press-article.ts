@@ -76,6 +76,9 @@ function quote(view:KoreaMarketDailyViewModel):{publisher:string;body:string;url
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
     const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
     if(!body||!publisher||/\.\.|…$/.test(body)||!/다\.?$/.test(body))continue;
+    // 12/14: a bond-market wire ('…국고채 금리가 장기물을 중심으로 하락 마감했다') was quoted as the stock article's cause.
+    // A quote about rates or bonds that never names an index or a stock is skipped for the next one.
+    if(/국고채|채권|국채|금리가|금리는/.test(body)&&!/코스피|코스닥|주가|지수|종목|주식/.test(body))continue;
     return {publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})};
   }
   return null;
