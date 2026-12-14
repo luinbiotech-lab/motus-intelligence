@@ -11,10 +11,10 @@
  */
 import type {AIIntelligenceDailyViewModel} from '../intelligence/daily-masters.js';
 import {aiHeadline,aiLeadSubject} from './ai-editorial-synthesis.js';
-import {availabilityAnalysis,blockedPartnerText,launchAnalysis,partnerNotInTitle,titleNamedProduct,titleProduct} from './ai-generic-synthesis.js';
+import {availabilityAnalysis,blockedPartnerText,josa,launchAnalysis,partnerNotInTitle,titleNamedProduct,titlePartner,titleProduct} from './ai-generic-synthesis.js';
 import {hasAnnounceVerb,isRegionalRollout,rolloutPlace} from './ai-announcement.js';
 
-export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY'|'RENAMED_TITLE_PRODUCT'|'NEUTRAL_BODY_PRODUCT_ANALYSIS';before:string;after:string|null;evidence:string}
+export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY'|'RENAMED_TITLE_PRODUCT'|'RENAMED_TITLE_PARTNER'|'NEUTRAL_BODY_PRODUCT_ANALYSIS';before:string;after:string|null;evidence:string}
 export interface AICorrectionResult {view:AIIntelligenceDailyViewModel;changes:AICorrectionChange[];titleBefore:string;titleAfter:string}
 
 const englishTitle=(fact:string|undefined)=>fact?.match(/「(.+?)」/)?.[1]??null;
@@ -41,6 +41,14 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
       changes.push({kind:'RENAMED_BODY_ONLY_PARTNERSHIP',before:issue.headline,after:headline,evidence:item.ref});
       item.issue={...issue,headline,whatHappened:[issue.whatHappened[0]!,`발표의 중심 제품·플랫폼은 ${product}이다.`],whyItMatters:issue.whyItMatters?text.interpretation:issue.whyItMatters};item.analysis=text.interpretation;
       item.topic=`${product} 관련 소식`;item.eventType=undefined;kept.push(item);continue;
+    }
+    // #239 (12/14 AI article): 'Our work with the Farm Bureau to support U.S. farmers' was titled with the generic
+    // 'AI 협력 확대'. When the title says it is a partnership and names the partner (and no product), the partner is named.
+    const partner=item.topic==='AI 협력 확대'&&title&&publisher&&!titleProduct(title)?titlePartner(title,publisher):null;
+    if(partner){
+      const topic=`${josa(partner,'과','와')}의 AI 협력`,headline=`${item.company}, ${topic}`;
+      changes.push({kind:'RENAMED_TITLE_PARTNER',before:issue.headline,after:headline,evidence:item.ref});
+      item.issue={...issue,headline};item.topic=topic;item.eventType='partnership';kept.push(item);continue;
     }
     const facts=issue.whatHappened.slice(1);
     if(item.eventType==='launch'&&title&&facts.length&&facts.every(fact=>AVAILABLE.test(fact))&&isRegionalRollout(title)&&!hasAnnounceVerb(title,[])){
