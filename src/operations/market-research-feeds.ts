@@ -24,9 +24,18 @@ export function selectMarketResearch(xml:string,feed:ResearchFeed,at:string,limi
  const now=Date.parse(at);if(!Number.isFinite(now))return [];
  return parseFeed(xml).filter(item=>{
   if(!isOfficialLink(item.link,feed.domains)||!relevant[feed.region].test(item.title))return false;
-  const time=Date.parse(item.publishedAt);
+  const time=firstPublished(item.link,item.publishedAt);
   return Number.isFinite(time)&&time<=now+300000&&now-time<=72*3600000;
- }).slice(0,limit).map(item=>({publisher:feed.publisher,headline:item.title.slice(0,220),url:item.link,publishedAt:new Date(Date.parse(item.publishedAt)).toISOString(),kind:feed.kind,sourceFeed:feed.url}));
+ }).slice(0,limit).map(item=>({publisher:feed.publisher,headline:item.title.slice(0,220),url:item.link,publishedAt:new Date(firstPublished(item.link,item.publishedAt)).toISOString(),kind:feed.kind,sourceFeed:feed.url}));
+}
+/** 2026-12-11: CNBC's RSS re-dated a 12/04 article (/2026/12/04/ in the URL) to 12/10 after an update, so a week-old story was
+ *  cited as "(2026-12-10)". When the link carries its own /YYYY/MM/DD/ date earlier than the feed date, that first-publication day wins. */
+export function firstPublished(link:string,feedDate:string):number {
+ const feedTime=Date.parse(feedDate),m=link.match(/\/(20\d{2})[\/-](\d{2})[\/-](\d{2})(?:[\/-]|$)/);
+ if(!m)return feedTime;
+ const urlTime=Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3]));
+ if(!Number.isFinite(urlTime)||!Number.isFinite(feedTime))return feedTime;
+ return urlTime+86400000<=feedTime?urlTime:feedTime;
 }
 export async function collectMarketResearch(region:MarketResearchRegion,at:string,fetcher:typeof fetch=fetch,feeds:readonly ResearchFeed[]=MARKET_RESEARCH_FEEDS):Promise<MarketResearchResult>{
  const entries:MarketResearchEntry[]=[],audit:MarketResearchAudit[]=[];

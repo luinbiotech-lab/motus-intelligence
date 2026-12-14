@@ -21,3 +21,14 @@ test('skip without independently identifiable prior post must not be called succ
   {state:'HOLD',reasonCode:'EDITORIAL_GATE',postId:'310165270483019628',sessionDate:'2026-10-28',publicPostUrl:publicUrl}
  ])assert.equal(assessProductionGateOutcome(outcome).disposition,'FAILED');
 });
+
+test('a late schedule on a non-trading day is a no-op, not a failed publication (12/12 run 48921694011)',()=>{
+  const r=assessProductionGateOutcome({state:'SKIP',reasonCode:'KOREA_OPERATION_DATE_HOLIDAY',reason:'KOREA_OPERATION_DATE_HOLIDAY',insertCallCount:0,publishCallCount:0});
+  assert.equal(r.disposition,'NO_SESSION');assert.equal(r.ok,true);
+  // A retired-morning skip in an empty slot means the evening edition was missed: it must stay red.
+  assert.equal(assessProductionGateOutcome({state:'SKIP',reasonCode:'KOREA_MORNING_EDITION_RETIRED',publishCallCount:0}).ok,false);
+  // Anything attempted, any HOLD, or any other skip stays a failure.
+  assert.equal(assessProductionGateOutcome({state:'SKIP',reasonCode:'KOREA_OPERATION_DATE_HOLIDAY',publishCallCount:1}).ok,false);
+  assert.equal(assessProductionGateOutcome({state:'HOLD',reasonCode:'KOREA_OPERATION_DATE_HOLIDAY',publishCallCount:0}).ok,false);
+  assert.equal(assessProductionGateOutcome({state:'SKIP',reasonCode:'SOMETHING_ELSE',publishCallCount:0}).ok,false);
+});
