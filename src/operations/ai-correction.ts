@@ -11,16 +11,16 @@
  */
 import type {AIIntelligenceDailyViewModel} from '../intelligence/daily-masters.js';
 import {aiHeadline,aiLeadSubject} from './ai-editorial-synthesis.js';
-import {availabilityAnalysis,blockedPartnerText,partnerNotInTitle,titleProduct} from './ai-generic-synthesis.js';
+import {availabilityAnalysis,blockedPartnerText,launchAnalysis,partnerNotInTitle,titleNamedProduct,titleProduct} from './ai-generic-synthesis.js';
 import {hasAnnounceVerb,isRegionalRollout,rolloutPlace} from './ai-announcement.js';
 
-export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY';before:string;after:string|null;evidence:string}
+export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY'|'RENAMED_TITLE_PRODUCT'|'NEUTRAL_BODY_PRODUCT_ANALYSIS';before:string;after:string|null;evidence:string}
 export interface AICorrectionResult {view:AIIntelligenceDailyViewModel;changes:AICorrectionChange[];titleBefore:string;titleAfter:string}
 
 const englishTitle=(fact:string|undefined)=>fact?.match(/「(.+?)」/)?.[1]??null;
 const AVAILABLE=/ 이제 (?:정식으로 )?이용할 수 있다\.$/;
 type Issue=AIIntelligenceDailyViewModel['issues'][number];
-interface Item {issue:Issue;company:string;topic:string;eventType?:string|undefined;ref:string;watchIndex:number;announced?:boolean}
+interface Item {issue:Issue;company:string;topic:string;eventType?:string|undefined;ref:string;watchIndex:number;announced?:boolean;analysis?:string}
 
 function parse(issue:Issue,index:number):Item {
   const [company,...rest]=issue.headline.split(', '),body=rest.join(', ');
@@ -39,7 +39,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
       if(!product){changes.push({kind:'REMOVED_BODY_ONLY_PARTNERSHIP',before:issue.headline,after:null,evidence:item.ref});dropped.add(item.ref);continue}
       const text=blockedPartnerText(product),headline=`${item.company}, ${product} 관련 소식`;
       changes.push({kind:'RENAMED_BODY_ONLY_PARTNERSHIP',before:issue.headline,after:headline,evidence:item.ref});
-      item.issue={...issue,headline,whatHappened:[issue.whatHappened[0]!,`발표의 중심 제품·플랫폼은 ${product}이다.`],whyItMatters:text.interpretation};
+      item.issue={...issue,headline,whatHappened:[issue.whatHappened[0]!,`발표의 중심 제품·플랫폼은 ${product}이다.`],whyItMatters:issue.whyItMatters?text.interpretation:issue.whyItMatters};item.analysis=text.interpretation;
       item.topic=`${product} 관련 소식`;item.eventType=undefined;kept.push(item);continue;
     }
     const facts=issue.whatHappened.slice(1);
@@ -49,7 +49,28 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
       const place=rolloutPlace(title);
       // The stored fact ('X는 이제 이용할 수 있다.') read like a general release; the place from the title is added (review 6dee069).
       const whatHappened=place?[issue.whatHappened[0]!,...facts.map(fact=>fact.replace(/ 이제 (정식으로 )?이용할 수 있다\.$/,(_,ga)=>` 이제 ${place}에서도 ${ga??''}이용할 수 있다.`))]:issue.whatHappened;
-      item.issue={...issue,headline,whatHappened,whyItMatters:availabilityAnalysis(item.topic,place)};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
+      item.analysis=availabilityAnalysis(item.topic,place);item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
+    }
+    // #212 (12/11 AI article): a body product ('원문에서 언급된 제품·플랫폼은 Gemini 4') stood in for the product the
+    // title names ('Introducing GPT‑6.3 Astra'). The title's product replaces it; without one, the analysis drops it.
+    const mentioned=issue.whatHappened.join(' ').match(/원문에서 언급된 제품·플랫폼은 (.+?)이다\./)?.[1];
+    // Only the generic launch topic carries the stored body product; a research or other '… 공개' item is left alone.
+    if(item.eventType==='launch'&&item.topic==='신규 AI 제품·기능'&&title&&mentioned&&!title.replace(/[\u2010-\u2015\u2212]/g,'-').includes(mentioned)){
+      const named=publisher?titleNamedProduct(title,publisher):null;
+      const fix=(text:string)=>text.replace(`원문에서 언급된 제품·플랫폼은 ${mentioned}이다.`,named?`발표의 중심 제품·플랫폼은 ${named}이다.`:'').replace(/\s{2,}/g,' ').trim();
+      const whatHappened=[issue.whatHappened[0]!,...issue.whatHappened.slice(1).map(fix).filter(Boolean)];
+      if(named){
+        item.analysis=launchAnalysis(named);
+        const headline=`${item.company}, ${named} 공개`;
+        changes.push({kind:'RENAMED_TITLE_PRODUCT',before:issue.headline,after:headline,evidence:item.ref});
+        item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};item.topic=named;kept.push(item);continue;
+      }
+      // Without a title product only the analysis changes, and only when it actually named the body product.
+      const namedInAnalysis=[issue.whyItMatters??'',...view.industryConnections.filter(entry=>(entry.evidenceRefs[0]??"")===item.ref).map(entry=>entry.explanation)].some(text=>text.includes(`${mentioned} 같은 제품`));
+      if(!namedInAnalysis){kept.push(item);continue}
+      item.analysis=launchAnalysis(null);
+      changes.push({kind:'NEUTRAL_BODY_PRODUCT_ANALYSIS',before:issue.headline,after:issue.headline,evidence:item.ref});
+      item.issue={...issue,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};kept.push(item);continue;
     }
     kept.push(item);
   }
@@ -66,7 +87,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
   const others=kept.slice(1).map(item=>`${item.company}의 ${item.topic}`);
   view.todayCore={headline:first.issue.headline,bullets:kept.map(item=>item.issue.headline),
     summary:`${aiLeadSubject(first)} 오늘 AI 산업의 핵심이다.${others.length?` ${others.join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.${tail?` ${tail}`:''}`};
-  view.industryConnections=view.industryConnections.filter(entry=>!entry.evidenceRefs.some(ref=>dropped.has(ref))).map(entry=>{const item=changed.get(entry.evidenceRefs[0]??'');return item?{...entry,explanation:item.issue.whyItMatters??entry.explanation}:entry});
+  view.industryConnections=view.industryConnections.filter(entry=>!entry.evidenceRefs.some(ref=>dropped.has(ref))).map(entry=>{const item=changed.get(entry.evidenceRefs[0]??'');return item?.analysis?{...entry,explanation:item.analysis}:entry});
   // The watch list was built one entry per item in the same order (evidence-bound articles); otherwise it is generic.
   if(view.whatToWatch.length===input.issues.length)view.whatToWatch=kept.map(item=>({...view.whatToWatch[item.watchIndex]!,headline:`${item.company} ${item.topic}`,
     ...(item.eventType===undefined&&/관련 소식$/.test(item.topic)?{watchFor:blockedPartnerText(item.topic).watch}:{})}));
