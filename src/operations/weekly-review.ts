@@ -265,9 +265,22 @@ export function withOfficialSchedule(events:CalendarEvent[],window:WeekWindow,au
   }
   return out.sort((a,b)=>a.at.localeCompare(b.at));
 }
+/**
+ * MOTUS 12/14: search demand for '주간 증시 전망' peaks Saturday–Sunday daytime (DataLab 12/5–6, 12/12–13), but the
+ * this-week feed only rolls to the next week late on Sunday, so the weekly post went out at 20:39 KST.
+ * When the this-week feed is still on the current week, the next-week feed is tried; it is used only if it covers
+ * the next week, and every attempt is audited. If it is missing or stale, the gate holds exactly as before.
+ */
+export const FF_NEXT_WEEK='https://nfs.faireconomy.media/ff_calendar_nextweek.json';
+async function calendarFeed(url:string,sourceId:string,window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[]):Promise<{events:CalendarEvent[];coversNextWeek:boolean}> {
+  try{const body=await getJson<unknown>(fetcher,url);const parsed=parseForexFactory(body,window);audit.push({sourceId,url,status:parsed.coversNextWeek?'PASS':'FAILED',count:parsed.events.length,error:parsed.coversNextWeek?null:'FEED_NOT_YET_ON_NEXT_WEEK'});return parsed}
+  catch(error){audit.push({sourceId,url,status:'FAILED',count:0,error:errText(error)});return {events:[],coversNextWeek:false}}
+}
 export async function collectCalendar(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[]):Promise<{events:CalendarEvent[];coversNextWeek:boolean}> {
-  try{const body=await getJson<unknown>(fetcher,FF_THIS_WEEK);const parsed=parseForexFactory(body,window);audit.push({sourceId:'forexfactory:thisweek',url:FF_THIS_WEEK,status:parsed.coversNextWeek?'PASS':'FAILED',count:parsed.events.length,error:parsed.coversNextWeek?null:'FEED_NOT_YET_ON_NEXT_WEEK'});return parsed}
-  catch(error){audit.push({sourceId:'forexfactory:thisweek',url:FF_THIS_WEEK,status:'FAILED',count:0,error:errText(error)});return {events:[],coversNextWeek:false}}
+  const thisWeek=await calendarFeed(FF_THIS_WEEK,'forexfactory:thisweek',window,fetcher,audit);
+  if(thisWeek.coversNextWeek)return thisWeek;
+  const nextWeek=await calendarFeed(FF_NEXT_WEEK,'forexfactory:nextweek',window,fetcher,audit);
+  return nextWeek.coversNextWeek?nextWeek:thisWeek;
 }
 
 /* ---------------- The week's MOTUS daily articles ---------------- */
