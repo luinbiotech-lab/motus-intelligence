@@ -32,4 +32,6 @@ test('titleQuotedSubject reads quotes but not apostrophes inside words',()=>{
   assert.equal(titleQuotedSubject('NVIDIA’s Rev Lebaredian on physical AI'),null);
   assert.equal(titleQuotedSubject('Why “Sovereign AI” matters'),'Sovereign AI');
   assert.equal(titleQuotedSubject('No quotes here'),null);
+  assert.equal(titleQuotedSubject('The ‘AI’ race heats up'),null);
+  assert.equal(titleQuotedSubject('Inside the “AX” plan'),null);
 });

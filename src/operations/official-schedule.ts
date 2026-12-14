@@ -47,7 +47,7 @@ export const KRX_DERIVATIVES_COVERAGE={from:'2026-11-01',to:'2027-04-30'};
  * 2026-11-18 「효성·대덕전자 코스피200 편입…내달 11일 적용」). The review runs twice a year (June·December), so no other
  * rebalance falls inside the coverage; the June 2027 date is added only once KRX announces it.
  */
-export const KOSPI200_REBALANCE_SOURCE={label:'한국거래소 코스피200 정기변경 발표(2026-11-18)',url:'https://news.mtn.co.kr/article/2026111816262536506'};
+export const KOSPI200_REBALANCE_SOURCE={label:'머니투데이방송 보도(한국거래소 코스피200 정기변경 발표, 2026-11-18)',url:'https://news.mtn.co.kr/article/2026111816262536506'};
 export const KOSPI200_REBALANCE_DATES:readonly string[]=['2026-12-11'];
 export const KOSPI200_REBALANCE_COVERAGE={from:'2026-11-18',to:'2027-04-30'};
 const QUARTERLY_MONTHS=new Set([3,6,9,12]);
