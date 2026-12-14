@@ -251,12 +251,14 @@ const RESEARCH_TASKS:Array<[RegExp,string]>=[
   [/\bmath(?:s|ematics|ematical)?\b/i,'수학'],[/\bcod(?:e|ing)[- ]generation\b/i,'코드 생성'],
 ];
 /**
- * MO-53: the phrase an official title puts in quotes ('…Into ‘One Computer’' → 'One Computer'), 2–40 characters.
+ * MO-53: the phrase an official title puts in quotes ('…Into ‘One Computer’' → 'One Computer'), 3–40 characters (a bare 'AI' is not a subject).
  * An apostrophe inside a word ('NVIDIA’s') is not an opening quote. Null when the title quotes nothing.
  */
 export function titleQuotedSubject(title:string):string|null {
   const match=title.match(/(?:^|\s)[‘“"']([^‘’“”"']{2,40})[’”"'](?=$|[\s.,:;!?])/);
-  return match?match[1]!.trim()||null:null;
+  const phrase=match?match[1]!.trim():'';
+  // A bare 'AI' or a 1–2 letter quote names nothing ('The ‘AI’ race' would read 'AI 관련 AI 인프라').
+  return phrase.length<3||/^ai$/i.test(phrase)?null:phrase;
 }
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
