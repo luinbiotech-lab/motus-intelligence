@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:da97263b83d4fae969eeb35c84a53d173a0302b33b45634fb0c744792482f94b",
+  "articleFingerprint": "sha256:75c4ffb2903c2a006436fd8541102d0fb4f5548c41b261d8823e50b40cc804f3",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-14T09:30:37.216Z",
-  "expiresAt": "2026-12-14T11:00:37.216Z",
+  "verifiedAt": "2026-12-14T10:53:44.511Z",
+  "expiresAt": "2026-12-14T12:23:44.511Z",
   "sourceAuditIds": [
     "deep:consensus:list:company",
     "deep:consensus:list:economy",
@@ -39,7 +39,7 @@
     "deep:yahoo:krx-close:006400.KS",
     "deep:yahoo:krx-close:009150.KS",
     "deep:yahoo:krx-close:053800.KQ",
-    "deep:yahoo:krx-close:068270.KS",
+    "deep:yahoo:krx-close:298380.KQ",
     "market-research:KB증권 리서치",
     "market-research:article:https://rc.kbsec.com/detailView.able?documentid=20261130155544770K",
     "market-research:article:https://www.mk.co.kr/news/stock/12233940",
@@ -54,8 +54,8 @@
     "yahoo-finance:kosdaq:query1.finance.yahoo.com",
     "yahoo-finance:kospi:query1.finance.yahoo.com"
   ],
-  "sourceAuditFingerprint": "sha256:9ce7fbcf6ce5c06225d85673f1cf219b9ed489f216d508d5968f2495a5230f51",
-  "crossVerificationFingerprint": "sha256:97f2bc00c467e54573d90f58f3840a5892d62dc41a9d6211e631bce4bf782c19",
+  "sourceAuditFingerprint": "sha256:eba957951fefaa2ac8aa928440486710955ccb832ef0561a8367811fda8cf39d",
+  "crossVerificationFingerprint": "sha256:4e9ba102556d6f8459d91e208b9ed91c834910b98cde32c2117ac115a19e0871",
   "crossVerification": {
     "schemaVersion": "1.0",
     "category": "KOREA_MARKET",
@@ -113,7 +113,7 @@
     "sourceDiversityPass": true,
     "verification": "VERIFIED",
     "reasonCodes": [],
-    "verifiedAt": "2026-12-14T09:30:37.216Z",
+    "verifiedAt": "2026-12-14T10:53:44.511Z",
     "officialPhase": "PRE_PUBLICATION",
     "reconciliation": {
       "status": "NOT_REQUIRED",
