@@ -1,9 +1,8 @@
 {
   "identity": "weekly|2026-12-07",
   "runDate": "2026-12-14",
-  "state": "REFRESHED",
+  "state": "SKIP",
+  "reason": "this week is already published",
   "postId": "8855129655340706709",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
-  "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
-  "publishCallCount": 1
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
 }
