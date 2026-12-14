@@ -233,6 +233,9 @@ export function announcedFeature(rest:string,product:string):string|null {
     if(FEATURE_STOP.test(word)||!/^[A-Za-z0-9][\w.+-]*$/.test(word))break;
     words.push(word);if(words.length===3)break;
   }
+  // A generic noun ('integration', 'support', 'availability', 'updates', 'pricing changes') is not a feature name; the
+  // caller then keeps '신규 기능' (and wider availability stays '이용 확대', #210).
+  if(words.some(word=>GENERIC_TITLE_WORD.test(word)||/^integrations?$/i.test(word)))return null;
   return words.length?words.join(' '):null;
 }
 

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {synthesizeEvidenceBoundAIEvent,titleSubject} from '../src/operations/ai-generic-synthesis.js';
+import {announcedFeature,synthesizeEvidenceBoundAIEvent,titleSubject} from '../src/operations/ai-generic-synthesis.js';
 import {aiHeadline,type KoreanAIEvent} from '../src/operations/ai-editorial-synthesis.js';
 import {titlePolicyViolations} from '../src/production/editorial-quality.js';
 
@@ -66,4 +66,10 @@ test('titles that do not repeat the product are unchanged (still "신규 기능"
   assert.deepEqual(titleSubject('Amazon SageMaker AI adds support for new instance types','SageMaker AI'),{name:'SageMaker AI'});
   const event=make('Amazon AWS','aws-whats-new','Amazon SageMaker AI adds support for new instance types','Amazon SageMaker AI now supports new instance types for training models in more regions.')!;
   assert.match(event.topic,/SageMaker AI/);
+});
+
+test('MO-50 review: generic nouns after the repeated product are not a feature name', ()=>{
+  for(const title of ['Amazon SageMaker AI announces SageMaker AI integration with Snowflake','Amazon SageMaker AI announces SageMaker AI support for P6 instances','Amazon SageMaker AI launches SageMaker AI pricing changes','Amazon SageMaker AI announces SageMaker AI availability in Seoul','Amazon SageMaker AI announces SageMaker AI HyperPod updates'])
+    assert.equal(announcedFeature(title.slice('Amazon SageMaker AI'.length),'SageMaker AI'),null,title);
+  assert.equal(announcedFeature(' announces SageMaker AI optimizer, an agent-guided experience','SageMaker AI'),'optimizer');
 });
