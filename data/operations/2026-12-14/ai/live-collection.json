@@ -1,14 +1,26 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-14",
   "observedDate": "2026-12-14",
   "category": "AI_INTELLIGENCE",
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "sourceRun": "49246189584",
+  "sourceCommit": "fbf2c63bb7cc39df2711c5d552935accd1b321bc",
+  "previousFingerprint": "sha256:f8562c5c50ecb62bc38cbec21bcead2cf2e480bbf5c9117224264d84083fcd1f",
+  "fingerprint": "sha256:6c5ecd7b8f110006fd8be5d0b3c8dd139d8dcc0f4ebc3ef3a0da69cc51977125",
+  "correction": {
+    "titleBefore": "구글의 AI 협력 확대, AI 시장 구도를 바꿀까",
+    "titleAfter": "구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까",
+    "changes": [
+      {
+        "kind": "RENAMED_TITLE_PARTNER",
+        "before": "구글, AI 협력 확대",
+        "after": "구글, Farm Bureau와의 AI 협력",
+        "evidence": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
+      }
+    ]
+  },
+  "publishCallCount": 0
 }

@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:f8562c5c50ecb62bc38cbec21bcead2cf2e480bbf5c9117224264d84083fcd1f",
+  "articleFingerprint": "sha256:6c5ecd7b8f110006fd8be5d0b3c8dd139d8dcc0f4ebc3ef3a0da69cc51977125",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-14T08:40:16.918Z",
-  "expiresAt": "2026-12-14T10:10:16.918Z",
+  "verifiedAt": "2026-12-14T13:29:35.465Z",
+  "expiresAt": "2026-12-14T14:59:35.465Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:10",
