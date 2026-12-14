@@ -18,8 +18,10 @@ export interface ProductionVerificationArtifact {
 }
 /** Sources that can corroborate the article's core claims; supplementary context is excluded. */
 export function coreEvidenceSources<T extends {url:string;role?:'SUPPLEMENTARY'}>(sources:readonly T[]):T[]{return sources.filter(source=>source.role!=='SUPPLEMENTARY')}
-export function buildProductionVerification(payload:LiveDailyPayload,sourceMode:LiveSourceMode,audit:InternalSourceAuditEntry[],verifiedAt:string,crossVerification:KoreaCrossVerificationArtifact|null=null,operationDate=payload.unit.observedDate):ProductionVerificationArtifact {
- const unit=payload.unit,reasons=validateLiveDailyPayload(unit.category,payload,verifiedAt),urls=unit.viewModel.sources.map(source=>source.url),passed=new Set(audit.filter(item=>item.status==='PASS').map(item=>canonical(item.url))),html=unit.render.html;
+export function buildProductionVerification(payload:LiveDailyPayload,sourceMode:LiveSourceMode,audit:InternalSourceAuditEntry[],verifiedAt:string,crossVerification:KoreaCrossVerificationArtifact|null=null,operationDate=payload.unit.observedDate,
+  /** Freshness is judged at this time. An owner-requested re-render of a published post passes the publishing run's verification time. */
+  freshnessAt=verifiedAt):ProductionVerificationArtifact {
+ const unit=payload.unit,reasons=validateLiveDailyPayload(unit.category,payload,freshnessAt),urls=unit.viewModel.sources.map(source=>source.url),passed=new Set(audit.filter(item=>item.status==='PASS').map(item=>canonical(item.url))),html=unit.render.html;
  const coreSources=coreEvidenceSources(unit.viewModel.sources),sourceDomains=new Set(coreSources.map(source=>providerDomain(source.url))),sourceDiversityPass=sourceDomains.size>=2;
  const provenancePass=sourceMode!=='snapshot'&&urls.length>0&&urls.every(url=>passed.has(canonical(url)))&&sourceDiversityPass;
  const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&urls.every(url=>renderedLinks.has(canonical(url)));

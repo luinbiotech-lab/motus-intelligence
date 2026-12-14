@@ -135,6 +135,10 @@ test('official-source AI pipeline publishes a verified, evidence-bound Korean ar
     assert.equal(quality.pass,true,quality.reasons.join(';'));assert.ok(quality.visibleText.length>=700&&quality.proseBlockCount>=4,`len=${quality.visibleText.length} blocks=${quality.proseBlockCount}`);
     assert.doesNotMatch(quality.visibleText,/MOTUS 분석|공식 AI 채널 \d+곳/);assert.doesNotMatch(quality.visibleText,/rolling out the AI assistant|will provide 50 megawatts/);
     assert.equal(buildProductionVerification(result.payload!,'internal',result.audit,at).verification,'VERIFIED');
+    // 12/14: a correction days later is judged fresh at the original verification time, never at today's date.
+    const later=new Date(Date.parse(at)+5*86400000).toISOString(),payload=result.payload!;
+    assert.ok(buildProductionVerification(payload,'internal',result.audit,later).unresolvedConflicts.includes('stale or future observed date'));
+    assert.equal(buildProductionVerification(payload,'internal',result.audit,later,null,payload.unit.observedDate,at).verification,'VERIFIED');
   }finally{await rm(root,{recursive:true,force:true})}
 });
 
