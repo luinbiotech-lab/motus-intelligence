@@ -540,9 +540,12 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   const koreaLink=usKoreaLink(view);if(koreaLink)paragraphs.push(koreaLink);
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
-    const upCount=sectors.filter(item=>item.value>0).length;
+    const upCount=sectors.filter(item=>item.value>0).length,downCount=sectors.filter(item=>item.value<0).length;
     const move=(value:number)=>value===0?'보합':usUpDown(value,'상승');
-    sectorHead=`${strongest.label} ${move(strongest.value)}·${weakest.label} ${move(weakest.value)}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
+    // MO-76: when every sector moved the same way, 'X 하락·Y 하락…11개 중 0개 상승' read the smallest fall as the lead.
+    sectorHead=downCount===sectors.length?`업종 ${sectors.length}개 모두 하락…${weakest.label} ${usPct(weakest.value)}% 하락 가장 커`
+      :upCount===sectors.length?`업종 ${sectors.length}개 모두 상승…${strongest.label} ${usPct(strongest.value)}% 상승 가장 커`
+      :`${strongest.label} ${move(strongest.value)}·${weakest.label} ${move(weakest.value)}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
     sectorParagraphs.push(usSectorSentence(sectors,upCount));
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
