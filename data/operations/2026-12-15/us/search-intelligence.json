@@ -1,0 +1,17 @@
+{
+  "collectedAt": "2026-12-14T23:45:27.568Z",
+  "signalDate": "2026-12-14",
+  "provider": "NAVER_DATALAB",
+  "freshness": "PREVIOUS_DAY_NAVER_SIGNAL",
+  "fallbackReason": null,
+  "warnings": [],
+  "orderedTopicIds": [
+    "us:index:nasdaq",
+    "us:index:sp500",
+    "us:10y",
+    "us:index:dow-jones"
+  ],
+  "selectedSecondaryTopicId": "us:index:sp500",
+  "factsChanged": false,
+  "gateOverride": false
+}
