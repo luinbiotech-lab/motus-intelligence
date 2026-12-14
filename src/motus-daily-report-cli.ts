@@ -30,6 +30,7 @@ import {DRIVE_ROOT_FOLDER,GoogleDriveClient,driveCredentialsFromEnvironment} fro
 import {GoogleBloggerApiAdapter,isPublicBloggerPostUrl,type BloggerPublishingConfig} from './services/blogger.js';
 import type {WeeklySection} from './operations/weekly-review.js';
 import {planCategory,verifiedCandidate,type CategoryPlan} from './operations/daily-report-plan.js';
+import {dailyReportBlogPost,reportDoneEntry} from './operations/daily-report-mode.js';
 
 const args=process.argv.slice(2),value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'',execute=args.includes('--execute'),replace=args.includes('--replace'),finalAttempt=args.includes('--final-attempt'),allowPartial=finalAttempt||replace||args.includes('--allow-partial');
@@ -43,14 +44,16 @@ const done=async(result:Record<string,unknown>):Promise<never>=>{
   console.log(JSON.stringify({date,...result}));process.exit(failed?1:0);
 };
 const record=async(entry:{event:string;postId:string|null;publicPostUrl:string|null;title:string;detail:string})=>execute&&appendFile(ledgerPath,JSON.stringify({date,at:new Date().toISOString(),attemptId:process.env.GITHUB_RUN_ID??'LOCAL',...entry})+'\n','utf8');
-const prior=existsSync(ledgerPath)?(await readFile(ledgerPath,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line) as {event:string;postId:string|null;publicPostUrl:string|null}):[];
+const prior=existsSync(ledgerPath)?(await readFile(ledgerPath,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line) as {event:string;postId:string|null;publicPostUrl:string|null;detail?:string}):[];
+// 2026-12-13 (indexing fix): config/daily-report.json blogPost=false → PDF + Telegram only, no new blog post.
+const blogPost=dailyReportBlogPost(existsSync(resolve('config/daily-report.json'))?await readFile(resolve('config/daily-report.json'),'utf8'):null);
 let postId:string|null=null,title='';
 try{
-  const published=prior.find(item=>item.event==='PUBLISHED'||item.event==='SKIPPED_EXISTING');
+  const published=reportDoneEntry(prior);
   if(replace){
     if(!published?.postId||!published.publicPostUrl)await done({state:'HOLD',reasons:['REPLACE_WITHOUT_PUBLISHED_POST'],publishCallCount:0});
     if(prior.some(item=>item.event==='REPLACED'))await done({state:'SKIP',reason:'this date was already replaced once',publicPostUrl:published!.publicPostUrl,publishCallCount:0});
-  }else if(published)await done({state:'SKIP',reason:'daily report already published',publicPostUrl:published.publicPostUrl,publishCallCount:0});
+  }else if(published)await done({state:'SKIP',reason:published.event==='PDF_ONLY'?'daily report PDF already made':'daily report already published',publicPostUrl:published.publicPostUrl,...(published.event==='PDF_ONLY'?{pdf:published.detail}:{}),publishCallCount:0});
   // The day's expected categories (owner decision): Monday Korea + AI, Tuesday-Friday all three, weekend none.
   const weekday=new Date(date+'T00:00:00Z').getUTCDay(),expected=expectedCategories(weekday);
   if(!expected.length)await done({state:'SKIP',reason:'no daily report on weekends',publishCallCount:0});
@@ -87,7 +90,7 @@ try{
     return renderDailyReportArticle({date,title,subtitle:'국내·미국 증시와 AI 산업을 한 번에 보는 하루 정리',lead,sections,...(heroImage?{heroImage:{...heroImage,alt:`MOTUS 데일리 리포트 ${month}월 ${day}일 대표 이미지`}}:{}),sources:links.map(link=>({label:`${dailyKind(link.category)} — ${link.title}`,url:link.url}))}).html;
   };
   article({url:'https://drive.google.com/',fileName:pdf.fileName});
-  if(!execute||process.env.MOTUS_LIVE_PUBLISH_ENABLED!=='true')await done({state:'SIMULATED',mode:replace?'REPLACE':'PUBLISH',title,fileName:pdf.fileName,pages:pdf.pages,missing,noData,dataReasons,publishCallCount:0});
+  if(!execute||process.env.MOTUS_LIVE_PUBLISH_ENABLED!=='true')await done({state:'SIMULATED',mode:replace?'REPLACE':blogPost?'PUBLISH':'PDF_ONLY',title,fileName:pdf.fileName,pages:pdf.pages,missing,noData,dataReasons,publishCallCount:0});
   const blogId=process.env.BLOGGER_BLOG_ID?.trim(),credentials=driveCredentialsFromEnvironment();
   if(!blogId||!process.env.BLOGGER_CLIENT_ID||!process.env.BLOGGER_CLIENT_SECRET||!process.env.BLOGGER_REFRESH_TOKEN)await done({state:'HOLD',reasons:['BLOGGER_CREDENTIALS_MISSING'],publishCallCount:0});
   if(!credentials)await done({state:'HOLD',reasons:['DRIVE_NOT_CONFIGURED'],publishCallCount:0});
@@ -129,6 +132,11 @@ try{
   const upload=await drive.uploadPdf({name:pdf.fileName,bytes,folderPath:[DRIVE_ROOT_FOLDER,date.slice(0,4),'Daily','Report'],description:title});
   if(!(await drive.verifyPublic(upload)))throw new Error('PDF_PUBLIC_READ_FAILED');
   const html=article({url:upload.webViewLink,fileName:pdf.fileName});
+  if(!blogPost&&!replace){
+    // PDF + Telegram only: the Drive link is the result; no Blogger post is created (Telegram step reads daily-report.json).
+    await record({event:'PDF_ONLY',postId:null,publicPostUrl:null,title,detail:upload.webViewLink});
+    await done({state:'PDF_ONLY',title,pdf:upload.webViewLink,fileName:pdf.fileName,pages:check.pages,missing,noData,verification,publishCallCount:0});
+  }
   await writeFile(join(root,'daily-report-article.html'),html,'utf8');
   if(replace){
     const target=published!,before=await google.readPost(target.postId!,config);

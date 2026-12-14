@@ -4,7 +4,7 @@ import {MOTUS_DISPLAY_NAME} from '../content/publisher-schema.js';
 import {renderMarketTrendSection} from './motus.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {assertNoAiTone} from '../quality/ai-tone.js';
-import {relatedCategoryHubs} from './related-posts.js';
+import {ARCHIVE_PAGE_URL,relatedCategoryHubs} from './related-posts.js';
 import {renderKoreaPressArticle,renderUSPressArticle,renderAIPressArticle} from './press-article.js';
 
 const BODY='font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere';
@@ -85,7 +85,7 @@ export function renderAIEditorialArticle(view:AIIntelligenceDailyViewModel):Dail
 export function renderAIEditorialArticleLegacy(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
   const deep=view.deepSections??[],seen=new Set<string>([normalized(view.todayCore.summary)]),parts=[masthead(view.title,view.subtitle,view.displayLabel,view.issueDate)+heroFigure(view.heroImage),lead(view.todayCore.summary)];
   const stocks=deep.find(item=>item.key==='ai-stocks'),research=deep.find(item=>item.key==='ai-broker-research'),firstCard=research?.paragraphs.find(p=>p.report?.target)?.report;
-  parts.push(keyPoints([stocks?.paragraphs[0]?.text??'',view.issues.length?`공식 발표: ${view.issues.slice(0,3).map(issue=>issue.headline).join(' / ')}.`:'',firstCard?`증권가: ${firstCard.company??firstCard.title} 목표주가 ${firstCard.target}원(${firstCard.broker}${firstCard.rating?`, ${firstCard.rating}`:''}) 등 AI 수요 리포트 ${research!.paragraphs.length}건.`:'']));
+  parts.push(keyPoints([stocks?.paragraphs[0]?.text??'',view.issues.length?`공식 발표: ${view.issues.slice(0,3).map(issue=>issue.headline).join(' / ')}.`:'',firstCard?`증권가: ${firstCard.company??`「${firstCard.title}」 리포트`} 목표주가 ${firstCard.target}원(${firstCard.broker}${firstCard.rating?`, ${firstCard.rating}`:''}) 등 AI 수요 리포트 ${research!.paragraphs.length}건.`:'']));
   for(const item of deep.filter(item=>item.placement==='early'))parts.push(deepSection(item));
   // With the day's market issue explained by brokers, official announcements are reported as facts only.
   const issueLed=deep.some(item=>item.key==='ai-issue');
@@ -217,7 +217,7 @@ export function relatedPosts(posts:Array<{title:string;url:string;label:string;p
   const items=(posts??[]).filter(post=>/^https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[\w.-]+\.html$/.test(post.url)&&post.title&&!unsafe.test(post.title)&&!unsafe.test(post.label)).filter(post=>{try{assertNewsletterPublicHtmlSafe(`<article>${block([post])}</article>`);return true}catch{return false}}).slice(0,6);
   if(!items.length)return '';
   // Category pages follow the post list (crawl hubs, 2026-11-11); their URLs are fixed, never taken from the feed.
-  const hubs=relatedCategoryHubs(currentLabel).map(hub=>`<a href="${attr(hub.url)}" style="${LINK}">${esc(hub.label)} 전체 보기</a>`).join(' · ');
+  const hubs=relatedCategoryHubs(currentLabel).map(hub=>`<a href="${attr(hub.url)}" style="${LINK}">${esc(hub.url===ARCHIVE_PAGE_URL?hub.label:`${hub.label} 전체 보기`)}</a>`).join(' · ');
   return block(items).replace(/<\/section>\s*$/,`<p data-section="category-hubs" style="margin:4px 0 0;font-size:15px">${hubs}</p></section>`);
 }
 /** Daily report (owner decision 2026-11-04): one post a day in the '리포트' category with the combined PDF and the day's articles. */

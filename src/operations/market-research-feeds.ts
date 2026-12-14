@@ -24,9 +24,18 @@ export function selectMarketResearch(xml:string,feed:ResearchFeed,at:string,limi
  const now=Date.parse(at);if(!Number.isFinite(now))return [];
  return parseFeed(xml).filter(item=>{
   if(!isOfficialLink(item.link,feed.domains)||!relevant[feed.region].test(item.title))return false;
-  const time=Date.parse(item.publishedAt);
+  const time=firstPublished(item.link,item.publishedAt);
   return Number.isFinite(time)&&time<=now+300000&&now-time<=72*3600000;
- }).slice(0,limit).map(item=>({publisher:feed.publisher,headline:item.title.slice(0,220),url:item.link,publishedAt:new Date(Date.parse(item.publishedAt)).toISOString(),kind:feed.kind,sourceFeed:feed.url}));
+ }).slice(0,limit).map(item=>({publisher:feed.publisher,headline:item.title.slice(0,220),url:item.link,publishedAt:new Date(firstPublished(item.link,item.publishedAt)).toISOString(),kind:feed.kind,sourceFeed:feed.url}));
+}
+/** 2026-12-11: CNBC's RSS re-dated a 12/04 article (/2026/12/04/ in the URL) to 12/10 after an update, so a week-old story was
+ *  cited as "(2026-12-10)". When the link carries its own /YYYY/MM/DD/ date earlier than the feed date, that first-publication day wins. */
+export function firstPublished(link:string,feedDate:string):number {
+ const feedTime=Date.parse(feedDate),m=link.match(/\/(20\d{2})[\/-](\d{2})[\/-](\d{2})(?:[\/-]|$)/);
+ if(!m)return feedTime;
+ const urlTime=Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3]));
+ if(!Number.isFinite(urlTime)||!Number.isFinite(feedTime))return feedTime;
+ return urlTime+86400000<=feedTime?urlTime:feedTime;
 }
 export async function collectMarketResearch(region:MarketResearchRegion,at:string,fetcher:typeof fetch=fetch,feeds:readonly ResearchFeed[]=MARKET_RESEARCH_FEEDS):Promise<MarketResearchResult>{
  const entries:MarketResearchEntry[]=[],audit:MarketResearchAudit[]=[];
@@ -37,7 +46,7 @@ export async function collectMarketResearch(region:MarketResearchRegion,at:strin
    const text=await response.text();if(text.length>2000000)throw new Error('FEED_OVERSIZED');
    const selected=selectMarketResearch(text,feed,at);
    entries.push(...selected);audit.push({publisher:feed.publisher,url:feed.url,status:'PASS',count:selected.length,error:null});
-  }catch(error){audit.push({publisher:feed.publisher,url:feed.url,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'})}
+  }catch(error){audit.push({publisher:feed.publisher,url:feed.url,status:'FAILED',count:0,error:feedError(error)})}
  }
  return {entries:[...new Map(entries.map(e=>[e.url,e])).values()].slice(0,8),audit};
 }
@@ -66,7 +75,7 @@ export async function collectKbBrokerResearch(at:string,fetcher:typeof fetch=fet
    entries.push({publisher:'KB증권 리서치',headline:kind+' · '+title.slice(0,180),url:'https://rc.kbsec.com/detailView.able?documentid='+id,publishedAt:iso,kind:'BROKER_RESEARCH',sourceFeed:feed,...(bullets.length?{evidence:bullets}:{})});
   }
   return {entries,audit:[{publisher:'KB증권 리서치',url:feed,status:'PASS',count:entries.length,error:null}]};
- }catch(error){return {entries:[],audit:[{publisher:'KB증권 리서치',url:feed,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'}]}}
+ }catch(error){return {entries:[],audit:[{publisher:'KB증권 리서치',url:feed,status:'FAILED',count:0,error:feedError(error)}]}}
 }
 
 /** First-party Goldman Sachs public Insights article references. The HTML card's
@@ -91,5 +100,15 @@ export async function collectGoldmanBrokerResearch(at:string,fetcher:typeof fetc
    if(entries.length>=3)break;
   }
   return {entries,audit:[{publisher:'Goldman Sachs',url:feed,status:'PASS',count:entries.length,error:null}]};
- }catch(error){return {entries:[],audit:[{publisher:'Goldman Sachs',url:feed,status:'FAILED',count:0,error:error instanceof Error&&/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message)?error.message:'FEED_FETCH_FAILED'}]}}
+ }catch(error){return {entries:[],audit:[{publisher:'Goldman Sachs',url:feed,status:'FAILED',count:0,error:feedError(error)}]}}
+}
+/** Clark M10 12/9: 'FEED_FETCH_FAILED' hid why KB failed three days running while the same request from a runner
+ * answered 200 in ~1.5s. Keep the known codes, name a timeout, and append only a bare system error code (never a
+ * message or URL). */
+export function feedError(error:unknown):string {
+ if(!(error instanceof Error))return 'FEED_FETCH_FAILED';
+ if(/^FEED_(?:HTTP_\d{3}|OVERSIZED)$/.test(error.message))return error.message;
+ if(error.name==='TimeoutError'||error.name==='AbortError')return 'FEED_TIMEOUT';
+ const cause=(error as {cause?:{code?:unknown}}).cause?.code;
+ return typeof cause==='string'&&/^[A-Z][A-Z0-9_]{2,40}$/.test(cause)?'FEED_FETCH_FAILED:'+cause:'FEED_FETCH_FAILED';
 }

@@ -254,6 +254,44 @@ export class GoogleBloggerApiAdapter implements BloggerAdapter {
     if(post.id!==postId||!isPublicBloggerPostUrl(post.url))throw new Error('Blogger publish response missing article permalink');return {postId,publicPostUrl:post.url!,publishedAt:post.published??post.updated??new Date().toISOString()};
   }
 
+  /** All live posts (title, permalink, labels, published) without bodies — for the archive page and consolidation. */
+  async listLivePosts(config:BloggerPublishingConfig):Promise<Array<{postId:string;title:string;url:string;labels:string[];publishedAt:string}>> {
+    const blogId=config.blogId?.trim();if(!blogId)throw new Error('missing Blogger blogId');const accessToken=await this.resolveAccessToken(config);
+    const items:Array<{postId:string;title:string;url:string;labels:string[];publishedAt:string}>=[];let pageToken:string|undefined;
+    do{const endpoint=new URL(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(blogId)}/posts`);endpoint.searchParams.set('status','live');endpoint.searchParams.set('fetchBodies','false');endpoint.searchParams.set('maxResults','50');if(pageToken)endpoint.searchParams.set('pageToken',pageToken);
+      const response=await this.fetcher(endpoint,{headers:{authorization:`Bearer ${accessToken}`}});if(!response.ok)throw new Error(`Blogger live post list ${response.status}: ${safeGoogleApiError(await response.text())}`);
+      const page=await response.json() as GoogleBloggerPostList;for(const post of page.items??[])if(post.id&&post.title&&isPublicBloggerPostUrl(post.url))items.push({postId:post.id,title:post.title,url:post.url!,labels:post.labels??[],publishedAt:post.published??post.updated??''});
+      pageToken=page.nextPageToken}while(pageToken);
+    return items;
+  }
+
+  /** Returns a published post to draft (reversible: publishDraftPost restores it). Read back as DRAFT. */
+  async revertPost(postId:string,config:BloggerPublishingConfig):Promise<BloggerPostReadback> {
+    const blogId=config.blogId?.trim();if(!blogId)throw new Error('missing Blogger blogId');if(!postId.trim())throw new Error('missing Blogger postId');const accessToken=await this.resolveAccessToken(config);
+    const endpoint=new URL(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(blogId)}/posts/${encodeURIComponent(postId)}/revert`);
+    const response=await this.fetcher(endpoint,{method:'POST',headers:{authorization:`Bearer ${accessToken}`}});if(!response.ok)throw new Error(`Blogger revert ${response.status}: ${safeGoogleApiError(await response.text())}`);
+    return this.readPost(postId,config);
+  }
+
+  async listPages(config:BloggerPublishingConfig):Promise<Array<{pageId:string;title:string;url:string|null;status:string;content:string}>> {
+    const blogId=config.blogId?.trim();if(!blogId)throw new Error('missing Blogger blogId');const accessToken=await this.resolveAccessToken(config);
+    const endpoint=new URL(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(blogId)}/pages`);endpoint.searchParams.set('fetchBodies','true');endpoint.searchParams.append('status','live');endpoint.searchParams.append('status','draft');endpoint.searchParams.set('view','ADMIN');
+    const response=await this.fetcher(endpoint,{headers:{authorization:`Bearer ${accessToken}`}});if(!response.ok)throw new Error(`Blogger page list ${response.status}: ${safeGoogleApiError(await response.text())}`);
+    const body=await response.json() as {items?:GoogleBloggerPost[]};
+    return (body.items??[]).filter(page=>page.id).map(page=>({pageId:page.id!,title:page.title??'',url:isPublicBloggerPostUrl(page.url)?page.url!:null,status:page.status??'',content:page.content??''}));
+  }
+
+  /** Inserts a published page (isDraft=false) or updates an existing one; read back from the page list. */
+  async upsertPage(input:{pageId:string|null;title:string;content:string},config:BloggerPublishingConfig):Promise<{pageId:string;title:string;url:string|null;status:string;content:string}> {
+    const blogId=config.blogId?.trim();if(!blogId)throw new Error('missing Blogger blogId');const accessToken=await this.resolveAccessToken(config);
+    const endpoint=new URL(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(blogId)}/pages${input.pageId?`/${encodeURIComponent(input.pageId)}`:''}`);
+    if(input.pageId)endpoint.searchParams.set('publish','true');else endpoint.searchParams.set('isDraft','false');
+    const response=await this.fetcher(endpoint,{method:input.pageId?'PATCH':'POST',headers:{authorization:`Bearer ${accessToken}`,'content-type':'application/json'},body:JSON.stringify({title:input.title,content:input.content})});
+    if(!response.ok)throw new Error(`Blogger page ${input.pageId?'update':'insert'} ${response.status}: ${safeGoogleApiError(await response.text())}`);
+    const page=await response.json() as GoogleBloggerPost;if(!page.id)throw new Error('Blogger page response missing id');
+    const readback=(await this.listPages(config)).find(item=>item.pageId===page.id);if(!readback)throw new Error('Blogger page readback missing');return readback;
+  }
+
   async healthCheck(config:BloggerPublishingConfig):Promise<{state:'PASS';checkedAt:string}> {await this.resolveAccessToken(config);return {state:'PASS',checkedAt:new Date().toISOString()}}
 
   private readConfigured(environmentVariable:string|null|undefined):string|undefined {

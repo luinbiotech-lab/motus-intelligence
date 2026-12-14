@@ -1,6 +1,6 @@
 # 미국 주식시장 마감 리포트 — Sprint 2H
 
-미국 마감 자료를 수동 입력하거나 일부 공식 어댑터로 수집하여 검증 → claim 단위 교차검증 → 조건부 한국시장 영향 → 사람 검수표 → publish-ready 초안 → 공개용 editorial 출력 → 내부 관리자용 A4 MASTER 리서치 포스터까지 만드는 **비공개 로컬 CLI**입니다. 공개 채널은 `MOTUS | What Moves the World`이며 `https://motusnova.blogspot.com/`을 사용합니다. Engine과 MOTUS Blog Publisher는 공통 content schema만 공유하고 Publisher는 별도 계층으로 유지합니다. 실제 Blogger 쓰기는 preview와 사람 승인을 거친 뒤, blogId와 OAuth credential이 모두 환경 변수에 있을 때만 실행합니다.
+미국 마감 자료를 수동 입력하거나 일부 공식 어댑터로 수집하여 검증 → claim 단위 교차검증 → 조건부 한국시장 영향 → 사람 검수표 → publish-ready 초안 → 공개용 editorial 출력 → 내부 관리자용 A4 MASTER 리서치 포스터까지 만드는 **비공개 로컬 CLI**입니다. 공개 채널은 `MOTUS | What Moves the World`이며 [MOTUS 블로그](https://motusnova.blogspot.com/)([전체 기사 모음](https://motusnova.blogspot.com/p/motus-archive.html))와 [MOTUS 증시 브리핑 웹앱](https://luinbiotech-lab.github.io/motus-intelligence/)을 사용합니다. Engine과 MOTUS Blog Publisher는 공통 content schema만 공유하고 Publisher는 별도 계층으로 유지합니다. 실제 Blogger 쓰기는 preview와 사람 승인을 거친 뒤, blogId와 OAuth credential이 모두 환경 변수에 있을 때만 실행합니다.
 
 ## 실행
 
