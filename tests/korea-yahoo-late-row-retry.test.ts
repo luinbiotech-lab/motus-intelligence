@@ -29,8 +29,8 @@ test('MO-41: same-evening run re-queries a missing KOSDAQ row and passes once Ya
   assert.deepEqual(result.observations.map(x=>[x.field,x.value]),[['KOSPI',4697.51],['KOSDAQ',901.2]]);
   assert.deepEqual(sleeps,[90000]);
   const kosdaq=result.audit.filter(x=>x.sourceId.includes('kosdaq'));
-  assert.deepEqual(kosdaq.map(x=>[x.status,x.attempt]),[['FAILED',1],['FAILED',1],['PASS',2]]);
-  assert.match(kosdaq[0]!.detail??'',/^lastRow=2026-11-24;quoteTime=2026-11-25 15:20 KST;quotePrice=present$/);
+  assert.deepEqual(kosdaq.map(x=>[x.status,x.attempt]),[['SUPERSEDED',1],['SUPERSEDED',1],['PASS',2]]);
+  assert.match(kosdaq[0]!.detail??'',/^lastRow=2026-11-24;quoteTime=2026-11-25 15:20 KST;quotePrice=present;supersededBy=https:\/\/query1\.finance\.yahoo\.com\//);
 });
 
 test('MO-41: retries are bounded and the run still fails closed with the same reason code',async()=>{

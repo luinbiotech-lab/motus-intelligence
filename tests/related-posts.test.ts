@@ -37,7 +37,22 @@ test('rendered block links up to six posts plus category pages, current category
   const count=(html.match(/<li /g)??[]).length;assert.ok(count>=5&&count<=6,String(count));
   assert.match(html,/data-section="category-hubs"/);
   const hubs=[...html.matchAll(/href="(https:\/\/motusnova\.blogspot\.com\/search\/label\/[^"]+)"/g)].map(m=>decodeURIComponent(m[1]!.split('/label/')[1]!));
-  assert.deepEqual(hubs,['미국증시','국내증시','AI 인텔리전스','리포트']);
-  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','리포트']);
+  assert.deepEqual(hubs,['미국증시','국내증시','AI 인텔리전스','주간 증시']);
+  assert.deepEqual(relatedCategoryHubs('').map(h=>h.label),['국내증시','미국증시','AI 인텔리전스','주간 증시','전체 기사 모음']);
+  assert.ok(html.includes('href="https://motusnova.blogspot.com/p/motus-archive.html"'),'crawlable archive hub');
+  assert.ok(html.includes('>전체 기사 모음</a>')&&!html.includes('전체 기사 모음 전체 보기'));
   assert.equal(relatedPosts([], '미국증시'),'');
+});
+
+test('M7 12/13: this week\'s outlook is always among the first four links of a daily article', ()=>{
+  const weekly={title:'주간 증시 전망(12/14~12/18)｜마이크론 실적 주목',url:'https://motusnova.blogspot.com/2026/12/weekly-1213.html',label:'주간 증시',published:'2026-12-13'};
+  const daily=(i:number,label:string,published:string)=>({title:`기사 ${i}`,url:`https://motusnova.blogspot.com/2026/12/d-${i}.html`,label,published});
+  const feed=[daily(1,'미국증시','2026-12-15'),daily(2,'AI 인텔리전스','2026-12-15'),daily(3,'국내증시','2026-12-14'),daily(4,'리포트','2026-12-14'),weekly,...archive];
+  const picked=pickRelatedPosts(feed,'국내증시','2026-12-15');
+  assert.equal(picked[2]!.url,weekly.url,'third slot, inside the four links the press layout shows');
+  assert.equal(picked.filter(p=>p.url===weekly.url).length,1);
+  assert.equal(picked[3]!.url,'https://motusnova.blogspot.com/2026/12/d-3.html','previous Korea edition still linked');
+  // More than 7 days old: not forced in; the weekly post itself never links to itself this way.
+  assert.ok(!pickRelatedPosts(feed,'국내증시','2026-12-22').slice(0,3).some(p=>p.url===weekly.url));
+  assert.ok(!pickRelatedPosts(feed,'주간 증시','2026-12-15').slice(0,3).some(p=>p.url===weekly.url&&p.published>='2026-12-15'));
 });

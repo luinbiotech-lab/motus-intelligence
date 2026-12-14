@@ -23,3 +23,11 @@ test('old labelled FX sentences are dropped from the PDF readings',async()=>{
   const {ownSentences}=await import('../src/reports/daily-pdf.js');
   assert.equal(ownSentences('원·달러 환율은 0.9원 내렸다(원화 강세). 환율 배경: 이유를 설명한 문장은 수집되지 않았다(원인 미확인). MOTUS 해석(추정): 외국인 수급과 환율이 같은 방향으로 움직였다. 다음 거래일 관전 포인트(전망 아님): 1,330원을 넘는지.'),'원·달러 환율은 0.9원 내렸다(원화 강세).');
 });
+
+// 12/8 daily report FAILED AI_TONE: '전망 아님' came from the U.S. risks paragraph label (run 48033115065).
+test('the Korea-link label of a U.S. risk paragraph is not printed as a checkpoint', () => {
+  const text='국내 시장 연결(증권사 아침 리포트 인용, MOTUS 전망 아님): SK증권은 12월 8일 「SK증권 아침에 슥_2026.12.08」에서 “외국인·기관 순매도에 지수가 밀렸다”고 분석했다.';
+  const out=plainCheckpoint(text);
+  assert.ok(out.startsWith('SK증권은 12월 8일'));
+  assert.deepEqual(aiTonePhrasesIn(`<p>${out}</p>`),[]);
+});

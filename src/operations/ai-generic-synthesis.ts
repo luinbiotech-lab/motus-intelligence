@@ -9,7 +9,7 @@
  */
 import type {KoreanAIEvent} from './ai-editorial-synthesis.js';
 import type {AIEvidenceBasis} from './ai-sources.js';
-import {summarizeAnnouncement} from './ai-announcement.js';
+import {rolloutPlace,summarizeAnnouncement} from './ai-announcement.js';
 
 export interface EvidenceBoundAIInput {
   topicId:string;publisher:string;sourceId:string;title:string;link:string;publishedAt:string;
@@ -18,7 +18,7 @@ export interface EvidenceBoundAIInput {
   fallbackReason?:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT';
 }
 
-export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'investment'|'research'|'security'|'policy'|'education';
+export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'manufacturing'|'investment'|'research'|'security'|'policy'|'education';
 
 const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'infrastructure',pattern:/\b(?:data ?cent(?:er|re)s?|supercomput\w*|compute capacity|expands? compute|ai factor(?:y|ies)|gpu clusters?|gigawatts?|infrastructure|sovereign (?:ai|cloud)|compute for)\b/i},
@@ -28,6 +28,8 @@ const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'education',pattern:/\b(?:literacy|skilling|upskill\w*|training programs?|skills? (?:training|programs?)|curricul\w*|educators?|teachers?|classrooms?|librar(?:y|ies))\b/i},
   {type:'launch',pattern:/\b(?:launch(?:es|ed)?|introduc(?:es|ed|ing)|unveil(?:s|ed)?|announc(?:es|ed|ing)|now (?:generally )?available|general availability|now supports?|adds? support|releas(?:es|ed)|debuts?|rolls? out)\b/i},
   {type:'adoption',pattern:/\b(?:deploy(?:s|ed|ing|ment)? (?:across|to|at)|adopt(?:s|ed|ion)?|putting [\w\s]+ to work|selects?|chooses?|case study)\b/i},
+  // PR #198: a supplier / manufacturing post ('American Manufacturing Needs You, NVIDIA’s Suppliers Say') is not an investment announcement; checked after the investment, launch and adoption rules so 'invests in …' or 'Introducing … for manufacturing' keep their type.
+  {type:'manufacturing',pattern:/\b(?:manufactur\w*|suppliers?|supply[- ]chains?|reindustriali[sz]\w*|reshoring|onshoring|fabs?\b|foundr(?:y|ies))/i},
   {type:'research',pattern:/\b(?:research|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
   {type:'policy',pattern:/\b(?:government|public sector|policy|regulat\w*|nation(?:al|s)?|sovereignty|ministry)\b/i},
 ];
@@ -41,6 +43,8 @@ const TYPE_KO:Record<AIEventType,{topic:string;short:string;analysis:(ctx:Analys
     analysis:ctx=>`MOTUS 분석: 협력 발표는 실제 공동 고객과 매출로 이어질 때 의미가 커진다.${ctx.orgs?` ${ctx.orgs} 등이 함께 언급된 만큼, 각 사의 제품이 어떤 고객층에 함께 공급되는지가 후속 판단의 기준이 된다.`:''}`},
   adoption:{topic:'기업 AI 도입 사례',short:'AI 도입',watch:'도입 범위와 비용 절감·생산성 지표, 다른 고객으로의 확산 여부를 확인할 필요가 있다.',
     analysis:ctx=>`MOTUS 분석: 도입 사례는 AI가 시범 단계를 넘어 실제 업무 흐름에 들어가는지를 보여 주는 신호다.${ctx.orgs?` ${ctx.orgs}의 사례가 반복 가능한 성과로 확인되면 같은 산업의 다른 기업으로 확산될 여지가 있다.`:''} 다만 공개된 성과 지표가 없다면 효과는 아직 검증 전 단계로 봐야 한다.`},
+  manufacturing:{topic:'AI 공급망·제조',short:'AI 공급망',watch:'생산 거점과 가동 시점, 참여 공급사와 실제 발주 규모를 확인할 필요가 있다.',
+    analysis:ctx=>`MOTUS 분석: 공급망·제조 발표는 생산 거점과 공급사 참여가 실제 발주와 가동으로 이어질 때 의미가 생긴다.${ctx.orgs?` ${ctx.orgs} 등 함께 언급된 기업의 생산 일정이 구체화되는지가 판단의 기준이 된다.`:''} 다만 발주 규모가 공개되기 전까지는 효과를 단정하기 어렵다.`},
   investment:{topic:'AI 투자 확대',short:'AI 투자',watch:'투자 집행 일정과 자금 사용처, 실제 설비·인력 확충 진행 상황을 확인할 필요가 있다.',
     analysis:()=>'MOTUS 분석: 투자 발표는 집행 일정과 사용처가 구체화될수록 신뢰도가 높아진다. 발표 금액이 실제 설비 발주와 인력 채용으로 이어지는지 확인해야 관련 공급망에 미치는 영향을 판단할 수 있다.'},
   research:{topic:'AI 연구 성과 공개',short:'AI 연구',watch:'재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획을 확인할 필요가 있다.',
@@ -76,7 +80,7 @@ const PLACES:Array<[RegExp,string]>=[
   [/\bSoutheast Asia\b/,'동남아시아'],[/\bEurope(?:an Union)?\b|\bEU\b/,'유럽'],[/\bMiddle East\b/,'중동'],[/\bAfrica\b/,'아프리카'],[/\bLatin America\b/,'중남미'],
 ];
 
-const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro)\b/;
+const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
 
 const COUNT_NOUNS:Array<[RegExp,string,string]>=[
   [/GPUs?/i,'GPU','개'],[/chips?/i,'칩','개'],[/countries/i,'국가','개국'],[/languages/i,'언어','개'],[/customers/i,'고객','곳'],[/users/i,'이용자','명'],[/developers/i,'개발자','명'],
@@ -86,6 +90,51 @@ const COUNT_NOUNS:Array<[RegExp,string,string]>=[
 
 // -ng also closes the syllable when read in Korean (삼성 Samsung, 보잉 Boeing).
 function stem(word:string):string {return word.trim().replace(/\s*\([^()]*\)$/u,'').replace(/[)\]」』"'”’.,]+$/u,'')}
+const asciiDashes=(text:string)=>text.replace(/[\u2010-\u2015\u2212]/g,'-');
+/**
+ * The thing a release title says was released, read only from the title: 'Introducing GPT-6.3 Astra', 'Amazon Neptune
+ * announces NeptuneMemory, open source …', 'Amazon SES introduces Autonomous Replies to enable …'. Nothing is translated.
+ * Conservative (review b5d504e): Title Case newsroom titles ('NVIDIA Announces Financial Results …', '… Partnership With
+ * Samsung', '… New Planned Investments …', 'Introducing OpenAI for Countries') must not turn a generic noun or the
+ * publisher itself into a product, so such captures are rejected and the caller keeps its previous behavior.
+ */
+const TITLE_STOP=/\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now|is|are|at|by|from|of|and|as|into|across|via|through)\s/i;
+const GENERIC_TITLE_WORD=/^(?:partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|alliances?|datacenters?|data|centers?|labs?|campus|facilit(?:y|ies)|institutes?|foundation|council)$/i;
+export function titleNamedProduct(title:string,publisher=''):string|null {
+  const text=asciiDashes(title).trim();
+  const leading=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?/i.exec(text);
+  const start=leading??/\b(?:announces|introduces|unveils|launches)\s+(?:the\s+|new\s+|general availability of\s+)?/i.exec(text);
+  if(!start)return null;
+  const rest=text.slice(start.index+start[0].length),stop=TITLE_STOP.exec(rest);
+  // '<name> as Chairman', '<name> returns as CEO', '<name> joins …': a person, not a product (re-review 5ac446b).
+  if(/^\s*(?:as|returns|joins|named|appointed|to lead|steps)\b/i.test(stop?rest.slice(stop.index):'')||/\b(?:returns|joins|named|appointed)\b/i.test(rest.split(/\s*[:,|]/)[0]!))return null;
+  const original=(stop?rest.slice(0,stop.index):rest).trim().replace(/[.!?]$/,'').split(/\s+/).filter(Boolean);
+  let words=[...original];
+  // The publisher's own name alone is not the product ('Introducing OpenAI for Countries'); 'AWS Assurance' stays.
+  const own=companyKorean(publisher),ownPatterns=COMPANIES.filter(([,name])=>name===own||own.startsWith(name)).map(([pattern])=>pattern);
+  if(ownPatterns.some(pattern=>new RegExp(`^(?:${pattern.source})$`).test(words.join(' '))))return null;
+  while(words.length&&/^[a-z]+$/.test(words[words.length-1]!))words.pop(); // 'Gemini 5 family', 'Copilot features'
+  // 'SageMaker AI optimizer' must not become 'SageMaker AI' (the product itself launched): a dropped lowercase noun
+  // after a catalogued name means a feature of it, which the catalogued subject already handles ('… 신규 기능').
+  if(words.length<original.length&&PRODUCT.test(words.join(' '))&&words.join(' ')===words.join(' ').match(PRODUCT)?.[0])return null;
+  if(!words.length||words.length>5||!(/^[A-Z0-9]/.test(words[0]!)||/^[a-z]+\d/.test(words[0]!)))return null;
+  if(words.some(word=>GENERIC_TITLE_WORD.test(word.replace(/[^A-Za-z]/g,'')))||/^(?:a|an|our|new|more|faster|improved|AI)$/i.test(words[0]!))return null;
+  // Without 'Introducing/Announcing/Meet', a plain Title Case phrase may be a person or a program; only a name that looks
+  // like a product (CamelCase, a digit, a hyphen or an acronym) is taken.
+  if(!leading&&!words.some(word=>/[a-z][A-Z]|\d|-|^[A-Z]{2,}$/.test(word)))return null;
+  return words.join(' ');
+}
+/** The product a post's title is about, if it names a known one. */
+export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
+/** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
+export function availabilityAnalysis(product:string,place:string|null=null):string {
+  const where=place?`${place}에서도`:'더 많은 지역에서',who=place?`${place} 기업이`:'새로 제공되는 지역의 기업이';
+  return `MOTUS 분석: 이미 공개된 ${josa(product,'을','를')} ${where} 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. ${who} 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.`;
+}
+/** A partnership found only in the body (#209): neutral analysis and watch text, no partner list. */
+export function blockedPartnerText(subject:string):{interpretation:string;watch:string} {
+  return {interpretation:`MOTUS 분석: ${subject} 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.`,watch:'후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.'};
+}
 export function josa(word:string,withBatchim:string,withoutBatchim:string):string {
   // A trailing ticker or note in parentheses is not read aloud before the particle: 샌디스크(SNDK)는.
   const last=word.trim().replace(/\s*\([^()]*\)$/u,'').replace(/[)\]」』"'”’.,]+$/u,'').slice(-1);
@@ -160,11 +209,34 @@ export function titleSubject(title:string,product:string):{name:string;feature?:
   if(at[1]&&!announced)return null;
   let name=product+(at[1]??'');const rest=title.slice(at.index+at[0].length),suffix=SUBJECT_SUFFIX.exec(rest);
   if(suffix&&!at[1])name+=` ${suffix[1]}`;
-  const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim();
+  const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim()
+    ??announcedFeature(rest,product);
+  const announcedAgain=!announced&&Boolean(announcedFeature(rest,product));
   return {name,
     ...(feature&&feature.split(/\s+/).length<=5?{feature}:{}),
-    ...(announced?{announced:true}:{}),
+    ...(announced||announcedAgain?{announced:true}:{}),
     ...(/\b(?:is|are) now (?:generally )?available\b/i.test(title)?{available:true}:{})};
+}
+
+/**
+ * MO-50 (2026-12-07): 'Amazon SageMaker AI announces SageMaker AI optimizer, an agent-guided experience…' names the
+ * product twice; the words after the second mention (up to three, until a comma, colon or connecting word) are the
+ * announced feature ('optimizer'). Only the title is read; nothing is translated. Returns null when the title does not
+ * say '<verb> <product> <words>' right after the first mention.
+ */
+const FEATURE_STOP=/^(?:for|to|in|on|with|that|and|now|is|are|from|by|at|the|a|an)$/i;
+export function announcedFeature(rest:string,product:string):string|null {
+  const match=new RegExp(`^\\s+(?:announces?|introduces?|unveils?|launch(?:es)?)\\s+(?:the\\s+|new\\s+)?${escapeRegExp(product)}\\s+([^,:;—–()]+)`,'i').exec(rest);
+  if(!match)return null;
+  const words:string[]=[];
+  for(const word of match[1]!.trim().split(/\s+/)){
+    if(FEATURE_STOP.test(word)||!/^[A-Za-z0-9][\w.+-]*$/.test(word))break;
+    words.push(word);if(words.length===3)break;
+  }
+  // A generic noun ('integration', 'support', 'availability', 'updates', 'pricing changes') is not a feature name; the
+  // caller then keeps '신규 기능' (and wider availability stays '이용 확대', #210).
+  if(words.some(word=>GENERIC_TITLE_WORD.test(word)||/^integrations?$/i.test(word)))return null;
+  return words.length?words.join(' '):null;
 }
 
 /**
@@ -230,7 +302,17 @@ export function kstDateLabel(iso:string):string {
 /** Minimum official text before an evidence-bound item is attempted (internal-live-daily uses the same numbers). */
 export function evidenceBoundMinimumChars(basis:AIEvidenceBasis):number {return basis==='OFFICIAL_PAGE'?200:100}
 
-export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
+export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL'|'PARTNER_NOT_IN_TITLE';
+/**
+ * 2026-12-11 (12/10 AI article): Google's "New updates to SynthID Detector" became "구글, 오픈AI와의 AI 협력" because the body used
+ * partner words and named OpenAI. A partnership read only from the body may not name a partner in the headline unless the title
+ * names another company or a country/region; the announcement path (what the text says was announced) is unaffected.
+ */
+export function partnerNotInTitle(input:{title:string;publisher:string},classified:{type:AIEventType;fromTitle:boolean}):boolean {
+  if(classified.type!=='partnership'||classified.fromTitle)return false;
+  const own=companyKorean(input.publisher);
+  return !COMPANIES.some(([pattern,name])=>name!==own&&!own.startsWith(name)&&pattern.test(input.title))&&!PLACES.some(([pattern])=>pattern.test(input.title));
+}
 /**
  * MO-33 (2026-11-30, re-ported 2026-12-07 after #169): why an official candidate did not become an event. Diagnostics
  * only, written to the run log so a Monday/holiday HOLD can be traced; it never changes a gate. It calls the synthesis
@@ -241,20 +323,29 @@ export type AISynthesisNullReason='EVIDENCE_SHORT'|'NO_TYPE'|'NO_DETAIL';
 export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisNullReason|null {
   if(input.evidence.length<evidenceBoundMinimumChars(input.basis))return 'EVIDENCE_SHORT';
   if(synthesizeEvidenceBoundAIEvent(input))return null;
-  return (classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input))?'NO_DETAIL':'NO_TYPE';
+  const classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
+  if(!classified)return 'NO_TYPE';
+  return partnerNotInTitle(input,classified)?'PARTNER_NOT_IN_TITLE':'NO_DETAIL';
 }
 
-export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
+export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
+  // 12/12: 'GPT‑6.3' (U+2011) did not match 'GPT-\d', so a body product (Gemini 4) stood in for OpenAI's own model.
+  const input={...original,title:asciiDashes(original.title),evidence:asciiDashes(original.evidence)};
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
   if(!classified)return null;
+  const partnerBlocked=partnerNotInTitle(input,classified);
   const company=companyKorean(input.publisher),type=TYPE_KO[classified.type];
   const places=findAll(text,PLACES),orgs=findAll(withoutApiMentions(text),COMPANIES).filter(name=>name!==company&&!company.startsWith(name)&&!name.startsWith(company));
   const rawProduct=(input.title.match(PRODUCT)??input.evidence.match(PRODUCT))?.[0]??null,figures=extractFigures(text);
   const place=places[0]??null,org=orgs[0]??null;
   // MO-24: the subject is read from the title as written, so the headline names what was actually announced.
-  const subject=rawProduct?titleSubject(input.title,rawProduct):null;
+  const catalogued=rawProduct?titleSubject(input.title,rawProduct):null,titled=titleNamedProduct(input.title,input.publisher);
+  // 12/12: a title that names its own (uncatalogued) product — 'Amazon Neptune announces NeptuneMemory' — is about that
+  // product, never about a catalogued one that only the body mentions (Kiro). A longer title name keeps the catalogued
+  // one inside it ('GPT-6.3 Astra').
+  const subject=titled&&(!catalogued||titled.includes(catalogued.name))?{name:titled,announced:true}:catalogued;
   const productInTitle=Boolean(subject);
   const product=subject?.name??rawProduct;
   const owner=rawProduct?productOwner(rawProduct):null;
@@ -268,6 +359,7 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   const topic=bodyOnly?(quoted?`${quoted} 관련 ${type.short}`:type.topic)
     :classified.type==='launch'&&productInTitle?(subject?.feature?`${named} ${subject.feature}`:newProduct?`${named}`:subject?.available?`${named} 이용 확대`:`${named} 신규 기능`)
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
+    :partnerBlocked?(productInTitle?`${named} 관련 소식`:'')
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
     :classified.type==='research'?(()=>{const task=researchTask(input.title);return productInTitle?`${named} ${task?`${task} 연구`:'연구 성과'}`:task?`${task} AI 연구`:type.topic})()
@@ -275,10 +367,10 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     :type.topic;
   const channel=channelLabel(input.link,input.sourceId);
   const facts:string[]=[`${josa(company,'은','는')} ${kstDateLabel(input.publishedAt)}(한국 시간) 공식 ${channel}에 「${input.title}」 제목의 발표를 게시했다.`];
-  const subjects=[...places.slice(0,3),...orgs.slice(0,3)],detail=[`${classified.fromTitle?'발표 제목과 본문은':'원문 본문은'} ${type.topic}${classified.type==='launch'?' 공개':''}에 관한 내용을 다룬다.`];
+  const subjects=[...places.slice(0,3),...(partnerBlocked?[]:orgs.slice(0,3))],detail=partnerBlocked?[]:[`${classified.fromTitle?'발표 제목과 본문은':'원문 본문은'} ${type.topic}${classified.type==='launch'?' 공개':''}에 관한 내용을 다룬다.`];
   if(product)detail.push(productInTitle?`발표의 중심 제품·플랫폼은 ${product}이다.`:`원문에서 언급된 제품·플랫폼은 ${product}이다.`);
   if(subjects.length)detail.push(`원문에서 함께 언급된 국가·기업은 ${subjects.join(', ')}이다.`);
-  facts.push(detail.join(' '));
+  if(detail.length)facts.push(detail.join(' '));
   if(figures.length)facts.push(`원문은 ${figures.join(', ')} 등의 수치를 명시했다.`);
   if(input.basis==='OFFICIAL_PAGE_SUMMARY')facts.push(`원문 페이지에서 기사 본문을 추출하지 못해 이 항목은 ${company} 공식 페이지의 요약 설명을 근거로 정리했다.`);
   else if(input.basis!=='OFFICIAL_PAGE')facts.push(`${input.fallbackReason==='PAGE_TEXT_INSUFFICIENT'?'원문 페이지에서 본문을 충분히 추출하지 못해':'원문 페이지가 자동 수집을 허용하지 않아'} 이 항목은 ${company} 공식 RSS에 게시된 ${input.basis==='OFFICIAL_RSS_FULLTEXT'?'본문':'요약'}을 근거로 정리했으며, 발표일은 공식 RSS 기록으로 확인했다.`);
@@ -289,7 +381,8 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
   // Too little first-party detail to state anything beyond the headline: not an article item.
   const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
   if(richness===0&&!announced)return null;
-  const interpretation=type.analysis({place,product,orgs:orgs.slice(0,2).join('·')||null});
+  // Only a product the title is about is named in the analysis ('Gemini 4 같은 제품' under an OpenAI post, 12/12).
+  const interpretation=type.analysis({place,product:productInTitle?product:null,orgs:orgs.slice(0,2).join('·')||null});
   // Luin DISAGREE 2026-12-02 (BLOCKING 2): when the official text says what was announced, that is the headline and the
   // facts; the keyword type ('AI 컴퓨팅 인프라 확충' from background figures) is no longer the news.
   if(announced){
@@ -297,10 +390,13 @@ export function synthesizeEvidenceBoundAIEvent(input:EvidenceBoundAIInput):(Kore
     // Figures are kept unless an announcement sentence exists: then they are usually background ($600 billion invested).
     const notes=facts.slice(2).filter(text=>!announced.what.length||!/^원문은 .+ 등의 수치를 명시했다\.$/.test(text));
     return {topicId:input.topicId,publisher:input.publisher,company,topic:announced.headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${announced.headline}`,
-      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
+      facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead,rolloutPlace(input.title)):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
   }
-  return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation,watch:type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
+  if(partnerBlocked&&!topic)return null;
+  // A blocked partnership must not reappear in the analysis: neutral text, no partner list (review ad02742).
+  const neutral=partnerBlocked?blockedPartnerText(product??company):null;
+  return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation:neutral?.interpretation??interpretation,watch:neutral?.watch??type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
 /** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */
 export const AI_EVENT_TEMPLATES:Readonly<typeof TYPE_KO>=TYPE_KO;

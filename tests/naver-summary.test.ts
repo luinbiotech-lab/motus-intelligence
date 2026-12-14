@@ -19,6 +19,8 @@ test('summary has its own title, links each full article, tags and a disclaimer'
   assert.ok(s.body.indexOf('1. 국내증시')<s.body.indexOf('2. 뉴욕증시'));
   assert.match(s.body,/전체 분석: https:\/\/motusnova\.blogspot\.com\/2026\/11\/k\.html/);
   assert.match(s.body,/투자 권유가 아니다/);
+  // Owner request 2026-12-08: the Telegram channel line sits right before the disclaimer.
+  assert.ok(s.body.indexOf('텔레그램으로 새 글 알림 받기: https://t.me/motus_briefing')<s.body.indexOf('※ 공개된 시세'));
   assert.deepEqual(politeEndings(s.body),[]);
   assert.ok(s.tags.includes('삼성전자')&&s.tags.length<=15);
   assert.equal(s.imageUrl,'https://raw.githubusercontent.com/x/hero.png');
@@ -75,4 +77,22 @@ test('a Korea-only post does not promise U.S. or AI coverage in the intro or tag
 
 test('a summary carrying a checklist AI-tone phrase is not handed over',()=>{
   assert.throws(()=>buildNaverSummary('2026-12-02',[{category:'korea',title:'12월 2일 코스피 마감',url:'https://motusnova.blogspot.com/2026/12/k.html',keyPoints:['환율이 확인 대상이다.'],heroImageUrl:null}]),/NAVER_SUMMARY_AI_TONE:확인 대상/);
+});
+
+// Blog-promotion room 2026-12-08: the 12/8 AI run was held, and the 12/7 AI article (28.7 hours old) filled the AI slot.
+test('a held AI run leaves the AI slot out instead of reusing the previous day article', ()=>{
+  const units=[
+    unit('korea','2026-12-09','2026-12-08T17:12:00+09:00','12월 8일 코스피 마감, 하락'),
+    unit('us','2026-12-08','2026-12-08T06:50:00+09:00','12월 7일 뉴욕증시 마감, 하락'),
+    unit('ai','2026-12-07','2026-12-07T12:33:00+09:00','브로드컴 7.8% 급락')];
+  assert.deepEqual(selectEveningParts(units)!.parts.map(part=>part.category),['korea','us']);
+  const sameDay=[...units,unit('ai','2026-12-08','2026-12-08T14:20:00+09:00','엔비디아 5.7% 급락')];
+  assert.deepEqual(selectEveningParts(sameDay)!.parts.map(part=>part.category+':'+part.operationDate),['korea:2026-12-09','us:2026-12-08','ai:2026-12-08']);
+});
+
+test('owner 12/8: the body ends with the hashtags', ()=>{
+  const s=buildNaverSummary('2026-12-08',[{category:'korea',title:'12월 8일 코스피 마감, 2.00% 올라 5,328.41',url:'https://x/k.html',keyPoints:['지수: KOSPI 5,328.41.'],topStock:'삼성전자',heroImageUrl:null}]);
+  const last=s.body.trim().split('\n').at(-1)!;
+  assert.equal(last,s.tags.map(tag=>'#'+tag).join(' '));
+  assert.ok(last.includes('#코스피마감'));
 });

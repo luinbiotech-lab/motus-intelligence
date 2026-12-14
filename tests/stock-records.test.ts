@@ -130,7 +130,7 @@ test('12/1 re-collected: proven KRX closes are written with prices, the unproven
   const v=view([rec('삼성전기','009150',941000,2.84,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('현대차','005380',280000,-0.71,'KRX_REGULAR_CLOSE'),{...rec('삼성SDI','006400',474500,0.85,'INTEGRATED_DAILY'),observedAt:'2026-12-01T17:12:00+09:00'}]);
   const body=koreaPressText(v).stockParagraphs.join(' ');
   assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
-  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가를 확인하지 못한 수치다\./);
+  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가가 아니다\./);
   assert.doesNotMatch(body,/47만4천500원/);
 });
 
@@ -159,4 +159,18 @@ test('four rows keep their own basis and time in the article, caption, daily rep
   const pdf=buildDailyPdfHtml(v,'KOREA_MARKET','s').html;
   for(const [name,label] of Object.entries(expect))assert.match(pdf,new RegExp(`${name}</td>[\\s\\S]*?<td[^>]*>${label.replace(/[()]/g,'\\$&')}</td>`),`pdf ${name}`);
   assert.match(pdf,/1,260,000원/);assert.doesNotMatch(pdf,/넥스트레이드 포함 15시 30분/);
+});
+
+// MO-62 (12/7): an open 1% or more against the close's direction leads ('상승 출발 후 하락 전환' was the No.2 Naver title).
+test('MO-62: an opening gap against the close direction is the lead',()=>{
+  const v=k1201();
+  // Verified close 5,284.58 (+1.21%) → previous close ≈ 5,221.40; an open at 5,160.00 is 1.18% below it.
+  v.deepSections!.push({key:'korea-intraday',title:'장중 흐름',role:'data',paragraphs:[{text:'x'}],intraday:[
+    {index:'KOSPI',tradeDate:'2026-12-01',open:5160.00,high:5293.06,low:5150.55,close:5284.58,changePct:1.21,prevChangePct:6.21,source:{name:'n',url:naverIndex}}]});
+  assert.equal(koreaPressText(v).paragraphs[0],'개인이 1조3천억원 넘게 판 가운데 코스피가 1.18% 내린 5,160.00에서 출발했지만 상승 마감해 1% 넘게 올랐고, 코스닥은 0.66% 내렸다.');
+  // An open outside the day's range, or zero, is never printed (review BLOCKER 12/9).
+  for(const open of [0,5100.00]){v.deepSections!.at(-1)!.intraday![0]!.open=open;assert.doesNotMatch(koreaPressText(v).paragraphs[0]!,/출발했지만/)}
+  // A gap under 1% keeps the earlier lead rules.
+  v.deepSections!.at(-1)!.intraday![0]!.open=5200.00;
+  assert.doesNotMatch(koreaPressText(v).paragraphs[0]!,/출발했지만/);
 });
