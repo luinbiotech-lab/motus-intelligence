@@ -268,10 +268,15 @@ export function titleQuotedSubject(title:string):string|null {
  * Null when the title names none, or only the publisher, a product or a generic word.
  */
 export function titlePartner(title:string,publisher:string):string|null {
+  // Only a title that itself says it is a partnership ('work with', 'partner', 'collaborate', 'team up with') names a
+  // partner after 'with'; 'learn to code with Codex' or 'inference with NVIDIA Blackwell' names a tool (review DISAGREE).
+  if(!/\b(?:partner\w*|work(?:s|ing)? with|collaborat\w*|team(?:s|ed|ing)? up with|allian\w*)\b/i.test(title))return null;
   const match=asciiDashes(title).match(/\bwith (?:the )?((?:[A-Z][\w&.'’-]*)(?: (?:of |for |and |& )?[A-Z][\w&.'’-]*){0,4})/);
   const name=match?.[1]?.replace(/[.,]+$/,'').trim()??'';
   if(name.length<3||/^(?:AI|Gemini|Copilot|ChatGPT|GPT|Claude|Llama|Our|Us|You|Your|New|Help)\b/i.test(name))return null;
   const own=publisher.toLowerCase().split(/\s+/)[0]!;
+  // A product, a catalogued company (already handled as org) or a place is never this partner.
+  if(PRODUCT.test(name)||productOwner(name)||COMPANIES.some(([pattern])=>pattern.test(name))||PLACES.some(([pattern])=>pattern.test(name)))return null;
   return name.toLowerCase().includes(own)?null:name;
 }
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
@@ -377,7 +382,7 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
     :(classified.type==='infrastructure'||classified.type==='policy')&&place?`${place} ${type.topic}`
     :partnerBlocked?(productInTitle?`${named} 관련 소식`:'')
     :classified.type==='partnership'&&org?`${josa(org,'과','와')}의 AI 협력`
-    :classified.type==='partnership'&&titlePartner(input.title,input.publisher)?`${josa(titlePartner(input.title,input.publisher)!,'과','와')}의 AI 협력`
+    :classified.type==='partnership'&&!productInTitle&&titlePartner(input.title,input.publisher)?`${josa(titlePartner(input.title,input.publisher)!,'과','와')}의 AI 협력`
     :classified.type==='adoption'&&org?`${org}의 AI 도입`
     :classified.type==='research'?(()=>{const task=researchTask(input.title);return productInTitle?`${named} ${task?`${task} 연구`:'연구 성과'}`:task?`${task} AI 연구`:type.topic})()
     :productInTitle?`${named} 관련 ${type.short}`
