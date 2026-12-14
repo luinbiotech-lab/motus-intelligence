@@ -240,3 +240,25 @@ test('MOT (12/10 AI HOLD): a same-day first-party page leads over an older highe
   // With no fresh first-party page, the older page still leads (no empty edition).
   assert.deepEqual(selectAIEvents([aws,{...google,basis:'OFFICIAL_RSS_SUMMARY' as const}],now).map(item=>item.topicId),['aws','google']);
 });
+
+test('12/14 Monday HOLD: when the first ten pages yield fewer than two publishers, kept candidates beyond ten are still read',async()=>{
+  const original=console.error,lines:string[]=[];
+  // Ten newer NVIDIA items whose pages state another date (rejected), then one valid older item.
+  const stale=Array.from({length:10},(_,i)=>item(`NVIDIA AI Update Number ${i+1} Expands GPU Cloud`,`https://blogs.nvidia.com/blog/stale-${i+1}/`,`Sun, 25 Oct 2026 ${String(10+i)}:00:00 +0000`,'An AI update.')).join('');
+  const valid=item('Kazakhstan Expands Compute for Its AI Future','https://blogs.nvidia.com/blog/kazakhstan-ai-compute-ecosystem/','Fri, 23 Oct 2026 02:00:13 +0000','Kazakhstan AI.');
+  const fetcher=(async(input:RequestInfo|URL)=>{const url=String(input);
+    if(url.includes('blogs.nvidia.com/feed/'))return new Response(`<rss>${stale}${valid}</rss>`);
+    if(url.includes('blogs.nvidia.com/blog/stale-'))return new Response(`<html><head><meta property="article:published_time" content="2026-09-01T10:00:00Z"></head><body><article><p>${kz}</p></article></body></html>`);
+    if(url.includes('blogs.nvidia.com/blog/kazakhstan'))return new Response(`<html><head><meta property="article:published_time" content="2026-10-23T02:00:13+00:00"></head><body><article>${kz.split('. ').map(sentence=>`<p>${sentence}.</p>`).join('')}</article></body></html>`);
+    return new Response('<rss></rss>');}) as typeof fetch;
+  let result;
+  try{console.error=(...args:unknown[])=>{lines.push(args.map(String).join(' '))};
+    result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
+  }finally{console.error=original}
+  const line=lines.find(value=>value.startsWith("AI_CANDIDATES "));assert.ok(line);
+  const log=JSON.parse(line!.slice('AI_CANDIDATES '.length)) as Array<{page:string;url:string;result:string}>;
+  assert.equal(log.filter(entry=>entry.result==='DATE_MISMATCH').length,10);
+  const kzEntry=log.find(entry=>entry.url.includes('kazakhstan'));
+  assert.ok(kzEntry,'the 11th kept candidate is fetched');assert.equal(kzEntry!.page,'ai:page:11');assert.match(kzEntry!.result,/^EVENT:/);
+  assert.ok(result!.audit.some(entry=>entry.sourceId==='ai:page:11'));
+});
