@@ -71,17 +71,41 @@ function stocks(view:KoreaMarketDailyViewModel):{rows:Stock[];section?:ArticleDe
   if(section.records?.length)return {section,rows:section.records.filter(r=>Number.isFinite(r.changePct)).map(r=>({name:r.name,change:r.changePct,price:r.basis==='KRX_REGULAR_CLOSE'?r.price:null,basis:r.basis,observedAt:r.observedAt,source:r.source?.name}))};
   return {section,rows:section.bars!.filter(bar=>Number.isFinite(bar.value)).map(bar=>({name:bar.label,change:bar.value}))};
 }
-/** A complete attributed quote from the wire close reports (a truncated one, ending '..', is never printed). */
-function quote(view:KoreaMarketDailyViewModel):{publisher:string;body:string;url?:string}|null {
+/**
+ * 12/15 (KOSPI -2.36%, no cause in the lead): the wire's cause was a headline-form phrase ('AI 투자 불확실성·추가 긴축 우려에
+ * 투자심리 위축') that does not end in '다', so it was dropped and a side remark (ETF 분배금 가능성) was quoted instead.
+ * A sentiment phrase of that shape is accepted, and a quote that can lead (a cause line for the day's move) is preferred.
+ */
+const KR_SENTIMENT_DOWN=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:위축|악화|냉각|얼어붙어|꺾여)$/;
+const KR_SENTIMENT_UP=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:개선|회복|호전|살아나)$/;
+function sentimentPhrase(body:string):'down'|'up'|null {
+  if(KR_CAUSE_REJECT.test(body))return null;
+  return KR_SENTIMENT_DOWN.test(body)?'down':KR_SENTIMENT_UP.test(body)?'up':null;
+}
+/** A same-direction cause line for a 1%+ day: an index sentence, or a market-wide sentiment phrase. */
+function leadCause(body:string,change:number):boolean {
+  if(koreaCauseLine(body,change))return true;
+  if(Math.abs(change)<1)return false;
+  const mood=sentimentPhrase(body);
+  return mood!==null&&(mood==='down')===(change<0);
+}
+/** Complete attributed quotes from the wire close reports (a truncated one, ending '..', is never printed). */
+function quotes(view:KoreaMarketDailyViewModel):Array<{publisher:string;body:string;url?:string}> {
+  const out:Array<{publisher:string;body:string;url?:string}>=[];
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
     const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
-    if(!body||!publisher||/\.\.|…$/.test(body)||!/다\.?$/.test(body))continue;
+    if(!body||!publisher||/\.\.|…$/.test(body))continue;
+    if(!/다\.?$/.test(body)&&!sentimentPhrase(body))continue;
     // 12/14: a bond-market wire ('…국고채 금리가 장기물을 중심으로 하락 마감했다') was quoted as the stock article's cause.
     // A quote about rates or bonds that never names an index or a stock is skipped for the next one.
     if(/국고채|채권|국채|금리가|금리는/.test(body)&&!/코스피|코스닥|주가|지수|종목|주식/.test(body))continue;
-    return {publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})};
+    out.push({publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})});
   }
-  return null;
+  return out;
+}
+function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
+  const all=quotes(view);
+  return (change!==null?all.find(item=>leadCause(item.body,change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
 }
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
 function reportSentence(section:ArticleDeepSection|undefined,company:string):string {
@@ -132,7 +156,7 @@ export function koreaCauseLine(body:string,change:number):boolean {
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
-  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view),fxv=fx(view),s=streak(view),high=tenDay(view);
+  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view,indexes(view).kospi?.change??null),fxv=fx(view),s=streak(view),high=tenDay(view);
   const day=Number((view.sessionDate??view.issueDate).slice(8,10));
   const lead=flow.slice().sort((a,b)=>Math.abs(b.eok)-Math.abs(a.eok))[0];
   const paragraphs:string[]=[],dek:string[]=[];
@@ -168,7 +192,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&koreaCauseLine(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
+    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;

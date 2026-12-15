@@ -58,3 +58,21 @@ test('12/14: a bond-market wire is not quoted as the stock cause; the next equit
   assert.doesNotMatch(text,/국고채 금리/);
   assert.match(text,/연합인포맥스는 "지수는 이번 주 마이크론·오라클 실적을 앞두고 관망세에 5,100선 위에서 소폭 등락했다"고 전했다\./);
 });
+
+test('12/15 (KOSPI -2.36%): a headline-form sentiment cause from the wire leads, not the side remark', () => {
+  const view15=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261215.json',import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
+  const p=koreaPressText(view15).paragraphs;
+  assert.equal(p[1],'연합뉴스는 "AI 투자 불확실성·추가 긴축 우려에 투자심리 위축"이라고 전했다.');
+  assert.doesNotMatch(p.join(' '),/ETF\)의 이례적으로 큰 연말 분배금/,'only one wire quote is printed');
+});
+
+test('a sentiment phrase leads only on a 1%+ day in its own direction, and never as a forecast', () => {
+  const view15=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261215.json',import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
+  const flip=structuredClone(view15);
+  const cause=(flip.deepSections??[]).filter(item=>/causes/.test(item.key)).flatMap(item=>item.paragraphs)[0]!;
+  cause.text=cause.text.replace('투자심리 위축','투자심리 개선');
+  const p=koreaPressText(flip).paragraphs;
+  assert.doesNotMatch(p.join(' '),/투자심리 개선/,'an up-mood phrase on a down day is not printed');
+  cause.text=cause.text.replace('AI 투자 불확실성·추가 긴축 우려에 투자심리 개선','긴축 우려에 투자심리 위축 전망');
+  assert.doesNotMatch(koreaPressText(flip).paragraphs.join(' '),/위축 전망/);
+});
