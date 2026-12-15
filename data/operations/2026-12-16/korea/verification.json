@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1",
+  "category": "KOREA_MARKET",
+  "operationDate": "2026-12-16",
+  "observedDate": "2026-12-15",
+  "sourceMode": "internal",
+  "verification": "VERIFIED",
+  "unresolvedConflicts": [],
+  "provenancePass": true,
+  "sourceDiversityPass": true,
+  "sourceLinksPass": true,
+  "mobilePass": true,
+  "editorialQualityPass": true,
+  "leakagePass": true,
+  "duplicateCheck": "PENDING_REMOTE",
+  "duplicateUncertainty": true,
+  "articleFingerprint": "sha256:fe692ba2f140c4fefcf8eababec6d2ef1151a510c9369c5f2ac2e49bff3a9335",
+  "commerceEnabled": false,
+  "verifiedAt": "2026-12-15T08:11:44.293Z",
+  "expiresAt": "2026-12-15T09:41:44.293Z",
+  "sourceAuditIds": [
+    "deep:consensus:list:company",
+    "deep:consensus:list:economy",
+    "deep:consensus:list:industry",
+    "deep:consensus:list:market",
+    "deep:naver-research:list:company",
+    "deep:naver-research:list:economy",
+    "deep:naver-research:list:industry",
+    "deep:naver-research:list:invest",
+    "deep:naver-research:list:market",
+    "deep:naver-research:market:38519",
+    "deep:naver:index-day:KOSDAQ",
+    "deep:naver:index-day:KOSPI",
+    "deep:naver:search-top",
+    "deep:research:listed:stock.pstatic.net/stock-research/company/39/20261214_company_938629000.pdf",
+    "deep:wire:report:news.einfomax.co.kr/news/articleView.html?idxno=4449709",
+    "deep:wire:report:www.yna.co.kr/view/AKR20261215140351008",
+    "deep:yahoo:krx-close:000660.KS",
+    "deep:yahoo:krx-close:005930.KS",
+    "deep:yahoo:krx-close:009150.KS",
+    "deep:yahoo:krx-close:034020.KS",
+    "deep:yahoo:krx-close:053800.KQ",
+    "deep:yahoo:krx-close:277810.KQ",
+    "market-research:KB증권 리서치",
+    "market-research:article:https://rc.kbsec.com/detailView.able?documentid=20261130155544770K",
+    "market-research:article:https://rc.kbsec.com/detailView.able?documentid=20261215103320957K",
+    "market-research:article:https://www.hankyung.com/article/202612151569i",
+    "market-research:article:https://www.hankyung.com/article/202612151576i",
+    "market-research:article:https://www.mk.co.kr/news/economy/12234347",
+    "market-research:article:https://www.mk.co.kr/news/stock/12234753",
+    "market-research:매일경제 증권",
+    "market-research:한국경제 증권",
+    "naver:flows",
+    "naver:kosdaq:history",
+    "naver:kospi:history",
+    "naver:mover",
+    "naver:sector:clock",
+    "naver:usd-krw",
+    "yahoo-finance:kosdaq:query1.finance.yahoo.com",
+    "yahoo-finance:kospi:query1.finance.yahoo.com"
+  ],
+  "sourceAuditFingerprint": "sha256:38ea4bc5908acb096b9d56d68b2bcc5fa8faf5e9b8185f6763ebab62b4e473fd",
+  "crossVerificationFingerprint": "sha256:b19d07d671d1d819dd0dce3b9a6317f569044ad76de59ba6abf5c9da5a5b5403",
+  "crossVerification": {
+    "schemaVersion": "1.0",
+    "category": "KOREA_MARKET",
+    "observedDate": "2026-12-15",
+    "primarySource": {
+      "provider": "Naver Finance",
+      "domain": "naver.com",
+      "urls": [
+        "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
+        "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1"
+      ]
+    },
+    "independentSource": {
+      "providers": [
+        "YAHOO_FINANCE"
+      ],
+      "domains": [
+        "yahoo.com"
+      ],
+      "urls": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1797120000&period2=1797552000&interval=1d",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1797120000&period2=1797552000&interval=1d"
+      ]
+    },
+    "comparedFields": [
+      {
+        "field": "KOSPI",
+        "primaryValue": 5010.04,
+        "independentValue": 5010.0400390625,
+        "difference": 0.00003906250003637979,
+        "tolerance": 0.05,
+        "result": "PASS",
+        "primarySourceUrl": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
+        "independentSourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1797120000&period2=1797552000&interval=1d",
+        "metricBasis": "SESSION_CLOSE"
+      },
+      {
+        "field": "KOSDAQ",
+        "primaryValue": 740.52,
+        "independentValue": 740.52001953125,
+        "difference": 0.000019531250018189894,
+        "tolerance": 0.05,
+        "result": "PASS",
+        "primarySourceUrl": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1",
+        "independentSourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1797120000&period2=1797552000&interval=1d",
+        "metricBasis": "SESSION_CLOSE"
+      }
+    ],
+    "tolerance": {
+      "KOSPI": 0.05,
+      "KOSDAQ": 0.05,
+      "USD_KRW": 2
+    },
+    "comparisonResult": "PASS",
+    "sourceDiversityPass": true,
+    "verification": "VERIFIED",
+    "reasonCodes": [],
+    "verifiedAt": "2026-12-15T08:11:44.293Z",
+    "officialPhase": "PRE_PUBLICATION",
+    "reconciliation": {
+      "status": "NOT_REQUIRED",
+      "officialObservedDates": [
+        "2026-12-15"
+      ]
+    }
+  }
+}
