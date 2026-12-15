@@ -14,10 +14,12 @@ test('republish is an explicit dispatch option that replaces the publish step, n
   assert.doesNotMatch(cli,/insertDraft|publishDraft/,'republish never creates a post');
 });
 
-test('12/15: a late 12:30 KST AI schedule keeps its own slot date (UTC date of the schedule)', () => {
+test('12/15–16: a late AI or U.S. schedule keeps the KST date of its own last firing', () => {
   const workflow=readFileSync('.github/workflows/motus-daily-production.yml','utf8');
-  assert.match(workflow,/if \[\[ "\$SCHEDULE" == "30 3 \* \* 1-5" && -z "\$INPUT_DATE" \]\]; then RUN_DATE="\$\(date -u \+%F\)"; fi/);
-  const at=workflow.indexOf('RUN_DATE="$(date -u +%F)"'),write=workflow.indexOf('echo "RUN_DATE=$RUN_DATE" >> "$GITHUB_ENV"');
+  assert.match(workflow,/if \[\[ -z "\$INPUT_DATE" && \( "\$CATEGORY" == "ai" \|\| "\$CATEGORY" == "us" \) && -n "\$SCHEDULE" \]\]; then/);
+  assert.match(workflow,/\(\( FIRED > NOW \)\) && FIRED=\$\(\( FIRED - 86400 \)\)/);
+  assert.match(workflow,/RUN_DATE=\$\(TZ=Asia\/Seoul date -d "@\$FIRED" \+%F\)/);
+  const at=workflow.indexOf('RUN_DATE=$(TZ=Asia/Seoul date -d "@$FIRED" +%F)'),write=workflow.indexOf('echo "RUN_DATE=$RUN_DATE" >> "$GITHUB_ENV"');
   assert.ok(at>0&&at<write,'the slot date is set before RUN_DATE is exported');
 });
 
