@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T15:07:14.528Z",
+ "at": "2026-12-15T20:40:58.503Z",
  "execute": true,
  "settings": {
   "revertReportPosts": true,
@@ -18,7 +18,7 @@
  "linkCleanup": {
   "targets": 27,
   "scanned": 118,
-  "patched": 1,
+  "patched": 0,
   "skippedNoArticle": [],
   "errors": []
  },
@@ -26,7 +26,7 @@
   "pageId": "6312074423314396165",
   "url": "https://motusnova.blogspot.com/p/motus-archive.html",
   "articles": 118,
-  "changed": true
+  "changed": false
  },
  "state": "DONE"
 }
