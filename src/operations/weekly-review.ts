@@ -156,7 +156,61 @@ export function pickBrokerSentences(sentences:string[]):{review:string|null;outl
   return {review,outlook};
 }
 
-export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[],limit=8):Promise<WeeklyBrokerQuote[]> {
+/**
+ * MO-84 (12/14, 루인 review): Naver's research detail `content` is often only the opening of a weekly note — the 12/11
+ * 유안타 「반등의 조건 (12월 3주)」 summary ended with last week's sector lines, while the note's own page-2 summary
+ * carried the week-ahead call. When the summary gives no outlook, the attached PDF's first pages are read and one
+ * sentence that names next week ('다음 주'·'차주'·'이번 주') and a market subject and states a view is quoted verbatim.
+ * '앞두고' alone is not enough here: in a PDF review it usually describes last week ('…이벤트를 앞두고 매물이 출회됐습니다').
+ * Nothing is paraphrased, combined or completed; a PDF that yields no such sentence adds nothing.
+ */
+const PDF_NEXT_WEEK=/다음\s?주|차주|이번\s?주/;
+const PDF_VIEW=/전망|예상|예정|남아|가능성|주목|관건|변수|조건|유지합니다|유지한다/;
+const PDF_BOILERPLATE=/본 자료|투자 판단|투자판단|Compliance|무단|작성자|당사|금융투자분석사|조사분석|Yuanta Research/i;
+/** Sentences of a broker PDF's text (pdftotext output): wrapped lines are joined into paragraphs at bullets and blank lines. */
+export function pdfSummarySentences(text:string):string[] {
+  const paragraphs:string[]=[];let current='';
+  for(const raw of text.replace(/\f/g,'\n\n').split('\n')){
+    const line=raw.trim();
+    if(!line){if(current)paragraphs.push(current);current='';continue}
+    if(/^[•ㆍ·▪■□◆◇▶►-]\s*/.test(line)){if(current)paragraphs.push(current);current=line.replace(/^[•ㆍ·▪■□◆◇▶►-]\s*/,'');continue}
+    current=current?`${current} ${line}`:line;
+  }
+  if(current)paragraphs.push(current);
+  const out:string[]=[];
+  for(const paragraph of paragraphs){
+    for(const part of paragraph.replace(/\s+/g,' ').split(/(?<=(?:다|음|함|임|됨)\.)\s+/)){
+      const sentence=part.trim();
+      if(sentence.length>=25&&sentence.length<=160&&/(?:다|음|함|임|됨)\.$/.test(sentence)&&!PDF_BOILERPLATE.test(sentence))out.push(sentence);
+    }
+  }
+  return out;
+}
+/** The week-ahead sentence of a broker PDF, or null. */
+export function pickPdfOutlook(sentences:string[]):string|null {
+  return sentences.find(text=>PDF_NEXT_WEEK.test(text)&&MARKET.test(text)&&PDF_VIEW.test(text)&&!/\d{1,2}\/\d{1,2}\s?~|\d{1,2}월\s?\d{1,2}일\s?~/.test(text))??null;
+}
+/** Text of the first pages of a PDF, via poppler's pdftotext (installed by the weekly workflow). Throws when unavailable. */
+export async function pdftotextPages(bytes:Uint8Array,lastPage=3):Promise<string> {
+  const [{execFile},{mkdtemp,writeFile,rm},{tmpdir},{join}]=await Promise.all([import('node:child_process'),import('node:fs/promises'),import('node:os'),import('node:path')]);
+  const dir=await mkdtemp(join(tmpdir(),'motus-pdf-'));const file=join(dir,'note.pdf');
+  try{
+    await writeFile(file,bytes);
+    return await new Promise<string>((resolve,reject)=>execFile('pdftotext',['-q','-enc','UTF-8','-f','1','-l',String(lastPage),file,'-'],{maxBuffer:4*1024*1024,timeout:20000},(error,stdout)=>error?reject(new Error(error.code==='ENOENT'?'PDFTOTEXT_UNAVAILABLE':'PDFTOTEXT_FAILED')):resolve(stdout)));
+  }finally{await rm(dir,{recursive:true,force:true})}
+}
+export type PdfTextReader=(bytes:Uint8Array)=>Promise<string>;
+async function pdfOutlook(url:string,fetcher:typeof fetch,readPdf:PdfTextReader,audit:WeeklyAudit[],sourceId:string):Promise<string|null> {
+  try{
+    const response=await fetcher(url,{headers:{'user-agent':UA},signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw new Error('HTTP_'+response.status);
+    const outlook=pickPdfOutlook(pdfSummarySentences(await readPdf(new Uint8Array(await response.arrayBuffer()))));
+    audit.push({sourceId,url,status:'PASS',count:outlook?1:0,error:null});
+    return outlook;
+  }catch(error){audit.push({sourceId,url,status:'FAILED',count:0,error:errText(error)});return null}
+}
+
+export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[],limit=8,readPdf:PdfTextReader=pdftotextPages):Promise<WeeklyBrokerQuote[]> {
   const from=addDays(window.weekEnd,-2),to=window.runDate,found:Array<{item:NaverResearchItem;category:NaverResearchCategory}>=[];
   for(const category of ['market','invest','economy'] as const){
     try{const items=await listNaverResearch(fetcher,category,100);audit.push({sourceId:'naver-research:'+category,url:`https://m.stock.naver.com/api/research/${category}`,status:'PASS',count:items.length,error:null});
@@ -170,10 +224,14 @@ export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fet
     // One note per broker and series keeps a single house from filling the section.
     const series=item.brokerName+'|'+item.title.replace(/[\d().\s\-_/]+/g,'').slice(0,8);if(brokers.has(series))continue;
     try{const detail=await naverResearchDetail(fetcher,category,item.researchId);audit.push({sourceId:'naver-research:'+category+':'+item.researchId,url:naverResearchPageUrl(category,item.researchId),status:'PASS',count:1,error:null});
-      const pick=pickBrokerSentences(summarySentences(detail.content));if(!pick.review&&!pick.outlook)continue;brokers.add(series);
+      const pick=pickBrokerSentences(summarySentences(detail.content));
+      // MO-84: no week-ahead line in the summary → the note's own PDF (its first pages) may carry it.
+      const pdfUrl=detail.attachUrl&&/\.pdf(?:$|\?)/i.test(detail.attachUrl)?detail.attachUrl:null;
+      const outlook=pick.outlook??(pdfUrl?await pdfOutlook(pdfUrl,fetcher,readPdf,audit,'naver-research-pdf:'+category+':'+item.researchId):null);
+      if(!pick.review&&!outlook)continue;brokers.add(series);
       const base={broker:item.brokerName,title:item.title,date:item.writeDate,url:detail.attachUrl??naverResearchPageUrl(category,item.researchId)};
       if(pick.review)quotes.push({...base,sentence:pick.review,kind:'review'});
-      if(pick.outlook)quotes.push({...base,sentence:pick.outlook,kind:'outlook'});
+      if(outlook)quotes.push({...base,sentence:outlook,kind:'outlook'});
     }catch(error){audit.push({sourceId:'naver-research:'+category+':'+item.researchId,url:naverResearchPageUrl(category,item.researchId),status:'FAILED',count:0,error:errText(error)})}
   }
   return quotes;
