@@ -1,13 +1,13 @@
 {
   "schema": "motus.ai-narrative-outcome/1",
   "mode": "SHADOW",
-  "bundleHash": "0d9b247fbec3996a",
+  "bundleHash": "88596019bdbe2546",
   "status": "VALID",
   "reason": null,
   "attempts": 1,
   "errors": [],
   "model": "claude-sonnet-5-5",
-  "durationMs": 19147,
+  "durationMs": 19476,
   "editorialQuality": {
     "pass": true,
     "reasons": []
