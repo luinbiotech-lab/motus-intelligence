@@ -1,10 +1,74 @@
 {
-  "state": "SKIP",
-  "reasonCode": "AI_VERIFIED_EVENTS_INSUFFICIENT",
-  "reasonCodes": [
-    "AI_VERIFIED_EVENTS_INSUFFICIENT"
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-15T03:34:26.540Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-15:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+    "registeredAt": "2026-12-15T12:34:31+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-15:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-15:ai|https://motusnova.blogspot.com/2026/12/31-ai.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-15:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-15:ai:sha256:f6e6daa10d56f4dd5fb6fa5aff98680c5853db42d26362607c1546c4fe15b72d",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-15T03:34:26.540Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-15T03:34:26.540Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-15T03:34:26.540Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-15T12:34:31+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "reason": "AI_VERIFIED_EVENTS_INSUFFICIENT",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "5369615883678958905",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+  "publishedAt": "2026-12-15T12:34:31+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }

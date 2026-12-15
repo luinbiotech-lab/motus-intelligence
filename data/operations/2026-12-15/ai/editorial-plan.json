@@ -1,10 +1,10 @@
 {
   "category": "AI_INTELLIGENCE",
   "operationDate": "2026-12-15",
-  "observedDate": null,
-  "state": "HOLD",
+  "observedDate": "2026-12-15",
+  "state": "AUTO_POLICY_CANDIDATE",
   "searchDemandMayOverride": false,
-  "articleFingerprint": "",
+  "articleFingerprint": "sha256:f6e6daa10d56f4dd5fb6fa5aff98680c5853db42d26362607c1546c4fe15b72d",
   "commerce": {
     "enabled": false
   }
