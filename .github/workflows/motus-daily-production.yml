@@ -131,10 +131,15 @@ jobs:
             *) CATEGORY="${INPUT_CATEGORY:-us}" ;;
           esac
           RUN_DATE="${INPUT_DATE:-$(date +%F)}"
-          # 12/15: the 12:30 KST AI schedule (03:30 UTC) was delivered 16 hours late, at 04:51 KST the next day, and ran
-          # as the next day's AI edition (SKIP, red gate). Its slot is the UTC date of the schedule, which a delay of up
-          # to 20 hours keeps; an already-published slot then ends as EXISTING_SESSION_POST instead of a new-day run.
-          if [[ "$SCHEDULE" == "30 3 * * 1-5" && -z "$INPUT_DATE" ]]; then RUN_DATE="$(date -u +%F)"; fi
+          # 12/15–16: GitHub delivered the 12:30 KST AI and 06:45 KST U.S. schedules 16–18 hours late, and they ran as the
+          # next KST day's edition (AI SKIP; U.S. HOLD YAHOO_US_SP500_SESSION_MISMATCH, run 49580036893), both red.
+          # A scheduled AI or U.S. run keeps the KST date of the schedule's own last firing (delays under 24 hours).
+          if [[ -z "$INPUT_DATE" && ( "$CATEGORY" == "ai" || "$CATEGORY" == "us" ) && -n "$SCHEDULE" ]]; then
+            read -r CRON_MIN CRON_HOUR _ <<< "$SCHEDULE"
+            FIRED=$(date -u -d "today ${CRON_HOUR}:${CRON_MIN}" +%s); NOW=$(date -u +%s)
+            (( FIRED > NOW )) && FIRED=$(( FIRED - 86400 ))
+            RUN_DATE=$(TZ=Asia/Seoul date -d "@$FIRED" +%F)
+          fi
           [[ "$RUN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
           LIVE_PUBLISH=false
           if [[ ( "$SCHEDULE" == "30 3 * * 1-5" && "$CATEGORY" == "ai" ) || ( ( "$SCHEDULE" == "45 21 * * 1-5" || "$SCHEDULE" == "40 23 * * 1-5" || "$SCHEDULE" == "40 1 * * 2-6" ) && "$CATEGORY" == "us" ) || ( ( "$SCHEDULE" == "17 21 * * 0-4" || "$SCHEDULE" == "25 23 * * 0-4" || "$SCHEDULE" == "25 1 * * 1-5" || "$SCHEDULE" == "40 9 * * 1-5" ) && "$CATEGORY" == "korea" ) ]]; then
