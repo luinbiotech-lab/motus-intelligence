@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "sourceMode": "internal",
+  "category": "US_MARKET",
+  "operationDate": "2026-12-16",
+  "status": "HOLD",
+  "reasonCode": "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-15:2026-12-14",
+  "entries": [
+    {
+      "sourceId": "yahoo-us:russell-2000",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_RUSSELL-2000_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:dxy",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "PASS",
+      "recordCount": 207,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": null,
+      "observedDate": "2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:sox",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_SOX_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:sox:query2",
+      "category": "US_MARKET",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_SOX_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:russell-2000:query2",
+      "category": "US_MARKET",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_RUSSELL-2000_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "fred:sp500",
+      "category": "US_MARKET",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2019-04-26",
+      "status": "FAILED",
+      "recordCount": 1919,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "FRED_STALE_OR_INCOMPLETE",
+      "observedDate": "2026-12-11",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:sp500",
+      "category": "US_MARKET",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "yahoo-us:sp500:query2",
+      "category": "US_MARKET",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1771515977&period2=1797435977&interval=1d",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "YAHOO_US_SP500_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    },
+    {
+      "sourceId": "daum-us:sp500",
+      "category": "US_MARKET",
+      "url": "https://finance.daum.net/api/quote/US.SP500/days?page=1&perPage=100",
+      "status": "FAILED",
+      "recordCount": 0,
+      "collectedAt": "2026-12-15T15:46:17.973Z",
+      "error": "DAUM_US_SP500_SESSION_MISMATCH:2026-12-15:2026-12-14",
+      "referenceDate": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"runId":"49580036893","attempt":"1","event":"schedule","schedule":"45 21 * * 1-5","category":"us","operationDate":"2026-12-16","scheduledKst":"06:45","startedAt":"2026-12-15T15:45:35Z","delayMinutes":1080,"state":"HOLD","reason":"YAHOO_US_SP500_SESSION_MISMATCH:2026-12-15:2026-12-14","publicPostUrl":null}
