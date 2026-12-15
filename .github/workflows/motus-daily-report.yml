@@ -212,7 +212,10 @@ jobs:
       # Indexing fix 2026-12-14 (config/site-structure.json): once a day at 05:40 return the '리포트' posts to draft
       # (bodies backed up under data/daily-report/site-structure/reverted/) and refresh the crawlable archive page.
       - name: Site structure (report consolidation, archive page)
-        if: ${{ !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.site_structure)) }}
+        # 12/15: the 05:40 KST report is started by an outside dispatch (workflow_dispatch without inputs), never by
+        # this file's schedule, so the step was skipped every day after the first manual run (12/14 run 49163654081).
+        # It is idempotent (already-drafted posts and removed links are skipped), so every schedule or dispatch runs it.
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
         continue-on-error: true
         shell: bash
         env:
