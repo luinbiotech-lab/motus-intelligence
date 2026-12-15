@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-12T10:44:33.869Z",
+  "updatedAt": "2026-12-15T15:07:50.785Z",
   "items": [
     {
-      "postId": "5626391656093221220",
-      "url": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
-      "title": "12월 10일 코스피 마감, 1.71% 올라 5,351.09…검색 1위 삼성전자 2.5% 상승",
+      "postId": "5676977636842960796",
+      "url": "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html",
+      "title": "12월 11일 코스피 마감, 5.36% 급락해 5,064.32…검색 1위 삼성전자 5.9% 급락",
       "labels": [
         "국내증시"
       ],
-      "originalSha256": "sha256:e16b9ea1dcce925ff964c8f57931a29bf337b952ceafd94b126927e9554f3719",
-      "proposedSha256": "sha256:e78199472d7521af9e6e94d3359bebb11ec1dde7ce1daffd426d4ecf122e2816",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-2f86b3d7cf43.png",
+      "originalSha256": "sha256:f7e5a1dae908143f945bf6a886f7756b69bc1c6922c1c5172926496ea590c2b8",
+      "proposedSha256": "sha256:e41dca13096c187a2b48cec6efb1abb16cb300152400bb38ecff937084f533de",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-54d31902e0f2.png",
       "relatedCount": 6
     },
     {
-      "postId": "5021035023190655944",
-      "url": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
-      "title": "12월 9일 뉴욕증시 마감, 3대 지수 혼조…AMD 4.5% 상승",
+      "postId": "6426703220634104307",
+      "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html",
+      "title": "구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까",
       "labels": [
-        "미국증시"
+        "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:71b1ff682a54f4912b50773a806a21e0b1ad78e71e0d8e2ab09b01b9fcd67289",
-      "proposedSha256": "sha256:51df8ffdade49b564d5dc55933fd3938ed3e9a5d9f69865fe065099cd31540b3",
+      "originalSha256": "sha256:f431f428f6854f3391c3447c15d56042dee1357d46e760a639a86275a189eeac",
+      "proposedSha256": "sha256:f67fa71b26c349247f73a5f659785b5eb5e58146ff75eba04f42667fe35bd981",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "7131596245155859245",
-      "url": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
-      "title": "12월 10일 뉴욕증시 마감, 3대 지수 하락·다우 3.1% 하락…캐터필러 7.8% 급락",
+      "postId": "5564854893226546760",
+      "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+      "title": "12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등",
       "labels": [
         "미국증시"
       ],
-      "originalSha256": "sha256:5a570af84d88af8fde09c29c1fd2dd0f9b3f6a15f0aa51b79202d83e47d4cb44",
-      "proposedSha256": "sha256:7fd8b695f4d199d3095639f4e3455b2f36228c2495ccdda92c69ae21c437bb9d",
+      "originalSha256": "sha256:737310e72e8d6d7329b3e05c35dcccf45f52f11f7e181cc130320ed0abf2cc43",
+      "proposedSha256": "sha256:df89d1ba804f4c1a622f84477a4698ca9b1dfaacf6058e259c01c4685eb5a96f",
       "image": null,
       "relatedCount": 6
     }
