@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:56517dc2b6e5a8420eb04558ba6c478c36271c8ad081f6af72f075cc8df94386",
+  "articleFingerprint": "sha256:45baaa2aca6e481eb0ee5771d925543eec6b4114c373753129203a2c3ce4ac70",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-15T17:03:30.260Z",
-  "expiresAt": "2026-12-15T18:33:30.260Z",
+  "verifiedAt": "2026-12-15T20:53:47.225Z",
+  "expiresAt": "2026-12-15T22:23:47.225Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -53,10 +53,11 @@
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-14/latest-oil-market-news-and-analysis-for-dec-15",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates",
+    "market-research:article:https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
     "treasury:10y:2026",
     "yahoo-us:dxy"
   ],
-  "sourceAuditFingerprint": "sha256:18b399e0605a9ff199d6ba7a55312e3b3caf7b9ff4cb70aa1e3eef916f9bc43a",
+  "sourceAuditFingerprint": "sha256:ec49884aaf656d295a367637c427b231c0f9bf92a061ad263398d378e2ed8fc2",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

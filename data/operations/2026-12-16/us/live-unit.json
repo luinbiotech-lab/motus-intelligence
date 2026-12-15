@@ -4,7 +4,7 @@
   "observedDate": "2026-12-14",
   "title": "12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락",
   "label": "미국증시",
-  "sourceCount": 21,
+  "sourceCount": 22,
   "itemCount": 3,
   "readiness": "READY",
   "readinessReasons": [],
@@ -18,9 +18,9 @@
   "draftPostId": null,
   "publicPostUrl": null,
   "duplicateCount": 0,
-  "contentFingerprint": "56517dc2b6e5a8420eb04558ba6c478c36271c8ad081f6af72f075cc8df94386",
+  "contentFingerprint": "45baaa2aca6e481eb0ee5771d925543eec6b4114c373753129203a2c3ce4ac70",
   "render": {
-    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락</title></head><body><article data-product=\"motus-us-market\" data-layout=\"press-article-1\" data-history-status=\"verified\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">3대 지수 동반 하락…나스닥 1.18% 하락</p><p style=\"margin:0\">메타 4% 넘게 하락, 10년물 금리 4.86%로 하락</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.14 (현지시간) 마감 기준</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">14일(현지시간) 뉴욕증시 3대 지수가 일제히 내렸다. SK증권은 보고서에서 &quot;G20 AI 규제 논의와 연준 인사 매파 발언에 S&amp;P500 7,000선 하회, 엔비디아·금융주 약세&quot;라고 진단했다. 시가총액 상위 종목 가운데 메타는 4.10% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 1.01% 내린 48,499.55에, S&amp;P 500지수는 1.15% 내린 6,984.58에, 기술주 중심의 나스닥 종합지수는 1.18% 내린 23,308.75에 장을 마쳤다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500은 7,000선 아래로 내려갔다. S&amp;P 500지수는 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 10.67% 낮은 수준이다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;오라클의 호실적에도 엔비디아 네오클라우드 자금난 경고와 연준의 매파적 기조가 AI 성장주를 다시 끌어내린 하루였습니다&quot;라고 진단했다.</p>\n<figure data-section=\"us-sectors-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/us/chart-33fe76a7492d.png\" alt=\"미국증시 2026년 12월 14일 업종과 종목: 유틸리티 +0.81%, 경기소비재 +0.14%, 부동산 −0.07%, 필수소비재 −0.26%, 헬스케어 −0.59%, 산업재 −0.84%, 에너지 −0.92%, 금융 −1.20%, 소재 −1.52%, 기술 −1.85%, 커뮤니케이션 −1.92%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">S&amp;P 500 업종을 추종하는 SPDR 업종 ETF 11종의 12월 14일(현지시간) 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"us-sectors\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">유틸리티 상승·커뮤니케이션 하락…업종 11개 중 2개 상승</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500 업종 ETF 11종 가운데 2종이 올랐다. 유틸리티가 0.81% 올라 가장 강했고 경기소비재(0.14%)도 올랐다. 반면 커뮤니케이션은 1.92% 내렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">시가총액 상위 종목 가운데 메타(META)는 4.10% 내린 659.14달러에 마감했다. 엔비디아(3.07%)도 내렸다. 반면 테슬라(TSLA)는 3.84% 오른 362.57달러에 거래를 마쳤다. KB증권은 &quot;엔비디아 시총 3조 달러 하회, 반도체 전반 부진에 필리 지수 약 -3%. 사이버 보안 위협에 대형 은행주도 약세&quot;라고 설명했다.</p></section>\n<section data-section=\"us-rates\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">10년물 국채금리 2bp 하락</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 10년물 국채금리는 12월 14일 4.86%로 전 거래일(12월 11일 4.88%)보다 2bp 내렸다. 5거래일 전(12월 7일 5.01%)보다는 15bp 낮다. 최근 20거래일 범위(4.85~5.12%)의 하단이다. 이틀 연속 하락이다. 유안타증권은 「[장중 긴급시황] AI만 빠지는 것이 아니다 (12/15)」에서 금리에 대해 “무살렘 세인트루이스 연은 총재는 현재 금융여건이 경제 성장을 제약할 만큼 긴축적이지 않으며 내년 봄까지 수차례 추가 금리 인상이 필요하다고 발언. 오는 18일 약 7.7조달러 규모의 선물옵션 동시 만기를 앞두고 시장 유동성도 부족한 상황. S&amp;P500 7,000선 하회하며 장 후반 낙폭 확대”라고 짚었다. 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.15)」에서 금리에 대해 “추가 금리 인상 전망 속 美 2년물 4.71%(-4.20bp), 10년물 4.86%(-2.40bp)로 하락”이라고 짚었다. 금리 움직임(-2bp)이 크지 않아 이날 지수 등락(나스닥 -1.18%, S&amp;P 500 -1.15%)을 금리로 설명하기는 어렵다. 다음 거래일에는 10년물 금리가 5.00%를 넘어서는지, 4.75% 아래로 내려가는지가 관심사다.</p></section>\n<div data-section=\"press-table\"><table style=\"width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums\"><thead><tr><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:left\">지표</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">종가</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">등락</th></tr></thead><tbody><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">다우존스</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">48,499.55</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.01%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">S&amp;P 500</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">6,984.58</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.15%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">나스닥 종합</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">23,308.75</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.18%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">미국 10년물 국채금리</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">4.86%</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼2bp</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">VIX (변동성지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">24.61</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">+5.85%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">DXY (달러인덱스)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">105.92</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">+0.39%</td></tr></tbody></table><p style=\"font-size:12.5px;color:#888;margin:0 0 24px\">자료: 세인트루이스 연방준비은행(FRED)·미국 재무부. 12월 14일(현지시간) 종가.</p></div>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 세인트루이스 연방준비은행(FRED)·미국 재무부 시세와 증권사 보고서, 언론 보도를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 21건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) S&amp;P 500</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) Nasdaq</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) Dow Jones</a></li><li style=\"margin:4px 0\"><a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 재무부 10년물 국채금리</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&amp;cosd=2026-02-08\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) VIX (변동성지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1771520610&amp;period2=1797440610&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 DXY</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261215_market_429877000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.15)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261215_market_351836000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 15일)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/-/20261215_market_571957000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.15」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261215_market_701124000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 매도 소강이 만든 조용한 반등」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/61/20261215_market_329333000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「[Market Time] 오라클 호실적에도 반도체 약세 출발 전망」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/40/20261215_market_930926000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">IBK투자증권 「[IBKS Daily] Morning Brief(261215)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261215_market_864414000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/15 KB 리서치 모닝코멘트」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261215_market_240420000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 [장중 긴급시황] AI만 빠지는 것이 아니다 (12/15) (12월 15일)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 검색 상위 종목</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,ORCL,NET,PFE,EWY,ABSI,BZAI,UBER,DJT,RLAY,SPY,MANE,ANT,SNDK,SPCX,INTC,CRWV,NU,NOK&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 미국 시가총액 상위 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 SPDR 업종 ETF 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-14/latest-oil-market-news-and-analysis-for-dec-15\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-14)</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락</title></head><body><article data-product=\"motus-us-market\" data-layout=\"press-article-1\" data-history-status=\"verified\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">3대 지수 동반 하락…나스닥 1.18% 하락</p><p style=\"margin:0\">메타 4% 넘게 하락</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.14 (현지시간) 마감 기준</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">14일(현지시간) 뉴욕증시 3대 지수가 일제히 내렸다. SK증권은 보고서에서 &quot;G20 AI 규제 논의와 연준 인사 매파 발언에 S&amp;P500 7,000선 하회, 엔비디아·금융주 약세&quot;라고 진단했다. 시가총액 상위 종목 가운데 메타는 4.10% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 1.01% 내린 48,499.55에, S&amp;P 500지수는 1.15% 내린 6,984.58에, 기술주 중심의 나스닥 종합지수는 1.18% 내린 23,308.75에 장을 마쳤다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500은 7,000선 아래로 내려갔다. S&amp;P 500지수는 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 10.67% 낮은 수준이다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;오라클의 호실적에도 엔비디아 네오클라우드 자금난 경고와 연준의 매파적 기조가 AI 성장주를 다시 끌어내린 하루였습니다&quot;라고 진단했다.</p>\n<figure data-section=\"us-sectors-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/us/chart-33fe76a7492d.png\" alt=\"미국증시 2026년 12월 14일 업종과 종목: 유틸리티 +0.81%, 경기소비재 +0.14%, 부동산 −0.07%, 필수소비재 −0.26%, 헬스케어 −0.59%, 산업재 −0.84%, 에너지 −0.92%, 금융 −1.20%, 소재 −1.52%, 기술 −1.85%, 커뮤니케이션 −1.92%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">S&amp;P 500 업종을 추종하는 SPDR 업종 ETF 11종의 12월 14일(현지시간) 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"us-sectors\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">유틸리티 상승·커뮤니케이션 하락…업종 11개 중 2개 상승</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500 업종 ETF 11종 가운데 2종이 올랐다. 유틸리티가 0.81% 올라 가장 강했고 경기소비재(0.14%)도 올랐다. 반면 커뮤니케이션은 1.92% 내렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">시가총액 상위 종목 가운데 메타(META)는 4.10% 내린 659.14달러에 마감했다. 엔비디아(3.07%)도 내렸다. 반면 테슬라(TSLA)는 3.84% 오른 362.57달러에 거래를 마쳤다. KB증권은 &quot;엔비디아 시총 3조 달러 하회, 반도체 전반 부진에 필리 지수 약 -3%. 사이버 보안 위협에 대형 은행주도 약세&quot;라고 설명했다.</p></section>\n<section data-section=\"us-rates\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">12월 11일 10년물 국채금리 5bp 하락</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 10년물 국채금리는 12월 11일 4.88%로 전 거래일(12월 10일 4.93%)보다 5bp 내렸다. 이 값은 12월 11일 고시분으로, 12월 14일 정규장 값은 아직 고시되지 않았다. 5거래일 전(12월 4일 5.01%)보다는 13bp 낮다. 최근 20거래일 범위(4.85~5.15%)의 하단이다. 유안타증권은 「[장중 긴급시황] AI만 빠지는 것이 아니다 (12/15)」에서 금리에 대해 “무살렘 세인트루이스 연은 총재는 현재 금융여건이 경제 성장을 제약할 만큼 긴축적이지 않으며 내년 봄까지 수차례 추가 금리 인상이 필요하다고 발언. 오는 18일 약 7.7조달러 규모의 선물옵션 동시 만기를 앞두고 시장 유동성도 부족한 상황. S&amp;P500 7,000선 하회하며 장 후반 낙폭 확대”라고 짚었다. 유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.15)」에서 금리에 대해 “추가 금리 인상 전망 속 美 2년물 4.71%(-4.20bp), 10년물 4.86%(-2.40bp)로 하락”이라고 짚었다. 다음 거래일에는 10년물 금리가 5.00%를 넘어서는지, 4.75% 아래로 내려가는지가 관심사다.</p></section>\n<div data-section=\"press-table\"><table style=\"width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums\"><thead><tr><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:left\">지표</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">종가</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">등락</th></tr></thead><tbody><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">다우존스</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">48,499.55</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.01%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">S&amp;P 500</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">6,984.58</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.15%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">나스닥 종합</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">23,308.75</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼1.18%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">미국 10년물 국채금리</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">4.88%</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">▼5bp</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">VIX (변동성지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">24.61</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">+5.85%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">DXY (달러인덱스)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">105.92</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">+0.39%</td></tr></tbody></table><p style=\"font-size:12.5px;color:#888;margin:0 0 24px\">자료: 세인트루이스 연방준비은행(FRED). 12월 14일(현지시간) 종가.</p></div>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/31-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점</a><a href=\"https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/12-11-3-87.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 세인트루이스 연방준비은행(FRED) 시세와 증권사 보고서, 언론 보도를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 22건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) S&amp;P 500</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) Nasdaq</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-04-26\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) Dow Jones</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&amp;cosd=2026-02-08\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) U.S. 10Y Treasury Yield (미국 10년물 국채금리)</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&amp;cosd=2026-02-08\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) VIX (변동성지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1771534427&amp;period2=1797454427&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 DXY</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261215_market_429877000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.15)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261215_market_351836000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 15일)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/-/20261215_market_571957000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.15」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261215_market_701124000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 매도 소강이 만든 조용한 반등」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/61/20261215_market_329333000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「[Market Time] 오라클 호실적에도 반도체 약세 출발 전망」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/40/20261215_market_930926000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">IBK투자증권 「[IBKS Daily] Morning Brief(261215)」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261215_market_864414000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/15 KB 리서치 모닝코멘트」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261215_market_240420000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 [장중 긴급시황] AI만 빠지는 것이 아니다 (12/15) (12월 15일)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 검색 상위 종목</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,NET,GRAL,PFE,BZAI,ABSI,RLAY,BYND,UBER,WAFD,FSLY,ACI,ANT,SPCX,ORCL,SNDK,INTC,NU,CRWV,F&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 미국 시가총액 상위 종목 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 SPDR 업종 ETF 일별 종가</a></li><li style=\"margin:4px 0\"><a href=\"https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">CNBC Investing 시황 기사 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-14/latest-oil-market-news-and-analysis-for-dec-15\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-14)</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
     "renderedSections": [
       "press-head",
       "lead",
@@ -2104,14 +2104,10 @@
             }
           },
           {
-            "text": "오라클(ORCL)은 98.60달러로 1.46% 상승했다(야후 파이낸스 검색 2위, 대형주 거래량 3위). KB증권은 “오라클 실적 경계감, AI 수익성 우려 및 자금조달 부담 지속되며 장 초반 상승분 반납, 3대 지수 -1%대 하락”이라고 설명했다.",
-            "source": {
-              "label": "KB증권 12/15 KB 리서치 모닝코멘트 (12월 15일)",
-              "url": "https://stock.pstatic.net/stock-research/market/58/20261215_market_864414000.pdf"
-            }
+            "text": "Cloudflare(NET)는 311.54달러로 0.68% 상승했다(야후 파이낸스 검색 2위)."
           },
           {
-            "text": "Cloudflare(NET)는 311.54달러로 0.68% 상승했다(야후 파이낸스 검색 3위)."
+            "text": "GRAIL(GRAL)은 97.96달러로 2.51% 하락했다(야후 파이낸스 검색 3위)."
           },
           {
             "text": "화이자(PFE)는 27.96달러로 0.50% 상승했다(야후 파이낸스 검색 4위, 대형주 거래량 6위)."
@@ -2172,7 +2168,7 @@
         "title": "금리 해설",
         "paragraphs": [
           {
-            "text": "미국 10년물 국채금리는 12월 14일 4.86%로 전 거래일(12월 11일 4.88%)보다 2bp 내렸다. 5거래일 전(12월 7일 5.01%)과 비교하면 -15bp이다. 최근 20거래일 범위 4.85%~5.12%에서 하단이다. 2거래일 연속 하락이다."
+            "text": "미국 10년물 국채금리는 12월 11일 4.88%로 전 거래일(12월 10일 4.93%)보다 5bp 내렸다. 이 값은 12월 11일 고시분으로, 12월 14일 정규장 값은 아직 고시되지 않았다. 5거래일 전(12월 4일 5.01%)과 비교하면 -13bp이다. 최근 20거래일 범위 4.85%~5.15%에서 하단이다."
           },
           {
             "text": "유안타증권은 「[장중 긴급시황] AI만 빠지는 것이 아니다 (12/15)」에서 금리에 대해 “무살렘 세인트루이스 연은 총재는 현재 금융여건이 경제 성장을 제약할 만큼 긴축적이지 않으며 내년 봄까지 수차례 추가 금리 인상이 필요하다고 발언. 오는 18일 약 7.7조달러 규모의 선물옵션 동시 만기를 앞두고 시장 유동성도 부족한 상황. S&P500 7,000선 하회하며 장 후반 낙폭 확대”라고 짚었다.",
@@ -2189,10 +2185,6 @@
             }
           },
           {
-            "text": "금리 움직임(-2bp)이 크지 않아 이날 지수 등락(나스닥 -1.18%, S&P 500 -1.15%)을 금리로 설명하기는 어렵다.",
-            "basis": "inference"
-          },
-          {
             "basis": "watch",
             "text": "다음 거래일에는 10년물 금리가 5.00%를 넘어서는지, 4.75% 아래로 내려가는지가 관심사다."
           }
@@ -2201,9 +2193,9 @@
     ],
     "supportingMetrics": [
       {
-        "label": "U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
-        "value": "4.86%",
-        "change": "-2bp",
+        "label": "U.S. 10Y Treasury Yield (미국 10년물 국채금리) (2026-12-11 기준)",
+        "value": "4.88%",
+        "change": "-5bp",
         "direction": "DOWN"
       },
       {
@@ -2224,18 +2216,26 @@
     "wallStreetResearch": [],
     "marketResearch": [
       {
-        "publisher": "Bloomberg Markets",
-        "headline": "US Stocks Drop as Concerns About Fed, AI Persist: Markets Wrap",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates",
-        "publishedAt": "2026-12-14T22:19:53.000Z",
+        "publisher": "CNBC Investing",
+        "headline": "Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading",
+        "url": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+        "publishedAt": "2026-12-15T20:25:57.000Z",
         "kind": "FINANCIAL_MEDIA",
-        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+        "sourceFeed": "https://www.cnbc.com/id/15839069/device/rss/rss.html"
       },
       {
         "publisher": "Bloomberg Markets",
         "headline": "Latest Oil Market News and Analysis for Dec. 15",
         "url": "https://www.bloomberg.com/news/articles/2026-12-14/latest-oil-market-news-and-analysis-for-dec-15",
         "publishedAt": "2026-12-14T23:02:31.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+      },
+      {
+        "publisher": "Bloomberg Markets",
+        "headline": "US Stocks Decline on Fed Path, AI Concerns: Markets Wrap",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates",
+        "publishedAt": "2026-12-14T22:19:53.000Z",
         "kind": "FINANCIAL_MEDIA",
         "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
       }
@@ -2264,9 +2264,9 @@
         "publisher": "Federal Reserve Bank of St. Louis"
       },
       {
-        "label": "U.S. Treasury U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
-        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-        "publisher": "U.S. Department of the Treasury"
+        "label": "FRED U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-02-08",
+        "publisher": "Federal Reserve Bank of St. Louis"
       },
       {
         "label": "FRED VIX (변동성지수)",
@@ -2280,7 +2280,7 @@
       },
       {
         "label": "Yahoo Finance DXY",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1771520610&period2=1797440610&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1771534427&period2=1797454427&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2339,7 +2339,7 @@
       },
       {
         "label": "Yahoo Finance 종목 일별 종가",
-        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,ORCL,NET,PFE,EWY,ABSI,BZAI,UBER,DJT,RLAY,SPY,MANE,ANT,SNDK,SPCX,INTC,CRWV,NU,NOK&range=5d&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,NET,GRAL,PFE,BZAI,ABSI,RLAY,BYND,UBER,WAFD,FSLY,ACI,ANT,SPCX,ORCL,SNDK,INTC,NU,CRWV,F&range=5d&interval=1d",
         "publisher": "Yahoo Finance",
         "role": "SUPPLEMENTARY"
       },
@@ -2356,13 +2356,18 @@
         "role": "SUPPLEMENTARY"
       },
       {
-        "label": "Bloomberg Markets 공개 시장기사 (2026-12-14)",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates",
-        "publisher": "Bloomberg Markets"
+        "label": "CNBC Investing 공개 시장기사 (2026-12-15)",
+        "url": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+        "publisher": "CNBC Investing"
       },
       {
         "label": "Bloomberg Markets 공개 시장기사 (2026-12-14)",
         "url": "https://www.bloomberg.com/news/articles/2026-12-14/latest-oil-market-news-and-analysis-for-dec-15",
+        "publisher": "Bloomberg Markets"
+      },
+      {
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-14)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/stock-market-today-dow-s-p-live-updates",
         "publisher": "Bloomberg Markets"
       }
     ],
@@ -2371,16 +2376,51 @@
         "S&P 500은 6,984.58로 마감해 전 거래일보다 1.15% 하락했다. 최근 5거래일 기준으로는 3.29% 하락, 20거래일 기준으로는 7.63% 하락했다. 최근 63거래일 종가 고점(7,818.93, 2026-10-06)보다 10.67% 낮다.",
         "나스닥 종합지수는 23,308.75로 마감해 전 거래일보다 1.18% 하락했다. 최근 5거래일 기준으로는 2.17% 하락, 20거래일 기준으로는 7.27% 하락했다. 최근 63거래일 종가 고점(27,599.89, 2026-10-06)보다 15.55% 낮다.",
         "다우존스 산업평균지수는 48,499.55로 마감해 전 거래일보다 1.01% 하락했다. 최근 5거래일 기준으로는 3.81% 하락, 20거래일 기준으로는 7.35% 하락했다. 최근 63거래일 종가 고점(53,356.12, 2026-11-04)보다 9.10% 낮다.",
-        "미국 10년물 국채금리는 4.86%로 직전 관측치보다 2bp 내렸다."
+        "미국 10년물 국채금리는 2026-12-11 기준 4.88%로 직전 관측치보다 5bp 내렸다."
       ],
       "analysis": [
         "S&P 500은 1.15% 내리며 7,000선 아래로 내려왔다. 최근 63거래일 고점(7,818.93, 2026-10-06)보다 10.67% 낮아, 흔히 '조정'이라 부르는 고점 대비 10% 이상 하락 구간에 들어섰다.",
-        "같은 날 미국 10년물 국채금리는 2bp 내렸고 S&P 500은 1.15% 하락했다.",
-        "금리가 내렸는데도 주가가 떨어져, 이날 하락은 금리보다 다른 악재의 영향이 컸던 것으로 풀이된다.",
-        "다음 정규장에서는 S&P 500 7,000선 회복 여부와 10년물 금리 방향이 관건이다."
+        "다음 정규장에서는 S&P 500 7,000선 회복 여부가 관건이다."
       ]
     },
-    "relatedPosts": [],
+    "relatedPosts": [
+      {
+        "title": "12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+        "label": "국내증시",
+        "published": "2026-12-15"
+      },
+      {
+        "title": "엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점",
+        "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-15"
+      },
+      {
+        "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "label": "주간 증시",
+        "published": "2026-12-13"
+      },
+      {
+        "title": "12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+        "label": "미국증시",
+        "published": "2026-12-12"
+      },
+      {
+        "title": "12월 2일 뉴욕증시 마감, 3대 지수 혼조…엔비디아 3.2% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+        "label": "미국증시",
+        "published": "2026-12-03"
+      },
+      {
+        "title": "11월 20일 코스피 마감, 5.21% 급락해 4,869.96…검색 1위 삼성전자 6.9% 급락",
+        "url": "https://motusnova.blogspot.com/2026/11/11-20-521-486996-1-69.html",
+        "label": "국내증시",
+        "published": "2026-11-20"
+      }
+    ],
     "heroImage": {
       "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/us/hero-04476e171c69.png",
       "alt": "미국증시 2026년 12월 14일: 12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락",
