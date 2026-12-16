@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-15T23:41:43.887Z",
+  "collectedAt": "2026-12-16T09:38:27.443Z",
   "signalDate": "2026-12-15",
   "provider": "NAVER_DATALAB",
   "freshness": "PREVIOUS_DAY_NAVER_SIGNAL",
@@ -8,8 +8,8 @@
   "orderedTopicIds": [
     "us:index:dow-jones",
     "us:index:nasdaq",
-    "us:index:sp500",
-    "us:10y"
+    "us:10y",
+    "us:index:sp500"
   ],
   "selectedSecondaryTopicId": "us:index:nasdaq",
   "factsChanged": false,
