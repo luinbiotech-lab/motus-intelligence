@@ -12,12 +12,23 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const kstDate = (ms) => { const d = new Date(ms + 9 * 3600e3); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`; };
 const KIND = { official: '공식 발표', news: '해외 언론', korea: '국내 소식', research: '연구 논문', community: '커뮤니티' };
 
+// 같은 사건을 다른 출처가 쓴 경우(예: 'Lyria 4' 공식 발표와 국내 기사) 한 번만 싣는다
+const COMMON = new Set('the and for with from into how what why new are you your our its has have will can openai google microsoft nvidia meta apple amazon anthropic deepmind model models agent agents data code coding study paper research launch launches open source show ask about more than ceo ai'.split(' '));
+export function keys(it) {
+  const t = `${it.title || ''} ${it.summary || ''}`;
+  return new Set((t.match(/[A-Za-z][A-Za-z0-9-]{2,}(?:\s?\d+(?:\.\d+)?)?/g) || []).map((w) => w.toLowerCase().replace(/\s+/g, ' ')).filter((w) => !COMMON.has(w.split(' ')[0])));
+}
+export function sameStory(a, b) {
+  const ka = keys(a), kb = keys(b);
+  let n = 0; for (const k of ka) if (kb.has(k)) { if (/\d/.test(k)) return true; n++; }
+  return n >= 2;
+}
 export function pick(pub) {
   const byId = new Map(pub.items.map((i) => [i.id, i]));
   const out = [];
   for (const h of pub.hot || []) {
     const it = byId.get(h.id);
-    if (it && it.section === 'issue') out.push({ ...it, also: h.also || 0 });
+    if (it && it.section === 'issue' && !out.some((o) => sameStory(o, it))) out.push({ ...it, also: h.also || 0 });
     if (out.length === N) break;
   }
   return out;

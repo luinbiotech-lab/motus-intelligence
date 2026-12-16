@@ -7,7 +7,7 @@ on:
       mode: { description: 'preview|draft|live', default: 'draft' }
   push:
     branches: ['claude/project-thread-e2f9sh']
-    paths: ['scripts/ai-briefing-post.mjs', '.github/workflows/ai-briefing.yml']
+    paths: ['scripts/ai-briefing-post*.mjs', '.github/workflows/ai-briefing.yml']
 permissions:
   contents: read
 concurrency: { group: ai-briefing, cancel-in-progress: false }
@@ -25,4 +25,4 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-        run: node scripts/ai-briefing-post.mjs
+        run: node --test scripts/ai-briefing-post.test.mjs && node scripts/ai-briefing-post.mjs
