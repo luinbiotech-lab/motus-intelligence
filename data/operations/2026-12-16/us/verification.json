@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:f46f7579a14caf0266b2536899d2c695689aab735fe054ebe66ade85500ae518",
+  "articleFingerprint": "sha256:c70ea948b89b744481da9a279497edf19082c1275f5b5c04891ef1e0f55c97bf",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-16T10:18:55.282Z",
-  "expiresAt": "2026-12-16T11:48:55.282Z",
+  "verifiedAt": "2026-12-16T12:52:35.735Z",
+  "expiresAt": "2026-12-16T14:22:35.735Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -54,11 +54,11 @@
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-15/stock-market-today-dow-s-p-live-updates",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-16/global-stocks-on-brink-of-losing-2026-gains-as-ai-trade-unravels",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-16/after-six-years-of-bond-losses-5-yields-lure-wall-street-back",
     "market-research:article:https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
     "treasury:10y:2026"
   ],
-  "sourceAuditFingerprint": "sha256:ed92d3f196dc2cc83fe1b343e626d1db8b3c35b3c8145642b96574639c1426a6",
+  "sourceAuditFingerprint": "sha256:9efc9341f6842b183d080fb59baf5e85a8f4374b37dda5cd3f4dce8a6f4cf3e7",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
