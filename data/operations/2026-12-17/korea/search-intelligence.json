@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-16T08:12:00.018Z",
+  "collectedAt": "2026-12-16T09:30:31.424Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
@@ -15,8 +15,8 @@
     "mover:2",
     "mover:3",
     "mover:4",
-    "mover:6",
     "mover:5",
+    "mover:6",
     "mover:7"
   ],
   "selectedSecondaryTopicId": null,
