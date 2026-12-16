@@ -145,7 +145,7 @@ test('four rows keep their own basis and time in the article, caption, daily rep
   // 1) article text + chart caption
   const body=koreaPressText(v).stockParagraphs.join(' '),html=renderKoreaPressArticle(v).html;
   assert.match(body,/삼성전기가 2\.84%\(넥스트레이드 포함 17시 10분 시세\)/);
-  assert.match(body,/삼성전자\(\+0\.78%, 넥스트레이드 포함 17시 12분 시세\)와 /);
+  assert.match(body,/삼성전자\(\+0\.78%, 넥스트레이드 포함 17시 12분 시세\), /);
   assert.match(body,/현대차\(\+0\.30%, 넥스트레이드 포함 시세, 관측 시각 미확인\)는 지수 상승률에는 못 미쳤다\./);
   assert.match(body,/SK하이닉스가 1\.86%\(15시 30분 정규장 종가\)/);
   for(const [name,label] of Object.entries(expect))assert.ok(html.includes(`${name} ${label}`),`caption ${name}`);

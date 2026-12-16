@@ -56,7 +56,7 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   assert.match(t.stockParagraphs.join(' '),/관측 시각을 확인하지 못한 넥스트레이드 포함 시세 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
   assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
   assert.match(t.stockParagraphs.join(' '),/iM증권은 지난 27일 낸 현대차 보고서에서 투자의견 '매수'와 목표주가 60만원을 제시했다\./);
-  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다. 외국인 순매수와 원화 강세가 같은 날 나타났다.');
+  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다.');
   assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%(넥스트레이드 포함 시세, 관측 시각 미확인).']);
 });
 
@@ -75,7 +75,7 @@ test('a falling day reads as a fall and names the sellers first only by size',()
   const t=koreaPressText(v);
   assert.equal(t.paragraphs[0],'외국인이 1조5천억원 넘게 판 가운데 코스피가 2% 넘게 내려 4,960선에서 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'유가증권시장에서 기관과 개인은 각각 6천834억원, 3천892억원어치를 순매수했다. 외국인은 1조5천516억원어치를 순매도했다.');
-  assert.equal(t.closing,'다음 거래일에는 외국인 매도세가 이어질지가 관심이다.');
+  assert.equal(t.closing,null); // benchmark 2026-12-16: no any-day filler closing
 });
 
 import {readFileSync} from 'node:fs';
