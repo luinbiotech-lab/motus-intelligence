@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "89710bfca55112b3",
+  "bundleHash": "a9cf591eac417099",
   "operationDate": "2026-12-16",
   "sessionDate": null,
   "facts": [
@@ -13,123 +13,116 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "메타는 2026년 12월 16일(한국 시간) 공식 뉴스룸에 「Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 인도이다.",
-      "publisher": "메타",
-      "sourceUrl": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
+      "text": "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 인도이다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "구글은 2026년 12월 16일(한국 시간) 공식 블로그에 「How Gemini 4 is helping scientists accelerate their research」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini 4이다.",
+      "text": "구글은 2026년 12월 16일(한국 시간) 공식 블로그에 「How scientists really use AI, according to new data」 제목의 발표를 게시했다. 발표 제목과 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Google Antigravity이다.",
       "publisher": "구글",
-      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
     },
     {
       "id": "F4",
-      "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「AWS Cost Categories now supports Amazon Bedrock product attributes」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 중국, 앤트로픽이다.",
-      "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
-    },
-    {
-      "id": "F5",
       "kind": "price",
       "text": "10개 종목 가운데 4개가 오르고 6개가 내렸다. 오라클(ORCL)이 +9.86%로 가장 많이 올랐고, 엔비디아(NVDA)는 -3.56%로 가장 많이 내렸다."
     },
     {
-      "id": "F6",
+      "id": "F5",
       "kind": "price",
       "text": "오라클 ORCL: 직전 정규장 등락 +9.86%"
     },
     {
-      "id": "F7",
+      "id": "F6",
       "kind": "price",
       "text": "AMD AMD: 직전 정규장 등락 +1.78%"
     },
     {
-      "id": "F8",
+      "id": "F7",
       "kind": "price",
       "text": "팔란티어 PLTR: 직전 정규장 등락 +1.18%"
     },
     {
-      "id": "F9",
+      "id": "F8",
       "kind": "price",
       "text": "브로드컴 AVGO: 직전 정규장 등락 +0.53%"
     },
     {
-      "id": "F10",
+      "id": "F9",
       "kind": "price",
       "text": "메타 META: 직전 정규장 등락 -0.22%"
     },
     {
-      "id": "F11",
+      "id": "F10",
       "kind": "price",
       "text": "아마존 AMZN: 직전 정규장 등락 -0.95%"
     },
     {
-      "id": "F12",
+      "id": "F11",
       "kind": "price",
       "text": "마이크로소프트 MSFT: 직전 정규장 등락 -1.38%"
     },
     {
-      "id": "F13",
+      "id": "F12",
       "kind": "price",
       "text": "알파벳 GOOGL: 직전 정규장 등락 -1.51%"
     },
     {
-      "id": "F14",
+      "id": "F13",
       "kind": "price",
       "text": "TSMC TSM: 직전 정규장 등락 -1.79%"
     },
     {
-      "id": "F15",
+      "id": "F14",
       "kind": "price",
       "text": "엔비디아 NVDA: 직전 정규장 등락 -3.56%"
     },
     {
-      "id": "F16",
+      "id": "F15",
       "kind": "broker",
       "text": "신한투자증권은 「Daily Market Digest (12월 16일)」 보고서에서 “미국 시장은 AI Capex 우려 및 추가 긴축 따른 경기 둔화 우려에 전업종 약세. S&P500 -1.3%, NASDAQ(-0.9%) 이어 Dow(-1.6%) YTD 음전”이라고 진단했다.",
       "publisher": "신한투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261216_market_648391000.pdf"
     },
     {
-      "id": "F17",
+      "id": "F16",
       "kind": "broker",
       "text": "SK증권은 「SK증권 아침에 슥_2026.12.16」 보고서에서 “근원 PPI 예상 상회에 추가 긴축 우려 확대, 엔비디아 연중 최저·빅테크 전반 약세”라고 진단했다.",
       "publisher": "SK증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261216_market_351931000.pdf"
     },
     {
-      "id": "F18",
+      "id": "F17",
       "kind": "broker",
       "text": "KB증권은 「12/16 KB 리서치 모닝코멘트」에서 “오라클 호실적에도 AI 자금조달 우려로 투자심리 위축 지속되며 물가 부담과 연준 긴축 우려 속 하락세 연장”이라고 진단했다.",
       "publisher": "KB증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/58/20261216_market_997851000.pdf"
     },
     {
-      "id": "F19",
+      "id": "F18",
       "kind": "broker",
       "text": "유안타증권은 「⑤ 클라우드플레어, 역대 최대 86억 달러 AI 계약」에서 “클라우드플레어가 회사 역사상 최대 규모인 86억 달러 AI 인프라 컴퓨트 계약 체결”, “AI 컴퓨트 사업으로의 전략적 전환 신호로 평가됨”이라고 밝혔다.",
       "publisher": "유안타증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/18/20261216_market_589141000.pdf"
     },
     {
-      "id": "F20",
+      "id": "F19",
       "kind": "broker",
       "text": "유진투자증권은 「근원 PPI +0.4% & 윌리엄스 매파 발언에 다우 5거래일 연속 하락」에서 “S&P500 전 업종 하락. 에너지(엑슨모빌 -3.0%)·소재(앰코 -3.6%)·산업재(록히드마틴 -3.6%)·금융(비자 -2.7%) 등 경기민감 업종 낙폭이 컸음. S&P500은 9~11월 3개월 연속 하락에 이어 12월도 약세. 연말 반등이 없으면 1950년 이후 처음으로 9~12월 4개월 연속 하락”, “11월 PPI는 전월비 -0.1%로 예상 부합, 근원 PPI는 +0.4%(예상 +0.2%)로 전망치 상회. 식품·에너지·무역서비스 제외 지표도 +0.4%. 윌리엄스 총재는 AI를 지속적 인플레이션 요인으로 지목, 내년 추가 긴축이 적절할 것이라고 발언. 물가 전망은 내년 약 2.5%로 제시, 2% 도달 시점은 2029년으로 지난 달 전망 대비 1년 늦춤”, “오라클(+9.8%)은 시장 예상을 웃돈 분기 실적에 강세, 클라우드 매출 전년비 +80%. 애빌린 데이터센터 완공 & 2030 회계연도까지 투자 자금 확보도 함께 발표”라고 밝혔다.",
       "publisher": "유진투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf"
     },
     {
-      "id": "F21",
+      "id": "F20",
       "kind": "broker",
       "text": "유진투자증권은 「AI 투자 부담 & 연말 수급에 코스피 -2.4% vs 코스닥 +0.9%」에서 “국내 양대 증시는 오라클발 AI 투자 수익성 우려 & 외국인 대규모 순매도에 혼조. 코스피는 장중 4,899선까지 밀리며 낙폭 -4.5%까지 확대, 12거래일 만에 5천선 하회. 장 막판 저가 매수 유입에 낙폭 절반가량 만회. 코스닥은 장중 -2%대 하락 뒤 막판 반등에 상승(코스피 -2.4%, 코스닥 +0.9%)”, “3)바이오 약세 & 코스닥 로봇, 우주항공, 의료AI 강세. 바이오는 삼성바이오로직스(-6.3%), 셀트리온(-5.1%) 하락. 코스닥은 로봇, 우주항공, 의료AI 중심 반등에 펩타이드(케어젠 +13.0%, 펩트론 +11.4%)도 강세, 바이오, 2차전지 대형주 약세”, “코스피 개인(+1조6,974억원), 기관(+2,974억원) vs 외국인(-2조8,082억원), 코스닥 기관(+1,118억원), 개인(+383억원) vs 외국인(-1,340억원). 여타 아시아 증시는 대만 가권(-2.5%, TSMC -2.4%), 닛케이225(-0.8%), 홍콩 항셍(-0.9%) 하락”이라고 밝혔다.",
       "publisher": "유진투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf"
     },
     {
-      "id": "F22",
+      "id": "F21",
       "kind": "broker",
       "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 빅웨이브로보틱스(유진투자증권, 12월 15일, nr), LG전자(iM증권, 12월 14일, Buy, 목표주가 250,000원), 롯데이노베이트(iM증권, 12월 14일, Buy, 목표주가 25,500원).",
       "publisher": "유진투자증권",
