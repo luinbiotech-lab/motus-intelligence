@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-15T15:07:50.785Z",
+  "updatedAt": "2026-12-16T09:20:58.267Z",
   "items": [
     {
-      "postId": "5676977636842960796",
-      "url": "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html",
-      "title": "12월 11일 코스피 마감, 5.36% 급락해 5,064.32…검색 1위 삼성전자 5.9% 급락",
-      "labels": [
-        "국내증시"
-      ],
-      "originalSha256": "sha256:f7e5a1dae908143f945bf6a886f7756b69bc1c6922c1c5172926496ea590c2b8",
-      "proposedSha256": "sha256:e41dca13096c187a2b48cec6efb1abb16cb300152400bb38ecff937084f533de",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-54d31902e0f2.png",
-      "relatedCount": 6
-    },
-    {
-      "postId": "6426703220634104307",
-      "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html",
-      "title": "구글 SynthID Detector 관련 발표, 실제 이용으로 이어질까",
+      "postId": "1002492290065984186",
+      "url": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+      "title": "오픈AI가 공개한 GPT-6.3 Astra, 실제 도입으로 이어질까",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:f431f428f6854f3391c3447c15d56042dee1357d46e760a639a86275a189eeac",
-      "proposedSha256": "sha256:f67fa71b26c349247f73a5f659785b5eb5e58146ff75eba04f42667fe35bd981",
+      "originalSha256": "sha256:f06fd8df5f41b16cf88d7bf3b30f5f64ccc02365cb61d29fd6c6e1609e9ba14d",
+      "proposedSha256": "sha256:b6129e0a4637a4383c69ed244bf86b6877c5150d4f7ee080d75b84fc507b94e6",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "5564854893226546760",
-      "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
-      "title": "12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등",
+      "postId": "8855129655340706709",
+      "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+      "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
       "labels": [
-        "미국증시"
+        "주간 증시"
       ],
-      "originalSha256": "sha256:737310e72e8d6d7329b3e05c35dcccf45f52f11f7e181cc130320ed0abf2cc43",
-      "proposedSha256": "sha256:df89d1ba804f4c1a622f84477a4698ca9b1dfaacf6058e259c01c4685eb5a96f",
+      "originalSha256": "sha256:feede0b23e57c2bc709d0d0bb6c91bd4a042eafa084e7870a097cec1008cbb49",
+      "proposedSha256": "sha256:4403555e819c4c5861d39ce2d8d542a83f98b1726f6286d0662d3b6f447467d1",
       "image": null,
+      "relatedCount": 6
+    },
+    {
+      "postId": "4955528749232882713",
+      "url": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+      "title": "12월 14일 코스피 마감, 1.32% 상승 5,131.24…검색 1위 삼성전자 0.2% 하락",
+      "labels": [
+        "국내증시"
+      ],
+      "originalSha256": "sha256:753a04ce57aa02b1ad8501996b5b7c6051a09bc6e356c5a907caa5cd0271124e",
+      "proposedSha256": "sha256:fdfe841215d5aafb63ed71dd891c8413f6ff5e9f2d5aacd552a4da11a074e273",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-a2004caeef4c.png",
       "relatedCount": 6
     }
   ]
