@@ -211,7 +211,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`;
     // A row whose basis differs from the paragraph's names its own (Luin 2026-12-04: no borrowed time).
     const shared=sharedBasis(body),own=(row:Stock)=>body.includes(row)&&shared?'':`, ${basisLabel(row)}`;
-    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ');
+    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).join(', ');
     const restBeat=(index>=0?beat.slice(2):beat),restLag=(index>=0?lag:lag.slice(0,-2));
     const groups:Array<[Stock[],string]>=index>=0
       ?[[restBeat,'도 지수보다 많이 올랐다'],[restLag.filter(row=>row.change>0),'@ 지수 상승률에는 못 미쳤다'],[restLag.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restLag.filter(row=>row.change<0),'@ 내렸다']]
@@ -238,10 +238,11 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   if(fxv){
     fxHead=fxv.diff!==null?`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`:null;
     const foreign=flow.find(item=>/외국인/.test(item.actor));
-    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.${foreign&&fxv.diff!==null&&((foreign.eok>0)===fxv.down)?` 외국인 ${foreign.eok>0?'순매수와 원화 강세':'순매도와 원화 약세'}가 같은 날 나타났다.`:''}`;
+    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
-  const closing=foreign&&lead&&lead.actor===foreign.actor?`다음 거래일에는 외국인 ${foreign.eok>0?'매수세':'매도세'}가 이어질지가 관심이다.`:null;
+  // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler); no closing until a dated schedule exists.
+  const closing:string|null=null;
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
