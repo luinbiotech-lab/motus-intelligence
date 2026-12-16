@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "433980ba0123d769",
+  "bundleHash": "89710bfca55112b3",
   "operationDate": "2026-12-16",
   "sessionDate": null,
   "facts": [
@@ -13,9 +13,9 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「AWS Cost Categories now supports Amazon Bedrock product attributes」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 중국, 앤트로픽이다.",
-      "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+      "text": "메타는 2026년 12월 16일(한국 시간) 공식 뉴스룸에 「Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 인도이다.",
+      "publisher": "메타",
+      "sourceUrl": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
     },
     {
       "id": "F3",
@@ -27,9 +27,9 @@
     {
       "id": "F4",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 인도이다.",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「AWS Cost Categories now supports Amazon Bedrock product attributes」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 중국, 앤트로픽이다.",
       "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/"
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
     },
     {
       "id": "F5",
