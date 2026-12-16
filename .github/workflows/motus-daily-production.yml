@@ -238,7 +238,8 @@ jobs:
         if: always() && env.MOTUS_JUST_PUBLISHED == 'true'
         continue-on-error: true
         env:
-          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          # Owner reported the secret as 'BING_WEBMASTER_API_KE' (12/16); either name works, the full name wins.
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
         run: node scripts/search-notify.mjs "data/operations/$RUN_DATE/$CATEGORY"
       # AI narrative, shadow mode (owner 2026-11-06): runs after publication, writes only narrative files next to the
       # unit and never changes the published article. The subscription token is scoped to this step; without it the
