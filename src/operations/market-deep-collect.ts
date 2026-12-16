@@ -136,7 +136,8 @@ export async function collectAIDeep(input:{operationDate:string;candidateUSSessi
 export function koreaFlowFocus(change:number|null,flows:Array<{label:string;value:number}>):string|null {
   const foreign=flows.find(item=>item.label==='외국인');
   if(change===null||!foreign||Math.abs(change)<1||Math.abs(foreign.value)<1000||(foreign.value>0)!==(change>0))return null;
-  const k=Math.floor(Math.abs(foreign.value)/1000) // floor: matches the lead's '2조7천억원 넘게', never overstates,jo=Math.floor(k/10),ch=k%10;
+  // floor: matches the lead's '2조7천억원 넘게' and never overstates the measured amount.
+  const k=Math.floor(Math.abs(foreign.value)/1000),jo=Math.floor(k/10),ch=k%10;
   return `외국인 ${jo?`${jo}조`:''}${ch?`${ch}천억`:''} ${foreign.value>0?'순매수':'순매도'}`;
 }
 export function koreaTitleHead(change:number|null,close:number,focus?:string|null):string|null {
