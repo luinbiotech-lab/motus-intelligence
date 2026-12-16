@@ -212,12 +212,29 @@ export function titleSubject(title:string,product:string):{name:string;feature?:
   let name=product+(at[1]??'');const rest=title.slice(at.index+at[0].length),suffix=SUBJECT_SUFFIX.exec(rest);
   if(suffix&&!at[1])name+=` ${suffix[1]}`;
   const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim()
-    ??announcedFeature(rest,product);
+    ??announcedFeature(rest,product)??featureOnProduct(title,name);
   const announcedAgain=!announced&&Boolean(announcedFeature(rest,product));
   return {name,
     ...(feature&&feature.split(/\s+/).length<=5?{feature}:{}),
     ...(announced||announcedAgain?{announced:true}:{}),
     ...(/\b(?:is|are) now (?:generally )?available\b/i.test(title)?{available:true}:{})};
+}
+
+/**
+ * MO-87 (2026-12-16): 'Web Search on Amazon Bedrock now available for OpenAI GPT models' (12/9) names the feature before
+ * the product, so the topic became 'Amazon Bedrock 신규 기능'. The words at the very start of the title, right before
+ * '<on|in> [the] <product> [is|are] now [generally] available', are the feature ('Web Search'): one to four plain words,
+ * none generic. A catalogued product or a versioned name there ('Claude Sonnet 5.5 on Amazon Bedrock is now available')
+ * is a model offered on the product, not its feature, so it stays an availability post. Only the title is read.
+ */
+export function featureOnProduct(title:string,name:string):string|null {
+  const match=new RegExp(`^\\s*([A-Za-z][\\w.+-]*(?:\\s+[A-Za-z][\\w.+-]*){0,3})\\s+(?:on|in)\\s+(?:the\\s+)?${escapeRegExp(name)}\\s+(?:(?:is|are)\\s+)?now\\s+(?:generally\\s+)?available\\b`,'i').exec(title);
+  if(!match)return null;
+  const words=match[1]!.trim().split(/\s+/);
+  if(words.some(word=>FEATURE_STOP.test(word)||GENERIC_TITLE_WORD.test(word)||/\d/.test(word)))return null;
+  const feature=words.join(' ');
+  if(new RegExp(PRODUCT.source).test(feature))return null;
+  return feature;
 }
 
 /**
