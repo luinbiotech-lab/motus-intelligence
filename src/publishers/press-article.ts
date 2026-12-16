@@ -197,7 +197,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;
     const strong=index>=0?sorted.slice(0,2):sorted.slice(-2).reverse();
-    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…검색 상위 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
+    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…투자자 관심 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
     // MOT-060 (Luin DISAGREE 2026-12-01): Naver's daily row keeps moving with after-hours trading after 15:30, so the
     // price is not a verified regular-session close. No won price is printed; changes are stated at writing time.
     // Luin 2026-12-02: when some stocks have a proven KRX close and others do not, the proven ones are written as closes
