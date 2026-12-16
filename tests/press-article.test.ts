@@ -51,7 +51,7 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   assert.equal(t.paragraphs[2],'유가증권시장에서 외국인은 2조9천124억원어치를 순매수했다. 개인과 기관은 각각 2조7천481억원, 1조205억원어치를 순매도했다.');
   // The truncated Yonhap quote ('4..') is skipped; the complete Infomax quote is used.
   assert.equal(t.paragraphs[3],'연합인포맥스는 "코스피가 증권시장안정펀드(증안펀드) 확대 가동 기대감에 힘입어 \'5천피\'를 훌쩍 웃돈 채 마감했다"고 전했다.');
-  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 6종목 모두 올라');
+  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…투자자 관심 6종목 모두 올라');
   // MOT-060 / Luin 2026-12-01: Naver's daily row moves with after-hours trading, so no won price is printed as a close.
   assert.match(t.stockParagraphs.join(' '),/관측 시각을 확인하지 못한 넥스트레이드 포함 시세 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
   assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
