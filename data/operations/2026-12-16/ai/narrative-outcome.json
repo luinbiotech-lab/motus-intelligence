@@ -1,0 +1,19 @@
+{
+  "schema": "motus.ai-narrative-outcome/1",
+  "mode": "SHADOW",
+  "bundleHash": "433980ba0123d769",
+  "status": "REJECTED",
+  "reason": "NARRATIVE_INVALID:EDITORIAL_QUALITY",
+  "attempts": 1,
+  "errors": [
+    "internal editorial label exposed"
+  ],
+  "model": "claude-sonnet-5-5",
+  "durationMs": 13667,
+  "editorialQuality": {
+    "pass": false,
+    "reasons": [
+      "internal editorial label exposed"
+    ]
+  }
+}

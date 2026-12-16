@@ -1,0 +1,424 @@
+{
+  "publicationId": "motus-live-2026-12-16:ai",
+  "category": "AI_INTELLIGENCE",
+  "observedDate": "2026-12-16",
+  "title": "오라클 9.9% 급등…증권가가 짚은 AI 투자 쟁점",
+  "label": "AI 인텔리전스",
+  "sourceCount": 12,
+  "itemCount": 3,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "3d227e1fbb7c4d084c2006355f7152667e1cb878ec720a22d5d025ab0e77c0fb",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>오라클 9.9% 급등…증권가가 짚은 AI 투자 쟁점</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 6개 하락…엔비디아 3.56%·TSMC 1.79% 약세</p><p style=\"margin:0\">아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.16</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 6개가 내렸다. 엔비디아가 3.56%, TSMC가 1.79% 내렸고 오라클은 9.86% 올랐다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">KB증권은 보고서에서 &quot;오라클 호실적에도 AI 자금조달 우려로 투자심리 위축 지속되며 물가 부담과 연준 긴축 우려 속 하락세 연장&quot;이라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;미국 시장은 AI Capex 우려 및 추가 긴축 따른 경기 둔화 우려에 전업종 약세. S&amp;P500 -1.3%, NASDAQ(-0.9%) 이어 Dow(-1.6%) YTD 음전&quot;이라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">SK증권은 보고서에서 &quot;근원 PPI 예상 상회에 추가 긴축 우려 확대, 엔비디아 연중 최저·빅테크 전반 약세&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">AI 관련 종목 보고서도 나왔다. iM증권은 LG전자와 롯데이노베이트 목표주가를 각각 25만원, 2만5천500원으로 제시했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/ai/chart-78ed2a9c3615.png\" alt=\"AI 인텔리전스 2026년 12월 16일 AI 대표 종목의 주가 흐름: 오라클 ORCL +9.86%, AMD AMD +1.78%, 팔란티어 PLTR +1.18%, 브로드컴 AVGO +0.53%, 메타 META -0.22%, 아마존 AMZN -0.95%, 마이크로소프트 MSFT -1.38%, 알파벳 GOOGL -1.51%, TSMC TSM -1.79%, 엔비디아 NVDA -3.56%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">아마존웹서비스(AWS)·구글 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 15일(한국 시간) 공식 What’s New 공지에 「AWS Cost Categories now supports Amazon Bedrock product attributes」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 16일(한국 시간) 공식 블로그에 「How Gemini 4 is helping scientists accelerate their research」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 15일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference」 제목의 글을 올렸다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등</a><a href=\"https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/31-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 12건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261216_market_589141000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.16)」 (2026-12-16)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261216_market_648391000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 16일)」 (2026-12-16)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261216_market_351931000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.16」 (2026-12-16)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - AI, 얇은 수급, 신중한 연준」 (2026-12-16)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261216_market_997851000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/16 KB 리서치 모닝코멘트」 (2026-12-16)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654949\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654931\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「LG전자(066570) 경쟁사가 제시한 AI DC 냉각솔루션의 가격표」 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654930\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「롯데이노베이트(286940) 보안 투자확대 수혜 및 데이터센터 성장성 가속화」 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 AI 대표 종목 일별 종가</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
+    "renderedSections": [
+      "press-head",
+      "lead",
+      "stocks",
+      "news",
+      "related",
+      "sources"
+    ],
+    "label": "AI 인텔리전스"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-16:ai",
+    "issueDate": "2026-12-16",
+    "issueNumber": 20261216,
+    "title": "오라클 9.9% 급등…증권가가 짚은 AI 투자 쟁점",
+    "subtitle": "증권가 분석과 공식 발표로 읽는 AI 산업",
+    "category": "AI_INTELLIGENCE",
+    "canonicalLabel": "AI Intelligence",
+    "displayLabel": "AI 인텔리전스 (AI Intelligence)",
+    "todayCore": {
+      "headline": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+      "summary": "직전 미국 정규장(12월 15일)에서 오라클(ORCL)은 9.86% 급등했다. 공식 채널에서는 아마존웹서비스(AWS)의 Amazon Bedrock 신규 기능, 구글의 Gemini 4 연구 성과, 아마존웹서비스(AWS)의 Amazon Bedrock 신규 기능 발표가 나왔다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 24건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
+      "bullets": [
+        "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+        "구글, Gemini 4 연구 성과",
+        "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개"
+      ]
+    },
+    "issues": [
+      {
+        "headline": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「AWS Cost Categories now supports Amazon Bedrock product attributes」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 중국, 앤트로픽이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+        ]
+      },
+      {
+        "headline": "구글, Gemini 4 연구 성과",
+        "whatHappened": [
+          "구글은 2026년 12월 16일(한국 시간) 공식 블로그에 「How Gemini 4 is helping scientists accelerate their research」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini 4이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "relatedCompaniesIndustries": [
+          "구글",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+        ]
+      },
+      {
+        "headline": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 15일(한국 시간) 공식 What’s New 공지에 「Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Amazon Bedrock이다. 원문에서 함께 언급된 국가·기업은 인도이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/"
+        ]
+      }
+    ],
+    "deepSections": [
+      {
+        "key": "ai-issue",
+        "placement": "early",
+        "role": "broker",
+        "title": "오늘의 AI 쟁점: 증권가 시각",
+        "intro": "직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.",
+        "paragraphs": [
+          {
+            "text": "MOTUS 정리: 증권사 4곳의 리포트를 대조하면 AI 투자(유안타증권·신한투자증권·SK증권·KB증권)가 공통으로 꼽힌 배경이다."
+          },
+          {
+            "text": "신한투자증권은 「Daily Market Digest (12월 16일)」 보고서에서 “미국 시장은 AI Capex 우려 및 추가 긴축 따른 경기 둔화 우려에 전업종 약세. S&P500 -1.3%, NASDAQ(-0.9%) 이어 Dow(-1.6%) YTD 음전”이라고 진단했다.",
+            "source": {
+              "label": "신한투자증권 Daily Market Digest (12월 16일) (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/21/20261216_market_648391000.pdf"
+            }
+          },
+          {
+            "text": "SK증권은 「SK증권 아침에 슥_2026.12.16」 보고서에서 “근원 PPI 예상 상회에 추가 긴축 우려 확대, 엔비디아 연중 최저·빅테크 전반 약세”라고 진단했다.",
+            "source": {
+              "label": "SK증권 SK증권 아침에 슥_2026.12.16 (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/64/20261216_market_351931000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 「12/16 KB 리서치 모닝코멘트」에서 “오라클 호실적에도 AI 자금조달 우려로 투자심리 위축 지속되며 물가 부담과 연준 긴축 우려 속 하락세 연장”이라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/16 KB 리서치 모닝코멘트 (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261216_market_997851000.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "key": "ai-stocks",
+        "placement": "early",
+        "role": "data",
+        "bars": [
+          {
+            "label": "오라클 ORCL",
+            "value": 9.858012170385395
+          },
+          {
+            "label": "AMD AMD",
+            "value": 1.784577723378218
+          },
+          {
+            "label": "팔란티어 PLTR",
+            "value": 1.176871908579238
+          },
+          {
+            "label": "브로드컴 AVGO",
+            "value": 0.5256807997242284
+          },
+          {
+            "label": "메타 META",
+            "value": -0.21543222987528585
+          },
+          {
+            "label": "아마존 AMZN",
+            "value": -0.9515161086544522
+          },
+          {
+            "label": "마이크로소프트 MSFT",
+            "value": -1.3802284032789243
+          },
+          {
+            "label": "알파벳 GOOGL",
+            "value": -1.5079335308901243
+          },
+          {
+            "label": "TSMC TSM",
+            "value": -1.7914603960395927
+          },
+          {
+            "label": "엔비디아 NVDA",
+            "value": -3.5592946125222498
+          }
+        ],
+        "title": "AI 대표 종목의 주가 흐름",
+        "intro": "미국 AI 대표 종목 10개의 12월 15일(현지시간) 종가 기준 등락률이다.",
+        "paragraphs": [
+          {
+            "text": "10개 종목 가운데 4개가 오르고 6개가 내렸다. 오라클(ORCL)이 +9.86%로 가장 많이 올랐고, 엔비디아(NVDA)는 -3.56%로 가장 많이 내렸다."
+          },
+          {
+            "text": "오라클 +9.86% · AMD +1.78% · 팔란티어 +1.18% · 브로드컴 +0.53% · 메타 -0.22% · 아마존 -0.95% · 마이크로소프트 -1.38% · 알파벳 -1.51% · TSMC -1.79% · 엔비디아 -3.56%"
+          }
+        ],
+        "image": {
+          "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/ai/chart-78ed2a9c3615.png",
+          "alt": "AI 인텔리전스 2026년 12월 16일 AI 대표 종목의 주가 흐름: 오라클 ORCL +9.86%, AMD AMD +1.78%, 팔란티어 PLTR +1.18%, 브로드컴 AVGO +0.53%, 메타 META −0.22%, 아마존 AMZN −0.95%, 마이크로소프트 MSFT −1.38%, 알파벳 GOOGL −1.51%, TSMC TSM −1.79%, 엔비디아 NVDA −3.56%",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "key": "ai-broker-research",
+        "role": "broker",
+        "title": "증권가가 본 AI 산업",
+        "intro": "국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.",
+        "paragraphs": [
+          {
+            "text": "유안타증권은 「⑤ 클라우드플레어, 역대 최대 86억 달러 AI 계약」에서 “클라우드플레어가 회사 역사상 최대 규모인 86억 달러 AI 인프라 컴퓨트 계약 체결”, “AI 컴퓨트 사업으로의 전략적 전환 신호로 평가됨”이라고 밝혔다.",
+            "source": {
+              "label": "유안타증권 유안타 AI 미국 주식시장 마감 시황 (26.12.16) (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/18/20261216_market_589141000.pdf"
+            }
+          },
+          {
+            "text": "유진투자증권은 「근원 PPI +0.4% & 윌리엄스 매파 발언에 다우 5거래일 연속 하락」에서 “S&P500 전 업종 하락. 에너지(엑슨모빌 -3.0%)·소재(앰코 -3.6%)·산업재(록히드마틴 -3.6%)·금융(비자 -2.7%) 등 경기민감 업종 낙폭이 컸음. S&P500은 9~11월 3개월 연속 하락에 이어 12월도 약세. 연말 반등이 없으면 1950년 이후 처음으로 9~12월 4개월 연속 하락”, “11월 PPI는 전월비 -0.1%로 예상 부합, 근원 PPI는 +0.4%(예상 +0.2%)로 전망치 상회. 식품·에너지·무역서비스 제외 지표도 +0.4%. 윌리엄스 총재는 AI를 지속적 인플레이션 요인으로 지목, 내년 추가 긴축이 적절할 것이라고 발언. 물가 전망은 내년 약 2.5%로 제시, 2% 도달 시점은 2029년으로 지난 달 전망 대비 1년 늦춤”, “오라클(+9.8%)은 시장 예상을 웃돈 분기 실적에 강세, 클라우드 매출 전년비 +80%. 애빌린 데이터센터 완공 & 2030 회계연도까지 투자 자금 확보도 함께 발표”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - AI, 얇은 수급, 신중한 연준 (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf"
+            }
+          },
+          {
+            "text": "유진투자증권은 「AI 투자 부담 & 연말 수급에 코스피 -2.4% vs 코스닥 +0.9%」에서 “국내 양대 증시는 오라클발 AI 투자 수익성 우려 & 외국인 대규모 순매도에 혼조. 코스피는 장중 4,899선까지 밀리며 낙폭 -4.5%까지 확대, 12거래일 만에 5천선 하회. 장 막판 저가 매수 유입에 낙폭 절반가량 만회. 코스닥은 장중 -2%대 하락 뒤 막판 반등에 상승(코스피 -2.4%, 코스닥 +0.9%)”, “3)바이오 약세 & 코스닥 로봇, 우주항공, 의료AI 강세. 바이오는 삼성바이오로직스(-6.3%), 셀트리온(-5.1%) 하락. 코스닥은 로봇, 우주항공, 의료AI 중심 반등에 펩타이드(케어젠 +13.0%, 펩트론 +11.4%)도 강세, 바이오, 2차전지 대형주 약세”, “코스피 개인(+1조6,974억원), 기관(+2,974억원) vs 외국인(-2조8,082억원), 코스닥 기관(+1,118억원), 개인(+383억원) vs 외국인(-1,340억원). 여타 아시아 증시는 대만 가권(-2.5%, TSMC -2.4%), 닛케이225(-0.8%), 홍콩 항셍(-0.9%) 하락”이라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - AI, 얇은 수급, 신중한 연준 (12월 16일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf"
+            }
+          },
+          {
+            "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 빅웨이브로보틱스(유진투자증권, 12월 15일, nr), LG전자(iM증권, 12월 14일, Buy, 목표주가 250,000원), 롯데이노베이트(iM증권, 12월 14일, Buy, 목표주가 25,500원).",
+            "source": {
+              "label": "유진투자증권 빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업 (12월 15일)",
+              "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654949"
+            }
+          }
+        ]
+      }
+    ],
+    "industryFlow": [
+      "AI 제품 적용",
+      "AI 인프라",
+      "기업 도입"
+    ],
+    "industryConnections": [
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "구글 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "connectedCompanies": [
+          "구글"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Amazon Bedrock 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/"
+        ],
+        "optionalWatchPoint": ""
+      }
+    ],
+    "whatToWatch": [
+      {
+        "headline": "아마존웹서비스(AWS) Amazon Bedrock 신규 기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "구글 Gemini 4 연구 성과",
+        "watchFor": "재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "아마존웹서비스(AWS) Amazon Bedrock 신규 기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      }
+    ],
+    "sources": [
+      {
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
+        "publisher": "Amazon AWS"
+      },
+      {
+        "label": "구글 공식 발표",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+        "publisher": "Google AI"
+      },
+      {
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+        "publisher": "Amazon AWS"
+      },
+      {
+        "label": "유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.16)」 (2026-12-16)",
+        "url": "https://stock.pstatic.net/stock-research/market/18/20261216_market_589141000.pdf",
+        "publisher": "유안타증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "신한투자증권 「Daily Market Digest (12월 16일)」 (2026-12-16)",
+        "url": "https://stock.pstatic.net/stock-research/market/21/20261216_market_648391000.pdf",
+        "publisher": "신한투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "SK증권 「SK증권 아침에 슥_2026.12.16」 (2026-12-16)",
+        "url": "https://stock.pstatic.net/stock-research/market/64/20261216_market_351931000.pdf",
+        "publisher": "SK증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「Eugene Daily Snapshot - AI, 얇은 수급, 신중한 연준」 (2026-12-16)",
+        "url": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "KB증권 「12/16 KB 리서치 모닝코멘트」 (2026-12-16)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261216_market_997851000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업」 (2026-12-15)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654949",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "iM증권 「LG전자(066570) 경쟁사가 제시한 AI DC 냉각솔루션의 가격표」 (2026-12-14)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654931",
+        "publisher": "iM증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "iM증권 「롯데이노베이트(286940) 보안 투자확대 수혜 및 데이터센터 성장성 가속화」 (2026-12-14)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654930",
+        "publisher": "iM증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance AI 대표 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      }
+    ],
+    "relatedPosts": [
+      {
+        "title": "12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+        "label": "미국증시",
+        "published": "2026-12-16"
+      },
+      {
+        "title": "12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+        "label": "국내증시",
+        "published": "2026-12-15"
+      },
+      {
+        "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "label": "주간 증시",
+        "published": "2026-12-13"
+      },
+      {
+        "title": "엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점",
+        "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-15"
+      },
+      {
+        "title": "11월 19일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.3% 하락…AMD 7.7% 급락",
+        "url": "https://motusnova.blogspot.com/2026/11/11-19-3-23-amd-77.html",
+        "label": "미국증시",
+        "published": "2026-11-20"
+      },
+      {
+        "title": "12월 2일 뉴욕증시 마감, 3대 지수 혼조…엔비디아 3.2% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+        "label": "미국증시",
+        "published": "2026-12-03"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-16/ai/hero-c212642fa791.png",
+      "alt": "AI 인텔리전스 2026년 12월 16일: 오라클 9.9% 급등…증권가가 짚은 AI 투자 쟁점",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}

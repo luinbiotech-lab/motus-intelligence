@@ -1,0 +1,11 @@
+{
+  "category": "AI_INTELLIGENCE",
+  "operationDate": "2026-12-16",
+  "observedDate": "2026-12-16",
+  "state": "AUTO_POLICY_CANDIDATE",
+  "searchDemandMayOverride": false,
+  "articleFingerprint": "sha256:3d227e1fbb7c4d084c2006355f7152667e1cb878ec720a22d5d025ab0e77c0fb",
+  "commerce": {
+    "enabled": false
+  }
+}

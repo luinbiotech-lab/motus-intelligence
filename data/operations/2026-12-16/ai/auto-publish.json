@@ -1,0 +1,13 @@
+{
+  "state": "HOLD",
+  "reasonCode": "TITLE_REPEATS_PRIOR_PUBLICATION",
+  "reasonCodes": [
+    "TITLE_REPEATS_PRIOR_PUBLICATION"
+  ],
+  "identity": "2026-12-16|AI_INTELLIGENCE",
+  "previousOperationDate": "2026-12-15",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+  "reason": "headline is identical to an earlier published article in this category",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
