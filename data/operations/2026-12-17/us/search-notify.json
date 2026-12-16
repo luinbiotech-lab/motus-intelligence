@@ -1,0 +1,20 @@
+{
+ "url": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+ "at": "2026-12-16T23:42:46.764Z",
+ "websub": [
+  {
+   "feed": "https://motusnova.blogspot.com/feeds/posts/default",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "feed": "https://motusnova.blogspot.com/atom.xml",
+   "status": 204,
+   "ok": true
+  }
+ ],
+ "bing": {
+  "state": "SUBMITTED",
+  "status": 200
+ }
+}
