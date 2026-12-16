@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:b26a12b79f2f25079b320a2ad8dbf0ee8fae2adf6eed586133f3fb679e45565b",
+  "articleFingerprint": "sha256:f46f7579a14caf0266b2536899d2c695689aab735fe054ebe66ade85500ae518",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-16T09:38:27.443Z",
-  "expiresAt": "2026-12-16T11:08:27.443Z",
+  "verifiedAt": "2026-12-16T10:18:55.282Z",
+  "expiresAt": "2026-12-16T11:48:55.282Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -58,7 +58,7 @@
     "market-research:article:https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
     "treasury:10y:2026"
   ],
-  "sourceAuditFingerprint": "sha256:e9cb898f0107f0fd73b98c51117a9c6415eac2d68a568c3f81628346e9a12f6c",
+  "sourceAuditFingerprint": "sha256:ed92d3f196dc2cc83fe1b343e626d1db8b3c35b3c8145642b96574639c1426a6",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
