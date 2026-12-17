@@ -17,9 +17,27 @@ export function contentFeatures(html:string):ContentFeatures {
   const text=html.replace(/<(script|style)[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
   return {textLength:text.length,imageCount:(html.match(/<img\b/gi)??[]).length,chartCount:(html.match(/<svg\b/gi)??[]).length,headingCount:headingCount(html),tableCount:(html.match(/<table\b/gi)??[]).length,linkCount:(html.match(/<a\s[^>]*href=/gi)??[]).length};
 }
+/**
+ * MO-86 (traffic analysis 12/15·12/17): AI headlines read '<회사>가 공개한 …', '<회사>의 <파트너>와의 …', so the search
+ * keyword came out with particles and a verb ('메타가 공개한 신규', '구글의 Farm Bureau와의') — DataLab had no series for it
+ * and the Naver competitor search matched unrelated posts. Particles come off the end of a word and the announcing verb is
+ * dropped; nouns that merely end in the same syllable ('주가', '전문가', '회의', '효과', '디스플레이') are kept.
+ */
+const ANNOUNCE_VERB=/^(?:(?:공개|발표|출시|투자|인수|도입|확대|추진|제시|강조)한|내놓은|선보인|밝힌|꼽은|짚은)$/;
+const KEEP_ENDING=/(?:주의|효과|결과|성과)$/;
+function stripParticle(word:string,next:string|undefined):string {
+  if(KEEP_ENDING.test(word))return word;
+  const long=/^(.+?)(와의|과의|에서|으로)$/.exec(word);if(long&&long[1]!.length>=2)return long[1]!;
+  const short=/^(.+?)(의|은|는|을|를|와|과)$/.exec(word);if(short&&short[1]!.length>=2)return short[1]!;
+  // '이/가' ends many nouns ('주가', '전문가', '디스플레이'): only after a Latin name ('오픈AI가') or before the announcing verb.
+  const subject=/^(.+?)(이|가)$/.exec(word);
+  if(subject&&(/[A-Za-z0-9]$/.test(subject[1]!)||(subject[1]!.length>=2&&next!==undefined&&ANNOUNCE_VERB.test(next))))return subject[1]!;
+  return word;
+}
 /** The headline's first words without figures (search phrase candidates). */
 function headlineWords(title:string):string[] {
-  return (title.split(/…|\.\.\.|,|·/)[0]??'').replace(/\[[^\]]*\]/g,' ').replace(/[\d.,]+%?|[▲▼+\-−%()]/g,' ').split(/\s+/).filter(word=>word.length>=2&&!/^(급락해|급등해|상승해|하락해|마감|기록)$/.test(word));
+  const words=(title.split(/…|\.\.\.|,|·/)[0]??'').replace(/\[[^\]]*\]/g,' ').replace(/[\d.,]+%?|[▲▼+\-−%()]/g,' ').split(/\s+/).filter(Boolean);
+  return words.map((word,index)=>stripParticle(word,words[index+1])).filter(word=>word.length>=2&&!ANNOUNCE_VERB.test(word)&&!/^(급락해|급등해|상승해|하락해|마감|기록)$/.test(word));
 }
 function categoryPhrase(labels:string[]):string|null {
   return labels.some(label=>/국내증시/.test(label))?'코스피 마감':labels.some(label=>/미국증시/.test(label))?'뉴욕증시 마감':labels.some(label=>/AI/.test(label))?'AI 뉴스':labels.some(label=>/주간/.test(label))?'주간 증시 전망':null;
