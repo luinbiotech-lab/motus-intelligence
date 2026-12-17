@@ -20,7 +20,7 @@ export interface OfficialAISource {
 export const OFFICIAL_AI_SOURCES:OfficialAISource[]=[
   {id:'openai',publisher:'OpenAI',url:'https://openai.com/news/rss.xml',domains:['openai.com'],aiFilter:false,kind:'rss'},
   {id:'google-ai',publisher:'Google AI',url:'https://blog.google/technology/ai/rss/',domains:['blog.google'],aiFilter:false,kind:'rss'},
-  {id:'google-deepmind',publisher:'Google DeepMind',url:'https://deepmind.google/blog/rss.xml',domains:['deepmind.google'],aiFilter:false,kind:'rss'},
+  {id:'google-deepmind',publisher:'Google DeepMind',url:'https://deepmind.google/blog/rss.xml',domains:['deepmind.google','blog.google'],aiFilter:false,kind:'rss'},
   {id:'nvidia',publisher:'NVIDIA',url:'https://blogs.nvidia.com/feed/',domains:['blogs.nvidia.com','nvidia.com'],aiFilter:false,kind:'rss'},
   {id:'nvidia-newsroom',publisher:'NVIDIA',url:'https://nvidianews.nvidia.com/releases.xml',domains:['nvidianews.nvidia.com','nvidia.com'],aiFilter:true,kind:'rss'},
   {id:'microsoft',publisher:'Microsoft',url:'https://blogs.microsoft.com/feed/',domains:['blogs.microsoft.com','microsoft.com'],aiFilter:true,kind:'rss'},
