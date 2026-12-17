@@ -5,5 +5,12 @@
     "publicationId": "motus-live-2026-12-18:korea",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
     "publishedAt": "2026-12-17T17:15:16+09:00"
+  },
+  {
+    "idempotencyKey": "weekly:motus-live-2026-12-17:us",
+    "category": "US_MARKET",
+    "publicationId": "motus-live-2026-12-17:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+    "publishedAt": "2026-12-18T08:43:17+09:00"
   }
 ]
