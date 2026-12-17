@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-16T09:20:58.267Z",
+  "updatedAt": "2026-12-17T01:36:20.842Z",
   "items": [
     {
-      "postId": "1002492290065984186",
-      "url": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
-      "title": "오픈AI가 공개한 GPT-6.3 Astra, 실제 도입으로 이어질까",
+      "postId": "108184044291442785",
+      "url": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+      "title": "구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:f06fd8df5f41b16cf88d7bf3b30f5f64ccc02365cb61d29fd6c6e1609e9ba14d",
-      "proposedSha256": "sha256:b6129e0a4637a4383c69ed244bf86b6877c5150d4f7ee080d75b84fc507b94e6",
+      "originalSha256": "sha256:1077e187665ab8e1d0a46564bcb359ee047e89297456ce74dc84784dccacff28",
+      "proposedSha256": "sha256:f2c64362ee9faf1fc83761f8e362436e06ca6c947c5b9fff03740bf8dfa0915e",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "8855129655340706709",
-      "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
-      "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
+      "postId": "9002861374031551670",
+      "url": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+      "title": "12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락",
       "labels": [
-        "주간 증시"
+        "미국증시"
       ],
-      "originalSha256": "sha256:feede0b23e57c2bc709d0d0bb6c91bd4a042eafa084e7870a097cec1008cbb49",
-      "proposedSha256": "sha256:4403555e819c4c5861d39ce2d8d542a83f98b1726f6286d0662d3b6f447467d1",
+      "originalSha256": "sha256:c5b7c348283ed0dd8956f258eca39a9c651053bee5b30669f60ac7d79538435e",
+      "proposedSha256": "sha256:dcd71f8437fc889c83039bbc8ccb8c5165bd2508ac6ed741a9941cef7c7452ed",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "4955528749232882713",
-      "url": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
-      "title": "12월 14일 코스피 마감, 1.32% 상승 5,131.24…검색 1위 삼성전자 0.2% 하락",
+      "postId": "6011932113451760155",
+      "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+      "title": "12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락",
       "labels": [
         "국내증시"
       ],
-      "originalSha256": "sha256:753a04ce57aa02b1ad8501996b5b7c6051a09bc6e356c5a907caa5cd0271124e",
-      "proposedSha256": "sha256:fdfe841215d5aafb63ed71dd891c8413f6ff5e9f2d5aacd552a4da11a074e273",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-a2004caeef4c.png",
+      "originalSha256": "sha256:72d47d0b0207c6eb78e074825e961211ebec4cf30ed53de173b981711b8001d2",
+      "proposedSha256": "sha256:76812da34d34cbbcbebce181ca1ba8ca3f104d6058eab8bf8c90099db36adfbd",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-053aef38da84.png",
       "relatedCount": 6
     }
   ]
