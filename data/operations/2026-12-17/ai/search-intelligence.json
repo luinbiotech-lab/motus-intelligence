@@ -1,15 +1,16 @@
 {
-  "collectedAt": "2026-12-17T03:33:44.965Z",
-  "signalDate": null,
-  "provider": null,
-  "freshness": "NO_SEARCH_SIGNAL",
-  "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
+  "collectedAt": "2026-12-17T10:17:32.848Z",
+  "signalDate": "2026-12-16",
+  "provider": "NAVER_DATALAB",
+  "freshness": "PREVIOUS_DAY_NAVER_SIGNAL",
+  "fallbackReason": null,
   "warnings": [],
   "orderedTopicIds": [
-    "ai:2",
+    "ai:1",
+    "ai:9",
     "ai:7"
   ],
-  "selectedSecondaryTopicId": null,
+  "selectedSecondaryTopicId": "ai:9",
   "factsChanged": false,
   "gateOverride": false
 }

@@ -1,0 +1,10 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_IN_PERSISTED_LEDGER",
+  "identity": "2026-12-17|AI_INTELLIGENCE",
+  "postId": "4806594374314363639",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+  "reason": "persistent publish ledger already records this publication identity",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
