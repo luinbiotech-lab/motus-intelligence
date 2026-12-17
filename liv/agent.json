@@ -13,16 +13,57 @@
     "월요일 08:10 KST 주간 보고 이슈 1건"
   ],
   "goals": {
-    "youtube_subscribers": { "target": 1000, "by": "2027-03-17", "why": "수익화 조건 1,000명" },
-    "youtube_recent_views_7d": { "target": 3000, "by": "2027-01-31" },
-    "blog_pageviews_7d": { "target": 700, "by": "2027-01-31", "note": "모든 블로그 합계" },
-    "telegram_members": { "target": 50, "by": "2027-01-08" }
+    "revenue_krw": {
+      "target": 1000000,
+      "by": "2027-03-31",
+      "why": "루치오 12/17 \"3월까지 단 100만 원이라도 수익\"",
+      "plan": "/mnt/project-files/luin-media/publishing/출판사-운영계획-수익-20261217.md"
+    },
+    "presignups": {
+      "target": 300,
+      "by": "2027-01-31"
+    },
+    "youtube_subscribers": {
+      "target": 1000,
+      "by": "2027-03-17",
+      "why": "수익화 조건 1,000명"
+    },
+    "youtube_recent_views_7d": {
+      "target": 3000,
+      "by": "2027-01-31"
+    },
+    "blog_pageviews_7d": {
+      "target": 700,
+      "by": "2027-01-31",
+      "note": "모든 블로그 합계"
+    },
+    "telegram_members": {
+      "target": 50,
+      "by": "2027-01-08"
+    }
   },
   "stop_rule": "4주 연속 목표 진행률 30% 미만인 항목은 중단 또는 방식 변경을 제안한다(결정은 루치오).",
   "permissions": {
-    "SELF": ["숫자 수집·장부 기록", "주간 보고 작성", "AI 글모음 수집·게시", "블로그 자동 게시(정해진 형식)"],
-    "CONFIRM": ["새 영상 공개 전환", "외부 채널 첫 게시", "판매 시작", "가격 결정"],
-    "FORBIDDEN": ["돈 지출·결제", "Secret·권한 변경", "운영 데이터 삭제", "계약 서명", "인위적 조회·구독(봇)", "없는 숫자 만들기"]
+    "SELF": [
+      "숫자 수집·장부 기록",
+      "주간 보고 작성",
+      "AI 글모음 수집·게시",
+      "블로그 자동 게시(정해진 형식)"
+    ],
+    "CONFIRM": [
+      "새 영상 공개 전환",
+      "외부 채널 첫 게시",
+      "판매 시작",
+      "가격 결정"
+    ],
+    "FORBIDDEN": [
+      "돈 지출·결제",
+      "Secret·권한 변경",
+      "운영 데이터 삭제",
+      "계약 서명",
+      "인위적 조회·구독(봇)",
+      "없는 숫자 만들기"
+    ]
   },
   "sources": {
     "youtube_channel_id": "UCLhuruKd4TNkKyVu7sViFKA",
