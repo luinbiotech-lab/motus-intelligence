@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-17T01:36:20.842Z",
+  "updatedAt": "2026-12-17T23:52:26.750Z",
   "items": [
     {
-      "postId": "108184044291442785",
-      "url": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
-      "title": "구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까",
+      "postId": "5369615883678958905",
+      "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+      "title": "엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:1077e187665ab8e1d0a46564bcb359ee047e89297456ce74dc84784dccacff28",
-      "proposedSha256": "sha256:f2c64362ee9faf1fc83761f8e362436e06ca6c947c5b9fff03740bf8dfa0915e",
+      "originalSha256": "sha256:2d52efc445dd56d60e23857cc0d0384ed1931851b93ec3857eeec3b8f5854c7f",
+      "proposedSha256": "sha256:2b8cfb82e20e087df76e004565adfb1daad3abcd6de63b7aa25e4f5ee14f2502",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "9002861374031551670",
-      "url": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
-      "title": "12월 14일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.2% 하락…메타 4.1% 하락",
+      "postId": "8626379684928093472",
+      "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+      "title": "12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등",
       "labels": [
         "미국증시"
       ],
-      "originalSha256": "sha256:c5b7c348283ed0dd8956f258eca39a9c651053bee5b30669f60ac7d79538435e",
-      "proposedSha256": "sha256:dcd71f8437fc889c83039bbc8ccb8c5165bd2508ac6ed741a9941cef7c7452ed",
+      "originalSha256": "sha256:2eb62dbfe6c6e2ea48b29bf2dd3d2b3c684a095fee5f167625a17de9fc5c62c0",
+      "proposedSha256": "sha256:f4b2d0df6265ed16f3e63910ec01049b73a048c35f3ba65df5c8fab1fc77babd",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "6011932113451760155",
-      "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
-      "title": "12월 15일 코스피 마감, 2.36% 급락 5,010.04…검색 1위 삼성전자 2.2% 하락",
+      "postId": "8492230219224668795",
+      "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+      "title": "12월 16일 코스피 마감, 0.59% 올라 5,039.69…삼성전자 1.3% 상승",
       "labels": [
         "국내증시"
       ],
-      "originalSha256": "sha256:72d47d0b0207c6eb78e074825e961211ebec4cf30ed53de173b981711b8001d2",
-      "proposedSha256": "sha256:76812da34d34cbbcbebce181ca1ba8ca3f104d6058eab8bf8c90099db36adfbd",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-053aef38da84.png",
+      "originalSha256": "sha256:834c80e91142853cad2b3941d6ef85f7c4f0583fe43b1f5d8c8eae018a88467a",
+      "proposedSha256": "sha256:c6b5aa9b6da1408fa4eb7f85b784eaf10d05a9a5bf1fd5a60e1e930e329124a9",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-c057fd645fad.png",
       "relatedCount": 6
     }
   ]
