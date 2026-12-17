@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {usPressText,usWireQuote} from '../src/publishers/press-article.js';
+import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
+
+// MO-79 (유입 분석 12/13): the 12/11 session article (published 12/12 06:47 KST, ops-data 2026-12-12/us) had no broker close
+// note to quote, so the body gave no reason for the move (energy -4.81%, SOX +4.24%) while us-causes held three wire lines.
+const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261211.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
+const withCauses=(lines:string[]):USMarketDailyViewModel=>({...view,deepSections:(view.deepSections??[]).map(s=>s.key==='us-causes'?{...s,paragraphs:lines.map(text=>({text}))}:s)} as USMarketDailyViewModel);
+
+test('MO-79: with no broker quote, one wire line about this US session is carried in the body', () => {
+  const text=usPressText(view);
+  const line='뉴시스는 "미국 증시는 11일(현지시각) 유가하락과 함께 인공지능 데이터 센터 구축과 관련된 주식들의 안정세에 힘입어 전날 매도세에서 반등했다"고 전했다.';
+  assert.equal(text.paragraphs.filter(p=>p===line).length,1,text.paragraphs.join('\n'));
+  // The wire line is never the lead (mixed-day lead stays measured moves only, #216).
+  assert.doesNotMatch(text.paragraphs[0]!,/전했다|힘입어/);
+  // Only one wire line, and the line without a US market subject (연합인포맥스) is not taken.
+  assert.equal(text.paragraphs.filter(p=>/전했다\.$/.test(p)).length,1);
+});
+
+test('MO-79: wire dateline/byline is stripped; other markets, forecasts, wrong dates and truncated lines are not carried', () => {
+  assert.equal(usWireQuote(withCauses(['연합뉴스는 “(뉴욕=연합뉴스) 김연숙 특파원 = 11일(현지시간) 미국 뉴욕증시는 전날 급락에 따른 반발 매수세가 유입되면서 기술주를 중심으로 반등하며 혼조 마감했다”고 전했다.'])),
+    '연합뉴스는 "11일(현지시간) 미국 뉴욕증시는 전날 급락에 따른 반발 매수세가 유입되면서 기술주를 중심으로 반등하며 혼조 마감했다"고 전했다.');
+  for(const text of [
+    '연합뉴스는 “10일(현지시간) 미국 뉴욕증시는 물가 지표 부담에 3대 지수가 3% 안팎 급락했다”고 전했다.', // another session
+    '연합뉴스는 “코스피는 미국 증시 반등에 힘입어 오를 것으로 예상된다”고 전했다.', // another market + forecast
+    '뉴시스는 “미국 증시는 유가하락과 함께 반발 매수에 힘입어 전날 매도세에서 반등하며..”고 전했다.', // truncated
+    '연합인포맥스는 “반도체주를 비롯한 기술주에 강한 반발 매수세가 유입되면서 매도세는 일단 진정됐다”고 전했다.', // no US market subject
+    'KB증권은 “미국 증시는 유가 하락과 기술주 반발 매수에 반등했다”고 전했다.', // a broker is not a wire line here
+  ])assert.equal(usWireQuote(withCauses([text])),null,text);
+});
+
+test('MO-79: when a broker quote exists the wire is not added (broker lines keep their slots)', () => {
+  const broker={key:'us-broker-analysis',title:'증권가',paragraphs:[{text:'KB증권은 「美 증시 마감」에서 “유가 급락과 반도체 반발 매수에 나스닥이 1% 넘게 올랐다”고 진단했다.'}]};
+  const v={...view,deepSections:[...(view.deepSections??[]).filter(s=>s.key!=='us-broker-analysis'),broker]} as unknown as USMarketDailyViewModel;
+  const text=usPressText(v);
+  assert.equal(text.paragraphs.filter(p=>/전했다\.$/.test(p)).length,0,text.paragraphs.join('\n'));
+  assert.ok(text.paragraphs.some(p=>p.startsWith('KB증권은')));
+});

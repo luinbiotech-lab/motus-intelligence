@@ -374,7 +374,26 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
   // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
   const unique=[...new Set(out)],cause=(line:string)=>usCauseLine(view,line);
+  if(!unique.length){const wire=usWireQuote(view);return wire?[wire]:[]}
   return [...unique.filter(cause),...unique.filter(line=>!cause(line))].slice(0,2);
+}
+// MO-79 (12/13 유입 분석): the 12/11 session (Saturday KST) had no broker close note, so the article printed no reason at all
+// while us-causes held three wire close lines ('뉴시스는 “미국 증시는 11일(현지시각) 유가하락과 함께 … 반등했다”고 전했다').
+// Only when no broker quote is left, one complete wire line about the US market of this session is carried, verbatim and
+// attributed ('…고 전했다'). It is never the lead cause (that stays a broker line, #200), never another market or a forecast.
+const US_WIRE_REJECT=/코스피|코스닥|국내 ?증시|한국 ?증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|전망|예상|오늘 ?밤|금일|가능성|할 것/;
+export function usWireQuote(view:USMarketDailyViewModel):string|null {
+  const day=Number(usSessionDate(view).slice(8,10));
+  for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
+    const m=p.text.match(/^(\S+?)(?:은|는) “([^”]{20,})”(?:이라고|라고|고) 전했다\.?$/);if(!m||/증권|투자|리서치|자산/.test(m[1]!))continue;
+    // A wire lead starts with its dateline and byline ('(뉴욕=연합뉴스) 김연숙 특파원 = '); the quote is the sentence after it.
+    const body=m[2]!.replace(/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/,'').replace(/\.$/,'').trim();
+    if(body.length<20||body.length>200||/\.\.|…/.test(body)||truncatedClause(body)||!/다$/.test(body))continue;
+    if(US_WIRE_REJECT.test(body)||!/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body))continue;
+    const dated=body.match(/(\d{1,2})일\s*\(현지\s*시[각간]\)/);if(dated&&Number(dated[1])!==day)continue;
+    return `${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
+  }
+  return null;
 }
 // A quote that states why the US indexes moved this session (review 71b0af78): it names a US index, gives a cause before it,
 // moves the same way as every one of the three indexes, is not about another market, and is not a forecast or a recap.
@@ -385,7 +404,7 @@ const US_CAUSE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DA
 const US_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
 function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
   // '이에 …' points back to a sentence the lead does not carry (review 2550fc6).
-  const body=line.match(/"([^"]+)"/)?.[1];if(!body||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
+  const body=line.match(/"([^"]+)"/)?.[1];if(!body||/전했다\.$/.test(line)||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
   const at=body.search(US_INDEX_WORD);if(at<=0)return false;
   // A cause clause ends before the index name: '…우려가 재부각되며 3대 지수', '…시사에 3대 지수'.
   if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(body.slice(0,at)+' '))return false;
