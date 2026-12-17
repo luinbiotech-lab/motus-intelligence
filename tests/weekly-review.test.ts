@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,titleEarningsNames,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import type {EarningsEvent} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst,secondThursday} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
@@ -152,7 +153,8 @@ test('outlook first (owner 2026-11-16): the week ahead leads the post and large-
   assert.equal(rows[1]!.kstLabel,'11/4(수) 밤 (미국 장 시작 전)');
   assert.deepEqual(parseNasdaqEarnings({data:{rows:null}},'2026-11-04'),[]);
   const article=buildWeeklyArticle(evidence({earnings:rows}));
-  assert.equal(article.title,'주간 증시 전망(11/2~11/6)｜엔비디아 실적·ISM 지수·고용보고서 주목…지난주 나스닥 2.1% 하락·코스피 3.2% 상승');
+  // MO-82: Walmart (11/4 before the open) and Nvidia (11/4 after the close) are both known names, in Korean-time order.
+  assert.equal(article.title,'주간 증시 전망(11/2~11/6)｜월마트·엔비디아 실적·ISM 지수·고용보고서 주목…지난주 나스닥 2.1% 하락·코스피 3.2% 상승');
   assert.ok(article.title.length<=WEEKLY_TITLE_MAX);
   assert.match(article.lead,/^이번 주\(11월 2~6일\)에는 엔비디아·월마트 실적 발표와 미국 ISM 지수·고용보고서가 예정돼 있다\./);
   const keys=article.sections.map(item=>item.key);
@@ -257,12 +259,38 @@ test('MO-45: the weekly title leads with an earnings name Korean readers know, a
   assert.deepEqual(titleEarnings(rows).slice(0,3).map(earningsName),['세일즈포스','마벨테크놀로지','Royal Bank of Canada'],'known names first, then market cap');
   assert.deepEqual(rows.map(earningsName),['BHP Group','마벨테크놀로지','세일즈포스','Bank of Montreal','Bank of Nova Scotia','Royal Bank of Canada','Toronto Dominion Bank']);
   const article=buildWeeklyArticle(evidence({earnings:rows}));
-  assert.match(article.title,/｜세일즈포스 실적/);assert.doesNotMatch(article.title,/Royal Bank/);
+  // MO-82: both known names now share the title item, table (Korean-time) order; Royal Bank still never appears.
+  assert.match(article.title,/｜세일즈포스·마벨테크놀로지 실적/);assert.doesNotMatch(article.title,/Royal Bank/);assert.ok(article.title.length<=WEEKLY_TITLE_MAX,article.title);
   assert.match(article.lead,/^이번 주\(11월 2~6일\)에는 세일즈포스·마벨테크놀로지 실적 발표/);
   const html=renderWeeklyEditorialArticle(article).html;
   assert.match(html,/Royal Bank of Canada\(RY\)/);assert.doesNotMatch(html,/\(The\)|Bank Of /);
   // With no known name the order stays market cap.
   assert.deepEqual(titleEarnings(rows.filter(item=>!item.koreanName)).map(item=>item.symbol).slice(0,2),['RY','TD']);
+});
+
+test('MO-82: the weekly title names two earnings when both are known names (12/14~12/18 week, Oracle first)', () => {
+  // The 12/14~12/18 rows as collected (ops-data data/weekly/2026-12-07/evidence.json, earnings).
+  const rows:EarningsEvent[]=[
+    {date:'2026-12-14',symbol:'ORCL',name:'Oracle Corporation',koreanName:'오라클',marketCapUsd:292576690000,timing:'AMC',kstLabel:'12/15(화) 오전 (미국 12/14 장 마감 후)',fiscalQuarter:'Nov/2026'},
+    {date:'2026-12-15',symbol:'BHP',name:'BHP Group Limited',koreanName:null,marketCapUsd:190301733000,timing:'UNKNOWN',kstLabel:'미국 12/15(화) (발표 시각 미정)',fiscalQuarter:'Sep/2026'},
+    {date:'2026-12-17',symbol:'MU',name:'Micron Technology, Inc.',koreanName:'마이크론',marketCapUsd:803991260000,timing:'AMC',kstLabel:'12/18(금) 오전 (미국 12/17 장 마감 후)',fiscalQuarter:'Nov/2026'},
+    {date:'2026-12-17',symbol:'ACN',name:'Accenture plc',koreanName:'액센추어',marketCapUsd:161047544000,timing:'BMO',kstLabel:'12/17(목) 밤 (미국 장 시작 전)',fiscalQuarter:'Nov/2026'}];
+  assert.deepEqual(titleEarningsNames(titleEarnings(rows)),['오라클·마이크론'],'two largest known names, in Korean-time order');
+  const article=buildWeeklyArticle(evidence({earnings:rows}));
+  assert.match(article.title,/｜오라클·마이크론 실적·/);assert.ok(article.title.length<=WEEKLY_TITLE_MAX,article.title);
+  assert.match(article.lead,/^이번 주\(11월 2~6일\)에는 마이크론·오라클 실적 발표/,'the lead is unchanged');
+  // The 12/13 published title with the 12/14 rule: same items, Oracle added.
+  const window=weekWindow('2026-12-13'),usLead={...q('다우존스','US_INDEX',-3.48,48993.88)},kospi={...q('코스피','KOREA_INDEX',-3.38,5064.32)};
+  assert.equal(weeklyTitle({nextStart:window.nextStart,nextEnd:window.nextEnd,earnings:titleEarningsNames(titleEarnings(rows)),headline:['미국 PPI','소매판매'],usLead,kospi}),
+    '주간 증시 전망(12/14~12/18)｜오라클·마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락');
+  // A second name readers do not know is never added; with no known name the single top row stays.
+  assert.deepEqual(titleEarningsNames(titleEarnings(rows.filter(item=>item.symbol!=='MU'&&item.symbol!=='ACN'))),['오라클']);
+  assert.deepEqual(titleEarningsNames(titleEarnings(rows.filter(item=>item.symbol==='BHP'))),['BHP Group']);
+  assert.deepEqual(titleEarningsNames([]),[]);
+  // A pair too long for the title falls back to one name instead of losing the earnings item.
+  const long=rows.map(item=>item.koreanName?{...item,koreanName:item.koreanName+'테크놀로지홀딩스그룹'}:item);
+  const fallback=buildWeeklyArticle(evidence({earnings:long}));
+  assert.ok(fallback.title.length<=WEEKLY_TITLE_MAX,fallback.title);assert.match(fallback.title,/｜마이크론테크놀로지홀딩스그룹 실적/);
 });
 
 test('Clark M5 (12/7): CPI m/m and y/y rows say which is which, and FOMC projections read in Korean', () => {
