@@ -69,5 +69,18 @@
     "youtube_channel_id": "UCLhuruKd4TNkKyVu7sViFKA",
     "ai_site_feed": "https://luin-media-hub.luinbiotech-cc1.workers.dev/articles/articles.json",
     "telegram_channel": "@motus_briefing"
+  },
+  "decision_rule": {
+    "from": "루치오 2026-12-17 11:06 KST \"모든 판단은 혼자하지말고 다중모델과 상의한 후 클락, 리오 등 에이전트와 함께 검토\"",
+    "steps": [
+      "1. 리브 판단안 작성(근거·숫자·되돌릴 수 있는지)",
+      "2. 다중모델: 다른 모델 독립검토 1회 + 루인(GPT)에게 luin-intelligence-os #86 공유",
+      "3. 클락·리오 검토: clark-order 이슈(project=LUIN-PUBLISH)에 판단안 게시, 회신 기록",
+      "4. 의견이 다르면 숫자·기록으로 판정, 실제로 받은 의견만 인용",
+      "5. CONFIRM·FORBIDDEN 항목은 루치오 승인"
+    ],
+    "decided": [
+      "2026-12-17 루치오 카드: 책 1권은 판매(3월 매출), 정부 전자책 지원은 2권으로 신청"
+    ]
   }
 }
