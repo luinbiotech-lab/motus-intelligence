@@ -1,0 +1,28 @@
+name: LUIN AI 브리핑 Blogger 게시
+on:
+  schedule:
+    - cron: '30 22 * * *'   # 매일 07:30 KST (AI 글모음 06:00 수집 뒤), main 에서만 동작
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'preview|draft|live', default: 'draft' }
+  push:
+    branches: ['claude/project-thread-e2f9sh']
+    paths: ['scripts/ai-briefing-post*.mjs', '.github/workflows/ai-briefing.yml']
+permissions:
+  contents: read
+concurrency: { group: ai-briefing, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 게시 (브랜치 push=초안, 예약=공개)
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'live' || github.event.inputs.mode || 'draft' }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: node --test scripts/ai-briefing-post.test.mjs && node scripts/ai-briefing-post.mjs
