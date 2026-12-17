@@ -1,0 +1,74 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-17T03:34:00.756Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-17:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+    "registeredAt": "2026-12-17T12:34:04+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-17:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-17:ai|https://motusnova.blogspot.com/2026/12/gemini-ai.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-17:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-17:ai:sha256:aada6de01c1aad25ed2ecdc8a53a3a7cd683f05f53473a24b28b06c14df38b7e",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-17T03:34:00.756Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-17T03:34:00.756Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-17T03:34:00.756Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-17T12:34:04+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "4806594374314363639",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+  "publishedAt": "2026-12-17T12:34:04+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}

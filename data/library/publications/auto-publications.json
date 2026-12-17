@@ -634,5 +634,11 @@
     "publicationId": "motus-live-2026-12-16:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
     "publishedAt": "2026-12-17T08:42:41+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-17:ai|https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+    "publicationId": "motus-live-2026-12-17:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+    "publishedAt": "2026-12-17T12:34:04+09:00"
   }
 ]
