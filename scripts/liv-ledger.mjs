@@ -103,7 +103,7 @@ async function main() {
   const src = agent.sources;
   const now = new Date(Date.now() + 9 * 3600e3);
   const date = now.toISOString().slice(0, 10);
-  const [yt, bl, tg, ai] = await Promise.all([youtube(src), blogs(), telegram(src), aiSite(src)]);
+  const [yt, bl, tg, ai] = await Promise.all([youtube(src), blogs().catch((e) => ({ note: ['블로그 미확인: ' + e.message], list: [] })), telegram(src), aiSite(src)]);
   const row = { date, at: new Date().toISOString(), youtube: yt, blogs: bl, blog_pageviews_7d: sumBlogs(bl), telegram: tg, ai_site: ai };
   const file = process.env.LEDGER || 'liv/ledger.jsonl';
   await mkdir(file.split('/').slice(0, -1).join('/') || '.', { recursive: true });

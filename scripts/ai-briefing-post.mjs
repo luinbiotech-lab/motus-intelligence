@@ -80,10 +80,14 @@ async function main() {
   const blog = await fetch(base, { headers: auth }).then((r) => r.json());
   if (blog.id !== BLOG_ID) throw new Error('BLOG_ACCESS_FAIL ' + JSON.stringify(blog.error || {}).slice(0, 200));
   console.log('BLOG', blog.name, blog.url, '게시글', blog.posts?.totalItems);
-  // 같은 날짜 제목이 이미 있으면(초안 포함) 다시 쓰지 않는다
-  for (const st of ['live', 'draft']) {
-    const list = await fetch(`${base}/posts?status=${st}&maxResults=10&fetchBodies=false`, { headers: auth }).then((r) => r.json());
-    if ((list.items || []).some((p) => p.title === post.title)) { console.log(`SKIP 이미 있음(${st})`); return; }
+  // 같은 날짜 글이 이미 있으면 다시 쓰지 않는다. 공개 실행은 공개 글만, 초안 실행은 공개·초안 모두 본다.
+  // 목록 조회가 실패하면 중복 위험이 있으므로 게시하지 않는다(fail closed).
+  const dateTag = post.title.split(' · ').pop();
+  for (const st of mode === 'live' ? ['live'] : ['live', 'draft']) {
+    const lr = await fetch(`${base}/posts?status=${st}&maxResults=10&fetchBodies=false`, { headers: auth });
+    const list = await lr.json();
+    if (!lr.ok) throw new Error('LIST_FAIL ' + st + ' ' + lr.status);
+    if ((list.items || []).some((p) => p.title.endsWith(' · ' + dateTag))) { console.log(`SKIP 이미 있음(${st})`); return; }
   }
   const r = await fetch(`${base}/posts?isDraft=${mode !== 'live'}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: post.title, content: post.html, labels: post.labels }) });
   const j = await r.json();
