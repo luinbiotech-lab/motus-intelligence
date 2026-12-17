@@ -640,5 +640,11 @@
     "publicationId": "motus-live-2026-12-17:ai",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
     "publishedAt": "2026-12-17T12:34:04+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-18:korea|https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+    "publicationId": "motus-live-2026-12-18:korea",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+    "publishedAt": "2026-12-17T17:15:16+09:00"
   }
 ]
