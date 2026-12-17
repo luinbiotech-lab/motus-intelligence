@@ -87,7 +87,7 @@ async function main() {
     const lr = await fetch(`${base}/posts?status=${st}&maxResults=10&fetchBodies=false`, { headers: auth });
     const list = await lr.json();
     if (!lr.ok) throw new Error('LIST_FAIL ' + st + ' ' + lr.status);
-    if ((list.items || []).some((p) => p.title.endsWith(' · ' + dateTag))) { console.log(`SKIP 이미 있음(${st})`); return; }
+    if ((list.items || []).some((p) => (p.title || '').endsWith(' · ' + dateTag))) { console.log(`SKIP 이미 있음(${st})`); return; }
   }
   const r = await fetch(`${base}/posts?isDraft=${mode !== 'live'}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: post.title, content: post.html, labels: post.labels }) });
   const j = await r.json();
