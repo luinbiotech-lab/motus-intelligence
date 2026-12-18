@@ -1,7 +1,7 @@
 // LUIN AI 브리핑 블로그(blogId 5013668238073353776) 자동 게시 — 12/16 루치오 지시 "니가 혼자서 운영".
 // 재료: LUIN AI 글모음 공개 목록(articles.json). 제목·짧은 인용·원문 링크·'왜 화제인지'(사실)만 쓴다. 본문 전재 금지.
 // 사용: MODE=draft|live|preview node scripts/ai-briefing-post.mjs   (preview는 HTML만 만들고 게시 안 함)
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
 
 export const BLOG_ID = '5013668238073353776';
 const FEED = process.env.ARTICLES_URL || 'https://luin-media-hub.luinbiotech-cc1.workers.dev/articles/articles.json';
@@ -43,6 +43,29 @@ export function why(it) {
 }
 const quote = (s) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > 110 ? s.slice(0, 109) + '…' : s; };
 
+// 사람이 고친 원고(content/ai-briefing/<YYYY-MM-DD>.json: {date,title,html,labels})로 같은 날짜 공개 글을 바꾼다.
+// 12/18 루치오 "블로그는 이렇게 반영" — 기사 성격별 정리(v2). 같은 날짜 공개 글이 정확히 1개일 때만 고친다(fail closed).
+export function checkOverride(o) {
+  if (!o || !/^\d{4}\.\d{2}\.\d{2}$/.test(o.date || '')) throw new Error('OVERRIDE_BAD_DATE');
+  if (!String(o.title || '').endsWith(' · ' + o.date)) throw new Error('OVERRIDE_TITLE_NEEDS_DATE');
+  if (!o.html || o.html.length < 500) throw new Error('OVERRIDE_HTML_SHORT');
+  if (/<script/i.test(o.html)) throw new Error('OVERRIDE_SCRIPT');
+  return o;
+}
+async function replaceToday(auth, base) {
+  const day = process.env.OVERRIDE_DATE || kstDate(Date.now()).replace(/\./g, '-');
+  const o = checkOverride(JSON.parse(await readFile(`content/ai-briefing/${day}.json`, 'utf8')));
+  const lr = await fetch(`${base}/posts?status=live&maxResults=10&fetchBodies=false`, { headers: auth });
+  const list = await lr.json();
+  if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
+  const hit = (list.items || []).filter((p) => (p.title || '').endsWith(' · ' + o.date));
+  if (hit.length !== 1) throw new Error('REPLACE_TARGET_COUNT ' + hit.length);
+  const r = await fetch(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error('PATCH_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
+  console.log(`REPLACED id=${j.id} before="${hit[0].title}" after="${j.title}" url=${j.url}`);
+}
+
 export function render(items, nowMs) {
   const date = kstDate(nowMs);
   const title = `오늘의 AI 화제 TOP ${items.length} · ${date}`;
@@ -68,6 +91,11 @@ async function token() {
 async function main() {
   const mode = process.env.MODE || 'preview';
   const nowMs = Date.now();
+  if (mode === 'replace') {
+    const auth = await token();
+    const base = `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`;
+    return replaceToday(auth, base);
+  }
   const pub = await fetch(FEED, { signal: AbortSignal.timeout(20000) }).then((r) => { if (!r.ok) throw new Error('FEED ' + r.status); return r.json(); });
   const items = pick(pub);
   if (items.length < 3) { console.log(`SKIP 화제 글 ${items.length}개(3개 미만)`); return; }

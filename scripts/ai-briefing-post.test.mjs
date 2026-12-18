@@ -9,3 +9,13 @@ test('같은 사건(Lyria 4)은 한 번만', () => {
   const pub = { items: [{ id: 1, section: 'issue', ...a }, { id: 2, section: 'issue', ...b }, { id: 3, section: 'issue', title: '다른 소식', summary: '' }], hot: [{ id: 1 }, { id: 2 }, { id: 3 }] };
   assert.deepEqual(pick(pub).map((x) => x.id), [1, 3]);
 });
+
+test('checkOverride: 오늘 원고 파일은 형식 검사를 통과하고, 날짜 없는 제목·스크립트는 막는다', async () => {
+  const { checkOverride } = await import('./ai-briefing-post.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const o = JSON.parse(await readFile(new URL('../content/ai-briefing/2026-12-18.json', import.meta.url), 'utf8'));
+  assert.equal(checkOverride(o).date, '2026.12.18');
+  assert.throws(() => checkOverride({ ...o, title: '제목만' }), /OVERRIDE_TITLE_NEEDS_DATE/);
+  assert.throws(() => checkOverride({ ...o, html: o.html + '<script>x</script>' }), /OVERRIDE_SCRIPT/);
+  assert.throws(() => checkOverride({ ...o, date: '2026-12-18' }), /OVERRIDE_BAD_DATE/);
+});
