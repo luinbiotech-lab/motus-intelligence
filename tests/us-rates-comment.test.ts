@@ -60,3 +60,28 @@ test('the rate comment is printed once in the rates section, in wire wording', (
   assert.equal((html.replace(/<[^>]+>/g,'').match(/5거래일 전\(11월 5일/g)??[]).length,1);
   assert.match(section,/5거래일 전\(11월 5일 4\.84%\)보다는 26bp 높다/);assert.doesNotMatch(section,/과 비교하면|\+26bp이다/);
 });
+
+// MO-90: the 12/15 session quoted IBK's Santa-rally returns twice and the 12/16 session quoted Shinhan's market wrap, each
+// as '금리에 대해'. Real sentences from ops-data 2026-12-16/us and 2026-12-17/us published-unit.json.
+test('MO-90: stock returns and a market wrap are not rate quotes, and one report is quoted once', ()=>{
+  const brief=(broker:string,title:string,url:string,texts:string[])=>({report:{...report,kind:'morning',broker,title,url,summary:[]} as never,statements:texts.map(text=>({region:'US',text})),digests:[],events:[]}) as unknown as BrokerResearchBundle['briefs'][number];
+  const santa=brief('IBK투자증권',"[Global Markets Monitor] Who's Coming to Town: Santa or Satan?",'https://example.com/ibk.pdf',[
+    '1950년 이후 산타 랠리 기간 중 S&P500의 평균 수익률은 +1.25%를 기록했다',
+    '1950년 이후 산타 랠리 진입 직전 S&P500의 연초 대비 수익률이 -10% 이하였던 12개년의 산타 랠리 평균 수익률은 +3.17%로 전체 기간 평균(+1.25%)을 크게 상회했다',
+  ]);
+  const s1=composeRatesComment({points,sessionDate:'2026-11-12',indexes,bundle:{briefs:[santa],company:[],industry:[],economy:[],audit:[]}})!;
+  assert.ok(!s1.paragraphs.some(p=>/산타 랠리/.test(p.text)),s1.paragraphs.map(p=>p.text).join('\n'));
+  const shinhan=brief('신한투자증권','Daily Market Digest (12월 17일)','https://example.com/shinhan.pdf',[
+    '미국 시장은 유가·금리 압박에도 반도체 중심 호재 유입에 장중 상승폭 확대 마감. S&P500 +1.2%, NASDAQ +1.5%, Dow +0.4%, SOX(+6.0%)20선 돌파',
+    'Bowman 연준 부의장은 물가 목표에도 신용경색 우려 따른 점진적 금리 인상 지지',
+    '미 국채금리는 연준 인사 발언에 10년물 중심으로 상승',
+  ]);
+  const s2=composeRatesComment({points,sessionDate:'2026-11-12',indexes,bundle:{briefs:[shinhan],company:[],industry:[],economy:[],audit:[]}})!;
+  const quoted=s2.paragraphs.filter(p=>/금리에 대해/.test(p.text));
+  assert.equal(quoted.length,1,quoted.map(p=>p.text).join('\n'));
+  assert.doesNotMatch(quoted[0]!.text,/S&P500 \+1\.2%/);
+  assert.match(quoted[0]!.text,/^신한투자증권은 「Daily Market Digest \(12월 17일\)」에서 금리에 대해 “Bowman 연준 부의장은/);
+  // Two different reports may still each give one quote; a bond-yield sentence still counts.
+  const s3=composeRatesComment({points,sessionDate:'2026-11-12',indexes,bundle:{briefs:[shinhan],company:[],industry:[],economy:[report],audit:[]}})!;
+  assert.deepEqual(s3.paragraphs.filter(p=>/금리에 대해/.test(p.text)).map(p=>p.source?.url),['https://example.com/shinhan.pdf','https://example.com/kiwoom.pdf']);
+});
