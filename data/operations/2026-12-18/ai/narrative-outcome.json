@@ -1,15 +1,14 @@
 {
   "schema": "motus.ai-narrative-outcome/1",
   "mode": "SHADOW",
-  "bundleHash": "dac973394524eda4",
-  "status": "VALID",
-  "reason": null,
+  "bundleHash": "3d0c2d2841d36feb",
+  "status": "PROVIDER_FAILED",
+  "reason": "NARRATIVE_RATE_LIMITED",
   "attempts": 1,
-  "errors": [],
-  "model": "claude-sonnet-5-5",
-  "durationMs": 12204,
-  "editorialQuality": {
-    "pass": true,
-    "reasons": []
-  }
+  "errors": [
+    "1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_origin\":\"first_party\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your weekly limit · resets Dec 19, 12pm (UTC)\",\"type\":\"result\",\"duration_ms\":342,\"uuid\":\"dea55e87-56d1-4ffd-bf6b-3387ca0831c1\",\"queued_turn_count\":0,\"result_index\":0}\n"
+  ],
+  "model": null,
+  "durationMs": null,
+  "editorialQuality": null
 }

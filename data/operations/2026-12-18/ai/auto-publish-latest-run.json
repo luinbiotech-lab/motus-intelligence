@@ -1,0 +1,10 @@
+{
+  "state": "SKIP",
+  "reasonCode": "ALREADY_PUBLISHED_IN_PERSISTED_LEDGER",
+  "identity": "2026-12-18|AI_INTELLIGENCE",
+  "postId": "9045903015881678365",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+  "reason": "persistent publish ledger already records this publication identity",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
