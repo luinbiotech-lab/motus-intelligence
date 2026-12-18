@@ -35,7 +35,7 @@ test('the evening edition takes the next trading day slot; mornings keep the req
   assert.deepEqual(koreaPublicationSlot('2026-11-08T08:10:00Z','2026-11-08'),{evening:false,slotDate:'2026-11-08'});  // Sunday
   assert.equal(nextSessionDate('KOREA','2026-10-02'),'2026-10-06');  // Fri -> Tue (10/5 holiday)
   assert.equal(nextSessionDate('KOREA','2026-12-24'),'2026-12-28');  // Thu -> Mon (12/25 holiday)
-  assert.throws(()=>nextSessionDate('KOREA','2026-12-30'),/CALENDAR_YEAR_UNVERIFIED/);  // 2027 not loaded yet (MOT-038)
+  assert.equal(nextSessionDate('KOREA','2026-12-30'),'2027-01-04');  // Wed -> Mon across the year boundary (12/31, 1/1 closed; MOT-038)
 });
 
 test('the evening slot is the identity the next morning checks, so that morning skips', async () => {
