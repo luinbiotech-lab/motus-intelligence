@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:51:53.157Z",
+ "at": "2026-12-18T23:52:48.242Z",
  "execute": true,
  "settings": {
   "revertReportPosts": true,
@@ -9,7 +9,7 @@
   "status": 200,
   "text": "User-agent: Mediapartners-Google\nDisallow:\n\nUser-agent: *\nDisallow: /search\nAllow: /\n\nSitemap: https://motusnova.blogspot.com/sitemap.xml\n\n#DaumWebMasterTool:6ff3ef87256f65c6b5c881586a7aa405f7354d935233b6f9c48123be28447a23:1kNYC9tT1d+z9+cZN4i42A=="
  },
- "livePostsBefore": 125,
+ "livePostsBefore": 127,
  "consolidation": {
   "candidates": 0,
   "reverted": 0,
@@ -17,7 +17,7 @@
  },
  "linkCleanup": {
   "targets": 27,
-  "scanned": 125,
+  "scanned": 127,
   "patched": 0,
   "skippedNoArticle": [],
   "errors": []
@@ -25,7 +25,7 @@
  "archivePage": {
   "pageId": "6312074423314396165",
   "url": "https://motusnova.blogspot.com/p/motus-archive.html",
-  "articles": 125,
+  "articles": 127,
   "changed": true
  },
  "state": "DONE"

@@ -124,7 +124,9 @@
   "https://motusnova.blogspot.com/2026/10/2026-9-30_0170921246.html",
   "https://motusnova.blogspot.com/2026/10/2026-9-30.html",
   "https://motusnova.blogspot.com/2026/10/ai-2026-9-29.html",
-  "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html"
+  "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+  "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+  "https://motusnova.blogspot.com/2026/12/12-ai.html"
  ],
  "runs": [
   {
@@ -162,6 +164,15 @@
    "pending": 0,
    "quota": 23,
    "submitted": 1
+  },
+  {
+   "state": "SUBMITTED",
+   "status": 200,
+   "at": "2026-12-18T23:53:17.243Z",
+   "posts": 127,
+   "pending": 0,
+   "quota": 98,
+   "submitted": 2
   }
  ]
 }
