@@ -1,0 +1,439 @@
+{
+  "publicationId": "motus-live-2026-12-18:ai",
+  "category": "AI_INTELLIGENCE",
+  "observedDate": "2026-12-18",
+  "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
+  "label": "AI 인텔리전스",
+  "sourceCount": 12,
+  "itemCount": 3,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "5c07577b909c8c6c99a4b5799ed943e1b52413b11a700c51a2f186084dc72618",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 10개 상승…엔비디아 11.75%·AMD 11.60% 강세</p><p style=\"margin:0\">구글, EmbeddingGemma 공개</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.18</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 모두 올랐다. 엔비디아가 11.75%, AMD가 11.60% 올랐고, 나머지 종목도 같은 방향으로 움직였다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;국채 금리가 일제히 뛰어오르는 와중에도 엔비디아의 신규 칩 공급 소식과 마이크론 실적 호조가 성장주 전반의 AI 트레이드에 다시 불을 지피며, 나스닥이 연중 최고의 이틀 상승을 완성한 하루였습니다&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">SK증권은 보고서에서 &quot;대규모 공급 계약과 저가 매수세에 엔비디아 급등, 필라델피아 반도체지수 강세&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">KB증권은 &quot;칩 유출 의혹 관련 러트닉 상무장관 의회 청문회 출석, 젠슨 황 사법처리 우려 완화되며 엔비디아 +11.8%&quot;라고 경계했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;미국 시장은 Lutnick 상무장관 청문회 안도감+MU 실적 기대 속 반도체 중심 Risk-on 확산. S&amp;P500 +3.2%, NASDAQ +4.1%, Dow +2.2%&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">AI 관련 종목 보고서도 나왔다. iM증권은 LG전자와 롯데이노베이트 목표주가를 각각 25만원, 2만5천500원으로 제시했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-18/ai/chart-430317730cfd.png\" alt=\"AI 인텔리전스 2026년 12월 18일 AI 대표 종목의 주가 흐름: 엔비디아 NVDA +11.75%, AMD AMD +11.60%, 브로드컴 AVGO +7.87%, TSMC TSM +7.10%, 오라클 ORCL +6.75%, 팔란티어 PLTR +6.47%, 알파벳 GOOGL +5.23%, 마이크로소프트 MSFT +4.00%, 메타 META +3.82%, 아마존 AMZN +3.65%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">구글·구글 딥마인드·아마존웹서비스(AWS) 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 18일(한국 시간) 공식 블로그에 「Introducing EmbeddingGemma for Biomedicine」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글 딥마인드는 17일(한국 시간) 공식 블로그에 「Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 17일(한국 시간) 공식 What’s New 공지에 「Amazon Polly adds 6 new languages and eleven new voices to the Generative engine」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">발표에는 언어 6개 등의 수치가 담겼다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등</a><a href=\"https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락</a><a href=\"https://motusnova.blogspot.com/2026/12/gemini-ai.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 12건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 딥마인드 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/polly-adds-six-languages-voices/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261218_market_430786000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.18)」 (2026-12-18)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261218_market_633534000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 반도체, 어쨌든 반도체」 (2026-12-18)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261218_market_522469000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 18일)」 (2026-12-18)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/64/20261218_market_865298000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">SK증권 「SK증권 아침에 슥_2026.12.18」 (2026-12-18)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261218_market_659165000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/18 KB 리서치 모닝코멘트」 (2026-12-18)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654949\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업」 (2026-12-15)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654931\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「LG전자(066570) 경쟁사가 제시한 AI DC 냉각솔루션의 가격표」 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://consensus.hankyung.com/analysis/downpdf?report_idx=654930\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">iM증권 「롯데이노베이트(286940) 보안 투자확대 수혜 및 데이터센터 성장성 가속화」 (2026-12-14)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 AI 대표 종목 일별 종가</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
+    "renderedSections": [
+      "press-head",
+      "lead",
+      "stocks",
+      "news",
+      "related",
+      "sources"
+    ],
+    "label": "AI 인텔리전스"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-18:ai",
+    "issueDate": "2026-12-18",
+    "issueNumber": 20261218,
+    "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
+    "subtitle": "증권가 분석과 공식 발표로 읽는 AI 산업",
+    "category": "AI_INTELLIGENCE",
+    "canonicalLabel": "AI Intelligence",
+    "displayLabel": "AI 인텔리전스 (AI Intelligence)",
+    "todayCore": {
+      "headline": "구글, EmbeddingGemma 공개",
+      "summary": "직전 미국 정규장(12월 17일)에서 엔비디아(NVDA)는 11.75% 급등했다. 공식 채널에서는 구글의 EmbeddingGemma, 구글 딥마인드의 Gemini Live 신규 기능, 아마존웹서비스(AWS)의 신규 AI 제품·기능 발표가 나왔다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 34건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
+      "bullets": [
+        "구글, EmbeddingGemma 공개",
+        "구글 딥마인드, Gemini Live 신규 기능 공개",
+        "아마존웹서비스(AWS), 신규 AI 제품·기능 공개"
+      ]
+    },
+    "issues": [
+      {
+        "headline": "구글, EmbeddingGemma 공개",
+        "whatHappened": [
+          "구글은 2026년 12월 18일(한국 시간) 공식 블로그에 「Introducing EmbeddingGemma for Biomedicine」 제목의 발표를 게시했다.",
+          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 EmbeddingGemma이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. EmbeddingGemma 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "relatedCompaniesIndustries": [
+          "구글",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        ]
+      },
+      {
+        "headline": "구글 딥마인드, Gemini Live 신규 기능 공개",
+        "whatHappened": [
+          "구글 딥마인드는 2026년 12월 17일(한국 시간) 공식 블로그에 「Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1」 제목의 발표를 게시했다.",
+          "원문 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 Gemini Live이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "",
+        "relatedCompaniesIndustries": [
+          "구글 딥마인드",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+        ]
+      },
+      {
+        "headline": "아마존웹서비스(AWS), 신규 AI 제품·기능 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 17일(한국 시간) 공식 What’s New 공지에 「Amazon Polly adds 6 new languages and eleven new voices to the Generative engine」 제목의 발표를 게시했다.",
+          "원문 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 원문에서 함께 언급된 국가·기업은 유럽, 싱가포르이다.",
+          "원문은 언어 6개 등의 수치를 명시했다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다.",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/polly-adds-six-languages-voices/"
+        ]
+      }
+    ],
+    "deepSections": [
+      {
+        "key": "ai-issue",
+        "placement": "early",
+        "role": "broker",
+        "title": "오늘의 AI 쟁점: 증권가 시각",
+        "intro": "직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.",
+        "paragraphs": [
+          {
+            "text": "MOTUS 정리: 증권사 4곳의 리포트를 대조하면 반도체(신한투자증권·SK증권·KB증권), AI 투자(유안타증권·신한투자증권·SK증권)가 공통으로 꼽힌 배경이다."
+          },
+          {
+            "text": "유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.18)」에서 “국채 금리가 일제히 뛰어오르는 와중에도 엔비디아의 신규 칩 공급 소식과 마이크론 실적 호조가 성장주 전반의 AI 트레이드에 다시 불을 지피며, 나스닥이 연중 최고의 이틀 상승을 완성한 하루였습니다”라고 진단했다.",
+            "source": {
+              "label": "유안타증권 유안타 AI 미국 주식시장 마감 시황 (26.12.18) (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/18/20261218_market_430786000.pdf"
+            }
+          },
+          {
+            "text": "신한투자증권은 「Daily Market Digest (12월 18일)」 보고서에서 “미국 시장은 Lutnick 상무장관 청문회 안도감+MU 실적 기대 속 반도체 중심 Risk-on 확산. S&P500 +3.2%, NASDAQ +4.1%, Dow +2.2%”라고 진단했다.",
+            "source": {
+              "label": "신한투자증권 Daily Market Digest (12월 18일) (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/21/20261218_market_522469000.pdf"
+            }
+          },
+          {
+            "text": "SK증권은 「SK증권 아침에 슥_2026.12.18」 보고서에서 “대규모 공급 계약과 저가 매수세에 엔비디아 급등, 필라델피아 반도체지수 강세”라고 진단했다.",
+            "source": {
+              "label": "SK증권 SK증권 아침에 슥_2026.12.18 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/64/20261218_market_865298000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 「12/18 KB 리서치 모닝코멘트」에서 “대중 반도체 수출 확대 기대, 낙폭 과대 인식에 반도체 중심 매수세 유입. 3대 지수 +2~4%, 필리 지수 +8%대”라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/18 KB 리서치 모닝코멘트 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261218_market_659165000.pdf"
+            }
+          },
+          {
+            "text": "KB증권은 “칩 유출 의혹 관련 러트닉 상무장관 의회 청문회 출석, 젠슨 황 사법처리 우려 완화되며 엔비디아 +11.8%”라고 경계했다.",
+            "source": {
+              "label": "KB증권 12/18 KB 리서치 모닝코멘트 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261218_market_659165000.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "key": "ai-stocks",
+        "placement": "early",
+        "role": "data",
+        "bars": [
+          {
+            "label": "엔비디아 NVDA",
+            "value": 11.75373134328359
+          },
+          {
+            "label": "AMD AMD",
+            "value": 11.60303663769392
+          },
+          {
+            "label": "브로드컴 AVGO",
+            "value": 7.865698125762449
+          },
+          {
+            "label": "TSMC TSM",
+            "value": 7.099580083983209
+          },
+          {
+            "label": "오라클 ORCL",
+            "value": 6.751467710371823
+          },
+          {
+            "label": "팔란티어 PLTR",
+            "value": 6.471359860078707
+          },
+          {
+            "label": "알파벳 GOOGL",
+            "value": 5.233082706766924
+          },
+          {
+            "label": "마이크로소프트 MSFT",
+            "value": 4.004357195292327
+          },
+          {
+            "label": "메타 META",
+            "value": 3.8190910297827125
+          },
+          {
+            "label": "아마존 AMZN",
+            "value": 3.6517639538135827
+          }
+        ],
+        "title": "AI 대표 종목의 주가 흐름",
+        "intro": "미국 AI 대표 종목 10개의 12월 17일(현지시간) 종가 기준 등락률이다.",
+        "paragraphs": [
+          {
+            "text": "10개 종목이 모두 올랐다. 엔비디아(NVDA)가 +11.75%로 가장 많이 올랐다."
+          },
+          {
+            "text": "엔비디아 +11.75% · AMD +11.60% · 브로드컴 +7.87% · TSMC +7.10% · 오라클 +6.75% · 팔란티어 +6.47% · 알파벳 +5.23% · 마이크로소프트 +4.00% · 메타 +3.82% · 아마존 +3.65%"
+          }
+        ],
+        "image": {
+          "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-18/ai/chart-430317730cfd.png",
+          "alt": "AI 인텔리전스 2026년 12월 18일 AI 대표 종목의 주가 흐름: 엔비디아 NVDA +11.75%, AMD AMD +11.60%, 브로드컴 AVGO +7.87%, TSMC TSM +7.10%, 오라클 ORCL +6.75%, 팔란티어 PLTR +6.47%, 알파벳 GOOGL +5.23%, 마이크로소프트 MSFT +4.00%, 메타 META +3.82%, 아마존 AMZN +3.65%",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "key": "ai-broker-research",
+        "role": "broker",
+        "title": "증권가가 본 AI 산업",
+        "intro": "국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.",
+        "paragraphs": [
+          {
+            "text": "유진투자증권은 「엔비디아 +11.8% & 필 반도체 +8.6% 11/23 이후 최대 반등」에서 “빅테크는 알파벳(+5.2%), 마이크로소프트(+4.0%), 메타(+3.8%), 아마존(+3.7%), 테슬라(+3.4%) 동반 강세, 애플(+0.7%)은 상대적으로 부진”, “신규 실업수당 청구 18.1만 건(전주 대비 1.4만 건 감소)으로 1969년 이후 최저 수준. 11월 수입물가는 전월비 +0.8%(예상 -0.4%). CME FedWatch상 내년 1월 연준 금리 인상 확률은 전일 80%에서 87%로 상승”이라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 반도체, 어쨌든 반도체 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261218_market_633534000.pdf"
+            }
+          },
+          {
+            "text": "유진투자증권은 「반도체 투톱 강세 & 보험주 급등 속 코스피 +2.3%」에서 “국내 양대 증시는 반도체 훈풍 & 기관 매수세에 동반 상승. 코스피는 +3.0% 갭상승한 5,192선(장중 고점) 출발 후 외국인 매도 전환에 5,103선까지 상승폭 축소, 오후 기관 매수 유입에 5,150선 마감. 코스닥도 장중 735선까지 밀린 뒤 장 후반 상승폭 확대(코스피 +2.3%·코스닥 +1.5%)”, “2)보험주 급등 & 배당 재개 기대. 금융위의 해약환급금준비금 제도 완화 검토(음의 보험부채 0 처리 방안) 보도에 준비금 적립 부담 완화·배당 여력 확대 기대 확산. 현대해상(+15.1%)은 이틀 연속 급등, 한화손해보험·삼성화재 등 동반 강세”, “3)코스닥 보안주 반등 & 반도체 소부장 강세. 보안주는 LG 계열사 임직원 계정 유출·우리은행 개인정보 유출 등 해킹 피해 잇따르며 전일 급락 하루 만에 반등, 안랩(+25.7%)·엔키화이트햇(+23.3%) 강세. 반도체 소부장(원익IPS +8.7%·심텍 +5.1%)도 대형 반도체 강세에 동반 상승”이라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 반도체, 어쨌든 반도체 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261218_market_633534000.pdf"
+            }
+          },
+          {
+            "text": "유진투자증권은 「K200 +2.5% vs K200 동일가중 +0.8%로 시총가중 지수 상승폭이 컸음. 16일(+0.8% vs」에서 “0.6%)에 이어 이틀 연속 대형주 쏠림. 52주 베타(주간)가 1을 넘는 업종은 반도체”, “4,796억 순매도로 10거래일 연속 매도이나 규모는 이 기간 중 최소”라고 밝혔다.",
+            "source": {
+              "label": "유진투자증권 Eugene Daily Snapshot - 반도체, 어쨌든 반도체 (12월 18일)",
+              "url": "https://stock.pstatic.net/stock-research/market/63/20261218_market_633534000.pdf"
+            }
+          },
+          {
+            "text": "요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 빅웨이브로보틱스(유진투자증권, 12월 15일, nr), LG전자(iM증권, 12월 14일, Buy, 목표주가 250,000원), 롯데이노베이트(iM증권, 12월 14일, Buy, 목표주가 25,500원).",
+            "source": {
+              "label": "유진투자증권 빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업 (12월 15일)",
+              "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654949"
+            }
+          }
+        ]
+      }
+    ],
+    "industryFlow": [
+      "AI 제품 적용",
+      "AI 인프라",
+      "기업 도입"
+    ],
+    "industryConnections": [
+      {
+        "title": "구글 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. EmbeddingGemma 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "구글"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "구글 딥마인드 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Gemini Live 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "구글 딥마인드"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/polly-adds-six-languages-voices/"
+        ],
+        "optionalWatchPoint": ""
+      }
+    ],
+    "whatToWatch": [
+      {
+        "headline": "구글 EmbeddingGemma",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "구글 딥마인드 Gemini Live 신규 기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      },
+      {
+        "headline": "아마존웹서비스(AWS) 신규 AI 제품·기능",
+        "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
+        "validityHorizon": "NEXT_30_DAYS"
+      }
+    ],
+    "sources": [
+      {
+        "label": "구글 공식 발표",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "publisher": "Google AI"
+      },
+      {
+        "label": "구글 딥마인드 공식 발표",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "publisher": "Google DeepMind"
+      },
+      {
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/polly-adds-six-languages-voices/",
+        "publisher": "Amazon AWS"
+      },
+      {
+        "label": "유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.18)」 (2026-12-18)",
+        "url": "https://stock.pstatic.net/stock-research/market/18/20261218_market_430786000.pdf",
+        "publisher": "유안타증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「Eugene Daily Snapshot - 반도체, 어쨌든 반도체」 (2026-12-18)",
+        "url": "https://stock.pstatic.net/stock-research/market/63/20261218_market_633534000.pdf",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "신한투자증권 「Daily Market Digest (12월 18일)」 (2026-12-18)",
+        "url": "https://stock.pstatic.net/stock-research/market/21/20261218_market_522469000.pdf",
+        "publisher": "신한투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "SK증권 「SK증권 아침에 슥_2026.12.18」 (2026-12-18)",
+        "url": "https://stock.pstatic.net/stock-research/market/64/20261218_market_865298000.pdf",
+        "publisher": "SK증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "KB증권 「12/18 KB 리서치 모닝코멘트」 (2026-12-18)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261218_market_659165000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "유진투자증권 「빅웨이브로보틱스(0035S0) 국내 유일 산업용 Physical AI 통합 플랫폼 기업」 (2026-12-15)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654949",
+        "publisher": "유진투자증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "iM증권 「LG전자(066570) 경쟁사가 제시한 AI DC 냉각솔루션의 가격표」 (2026-12-14)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654931",
+        "publisher": "iM증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "iM증권 「롯데이노베이트(286940) 보안 투자확대 수혜 및 데이터센터 성장성 가속화」 (2026-12-14)",
+        "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654930",
+        "publisher": "iM증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "Yahoo Finance AI 대표 종목 일별 종가",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
+        "publisher": "Yahoo Finance",
+        "role": "SUPPLEMENTARY"
+      }
+    ],
+    "relatedPosts": [
+      {
+        "title": "12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+        "label": "미국증시",
+        "published": "2026-12-18"
+      },
+      {
+        "title": "12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+        "label": "국내증시",
+        "published": "2026-12-17"
+      },
+      {
+        "title": "주간 증시 전망(12/14~12/18)｜마이크론 실적·PPI·소매판매 주목…지난주 다우존스 3.5% 하락·코스피 3.4% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "label": "주간 증시",
+        "published": "2026-12-13"
+      },
+      {
+        "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
+        "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-17"
+      },
+      {
+        "title": "엔비디아가 공개한 미국 AI 컴퓨팅 인프라 확충, 구글 딥마인드 움직임까지 읽기",
+        "url": "https://motusnova.blogspot.com/2026/12/ai.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-02"
+      },
+      {
+        "title": "구글이 공개한 Gemini 신규 기능, 마이크로소프트 움직임까지 읽기",
+        "url": "https://motusnova.blogspot.com/2026/11/gemini_0912487108.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-11-19"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-18/ai/hero-14965c53235e.png",
+      "alt": "AI 인텔리전스 2026년 12월 18일: 엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}
