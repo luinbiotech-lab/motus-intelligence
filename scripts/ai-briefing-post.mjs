@@ -55,12 +55,15 @@ export function checkOverride(o) {
 async function replaceToday(auth, base) {
   const day = process.env.OVERRIDE_DATE || kstDate(Date.now()).replace(/\./g, '-');
   const o = checkOverride(JSON.parse(await readFile(`content/ai-briefing/${day}.json`, 'utf8')));
+  if (o.date.replace(/\./g, '-') !== day) throw new Error('OVERRIDE_DATE_MISMATCH ' + o.date + ' vs ' + day);
   const lr = await fetch(`${base}/posts?status=live&maxResults=10&fetchBodies=false`, { headers: auth });
   const list = await lr.json();
   if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
   const hit = (list.items || []).filter((p) => (p.title || '').endsWith(' · ' + o.date));
   if (hit.length > 1) throw new Error('REPLACE_TARGET_COUNT ' + hit.length);
   if (hit.length === 0) {
+    // 새 글은 오늘(KST) 날짜 원고일 때만 낸다. 지난 날짜는 목록 10개 밖일 수 있어 중복 위험 → 멈춤.
+    if (day !== kstDate(Date.now()).replace(/\./g, '-')) throw new Error('REPLACE_TARGET_COUNT 0 (지난 날짜는 새 글을 내지 않음)');
     // 그날 공개 글이 아직 없으면 원고로 새 글을 낸다(매일 사람이 정리한 원고를 올리는 경로).
     const c = await fetch(`${base}/posts?isDraft=false`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
     const cj = await c.json();

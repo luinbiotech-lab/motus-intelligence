@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: 게시 (브랜치 push=초안, 예약=공개)
+      - name: 게시 (수동 실행만: replace=그날 원고로 게시·교체)
         env:
           MODE: ${{ github.event.inputs.mode || 'draft' }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
