@@ -28,16 +28,22 @@ export function buildAIEditorialDecision(events:KoreanAIEvent[],search:PreRender
   // Agile ONE SN 2027년 초 예정'), instead of a type label such as 'AI 컴퓨팅 인프라 확충'.
   // Owner 12/16 benchmark ("AI가 쓴 것처럼 작성하면 안 된다"): '…, 구글 움직임까지 읽기' was a fixed tail that said nothing
   // about the second item (12/16·12/17 titles). A two-item title now states both items the way a wire headline does.
-  const title=major.announced?major.headline:second?twoItemTitle(major,second):aiHeadline(major);
+  const title=major.announced?major.headline:(second?twoItemTitle(major,second):null)??aiHeadline(major);
   const lead=second?`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${aiLeadSubject(major)} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
   const depthByTopic=Object.fromEntries(ordered.map((event,index)=>[event.topicId,index===0||event.topicId===search.selectedSecondaryTopicId?2:1]));
   if(selected){effects.push('TITLE','LEAD','DEPTH')}
   return {ordered,title,lead,depthByTopic,searchEffects:[...new Set(effects)]};
 }
 
-export function twoItemTitle(major:{company:string;topic:string;headline:string},second:{company:string;topic:string}):string {
-  const tail=second.topic.replace(/ 관련 소식$/,'');
-  return second.company===major.company?`${major.headline}…${tail}도`:`${major.headline}…${josa(second.company,'은','는')} ${tail}`;
+/** Null when both items read the same, or when the result would fail the publication gate's Korean-first title rule
+ *  (editorial-quality.ts: Latin letters > 1.5 x Hangul) or run past 60 characters; the caller then uses the one-item title. */
+export function twoItemTitle(major:{company:string;topic:string;headline:string},second:{company:string;topic:string}):string|null {
+  const tail=second.topic;
+  // '<product> 관련 소식' (#209) would read '앤트로픽은 Claude 관련 소식'; that pair keeps the one-item title.
+  if(tail===major.topic||/ 관련 소식$/.test(tail))return null;
+  const title=second.company===major.company?`${major.headline}…${tail}도`:`${major.headline}…${josa(second.company,'은','는')} ${tail}`;
+  const korean=(title.match(/[가-힣]/g)??[]).length,latin=(title.match(/[A-Za-z]/g)??[]).length;
+  return title.length>60||latin>korean*1.2?null:title;
 }
 function productName(value:string,pattern:RegExp,fallback:string){return value.match(pattern)?.[0]?.replace(/\s+/g,' ').trim()??fallback}
 function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타'} as Record<string,string>)[value]??value}
