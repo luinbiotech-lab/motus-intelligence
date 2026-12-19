@@ -11,6 +11,7 @@
 import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
+import {scheduleClosing} from '../operations/next-schedule.js';
 import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
@@ -241,8 +242,9 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
-  // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler); no closing until a dated schedule exists.
-  const closing:string|null=null;
+  // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
+  // schedule collected by the weekly article (12/19); without one the article ends on the facts.
+  const closing:string|null=scheduleClosing(view.nextSchedule);
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
