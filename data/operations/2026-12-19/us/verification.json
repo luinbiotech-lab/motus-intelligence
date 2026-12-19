@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:f0691dca15f110550e934dcf460b473986dd151fa3ff80219624dcb1cf61cede",
+  "articleFingerprint": "sha256:90177c471157328d34492671a749e18921074f15b5953fa2641f14d10f1cf8f3",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-19T02:39:00.330Z",
-  "expiresAt": "2026-12-19T04:09:00.330Z",
+  "verifiedAt": "2026-12-19T06:55:59.783Z",
+  "expiresAt": "2026-12-19T08:25:59.783Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -32,7 +32,6 @@
     "deep:naver-research:market:38565",
     "deep:research:listed:stock.pstatic.net/stock-research/economy/39/20261218_economy_609973000.pdf",
     "deep:research:listed:stock.pstatic.net/stock-research/economy/61/20261217_economy_101822000.pdf",
-    "deep:wire:report:news.einfomax.co.kr/news/articleView.html?idxno=4450418",
     "deep:wire:report:www.newsis.com/view/NISX20261219_0003915795",
     "deep:wire:report:www.yna.co.kr/view/AKR20261219008951072",
     "deep:yahoo:most-active",
@@ -41,7 +40,7 @@
     "deep:yahoo:spark:stocks",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "fred:VIXCLS",
+    "fred:dow-jones",
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
@@ -49,7 +48,6 @@
     "market-research:article:https://www.bloomberg.com/news/videos/2026-12-19/wall-street-week-investable-cities-ai-year-in-review-video",
     "market-research:article:https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
     "treasury:10y:2026",
-    "yahoo-us:dow-jones",
     "yahoo-us:dxy",
     "yahoo-us:nasdaq",
     "yahoo-us:russell-2000",
@@ -57,7 +55,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:e5715fa817f68cdbd04cf8a8a5f72cb68850bd9078adc770c16ac747292c606b",
+  "sourceAuditFingerprint": "sha256:fa96e6c4310d5cb81de72d5d81cfbe8d08b2e1ecf485eb7b360bc51a3859e899",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
