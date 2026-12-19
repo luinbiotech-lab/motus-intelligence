@@ -14,35 +14,62 @@ const WEEKDAY=['일','월','화','수','목','금','토'];
 const kst=(iso:string)=>new Date(Date.parse(iso)+9*3600_000);
 /** '12월 15일(화) 22시 30분' in Korea time. */
 export function kstWhen(iso:string):string {const d=kst(iso),m=d.getUTCMinutes();return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WEEKDAY[d.getUTCDay()]}) ${d.getUTCHours()}시${m?` ${m}분`:''}`}
-const label=(event:CalendarEvent)=>`${event.countryLabel} ${event.group??(event.koreanTitle??'').replace(/\s*\([^)]*\)\s*$/,'')}`.trim();
-/** High-impact Forex Factory releases with a Korean name, after `fromIso` and up to `toIso`, one per country+group, earliest two. */
+const DECISION=/기준금리 결정$/,SPOKEN=/발언|연설|기자회견|선거|대선/;
+/**
+ * The noun phrase the closing sentence carries, or null when the event is left out.
+ * - A rate decision keeps its own name ('일본은행 기준금리 결정'): the name already says whose it is, and it is not a '발표'.
+ * - Other rows of a central-bank meeting (statement, press conference, projections), speeches and elections are left out:
+ *   the decision row stands for the meeting, and a speech or a vote is not a release.
+ * - U.S. data uses its group ('미국 PPI 발표'); other economies use the release's own name ('영국 실업률 발표').
+ */
+function label(event:CalendarEvent):string|null {
+  const name=(event.koreanTitle??'').trim(),group=event.group??'';
+  if(!name||!event.countryLabel)return null;
+  if(DECISION.test(name))return name;
+  if(SPOKEN.test(name)||SPOKEN.test(group)||['FOMC','ECB','일본은행','영란은행','호주중앙은행'].includes(group))return null;
+  if(group==='FOMC 의사록')return `${event.countryLabel} FOMC 의사록 공개`;
+  const plain=name.replace(/\s*\([^)]*\)\s*$/,'').trim();
+  return `${event.countryLabel} ${event.country==='USD'||!event.country?group||plain:plain} 발표`;
+}
+/** A release the feed gave no clock time for (all-day, tentative, election) is stored at 00:00 KST of its date; its label has no HH:MM. */
+const timed=(event:CalendarEvent)=>/\b\d{1,2}:\d{2}\b/.test(event.kstLabel??'');
+/** High-impact, clock-timed Forex Factory events with a Korean name, after `fromIso` and up to `toIso`, one per label, earliest two. */
 export function pickNextSchedule(events:CalendarEvent[],fromIso:string,toIso:string,limit=2):NextScheduleItem[] {
   const from=Date.parse(fromIso),to=Date.parse(toIso),seen=new Set<string>(),out:NextScheduleItem[]=[];
   if(!Number.isFinite(from)||!Number.isFinite(to))return out;
   for(const event of [...events].sort((a,b)=>a.at.localeCompare(b.at))){
     const at=Date.parse(event.at);
-    if(!Number.isFinite(at)||at<=from||at>to||event.impact!=='High'||event.source||!event.koreanTitle||!event.countryLabel)continue;
-    const text=label(event);if(seen.has(text))continue;seen.add(text);out.push({at:new Date(at).toISOString(),label:text});
+    if(!Number.isFinite(at)||at<=from||at>to||event.impact!=='High'||event.source||!timed(event))continue;
+    const text=label(event);if(!text||seen.has(text))continue;seen.add(text);out.push({at:new Date(at).toISOString(),label:text});
     if(out.length>=limit)break;
   }
   return out;
 }
-/** Reads the newest weekly evidence that has a calendar; any read or shape problem means "no schedule", never an error. */
-export function loadNextSchedule(root:string,fromIso:string,toIso:string):NextScheduleItem[] {
+export interface LoadedSchedule {items:NextScheduleItem[];week:string;collectedAt:string|null}
+/**
+ * Reads the newest weekly evidence whose own audit shows the Forex Factory feed collected (PASS) and that has an event in the
+ * window. Any read or shape problem means "no schedule", never an error. `week` and `collectedAt` are the provenance the
+ * daily run writes into its source audit.
+ */
+export function loadNextSchedule(root:string,fromIso:string,toIso:string):LoadedSchedule|null {
   try{
-    const dir=join(root,'data','weekly');if(!existsSync(dir))return [];
+    const dir=join(root,'data','weekly');if(!existsSync(dir))return null;
     for(const week of readdirSync(dir).filter(name=>/^\d{4}-\d{2}-\d{2}$/.test(name)).sort().reverse().slice(0,3)){
       const file=join(dir,week,'evidence.json');if(!existsSync(file))continue;
-      let calendar:CalendarEvent[]|undefined;try{calendar=(JSON.parse(readFileSync(file,'utf8')) as {calendar?:CalendarEvent[]}).calendar}catch{continue}
-      if(!Array.isArray(calendar))continue;
-      const picked=pickNextSchedule(calendar,fromIso,toIso);if(picked.length)return picked;
+      let evidence:{calendar?:CalendarEvent[];collectedAt?:string;audit?:Array<{sourceId?:string;status?:string}>};try{evidence=JSON.parse(readFileSync(file,'utf8'))}catch{continue}
+      if(!Array.isArray(evidence.calendar)||!Array.isArray(evidence.audit)||!evidence.audit.some(item=>String(item.sourceId).startsWith('forexfactory:')&&item.status==='PASS'))continue;
+      const items=pickNextSchedule(evidence.calendar,fromIso,toIso);
+      if(items.length)return {items,week,collectedAt:typeof evidence.collectedAt==='string'&&Number.isFinite(Date.parse(evidence.collectedAt))?evidence.collectedAt:null};
     }
   }catch{/* no schedule */}
-  return [];
+  return null;
 }
-/** '12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.' Two releases at the same time share the time. */
+const SUFFIX=/ (발표|공개)$/;
+/** '12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.' Two events at the same time share the time. */
 export function scheduleClosing(items:NextScheduleItem[]|undefined):string|null {
   const [a,b]=items??[];if(!a)return null;
-  if(!b)return `${kstWhen(a.at)}에는 ${a.label} 발표가 예정돼 있다.`;
-  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(a.label,'과','와')} ${b.label} 발표가 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstWhen(b.at)}에는 ${b.label} 발표가 예정돼 있다.`;
+  if(!b)return `${kstWhen(a.at)}에는 ${josa(a.label,'이','가')} 예정돼 있다.`;
+  // '미국 소매판매와 미국 PPI 발표가': two releases at one time say '발표' once.
+  const first=a.label.match(SUFFIX)?.[1]===b.label.match(SUFFIX)?.[1]?a.label.replace(SUFFIX,''):a.label;
+  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(first,'과','와')} ${josa(b.label,'이','가')} 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstWhen(b.at)}에는 ${josa(b.label,'이','가')} 예정돼 있다.`;
 }
