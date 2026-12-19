@@ -3,10 +3,7 @@ on:
   # 12/18 루치오: 원문 붙이기 형식은 안 씀 → 예약 게시 멈춤. 기사 성격별 한국어 정리(v2) 자동화가 준비되면 다시 켠다.
   workflow_dispatch:
     inputs:
-      mode: { description: 'preview|draft|live|replace(content/ai-briefing/오늘.json으로 오늘 공개 글 교체)', default: 'draft' }
-  push:
-    branches: ['claude/project-thread-e2f9sh']
-    paths: ['scripts/ai-briefing-post*.mjs', '.github/workflows/ai-briefing.yml']
+      mode: { description: 'preview|draft|live|replace(content/ai-briefing/오늘.json으로 오늘 공개 글 교체, 없으면 새 글)', default: 'draft' }
 permissions:
   contents: read
 concurrency: { group: ai-briefing, cancel-in-progress: false }
@@ -20,7 +17,7 @@ jobs:
         with: { node-version: 22 }
       - name: 게시 (브랜치 push=초안, 예약=공개)
         env:
-          MODE: ${{ github.event_name == 'schedule' && 'live' || github.event.inputs.mode || 'draft' }}
+          MODE: ${{ github.event.inputs.mode || 'draft' }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
