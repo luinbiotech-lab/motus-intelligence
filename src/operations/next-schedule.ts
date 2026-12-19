@@ -12,8 +12,11 @@ import {josa} from './ai-generic-synthesis.js';
 export interface NextScheduleItem {at:string;label:string}
 const WEEKDAY=['일','월','화','수','목','금','토'];
 const kst=(iso:string)=>new Date(Date.parse(iso)+9*3600_000);
-/** '12월 15일(화) 22시 30분' in Korea time. */
-export function kstWhen(iso:string):string {const d=kst(iso),m=d.getUTCMinutes();return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WEEKDAY[d.getUTCDay()]}) ${d.getUTCHours()}시${m?` ${m}분`:''}`}
+/** Wire style clock: '오후 10시 30분', '오전 4시', '낮 12시', and '0시' for midnight (10:00 ET releases in winter). */
+function kstClock(iso:string):string {const d=kst(iso),h=d.getUTCHours(),m=d.getUTCMinutes(),min=m?` ${m}분`:'';return h===0?`0시${min}`:h===12?`낮 12시${min}`:h<12?`오전 ${h}시${min}`:`오후 ${h-12}시${min}`}
+const kstDay=(iso:string)=>{const d=kst(iso);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WEEKDAY[d.getUTCDay()]})`};
+/** '12월 15일(화) 오후 10시 30분' in Korea time. */
+export function kstWhen(iso:string):string {return `${kstDay(iso)} ${kstClock(iso)}`}
 const DECISION=/기준금리 결정$/,SPOKEN=/발언|연설|기자회견|선거|대선/;
 /**
  * The noun phrase the closing sentence carries, or null when the event is left out.
@@ -65,11 +68,11 @@ export function loadNextSchedule(root:string,fromIso:string,toIso:string):Loaded
   return null;
 }
 const SUFFIX=/ (발표|공개)$/;
-/** '12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.' Two events at the same time share the time. */
+/** '12월 15일(화) 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다.' Two events at one time share the time; on one day the date is said once. */
 export function scheduleClosing(items:NextScheduleItem[]|undefined):string|null {
   const [a,b]=items??[];if(!a)return null;
   if(!b)return `${kstWhen(a.at)}에는 ${josa(a.label,'이','가')} 예정돼 있다.`;
   // '미국 소매판매와 미국 PPI 발표가': two releases at one time say '발표' once.
   const first=a.label.match(SUFFIX)?.[1]===b.label.match(SUFFIX)?.[1]?a.label.replace(SUFFIX,''):a.label;
-  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(first,'과','와')} ${josa(b.label,'이','가')} 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstWhen(b.at)}에는 ${josa(b.label,'이','가')} 예정돼 있다.`;
+  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(first,'과','와')} ${josa(b.label,'이','가')} 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstDay(a.at)===kstDay(b.at)?kstClock(b.at):kstWhen(b.at)}에는 ${josa(b.label,'이','가')} 예정돼 있다.`;
 }
