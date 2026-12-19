@@ -1,0 +1,20 @@
+name: 무료 요약 모델 시험 (GitHub Models)
+# AI 브리핑 v2 자동 작성에 쓸 무료 요약 경로가 되는지 1회 확인. 게시·Secret 사용 없음.
+on:
+  push:
+    branches: ['claude/models-probe-1219']
+    paths: ['.github/workflows/models-probe.yml', 'scripts/models-probe.mjs']
+permissions:
+  contents: read
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/models-probe.mjs
