@@ -19,3 +19,11 @@ test('checkOverride: 오늘 원고 파일은 형식 검사를 통과하고, 날�
   assert.throws(() => checkOverride({ ...o, html: o.html + '<script>x</script>' }), /OVERRIDE_SCRIPT/);
   assert.throws(() => checkOverride({ ...o, date: '2026-12-18' }), /OVERRIDE_BAD_DATE/);
 });
+
+// 12/20: 단계 이름에 따옴표 없이 ': '가 들어가 YAML이 깨졌고 수동 실행이 422로 막혔다. 같은 실수를 검사로 막는다.
+test('ai-briefing.yml: 이름에 콜론+공백이 있으면 따옴표로 감싼다', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const y = await readFile(new URL('../.github/workflows/ai-briefing.yml', import.meta.url), 'utf8');
+  const bad = y.split('\n').filter((l) => /^\s*(- )?name:\s*[^"'\s].*: /.test(l));
+  assert.deepEqual(bad, []);
+});
