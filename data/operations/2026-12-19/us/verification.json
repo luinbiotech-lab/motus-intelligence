@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:e36cd67bcdba0a19eaca6d3ebd4e0197de8bc63cd0306566996bf95baf59bc7e",
+  "articleFingerprint": "sha256:f0691dca15f110550e934dcf460b473986dd151fa3ff80219624dcb1cf61cede",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-19T00:55:08.746Z",
-  "expiresAt": "2026-12-19T02:25:08.746Z",
+  "verifiedAt": "2026-12-19T02:39:00.330Z",
+  "expiresAt": "2026-12-19T04:09:00.330Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -41,8 +41,6 @@
     "deep:yahoo:spark:stocks",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "fred:DCOILBRENTEU",
-    "fred:DGS10",
     "fred:VIXCLS",
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
@@ -59,7 +57,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:2156158bd23c1ae330848cab790888056f6dcc396f35823a700084abda12aa5e",
+  "sourceAuditFingerprint": "sha256:e5715fa817f68cdbd04cf8a8a5f72cb68850bd9078adc770c16ac747292c606b",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
