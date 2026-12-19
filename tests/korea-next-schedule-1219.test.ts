@@ -34,15 +34,15 @@ test('only dated high-impact releases after the article and before the next Kore
   // Article collected 12/15 17:10 KST (08:10Z); next close 12/16 15:30 KST (06:30Z).
   const picked=pickNextSchedule(calendar,'2026-12-15T08:10:00Z','2026-12-16T15:30:00+09:00');
   assert.deepEqual(picked,[{at:'2026-12-15T13:30:00.000Z',label:'미국 PPI 발표'}]);
-  assert.equal(scheduleClosing(picked),'12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.');
+  assert.equal(scheduleClosing(picked),'12월 15일(화) 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다.');
 });
 test('two releases: different times are both dated; a schedule row from an institution (holiday) and Medium rows are left out', () => {
   const picked=pickNextSchedule(calendar,'2026-12-15T05:00:00Z','2026-12-17T15:30:00+09:00');
   assert.deepEqual(picked.map(item=>item.label),['영국 실업률 발표','미국 PPI 발표']);
-  assert.equal(scheduleClosing(picked),'12월 15일(화) 16시에는 영국 실업률 발표, 12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.');
+  assert.equal(scheduleClosing(picked),'12월 15일(화) 오후 4시에는 영국 실업률 발표, 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다.');
   const same=[{at:'2026-12-16T13:30:00.000Z',label:'미국 소매판매'},{at:'2026-12-16T13:30:00.000Z',label:'미국 PPI 발표'}];
-  assert.equal(scheduleClosing(same),'12월 16일(수) 22시 30분에는 미국 소매판매와 미국 PPI 발표가 예정돼 있다.');
-  assert.equal(kstWhen('2026-12-17T19:00:00.000Z'),'12월 18일(금) 4시');
+  assert.equal(scheduleClosing(same),'12월 16일(수) 오후 10시 30분에는 미국 소매판매와 미국 PPI 발표가 예정돼 있다.');
+  assert.equal(kstWhen('2026-12-17T19:00:00.000Z'),'12월 18일(금) 오전 4시');
 });
 test('nothing in the window, no weekly evidence or a broken file means no closing (no filler)', () => {
   assert.equal(scheduleClosing(pickNextSchedule(calendar,'2026-12-18T08:10:00Z','2026-12-21T15:30:00+09:00')),null);
@@ -64,7 +64,7 @@ test('the Korea press text ends with the schedule only when the view carries one
   const view=JSON.parse(readFileSync('tests/fixtures/korea-view-20261211.json','utf8')) as KoreaMarketDailyViewModel;
   assert.equal(koreaPressText(view).closing,null);
   view.nextSchedule=[{at:'2026-12-15T13:30:00.000Z',label:'미국 PPI 발표'}];
-  assert.equal(koreaPressText(view).closing,'12월 15일(화) 22시 30분에는 미국 PPI 발표가 예정돼 있다.');
+  assert.equal(koreaPressText(view).closing,'12월 15일(화) 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다.');
 });
 
 // Review of #266 (DISAGREE on 1baf245): three blocking points, each pinned here.
@@ -90,11 +90,11 @@ test('wording: a rate decision keeps its own name without a repeated country or 
   ];
   const all=pickNextSchedule(rows,'2026-12-16T08:10:00Z','2026-12-19T15:30:00+09:00',9).map(item=>item.label);
   assert.deepEqual(all,['영란은행 기준금리 결정','ECB 기준금리 결정','FOMC 기준금리 결정','일본은행 기준금리 결정','미국 FOMC 의사록 공개']);
-  assert.equal(scheduleClosing(pickNextSchedule(rows,'2026-12-16T08:10:00Z','2026-12-19T15:30:00+09:00')),'12월 17일(목) 21시에는 영란은행 기준금리 결정, 12월 17일(목) 22시 15분에는 ECB 기준금리 결정이 예정돼 있다.');
-  assert.equal(scheduleClosing([{at:'2026-12-18T03:30:00.000Z',label:'일본은행 기준금리 결정'}]),'12월 18일(금) 12시 30분에는 일본은행 기준금리 결정이 예정돼 있다.');
-  assert.equal(scheduleClosing([{at:'2026-12-18T05:00:00.000Z',label:'미국 FOMC 의사록 공개'}]),'12월 18일(금) 14시에는 미국 FOMC 의사록 공개가 예정돼 있다.');
+  assert.equal(scheduleClosing(pickNextSchedule(rows,'2026-12-16T08:10:00Z','2026-12-19T15:30:00+09:00')),'12월 17일(목) 오후 9시에는 영란은행 기준금리 결정, 오후 10시 15분에는 ECB 기준금리 결정이 예정돼 있다.');
+  assert.equal(scheduleClosing([{at:'2026-12-18T03:30:00.000Z',label:'일본은행 기준금리 결정'}]),'12월 18일(금) 낮 12시 30분에는 일본은행 기준금리 결정이 예정돼 있다.');
+  assert.equal(scheduleClosing([{at:'2026-12-18T05:00:00.000Z',label:'미국 FOMC 의사록 공개'}]),'12월 18일(금) 오후 2시에는 미국 FOMC 의사록 공개가 예정돼 있다.');
   // A decision and a release at one time keep both nouns.
-  assert.equal(scheduleClosing([{at:'2026-12-17T13:30:00.000Z',label:'ECB 기준금리 결정'},{at:'2026-12-17T13:30:00.000Z',label:'미국 CPI 발표'}]),'12월 17일(목) 22시 30분에는 ECB 기준금리 결정과 미국 CPI 발표가 예정돼 있다.');
+  assert.equal(scheduleClosing([{at:'2026-12-17T13:30:00.000Z',label:'ECB 기준금리 결정'},{at:'2026-12-17T13:30:00.000Z',label:'미국 CPI 발표'}]),'12월 17일(목) 오후 10시 30분에는 ECB 기준금리 결정과 미국 CPI 발표가 예정돼 있다.');
 });
 test('a weekly file whose own audit does not show the calendar feed collected is not used', () => {
   const root=mkdtempSync(join(tmpdir(),'ns-'));mkdirSync(join(root,'data','weekly','2026-12-07'),{recursive:true});
@@ -111,7 +111,7 @@ test('provenance gate: the evening article with a schedule passes only because t
   assert.equal(audit.length,before+1);
   assert.deepEqual({...audit.at(-1)},{sourceId:'calendar:forexfactory:weekly',category:'KOREA_MARKET',url:FF_CALENDAR_PAGE,status:'PASS',recordCount:1,collectedAt:'2026-12-13T22:34:36.510Z',error:null,referenceDate:'2026-12-07',dateField:'weekly.evidence.collectedAt',detail:'data/weekly/2026-12-07/evidence.json'});
   const render=renderKoreaEditorialArticle(view);
-  assert.match(render.html,/12월 15일\(화\) 22시 30분에는 미국 PPI 발표가 예정돼 있다\./);
+  assert.match(render.html,/12월 15일\(화\) 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다\./);
   const payload={schemaVersion:'1.0',session:{state:'COMPLETED',observedDate:view.sessionDate,completedAt:at},unit:{publicationId:view.publicationId,category:'KOREA_MARKET',observedDate:view.sessionDate,title:view.title,label:render.label,sourceCount:view.sources.length,itemCount:1,readiness:'READY',readinessReasons:[],viewModel:view,render}} as unknown as LiveDailyPayload;
   const verified=buildProductionVerification(payload,'internal',audit,at);
   assert.equal(verified.provenancePass,true);assert.equal(verified.sourceLinksPass,true);
@@ -122,4 +122,9 @@ test('provenance gate: the evening article with a schedule passes only because t
   const plain=JSON.parse(readFileSync('tests/fixtures/korea-view-20261211.json','utf8')) as KoreaMarketDailyViewModel,plainAudit:InternalSourceAuditEntry[]=[];
   attachNextSchedule(plain,plainAudit,root,'2026-12-18T08:10:00Z','2026-12-21T15:30:00+09:00');
   assert.equal(plain.nextSchedule,undefined);assert.equal(plainAudit.length,0);assert.ok(!plain.sources.some(item=>item.url===FF_CALENDAR_PAGE));
+});
+
+test('clock wording: midnight is 0시, and two events on different days are both dated', () => {
+  assert.equal(kstWhen('2026-12-01T15:00:00.000Z'),'12월 2일(수) 0시');
+  assert.equal(scheduleClosing([{at:'2026-12-17T13:15:00.000Z',label:'ECB 기준금리 결정'},{at:'2026-12-17T19:00:00.000Z',label:'FOMC 기준금리 결정'}]),'12월 17일(목) 오후 10시 15분에는 ECB 기준금리 결정, 12월 18일(금) 오전 4시에는 FOMC 기준금리 결정이 예정돼 있다.');
 });
