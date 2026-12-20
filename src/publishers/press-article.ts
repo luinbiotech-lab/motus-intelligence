@@ -393,9 +393,24 @@ export function usWireQuote(view:USMarketDailyViewModel):string|null {
     if(body.length<20||body.length>200||/\.\.|…/.test(body)||truncatedClause(body)||!/다$/.test(body))continue;
     if(US_WIRE_REJECT.test(body)||!/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body))continue;
     const dated=body.match(/(\d{1,2})일\s*\(현지\s*시[각간]\)/);if(dated&&Number(dated[1])!==day)continue;
+    // Review fe7d36e: a recap of an earlier session ('전날 미국 증시는…', '지난주…') or an opening ('하락 출발') is not this close.
+    if(/^(?:전날|전일|지난주|지난\s|어제)|출발했다$|출발하/.test(body))continue;
+    if(!usWireDirectionAgrees(view,body))continue;
     return `${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
   }
   return null;
+}
+// Review fe7d36e: the wire line's final move must match the measured indexes. '혼조' needs a mixed day, '일제히'/'3대 지수' needs
+// all three the same way, and an up (down) close needs at least one index up (down). No measured indexes means no line.
+function usWireDirectionAgrees(view:USMarketDailyViewModel,body:string):boolean {
+  const main=usIndexes(view).filter(item=>item.key!=='russell-2000');if(main.length!==3)return false;
+  const up=main.filter(item=>item.change>0).length,down=main.filter(item=>item.change<0).length;
+  if(/혼조/.test(body))return up>0&&down>0;
+  const words=[...body.matchAll(new RegExp(`${US_UP.source}|${US_DOWN.source}`,'g'))].map(match=>match[0]),last=words.at(-1);
+  if(!last)return false;
+  const isUp=US_UP.test(last);
+  if(/일제히|3대 (?:대표)?지수|모두/.test(body))return isUp?up===3:down===3;
+  return isUp?up>0:down>0;
 }
 // A quote that states why the US indexes moved this session (review 71b0af78): it names a US index, gives a cause before it,
 // moves the same way as every one of the three indexes, is not about another market, and is not a forecast or a recap.

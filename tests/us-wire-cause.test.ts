@@ -38,3 +38,17 @@ test('MO-79: when a broker quote exists the wire is not added (broker lines keep
   assert.equal(text.paragraphs.filter(p=>/전했다\.$/.test(p)).length,0,text.paragraphs.join('\n'));
   assert.ok(text.paragraphs.some(p=>p.startsWith('KB증권은')));
 });
+
+test('review fe7d36e: the wire line must agree with the measured moves; recaps and openings are not carried', () => {
+  const idx=(sp:number,nq:number,dj:number):USMarketDailyViewModel=>{const v=withCauses(['연합뉴스는 “미국 증시는 연준 매파 발언에 일제히 하락했다”고 전했다.']);
+    return {...v,marketHistory:{...v.marketHistory,series:v.marketHistory.series.map(item=>item.key==='sp500'?{...item,latestChangePct:sp}:item.key==='nasdaq'?{...item,latestChangePct:nq}:item.key==='dow-jones'?{...item,latestChangePct:dj}:item)}} as USMarketDailyViewModel};
+  // The 12/11 session was mixed: '일제히 하락' is refused there, accepted on an all-down day.
+  assert.equal(usWireQuote(withCauses(['연합뉴스는 “미국 증시는 연준 매파 발언에 일제히 하락했다”고 전했다.'])),null);
+  for(const text of [
+    '연합뉴스는 “전날 미국 증시는 물가 부담에 일제히 급락했다”고 전했다.',
+    '연합뉴스는 “지난주 미국 증시는 금리 인하 기대에 3주 연속 올랐다”고 전했다.',
+    '연합뉴스는 “뉴욕증시는 유가 급락 속에 하락 출발했다”고 전했다.',
+  ])assert.equal(usWireQuote(withCauses([text])),null,text);
+  assert.equal(usWireQuote(idx(-1.2,-1.8,-0.9)),'연합뉴스는 "미국 증시는 연준 매파 발언에 일제히 하락했다"고 전했다.');
+  assert.equal(usWireQuote(idx(-1.2,0.3,-0.9)),null);
+});
