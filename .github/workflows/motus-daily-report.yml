@@ -212,7 +212,10 @@ jobs:
       # Indexing fix 2026-12-14 (config/site-structure.json): once a day at 05:40 return the '리포트' posts to draft
       # (bodies backed up under data/daily-report/site-structure/reverted/) and refresh the crawlable archive page.
       - name: Site structure (report consolidation, archive page)
-        if: ${{ !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.site_structure)) }}
+        # 12/15: the 05:40 KST report is started by an outside dispatch (workflow_dispatch without inputs), never by
+        # this file's schedule, so the step was skipped every day after the first manual run (12/14 run 49163654081).
+        # It is idempotent (already-drafted posts and removed links are skipped), so every schedule or dispatch runs it.
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
         continue-on-error: true
         shell: bash
         env:
@@ -225,6 +228,14 @@ jobs:
           out=$(node dist/src/motus-site-structure-cli.js --execute) || echo '::warning title=Site structure::failed'
           echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s.trim().split("\n").pop());delete r.robotsTxt;console.log("### Site structure\n```\n"+JSON.stringify(r,null,1)+"\n```")}catch{console.log("### Site structure\nno result")}})' >> "$GITHUB_STEP_SUMMARY"
           echo "$out" | tail -c 3000
+      - name: Submit not-yet-submitted posts to Bing (search backlog, daily quota)
+        # Owner 2026-12-16 "색인검색 성공률 확대시키자": Google has no request-indexing API; Bing accepts existing URLs.
+        # scripts/bing-backlog.mjs keeps data/daily-report/search-backlog/bing-submitted.json so no URL is sent twice.
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        continue-on-error: true
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
+        run: node scripts/bing-backlog.mjs
       - name: Plan the next backfilled posts (after the site structure step, so a plan never predates its cleanup)
         if: ${{ !cancelled() && steps.backfill.outputs.on == 'true' }}
         shell: bash

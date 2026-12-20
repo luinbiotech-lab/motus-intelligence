@@ -77,6 +77,8 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   sectors:KoreaMarketNewsletterMetric[];movers:KoreaMarketNewsletterMetric[];research:KoreaResearchNewsletterEntry[];
   marketCommentary:string[];checkpoints:NewsletterWatchItem[];marketHistory?:MajorIndexHistory;
   narrative?:{facts:string[];analysis:string[]};
+  /** Dated high-impact releases between this article and the next Korean close (operations/next-schedule.ts). */
+  nextSchedule?:{at:string;label:string}[];
 }
 export interface DailyMasterSplit { ai:AIIntelligenceDailyViewModel;us:USMarketDailyViewModel;korea:KoreaMarketDailyViewModel }
 export interface DailyMasterRenderResult { html:string;renderedSections:string[];label:string }

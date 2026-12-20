@@ -20,7 +20,7 @@ export interface OfficialAISource {
 export const OFFICIAL_AI_SOURCES:OfficialAISource[]=[
   {id:'openai',publisher:'OpenAI',url:'https://openai.com/news/rss.xml',domains:['openai.com'],aiFilter:false,kind:'rss'},
   {id:'google-ai',publisher:'Google AI',url:'https://blog.google/technology/ai/rss/',domains:['blog.google'],aiFilter:false,kind:'rss'},
-  {id:'google-deepmind',publisher:'Google DeepMind',url:'https://deepmind.google/blog/rss.xml',domains:['deepmind.google'],aiFilter:false,kind:'rss'},
+  {id:'google-deepmind',publisher:'Google DeepMind',url:'https://deepmind.google/blog/rss.xml',domains:['deepmind.google','blog.google'],aiFilter:false,kind:'rss'},
   {id:'nvidia',publisher:'NVIDIA',url:'https://blogs.nvidia.com/feed/',domains:['blogs.nvidia.com','nvidia.com'],aiFilter:false,kind:'rss'},
   {id:'nvidia-newsroom',publisher:'NVIDIA',url:'https://nvidianews.nvidia.com/releases.xml',domains:['nvidianews.nvidia.com','nvidia.com'],aiFilter:true,kind:'rss'},
   {id:'microsoft',publisher:'Microsoft',url:'https://blogs.microsoft.com/feed/',domains:['blogs.microsoft.com','microsoft.com'],aiFilter:true,kind:'rss'},
@@ -65,7 +65,21 @@ export function isOfficialLink(link:string,domains:string[]):boolean {
 const AI_TERMS=/\b(?:ai|a\.i\.|artificial intelligence|machine learning|generative|genai|llms?|large language models?|foundation models?|frontier models?|agents?|agentic|copilot|gemini|gemma|claude|chatgpt|gpt-?\d|llama|bedrock|sagemaker|nova|inference|training|gpus?|accelerated computing|supercomput\w*|data cent(?:er|re)s?|ai factor(?:y|ies)|neural|deep learning|reasoning models?|multimodal)\b/i;
 const NON_NEWS=/\b(?:how to|hands-on|step[- ]by[- ]step|tutorial|walkthrough|best practices|deep dive into|getting started|webinar|podcast|career advice|recipe|quiz)\b/i;
 
-export function isAIRelevant(title:string,text:string):boolean {return AI_TERMS.test(title)||(text.match(new RegExp(AI_TERMS.source,'gi'))??[]).length>=3}
+/**
+ * 12/14 (Monday HOLD): 'AlphaFold Kinome: mapping the internal wiring of the cell' (DeepMind) and Google's Search Live
+ * Gemini 4 post were dropped as NOT_AI_RELEVANT. A publisher whose every post is about its AI work counts as relevant,
+ * DeepMind's own model names count as AI terms, and the article's own URL slug is read with the title.
+ */
+const AI_NATIVE_PUBLISHERS=new Set(['Google DeepMind','OpenAI','Anthropic']);
+const AI_MODEL_NAMES=/\b(?:alphafold|alphaevolve|alphageometry|alphaproteo|alphagenome|alphaearth|alphago|alphazero|alphadev|gemini|gemma|veo|imagen|genie|lyria|weathernext|graphcast)\b/i;
+export function urlSlugWords(link:string):string {
+  try{const last=new URL(link).pathname.split('/').filter(Boolean).at(-1)??'';return decodeURIComponent(last).replace(/\.[a-z]+$/i,'').replace(/[-_]+/g,' ')}catch{return ''}
+}
+export function isAIRelevant(title:string,text:string,context:{publisher?:string;link?:string}={}):boolean {
+  if(context.publisher&&AI_NATIVE_PUBLISHERS.has(context.publisher))return true;
+  const head=`${title} ${context.link?urlSlugWords(context.link):''}`;
+  return AI_TERMS.test(head)||AI_MODEL_NAMES.test(head)||(text.match(new RegExp(AI_TERMS.source,'gi'))??[]).length>=3;
+}
 /** Mixed-topic channels (newsroom, corporate blog, product updates) must name AI in the headline itself. */
 const AI_HEADLINE=/\b(?:ai|a\.i\.|artificial intelligence|machine learning|generative|genai|llms?|large language models?|foundation models?|frontier models?|ai agents?|agentic|copilot|gemini|gemma|claude|chatgpt|gpt-?\d|llama|bedrock|sagemaker|amazon nova|amazon q|trainium|inferentia|gpus?|supercomput\w*|ai factor(?:y|ies)|deep learning|reasoning models?|multimodal|blackwell|vera rubin|dgx|omniverse)\b/i;
 /** Mixed-topic channels (newsroom, corporate blog, product updates) must name AI explicitly in the headline. */
