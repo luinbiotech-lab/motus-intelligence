@@ -160,11 +160,14 @@ export function pickBrokerSentences(sentences:string[]):{review:string|null;outl
  * MO-84 (12/14, 루인 review): Naver's research detail `content` is often only the opening of a weekly note — the 12/11
  * 유안타 「반등의 조건 (12월 3주)」 summary ended with last week's sector lines, while the note's own page-2 summary
  * carried the week-ahead call. When the summary gives no outlook, the attached PDF's first pages are read and one
- * sentence that names next week ('다음 주'·'차주'·'이번 주') and a market subject and states a view is quoted verbatim.
+ * sentence that names next week ('다음 주'·'차주') and a market subject and states a view is quoted verbatim.
  * '앞두고' alone is not enough here: in a PDF review it usually describes last week ('…이벤트를 앞두고 매물이 출회됐습니다').
  * Nothing is paraphrased, combined or completed; a PDF that yields no such sentence adds nothing.
  */
-const PDF_NEXT_WEEK=/다음\s?주|차주|이번\s?주/;
+// Review 52cafdc: in a note written on Friday '이번 주' is the week that just ended, so only '다음 주'·'차주' name the week ahead,
+// and a sentence that reports a finished move in the past tense ('…2.1% 하락했습니다') is a review, not an outlook.
+const PDF_NEXT_WEEK=/다음\s?주|차주/;
+const PDF_PAST=/(?:했|였|됐|었|졌|웠)(?:습니다|다)\.$/;
 const PDF_VIEW=/전망|예상|예정|남아|가능성|주목|관건|변수|조건|유지합니다|유지한다/;
 const PDF_BOILERPLATE=/본 자료|투자 판단|투자판단|Compliance|무단|작성자|당사|금융투자분석사|조사분석|Yuanta Research/i;
 /** Sentences of a broker PDF's text (pdftotext output): wrapped lines are joined into paragraphs at bullets and blank lines. */
@@ -188,7 +191,7 @@ export function pdfSummarySentences(text:string):string[] {
 }
 /** The week-ahead sentence of a broker PDF, or null. */
 export function pickPdfOutlook(sentences:string[]):string|null {
-  return sentences.find(text=>PDF_NEXT_WEEK.test(text)&&MARKET.test(text)&&PDF_VIEW.test(text)&&!/\d{1,2}\/\d{1,2}\s?~|\d{1,2}월\s?\d{1,2}일\s?~/.test(text))??null;
+  return sentences.find(text=>PDF_NEXT_WEEK.test(text)&&!PDF_PAST.test(text)&&MARKET.test(text)&&PDF_VIEW.test(text)&&!/\d{1,2}\/\d{1,2}\s?~|\d{1,2}월\s?\d{1,2}일\s?~/.test(text))??null;
 }
 /** Text of the first pages of a PDF, via poppler's pdftotext (installed by the weekly workflow). Throws when unavailable. */
 export async function pdftotextPages(bytes:Uint8Array,lastPage=3):Promise<string> {

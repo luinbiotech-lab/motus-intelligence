@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WEEKLY_TITLE_MAX,buildWeeklyArticle,collectWeeklyResearch,pdfSummarySentences,pickPdfOutlook,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote,titleEarningsNames} from '../src/operations/weekly-review.js';
+import type {EarningsEvent} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst,secondThursday} from '../src/operations/official-schedule.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
@@ -357,6 +358,10 @@ test('MO-84: a broker PDF gives the week-ahead sentence verbatim, not a last-wee
   assert.ok(!sentences.some(text=>/본 자료/.test(text)),'compliance boilerplate is not a sentence');
   assert.equal(pickPdfOutlook(sentences),YUANTA_OUTLOOK);
   assert.equal(pickPdfOutlook(pdfSummarySentences('• 주간(12/4~12/10) KOSPI는 FOMC를 앞두고 외국인 매도에 3% 하락했습니다.')),null,'review-only PDF adds nothing');
+  // Review 52cafdc: '이번 주' in a Friday note is the past week; the real outlook after it is the one picked.
+  assert.equal(pickPdfOutlook(['이번 주 코스피는 FOMC 결과에 주목하며 외국인 순매도 속에 2.1% 하락했습니다.','다음 주에도 금리 경로에 대한 불확실성으로 코스피 변동성은 지속될 전망입니다.']),'다음 주에도 금리 경로에 대한 불확실성으로 코스피 변동성은 지속될 전망입니다.');
+  for(const text of ['이번 주 증시는 금리 인상 가능성이 부각되며 약세를 이어갔다.','이번 주 반도체 업종은 마이크론 실적이 변수로 작용하며 급등했다.','다음 주를 앞두고 코스피는 관망세 속에 변동성이 주목받으며 하락했습니다.'])
+    assert.equal(pickPdfOutlook([text]),null,text);
 });
 
 function researchFetcher(pdf:{ok:boolean}):typeof fetch {
