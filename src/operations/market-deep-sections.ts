@@ -422,7 +422,11 @@ export {indexMove};
  */
 export interface RatePoint {date:string;value:number}
 const RATE_WORDS=/(국채|금리|10년물|연준|FOMC|Fed|파월|인플레|물가|CPI|PPI|고용|소매판매|입찰)/;
-const RATE_CORE=/(국채|금리|10년물|수익률)/;
+// MO-90 (12/15·12/16 sessions): a bare '수익률' is a stock return ('산타 랠리 평균 수익률'), and a market wrap that lists
+// '유가·금리 압박' next to index moves ('S&P500 +1.2%, NASDAQ +1.5%…') is not a reading of rates. Neither is quoted as one.
+const RATE_QUOTE=/(국채|금리|10년물|2년물|채권\s*수익률)/;
+const INDEX_MOVE=/(S&P\s*500|NASDAQ|나스닥|Nasdaq|Dow|다우|SOX|러셀)\s*\(?[+\-−]?\d/gi;
+export const rateQuote=(text:string)=>RATE_QUOTE.test(text)&&(text.match(INDEX_MOVE)??[]).length<2;
 const bp=(value:number)=>Math.round(value*100);
 const signedBp=(value:number)=>`${bp(value)>0?'+':''}${bp(value)}bp`;
 const moved=(value:number)=>bp(value)>0?'올랐다':bp(value)<0?'내렸다':'변동이 없었다';
@@ -449,14 +453,17 @@ export function composeRatesComment(input:{label?:string;points:RatePoint[];sess
   paragraphs.push({text:fact});
   // 2. Why: only a sourced sentence about rates. Broker statements first, then economy reports, then a wire sentence.
   const briefs=input.bundle?.briefs??[];
-  const statements=briefs.flatMap(brief=>brief.statements.filter(item=>item.region==='US'&&RATE_CORE.test(item.text)&&!AGENDA_FRAGMENT.test(item.text)).map(item=>({text:item.text,report:brief.report})));
-  const economy=(input.bundle?.economy??[]).flatMap(report=>report.summary.filter(text=>RATE_CORE.test(text)).map(text=>({text,report})));
-  const picks=[...new Map([...statements,...economy].map(item=>[item.text.replace(/\s+/g,' ').trim(),item])).values()].slice(0,2);
+  const statements=briefs.flatMap(brief=>brief.statements.filter(item=>item.region==='US'&&rateQuote(item.text)&&!AGENDA_FRAGMENT.test(item.text)).map(item=>({text:item.text,report:brief.report})));
+  const economy=(input.bundle?.economy??[]).flatMap(report=>report.summary.filter(text=>rateQuote(text)).map(text=>({text,report})));
+  // MO-90: one quote per report — the same report was cited twice in a row under the same '금리에 대해' frame.
+  const unique=[...new Map([...statements,...economy].map(item=>[item.text.replace(/\s+/g,' ').trim(),item])).values()];
+  const byReport=new Map<string,typeof unique[number]>();for(const item of unique){const key=item.report.url||item.report.title;if(!byReport.has(key))byReport.set(key,item)}
+  const picks=[...byReport.values()].slice(0,2);
   if(picks.length)for(const pick of picks)paragraphs.push({text:`${subject(pick.report)} 「${pick.report.title}」에서 금리에 대해 ${said([quote(pick.text)])} 짚었다.`,source:reportSource(pick.report)});
   else{
-    const wire=(input.wire??[]).find(report=>RATE_CORE.test(report.sentence??'')||RATE_CORE.test(report.title));
+    const wire=(input.wire??[]).find(report=>rateQuote(report.sentence??'')||rateQuote(report.title));
     // 2026-11-22: no sourced cause -> nothing is written (no 'unconfirmed' meta sentence in the article body).
-    if(wire)paragraphs.push({text:`${josa(wire.publisher,'은','는')} 금리 흐름에 대해 ${said([quote(RATE_CORE.test(wire.sentence??'')?wire.sentence!:wire.title)])} 전했다.`,source:{label:`${wire.publisher} 「${wire.title}」`,url:wire.url,kind:'article'}});
+    if(wire)paragraphs.push({text:`${josa(wire.publisher,'은','는')} 금리 흐름에 대해 ${said([quote(rateQuote(wire.sentence??'')?wire.sentence!:wire.title)])} 전했다.`,source:{label:`${wire.publisher} 「${wire.title}」`,url:wire.url,kind:'article'}});
   }
   // 3. MOTUS's own reading: the yield move next to the index moves of the same session.
   const nasdaq=input.indexes.find(item=>/나스닥|Nasdaq/i.test(item.name)),sp=input.indexes.find(item=>/S&P/.test(item.name));
