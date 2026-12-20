@@ -124,6 +124,24 @@ export function titleNamedProduct(title:string,publisher=''):string|null {
   if(!leading&&!words.some(word=>/[a-z][A-Z]|\d|-|^[A-Z]{2,}$/.test(word)))return null;
   return words.join(' ');
 }
+/**
+ * MO-89 (2026-12-17): 'Muse Is Now Available in India: The World’s First Personal AI Agent …' (Meta, 12/16) opens with the
+ * product and says it is now available, but Muse is not catalogued and there is no 'Introducing/announces' verb, so the
+ * title became the type label '신규 AI 제품·기능'. One to three capitalised words at the very start of the title, right
+ * before '<is|are> now [generally] available', are the product whose availability widened. Generic words, the publisher's
+ * own name, a company or a place there ('Partnerships Are Now Available', 'Meta Is Now Available', 'India Is …') are not
+ * a product. Only the title is read; nothing is translated.
+ */
+export function titleAvailableProduct(title:string):string|null {
+  const match=/^\s*([A-Z][\w.+-]*(?:\s+[A-Za-z0-9][\w.+-]*){0,2})\s+(?:is|are)\s+now\s+(?:generally\s+)?available\b/i.exec(asciiDashes(title));
+  if(!match)return null;
+  const name=match[1]!.trim(),words=name.split(/\s+/);
+  if(!/^[A-Z]/.test(words[0]!)||words.some(word=>FEATURE_STOP.test(word)||GENERIC_TITLE_WORD.test(word.replace(/[^A-Za-z]/g,''))||/^(?:a|an|our|new|more|AI|it|this|that|these|now)$/i.test(word)))return null;
+  // Any company name, the publisher's own included ('Meta Is Now Available on …'), is not the product.
+  if(COMPANIES.some(([pattern])=>new RegExp(`^(?:${pattern.source})$`,pattern.flags).test(name)))return null;
+  if(PLACES.some(([pattern])=>new RegExp(`^(?:${pattern.source})$`,pattern.flags).test(name)))return null;
+  return name;
+}
 /** The product a post's title is about, if it names a known one. */
 export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
 /** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
@@ -211,6 +229,11 @@ export function titleSubject(title:string,product:string):{name:string;feature?:
   if(at[1]&&!announced)return null;
   let name=product+(at[1]??'');const rest=title.slice(at.index+at[0].length),suffix=SUBJECT_SUFFIX.exec(rest);
   if(suffix&&!at[1])name+=` ${suffix[1]}`;
+  // MO-89 (12/17): 'Advancing frontier cyber defense with Gemini Titanium' ends with '<with> <catalogued> <Name>': the
+  // capitalised words that close the title after the catalogued name are part of the product's name ('Gemini Titanium'),
+  // not the bare family 'Gemini'. Only at the very end of the title, right after 'with', and never a generic word.
+  const closing=/^((?:\s+[A-Z][A-Za-z0-9]*){1,2})\s*[.!?]?\s*$/.exec(rest);
+  if(!suffix&&!at[1]&&closing&&/\bwith\s+$/i.test(before)&&!closing[1]!.trim().split(/\s+/).some(word=>GENERIC_TITLE_WORD.test(word)||/^(?:partners?|customers?|developers?|teams?|users?|everyone)$/i.test(word)))name+=closing[1]!.replace(/\s+/g,' ');
   const feature=new RegExp(`^(?:introducing|meet|announcing)\\s+(.{3,40}?)\\s+(?:in|for|on|to)\\s+(?:the\\s+)?${escapeRegExp(name)}\\b`,'i').exec(title)?.[1]?.trim()
     ??announcedFeature(rest,product)??featureOnProduct(title,name);
   const announcedAgain=!announced&&Boolean(announcedFeature(rest,product));
@@ -383,7 +406,9 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   // 12/12: a title that names its own (uncatalogued) product — 'Amazon Neptune announces NeptuneMemory' — is about that
   // product, never about a catalogued one that only the body mentions (Kiro). A longer title name keeps the catalogued
   // one inside it ('GPT-6.3 Astra').
-  const subject=titled&&(!catalogued||titled.includes(catalogued.name))?{name:titled,announced:true}:catalogued;
+  // MO-89: '<Product> Is Now Available in <place>' names an uncatalogued product whose availability widened (Muse, 12/16).
+  const available=!titled&&!catalogued?titleAvailableProduct(input.title):null;
+  const subject=titled&&(!catalogued||titled.includes(catalogued.name))?{name:titled,announced:true}:available?{name:available,available:true}:catalogued;
   const productInTitle=Boolean(subject);
   const product=subject?.name??rawProduct;
   const owner=rawProduct?productOwner(rawProduct):null;
