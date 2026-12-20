@@ -155,3 +155,21 @@ test('canonical is read in either attribute order (Blogger writes href first)', 
   assert.equal(canonicalHref(`<link rel='canonical' href='https://a.example/x'/>`),'https://a.example/x');
   assert.equal(canonicalHref(`<link rel="alternate" href="https://a.example/feed">`),null);
 });
+
+test('MO-86: AI headline keywords drop particles and the announcing verb (12/9·12/12·12/14·12/16 titles)', () => {
+  const ai=['AI 인텔리전스'];
+  assert.deepEqual(articleKeywords('메타가 공개한 신규 AI 제품·기능, 구글 움직임까지 읽기',ai),['AI 뉴스','메타 신규 AI']);
+  assert.deepEqual(articleKeywords('구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까',ai),['AI 뉴스','구글 Farm Bureau']);
+  assert.deepEqual(articleKeywords('오픈AI가 공개한 신규 AI 제품·기능, 실제 도입으로 이어질까',ai),['AI 뉴스','오픈AI 신규 AI']);
+  assert.deepEqual(articleKeywords('아마존웹서비스(AWS)가 공개한 Amazon Bedrock 신규 기능, 엔비디아 움직임까지 읽기',ai),['AI 뉴스','아마존웹서비스 AWS Amazon']);
+  assert.equal(articleKeywordFallbacks('메타가 공개한 신규 AI 제품·기능, 구글 움직임까지 읽기',ai).includes('메타 주가'),true);
+});
+
+test('MO-86: nouns that only end like a particle are kept, and market keywords are unchanged', () => {
+  assert.deepEqual(articleKeywords('12월 16일 코스피 마감, 0.59% 올라 5,039.69…삼성전자 1.3% 상승',['국내증시']),['코스피 마감','코스피']);
+  assert.deepEqual(articleKeywords('12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등',['미국증시']),['뉴욕증시 마감','뉴욕증시']);
+  assert.deepEqual(articleKeywords('엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점',['AI 인텔리전스']),['AI 뉴스','엔비디아 하락']);
+  assert.equal(articleKeywords('전문가 전망 엇갈린 디스플레이 업황',['AI 인텔리전스'])[1],'전문가 전망 엇갈린');
+  assert.equal(articleKeywords('주가 효과 회의 정리',['AI 인텔리전스'])[1],'주가 효과 회의');
+  assert.equal(articleKeywords('LG디스플레이 공급 확대',['AI 인텔리전스'])[1],'LG디스플레이 공급 확대');
+});
