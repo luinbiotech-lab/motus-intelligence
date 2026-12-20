@@ -369,6 +369,19 @@ export function titleEarnings(earnings:readonly EarningsEvent[]):EarningsEvent[]
   return [...earnings].sort((a,b)=>known(b)-known(a)||b.marketCapUsd-a.marketCapUsd);
 }
 /*
+ * MO-82 (12/14 traffic review): the 12/14~12/18 weekly title named only 마이크론, while Oracle reported first
+ * (Korea 12/15 morning) and the top Naver posts for '이번주 증시 전망'·'주간 증시 전망' named '오라클·마이크론'.
+ * The title now names up to two companies when both are names Korean readers know (US_KOREAN_NAMES), in the
+ * Korean-time order of the earnings table; an unknown second name is never added. One title item:
+ * '오라클·마이크론 실적'. weeklyTitle still drops trailing items when the title runs over WEEKLY_TITLE_MAX.
+ */
+export function titleEarningsNames(ranked:readonly EarningsEvent[]):string[] {
+  const first=ranked[0];if(!first)return [];
+  const second=ranked[1];
+  const picked=first.koreanName&&second?.koreanName?earningsTableOrder([first,second]):[first];
+  return [picked.map(earningsName).join('·')];
+}
+/*
  * 12/13 weekly draft: the earnings table listed Micron (Korea 12/18 morning) above Accenture (Korea 12/17 night)
  * because both are US 12/17 and the tie broke on market cap. Rows now follow the Korean-time order the first column
  * shows: US date, then before the open, time unknown, after the close; market cap only breaks a remaining tie.
@@ -468,7 +481,10 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   const usLead=[sp,nasdaq,dow].filter((item):item is WeeklyQuote=>Boolean(item)).sort((a,b)=>Math.abs(b.changePct)-Math.abs(a.changePct))[0];
   const headline=headlineEvents(evidence.calendar),earnings=(evidence.earnings??[]).slice();
   const bigEarnings=titleEarnings(earnings);
-  const title=weeklyTitle({nextStart:window.nextStart,nextEnd:window.nextEnd,earnings:bigEarnings.slice(0,1).map(earningsName),headline,usLead,kospi});
+  const titleInput={nextStart:window.nextStart,nextEnd:window.nextEnd,headline,usLead,kospi},pair=titleEarningsNames(bigEarnings);
+  const withPair=weeklyTitle({...titleInput,earnings:pair});
+  // A pair that no longer fits must not cost the title its earnings item: fall back to the single top name.
+  const title=pair[0]?.includes('·')&&!withPair.includes(' 실적')?weeklyTitle({...titleInput,earnings:bigEarnings.slice(0,1).map(earningsName)}):withPair;
   const subtitle=`${nextRange} 이번 주 증시 일정${earnings.length?'·실적 발표':''}·증권가 전망과 지난주(${range}) 결산`;
   // Outlook first (owner 2026-11-16): readers search for the week ahead on Sunday and Monday morning; the review follows.
   const leadParts:string[]=[];
