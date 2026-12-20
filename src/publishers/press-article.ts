@@ -11,6 +11,7 @@
 import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
+import {scheduleClosing} from '../operations/next-schedule.js';
 import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
@@ -26,9 +27,10 @@ const esc=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 const attr=(value:string)=>esc(value).replace(/'/g,'&#39;');
 const num=(value:string)=>Number(value.replace(/[^0-9.\-−+]/g,'').replace('−','-'));
 
-/** 29124 (억원) → '2조9천124억원'; 9876 → '9천876억원'; 500 → '500억원'. */
+/** 29124 (억원) → '2조9천124억원'; 9876 → '9천876억원'; 500 → '500억원'; 10000 → '1조원' (never '1조억원', MO-68). */
 export function eokWon(eok:number):string {
   const value=Math.round(Math.abs(eok)),jo=Math.floor(value/10000),rest=value%10000;
+  if(jo&&!rest)return `${jo}조원`;
   return `${jo?`${jo}조`:''}${rest?thousands(rest):''}${jo||rest?'':'0'}억원`;
 }
 /** Rounded down for a lead or headline: 29124 → '2조9천억원', 15516 → '1조5천억원', 9876 → '9천800억원', 480 → '480억원'. */
@@ -70,14 +72,41 @@ function stocks(view:KoreaMarketDailyViewModel):{rows:Stock[];section?:ArticleDe
   if(section.records?.length)return {section,rows:section.records.filter(r=>Number.isFinite(r.changePct)).map(r=>({name:r.name,change:r.changePct,price:r.basis==='KRX_REGULAR_CLOSE'?r.price:null,basis:r.basis,observedAt:r.observedAt,source:r.source?.name}))};
   return {section,rows:section.bars!.filter(bar=>Number.isFinite(bar.value)).map(bar=>({name:bar.label,change:bar.value}))};
 }
-/** A complete attributed quote from the wire close reports (a truncated one, ending '..', is never printed). */
-function quote(view:KoreaMarketDailyViewModel):{publisher:string;body:string;url?:string}|null {
+/**
+ * 12/15 (KOSPI -2.36%, no cause in the lead): the wire's cause was a headline-form phrase ('AI 투자 불확실성·추가 긴축 우려에
+ * 투자심리 위축') that does not end in '다', so it was dropped and a side remark (ETF 분배금 가능성) was quoted instead.
+ * A sentiment phrase of that shape is accepted, and a quote that can lead (a cause line for the day's move) is preferred.
+ */
+const KR_SENTIMENT_DOWN=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:위축|악화|냉각|얼어붙어|꺾여)$/;
+const KR_SENTIMENT_UP=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:개선|회복|호전|살아나)$/;
+function sentimentPhrase(body:string):'down'|'up'|null {
+  if(KR_CAUSE_REJECT.test(body))return null;
+  return KR_SENTIMENT_DOWN.test(body)?'down':KR_SENTIMENT_UP.test(body)?'up':null;
+}
+/** A same-direction cause line for a 1%+ day: an index sentence, or a market-wide sentiment phrase. */
+function leadCause(body:string,change:number):boolean {
+  if(koreaCauseLine(body,change))return true;
+  if(Math.abs(change)<1)return false;
+  const mood=sentimentPhrase(body);
+  return mood!==null&&(mood==='down')===(change<0);
+}
+/** Complete attributed quotes from the wire close reports (a truncated one, ending '..', is never printed). */
+function quotes(view:KoreaMarketDailyViewModel):Array<{publisher:string;body:string;url?:string}> {
+  const out:Array<{publisher:string;body:string;url?:string}>=[];
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
     const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
-    if(!body||!publisher||/\.\.|…$/.test(body)||!/다\.?$/.test(body))continue;
-    return {publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})};
+    if(!body||!publisher||/\.\.|…$/.test(body))continue;
+    if(!/다\.?$/.test(body)&&!sentimentPhrase(body))continue;
+    // 12/14: a bond-market wire ('…국고채 금리가 장기물을 중심으로 하락 마감했다') was quoted as the stock article's cause.
+    // A quote about rates or bonds that never names an index or a stock is skipped for the next one.
+    if(/국고채|채권|국채|금리가|금리는/.test(body)&&!/코스피|코스닥|주가|지수|종목|주식/.test(body))continue;
+    out.push({publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})});
   }
-  return null;
+  return out;
+}
+function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
+  const all=quotes(view);
+  return (change!==null?all.find(item=>leadCause(item.body,change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
 }
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
 function reportSentence(section:ArticleDeepSection|undefined,company:string):string {
@@ -128,7 +157,7 @@ export function koreaCauseLine(body:string,change:number):boolean {
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
-  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view),fxv=fx(view),s=streak(view),high=tenDay(view);
+  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view,indexes(view).kospi?.change??null),fxv=fx(view),s=streak(view),high=tenDay(view);
   const day=Number((view.sessionDate??view.issueDate).slice(8,10));
   const lead=flow.slice().sort((a,b)=>Math.abs(b.eok)-Math.abs(a.eok))[0];
   const paragraphs:string[]=[],dek:string[]=[];
@@ -164,12 +193,12 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&koreaCauseLine(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
+    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;
     const strong=index>=0?sorted.slice(0,2):sorted.slice(-2).reverse();
-    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…검색 상위 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
+    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…투자자 관심 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
     // MOT-060 (Luin DISAGREE 2026-12-01): Naver's daily row keeps moving with after-hours trading after 15:30, so the
     // price is not a verified regular-session close. No won price is printed; changes are stated at writing time.
     // Luin 2026-12-02: when some stocks have a proven KRX close and others do not, the proven ones are written as closes
@@ -183,11 +212,14 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`;
     // A row whose basis differs from the paragraph's names its own (Luin 2026-12-04: no borrowed time).
     const shared=sharedBasis(body),own=(row:Stock)=>body.includes(row)&&shared?'':`, ${basisLabel(row)}`;
-    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ');
+    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).join(', ');
     const restBeat=(index>=0?beat.slice(2):beat),restLag=(index>=0?lag:lag.slice(0,-2));
     const groups:Array<[Stock[],string]>=index>=0
       ?[[restBeat,'도 지수보다 많이 올랐다'],[restLag.filter(row=>row.change>0),'@ 지수 상승률에는 못 미쳤다'],[restLag.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restLag.filter(row=>row.change<0),'@ 내렸다']]
-      :[[restBeat.filter(row=>row.change<0),'@ 지수보다 덜 내렸다'],[restBeat.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restBeat.filter(row=>row.change>0),'@ 올랐다'],[restLag,'도 지수보다 많이 내렸다']];
+      :[[restLag,'도 지수보다 많이 내렸다'],[restBeat.filter(row=>row.change<0),'@ 지수보다 덜 내렸다'],[restBeat.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restBeat.filter(row=>row.change>0),'@ 올랐다']];
+    // 12/11 article (rerendered 12/13): on a down day '삼성전자(-5.89%)도 지수보다 많이 내렸다' came after '현대차와 두산에너빌리티는
+    // 지수보다 덜 내렸다', so its '도' pointed at the wrong sentence. The '도' group now follows the lead decliners it joins,
+    // as it already did on up days.
     const tail:string[]=[];
     const regular=body.every(row=>row.basis==='KRX_REGULAR_CLOSE'&&typeof row.price==='number');
     if(first.length){
@@ -199,7 +231,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
           :`${first.map(row=>`${row.name}${josa(row.name,'이','가').slice(row.name.length)} ${pct2(row.change)}%(${basisLabel(row)})`).join(', ')} ${index>=0?'올랐다':'내렸다'}.`);
     }
     for(const [items,verb] of groups)if(items.length){const text=list(items);tail.push(`${text}${verb.startsWith('@')?josa(text,'은','는').slice(-1)+verb.slice(1):verb}.`)}
-    if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가를 확인하지 못한 수치다.`)}
+    if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가가 아니다.`)}
     const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
   }
@@ -207,10 +239,12 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   if(fxv){
     fxHead=fxv.diff!==null?`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`:null;
     const foreign=flow.find(item=>/외국인/.test(item.actor));
-    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.${foreign&&fxv.diff!==null&&((foreign.eok>0)===fxv.down)?` 외국인 ${foreign.eok>0?'순매수와 원화 강세':'순매도와 원화 약세'}가 같은 날 나타났다.`:''}`;
+    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
-  const closing=foreign&&lead&&lead.actor===foreign.actor?`다음 거래일에는 외국인 ${foreign.eok>0?'매수세':'매도세'}가 이어질지가 관심이다.`:null;
+  // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
+  // schedule collected by the weekly article (12/19); without one the article ends on the facts.
+  const closing:string|null=scheduleClosing(view.nextSchedule);
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
@@ -552,9 +586,12 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   const koreaLink=usKoreaLink(view);if(koreaLink)paragraphs.push(koreaLink);
   let sectorHead:string|null=null;const sectorParagraphs:string[]=[];
   if(sectors.length>=3&&strongest&&weakest){
-    const upCount=sectors.filter(item=>item.value>0).length;
+    const upCount=sectors.filter(item=>item.value>0).length,downCount=sectors.filter(item=>item.value<0).length;
     const move=(value:number)=>value===0?'보합':usUpDown(value,'상승');
-    sectorHead=`${strongest.label} ${move(strongest.value)}·${weakest.label} ${move(weakest.value)}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
+    // MO-76: when every sector moved the same way, 'X 하락·Y 하락…11개 중 0개 상승' read the smallest fall as the lead.
+    sectorHead=downCount===sectors.length?`업종 ${sectors.length}개 모두 하락…${weakest.label} ${usPct(weakest.value)}% 하락 가장 커`
+      :upCount===sectors.length?`업종 ${sectors.length}개 모두 상승…${strongest.label} ${usPct(strongest.value)}% 상승 가장 커`
+      :`${strongest.label} ${move(strongest.value)}·${weakest.label} ${move(weakest.value)}…업종 ${sectors.length}개 중 ${upCount}개 상승`;
     sectorParagraphs.push(usSectorSentence(sectors,upCount));
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
@@ -768,7 +805,8 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
   paragraphs.push(...(titleStock?[...quotes.filter(text=>text.includes(titleStock)),...quotes.filter(text=>!text.includes(titleStock))]:quotes).slice(0,4));
   const reports=aiReports(view);if(reports)paragraphs.push(reports);
-  const companies=view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean);
+  // One name per company: two announcements from the same company printed '엔비디아·엔비디아 발표' (12/9, MO-70).
+  const companies=[...new Set(view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean))];
   // The second dek line carries the brokers' reason for the title's mover when one is quoted (PR #198: the title promised a
   // cause the article never gave). A keyword-rule type label ('엔비디아, AI 투자 확대') is never shown as a dek line.
   const focus=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;

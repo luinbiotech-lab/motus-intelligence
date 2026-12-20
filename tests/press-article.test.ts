@@ -30,6 +30,19 @@ test('Korean money and price wording follows press style',()=>{
   assert.equal(ro('5,221.17'),'5,221.17로');assert.equal(ro('6,803.90'),'6,803.90으로');assert.equal(ro('736.53'),'736.53으로');assert.equal(ro('삼성전자'),'삼성전자로');
 });
 
+test('a round trillion never prints as "1조억원" (MO-68, 12/8 국내 글 외국인 -10,064억원)',()=>{
+  assert.equal(eokWon(10000),'1조원');assert.equal(eokWon(-20000),'2조원');assert.equal(eokWon(10064),'1조64억원');assert.equal(eokWon(20064),'2조64억원');
+  assert.equal(eokWonRounded(10064),'1조원');assert.equal(eokWonRounded(10500),'1조원');assert.equal(eokWonRounded(11000),'1조1천억원');assert.equal(eokWonRounded(20064),'2조원');assert.equal(eokWonRounded(9999),'9천900억원');
+  // Flows of the 2026-12-08 close article as published (ops-data data/operations/2026-12-09/korea/published-unit.json).
+  const flows=[{factId:'a',group:'FLOW',label:'개인',displayValue:'-2,172억원',direction:'DOWN',source:src},{factId:'b',group:'FLOW',label:'외국인',displayValue:'-10,064억원',direction:'DOWN',source:src},{factId:'c',group:'FLOW',label:'기관',displayValue:'+3,078억원',direction:'UP',source:src}];
+  const t=koreaPressText(view({investorFlows:flows} as Partial<KoreaMarketDailyViewModel>));
+  const all=[...t.dek,...t.paragraphs].join(' ');
+  assert.doesNotMatch(all,/조억원/);
+  assert.match(t.paragraphs[0]!,/외국인이 1조원 넘게 판 가운데/);
+  assert.match(all,/외국인과 개인은 각각 1조64억원, 2천172억원어치를 순매도했다/);
+  assert.doesNotMatch(renderKoreaPressArticle(view({investorFlows:flows} as Partial<KoreaMarketDailyViewModel>)).html,/조억원/);
+});
+
 test('the 11/30 close reads as a wire report: lead, index, flows, one complete quote, stocks, FX (owner card 2026-12-01)',()=>{
   const t=koreaPressText(view());
   assert.deepEqual(t.dek,['외국인 2조9천억원 순매수…사흘째 올라 10거래일 중 최고치','삼성전기·SK하이닉스 11%대 올라 지수 웃돌아']);
@@ -38,12 +51,12 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   assert.equal(t.paragraphs[2],'유가증권시장에서 외국인은 2조9천124억원어치를 순매수했다. 개인과 기관은 각각 2조7천481억원, 1조205억원어치를 순매도했다.');
   // The truncated Yonhap quote ('4..') is skipped; the complete Infomax quote is used.
   assert.equal(t.paragraphs[3],'연합인포맥스는 "코스피가 증권시장안정펀드(증안펀드) 확대 가동 기대감에 힘입어 \'5천피\'를 훌쩍 웃돈 채 마감했다"고 전했다.');
-  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 6종목 모두 올라');
+  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…투자자 관심 6종목 모두 올라');
   // MOT-060 / Luin 2026-12-01: Naver's daily row moves with after-hours trading, so no won price is printed as a close.
   assert.match(t.stockParagraphs.join(' '),/관측 시각을 확인하지 못한 넥스트레이드 포함 시세 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
   assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
   assert.match(t.stockParagraphs.join(' '),/iM증권은 지난 27일 낸 현대차 보고서에서 투자의견 '매수'와 목표주가 60만원을 제시했다\./);
-  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다. 외국인 순매수와 원화 강세가 같은 날 나타났다.');
+  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다.');
   assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%(넥스트레이드 포함 시세, 관측 시각 미확인).']);
 });
 
@@ -62,7 +75,7 @@ test('a falling day reads as a fall and names the sellers first only by size',()
   const t=koreaPressText(v);
   assert.equal(t.paragraphs[0],'외국인이 1조5천억원 넘게 판 가운데 코스피가 2% 넘게 내려 4,960선에서 장을 마쳤다.');
   assert.equal(t.paragraphs[2],'유가증권시장에서 기관과 개인은 각각 6천834억원, 3천892억원어치를 순매수했다. 외국인은 1조5천516억원어치를 순매도했다.');
-  assert.equal(t.closing,'다음 거래일에는 외국인 매도세가 이어질지가 관심이다.');
+  assert.equal(t.closing,null); // benchmark 2026-12-16: no any-day filler closing
 });
 
 import {readFileSync} from 'node:fs';

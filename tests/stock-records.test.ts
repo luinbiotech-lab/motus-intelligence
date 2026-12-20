@@ -72,7 +72,7 @@ test('a mixed up/down day keeps every sign and gives each group its own verb (�
   assert.match(body,/현대차\(-0\.71%\)는 내렸다\./);
   assert.doesNotMatch(body,/\((?:\d)/,'every change in parentheses carries a sign');
   assert.doesNotMatch(body,/\d+만[\d천]*원/,'no won price without a KRX close');
-  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 4종목 중 3종목 상승');
+  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…투자자 관심 4종목 중 3종목 상승');
   // Owner 2026-12-02: the Naver summary key point names the price time too.
   assert.equal(t.keyPoints.at(-1),'검색 1위 삼성전자 +0.78%(넥스트레이드 포함 17시 10분 시세).');
 });
@@ -130,7 +130,7 @@ test('12/1 re-collected: proven KRX closes are written with prices, the unproven
   const v=view([rec('삼성전기','009150',941000,2.84,'KRX_REGULAR_CLOSE'),rec('SK하이닉스','000660',1260000,1.86,'KRX_REGULAR_CLOSE'),rec('현대차','005380',280000,-0.71,'KRX_REGULAR_CLOSE'),{...rec('삼성SDI','006400',474500,0.85,'INTEGRATED_DAILY'),observedAt:'2026-12-01T17:12:00+09:00'}]);
   const body=koreaPressText(v).stockParagraphs.join(' ');
   assert.match(body,/^15시 30분 정규장 마감 기준으로 삼성전기가 2\.84% 오른 94만1천원, SK하이닉스가 1\.86% 오른 126만원에 거래를 마쳤다\./);
-  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가를 확인하지 못한 수치다\./);
+  assert.match(body,/삼성SDI\(\+0\.85%, 넥스트레이드 포함 17시 12분 시세\)는 정규장 종가가 아니다\./);
   assert.doesNotMatch(body,/47만4천500원/);
 });
 
@@ -145,7 +145,7 @@ test('four rows keep their own basis and time in the article, caption, daily rep
   // 1) article text + chart caption
   const body=koreaPressText(v).stockParagraphs.join(' '),html=renderKoreaPressArticle(v).html;
   assert.match(body,/삼성전기가 2\.84%\(넥스트레이드 포함 17시 10분 시세\)/);
-  assert.match(body,/삼성전자\(\+0\.78%, 넥스트레이드 포함 17시 12분 시세\)와 /);
+  assert.match(body,/삼성전자\(\+0\.78%, 넥스트레이드 포함 17시 12분 시세\), /);
   assert.match(body,/현대차\(\+0\.30%, 넥스트레이드 포함 시세, 관측 시각 미확인\)는 지수 상승률에는 못 미쳤다\./);
   assert.match(body,/SK하이닉스가 1\.86%\(15시 30분 정규장 종가\)/);
   for(const [name,label] of Object.entries(expect))assert.ok(html.includes(`${name} ${label}`),`caption ${name}`);

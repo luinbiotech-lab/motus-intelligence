@@ -107,6 +107,10 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     recordListed(input.audit,sources,'KOREA_MARKET',input.at);
     // Owner 2026-11-05 (traffic analysis #97): '코스피 마감, 3.59% 급락 5,648.79…검색 1위 삼성전자 3.1% 하락' — '마감' is what
     // searchers and the top posts use; the close is the exact value (no rounding). The session date leads (see the US title).
+    // Benchmark 2026-12-16 (KB 1분 브리핑·MTN 마감시황): a headline names the day's driver, not a search rank. When foreigners
+    // moved the index (1%+ day, same direction, 1천억+), their flow leads; otherwise the top stock without '검색 N위'.
+    const flowFocus=koreaFlowFocus(input.kospiChangePct,input.flows??[]);
+    if(flowFocus)composition.titleFocus=flowFocus;
     const head=koreaTitleHead(input.kospiChangePct,input.kospiClose,composition.titleFocus);
     return {composition,title:head&&composition.titleFocus?`${sessionDatePrefix(input.sessionDate)}${head}…${composition.titleFocus}`:null,sources,driver:sessionDriver(bundle?.briefs??[],'KOREA',wire?.reports??[])};
   }catch{return empty}
@@ -123,11 +127,19 @@ export async function collectAIDeep(input:{operationDate:string;candidateUSSessi
     const sources=[...composition.sources];
     if(composition.sections.some(section=>section.key==='ai-stocks'))for(const url of bellwethers?.urls??[])sources.push({label:'Yahoo Finance AI 대표 종목 일별 종가',url,publisher:'Yahoo Finance'});
     recordListed(input.audit,sources,'AI_INTELLIGENCE',input.at);
-    return {composition,title:composition.titleFocus?`${composition.titleFocus}…증권가가 짚은 AI 투자 쟁점`:null,sources};
+    return {composition,title:composition.titleFocus?`${composition.titleFocus}…${composition.titleTail??'증권가가 짚은 AI 투자 쟁점'}`:null,sources};
   }catch{return empty}
 }
 /** '코스피 마감, 3.59% 급락 5,648.79' (null without a change). When the stock focus repeats the same word
  * ('…삼성전자 4.8% 하락'), the index takes the verb form ('1.24% 내려') so the headline does not say '하락…하락'. */
+/** '외국인 2조7천억 순매도' when foreign flow drove a 1%+ index move in the same direction (flows in 억원). */
+export function koreaFlowFocus(change:number|null,flows:Array<{label:string;value:number}>):string|null {
+  const foreign=flows.find(item=>item.label==='외국인');
+  if(change===null||!foreign||Math.abs(change)<1||Math.abs(foreign.value)<1000||(foreign.value>0)!==(change>0))return null;
+  // floor: matches the lead's '2조7천억원 넘게' and never overstates the measured amount.
+  const k=Math.floor(Math.abs(foreign.value)/1000),jo=Math.floor(k/10),ch=k%10;
+  return `외국인 ${jo?`${jo}조`:''}${ch?`${ch}천억`:''} ${foreign.value>0?'순매수':'순매도'}`;
+}
 export function koreaTitleHead(change:number|null,close:number,focus?:string|null):string|null {
   if(change===null)return null;
   const move=indexMove(change),level=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(close);

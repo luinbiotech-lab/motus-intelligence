@@ -9,6 +9,17 @@ export function buildMessage({category,title,url}){
  if(typeof url!=='string'||!/^https:\/\/motusnova\.blogspot\.com\/\S+$/.test(url))throw Object.assign(Error('BAD_URL'),{code:'BAD_URL'});
  return `[${LABEL[category]??'MOTUS'}] ${title.trim()}\n${url}`;
 }
+// 2026-12-13: the daily report is a PDF on Google Drive (no blog post), announced once with title + PDF link.
+export function buildReportMessage({title,url}){
+ if(typeof title!=='string'||!title.trim())throw Object.assign(Error('NO_TITLE'),{code:'NO_TITLE'});
+ if(typeof url!=='string'||!/^https:\/\/drive\.google\.com\/\S+$/.test(url))throw Object.assign(Error('BAD_URL'),{code:'BAD_URL'});
+ return `[MOTUS 데일리 리포트 PDF] ${title.trim()}\n${url}`;
+}
+export function readReport(dir){
+ const r=JSON.parse(readFileSync(`${dir}/daily-report.json`,'utf8'));
+ if(r.state!=='PDF_ONLY')return null;
+ return {title:r.title,url:r.pdf};
+}
 export function readArticle(dir,category){
  const unit=JSON.parse(readFileSync(`${dir}/published-unit.json`,'utf8'));
  const ap=JSON.parse(readFileSync(`${dir}/auto-publish.json`,'utf8'));
@@ -29,9 +40,10 @@ if(import.meta.url===`file://${process.argv[1]}`){
  const record=`${dir}/telegram-announce.json`;
  if(existsSync(record)){console.log('telegram: already announced; skipped');process.exit(0);}
  try{
-  const article=readArticle(dir,category);
-  if(!article){console.log('telegram: not PUBLISHED; skipped');process.exit(0);}
-  const messageId=await announce({token,channel,text:buildMessage(article)});
+  const report=category==='daily-report';
+  const article=report?readReport(dir):readArticle(dir,category);
+  if(!article){console.log(report?'telegram: no new PDF_ONLY report; skipped':'telegram: not PUBLISHED; skipped');process.exit(0);}
+  const messageId=await announce({token,channel,text:report?buildReportMessage(article):buildMessage(article)});
   writeFileSync(record,JSON.stringify({state:'SENT',channel,messageId,url:article.url,at:new Date().toISOString()},null,1)+'\n');
   console.log(`telegram: SENT message ${messageId}`);
  }catch(e){console.log(`::warning title=Telegram announce failed::${e.code??'ERROR'} ${e.description??''}`);process.exit(0);}

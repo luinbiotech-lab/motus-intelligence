@@ -1,0 +1,52 @@
+name: 리브(LIV) 숫자 장부·주간 보고
+# 2026-12-17 루치오 "독립성 있게, 완성 시점 앞당겨": Claude 세션 없이 매일 숫자를 장부에 남기고 월요일에 보고한다.
+on:
+  schedule:
+    - cron: '10 23 * * *'   # 매일 08:10 KST (main 에서만)
+  workflow_dispatch:
+    inputs:
+      report: { description: '주간 보고 이슈도 만들기(1)', default: '0' }
+  push:
+    branches: ['claude/project-thread-e2f9sh']   # 시험 실행: 같은 날 예약 실행이 그 줄을 덮어씀
+    paths: ['scripts/liv-ledger*.mjs', 'liv/agent.json', '.github/workflows/liv-ledger.yml']
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: liv-ledger, cancel-in-progress: false }
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 이전 장부 가져오기 (liv-data 브랜치)
+        run: |
+          mkdir -p liv
+          if git fetch -q origin liv-data 2>/dev/null; then git show origin/liv-data:liv/ledger.jsonl > liv/ledger.jsonl 2>/dev/null || true; fi
+      - name: 숫자 기록
+        id: run
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FORCE_REPORT: ${{ (github.event_name == 'push' || github.event.inputs.report == '1') && '1' || '0' }}
+        run: node --test scripts/liv-ledger.test.mjs && node scripts/liv-ledger.mjs
+      - name: 장부 저장 (liv-data 브랜치)
+        run: |
+          cp liv/ledger.jsonl /tmp/ledger.jsonl && rm -f liv/ledger.jsonl
+          git config user.name 'liv-bot'; git config user.email 'liv-bot@users.noreply.github.com'
+          if git rev-parse -q --verify origin/liv-data >/dev/null; then git checkout -q -B liv-data origin/liv-data; else git checkout -q --orphan liv-data; git rm -rq --cached . ; fi
+          mkdir -p liv && cp /tmp/ledger.jsonl liv/ledger.jsonl
+          git add liv/ledger.jsonl
+          git diff --cached --quiet || git commit -qm "리브 장부 $(date -u +%F)"
+          git push -q origin liv-data
+      - name: 주간 보고 출력
+        if: steps.run.outputs.report == '1'
+        run: cat liv-report.md
+      - name: 주간 보고 이슈 (예약 월요일 또는 수동 report=1)
+        if: steps.run.outputs.report == '1' && github.event_name != 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh issue create --title "[리브] 주간 보고 $(TZ=Asia/Seoul date +%F)" --body-file liv-report.md
