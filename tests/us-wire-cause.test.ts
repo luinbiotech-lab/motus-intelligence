@@ -51,4 +51,13 @@ test('review fe7d36e: the wire line must agree with the measured moves; recaps a
   ])assert.equal(usWireQuote(withCauses([text])),null,text);
   assert.equal(usWireQuote(idx(-1.2,-1.8,-0.9)),'연합뉴스는 "미국 증시는 연준 매파 발언에 일제히 하락했다"고 전했다.');
   assert.equal(usWireQuote(idx(-1.2,0.3,-0.9)),null);
+  const at=(text:string,v:USMarketDailyViewModel)=>usWireQuote({...v,deepSections:withCauses([text]).deepSections} as USMarketDailyViewModel);
+  // Review 66a697c: the closing verb, not a move word in the cause clause, decides the direction.
+  assert.equal(at('연합뉴스는 “뉴욕증시는 국채금리 상승 부담에 3대 지수가 일제히 내렸다”고 전했다.',idx(1,1.5,0.5)),null);
+  assert.ok(at('연합뉴스는 “뉴욕증시는 국채금리 상승 부담에 3대 지수가 일제히 내렸다”고 전했다.',idx(-1,-1.5,-0.5)));
+  assert.equal(at('연합뉴스는 “뉴욕증시는 유가 하락에 3대 지수가 모두 올랐다”고 전했다.',idx(-1,-1.5,-0.5)),null);
+  assert.ok(at('연합뉴스는 “뉴욕증시는 유가 하락에 3대 지수가 모두 올랐다”고 전했다.',idx(1,1.5,0.5)));
+  assert.equal(at('연합뉴스는 “미국 증시는 엔비디아 약세에도 3대 지수가 모두 올랐다”고 전했다.',idx(-1,-1.5,-0.5)),null);
+  for(const text of ['연합뉴스는 “미국 증시는 기술주 매도에 반등에 실패했다”고 전했다.','연합뉴스는 “미국 증시는 금리 부담에 장 초반 상승분을 모두 반납했다”고 전했다.'])
+    assert.equal(at(text,idx(1,1.5,0.5)),null,text);
 });
