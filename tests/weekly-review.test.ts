@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,titleEarningsNames,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,collectWeeklyResearch,pdfSummarySentences,pickPdfOutlook,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote,titleEarningsNames} from '../src/operations/weekly-review.js';
 import type {EarningsEvent} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst,secondThursday} from '../src/operations/official-schedule.js';
@@ -337,4 +337,60 @@ test('12/13 weekly draft: the earnings table follows Korean time, so a US pre-ma
   const html=renderWeeklyEditorialArticle(buildWeeklyArticle(evidence({earnings:rows}))).html;
   assert.ok(html.indexOf('ACN')<html.indexOf('(MU)'),'Accenture (Korea 12/17 night) is listed before Micron (Korea 12/18 morning)');
   assert.match(html,/2026년 11월 마감/);assert.doesNotMatch(html,/Nov\/2026/);
+});
+
+/* MO-84 (12/14 주간 글, 루인 리뷰): 네이버 상세 요약이 지난주 업종 문장으로 끝나 전망 0 → 첨부 PDF 앞쪽 요약에서 원문 그대로 1문장. */
+// pdftotext(비레이아웃) 출력 형태를 줄인 발췌. 실제 12/11 유안타 「반등의 조건 (12월 3주)」 2쪽에서 문장 3개만 옮김.
+const YUANTA_PDF_EXCERPT=['11 December, 2026 Yuanta Research','','반등의 조건 (12월 3주)','•','',
+  '주간(12/4~12/10) KOSPI와 KOSDAQ은 각각 3% 하락했습니다. FOMC와 브로드컴 실적, 엔비디아',
+  '분기보고서 제출 등 주요 이벤트를 앞두고 외국인의 차익실현 매물이 출회됐습니다.','','•','',
+  '결국 반등의 조건은 외국인 수급 복귀와 AI 관련 이익 불확실성 완화입니다. 다음 주에도 오라클과 마이크론 실적, 미국',
+  '생산자물가 등 주요 이벤트가 남아 있어 변동성은 지속될 전망입니다.','\f• 본 자료는 투자자의 투자판단에 참고가 되는 정보제공을 목적으로 작성된 참고 자료입니다.'].join('\n');
+const YUANTA_OUTLOOK='다음 주에도 오라클과 마이크론 실적, 미국 생산자물가 등 주요 이벤트가 남아 있어 변동성은 지속될 전망입니다.';
+const YUANTA_SUMMARY='<p><strong>주간 주식시장 Review : 전주 급반등분 일부 이탈</strong></p><p>- 주간 KOSPI, KOSDAQ 각각 -3.4%, -3.1% 하락. 외국인 매도는 반도체와 대형주에 집중</p><p>- 비철금속, 철강, 통신 업종 상승. 반도체, IT하드웨어, 기계 업종 하락</p>';
+const YUANTA_PDF='https://stock.pstatic.net/stock-research/market/18/20261211_market_774354000.pdf';
+
+test('MO-84: a broker PDF gives the week-ahead sentence verbatim, not a last-week sentence that merely says 앞두고', () => {
+  // Before: the Naver summary alone has no outlook (the 12/14 weekly article showed only 키움).
+  assert.equal(pickBrokerSentences(summarySentences(YUANTA_SUMMARY)).outlook,null);
+  const sentences=pdfSummarySentences(YUANTA_PDF_EXCERPT);
+  assert.ok(sentences.includes('FOMC와 브로드컴 실적, 엔비디아 분기보고서 제출 등 주요 이벤트를 앞두고 외국인의 차익실현 매물이 출회됐습니다.'),'wrapped lines are joined');
+  assert.ok(!sentences.some(text=>/본 자료/.test(text)),'compliance boilerplate is not a sentence');
+  assert.equal(pickPdfOutlook(sentences),YUANTA_OUTLOOK);
+  assert.equal(pickPdfOutlook(pdfSummarySentences('• 주간(12/4~12/10) KOSPI는 FOMC를 앞두고 외국인 매도에 3% 하락했습니다.')),null,'review-only PDF adds nothing');
+  // Review 52cafdc: '이번 주' in a Friday note is the past week; the real outlook after it is the one picked.
+  assert.equal(pickPdfOutlook(['이번 주 코스피는 FOMC 결과에 주목하며 외국인 순매도 속에 2.1% 하락했습니다.','다음 주에도 금리 경로에 대한 불확실성으로 코스피 변동성은 지속될 전망입니다.']),'다음 주에도 금리 경로에 대한 불확실성으로 코스피 변동성은 지속될 전망입니다.');
+  for(const text of ['이번 주 증시는 금리 인상 가능성이 부각되며 약세를 이어갔다.','이번 주 반도체 업종은 마이크론 실적이 변수로 작용하며 급등했다.','다음 주를 앞두고 코스피는 관망세 속에 변동성이 주목받으며 하락했습니다.'])
+    assert.equal(pickPdfOutlook([text]),null,text);
+});
+
+function researchFetcher(pdf:{ok:boolean}):typeof fetch {
+  return (async (input:string|URL|Request)=>{
+    const url=String(input);
+    const body=(value:unknown)=>new Response(JSON.stringify(value),{status:200,headers:{'content-type':'application/json'}});
+    if(url.startsWith('https://m.stock.naver.com/api/research/market?'))return body([{researchId:38487,title:'[주식시황 위클리] 주간:知 - 반등의 조건 (12월 3주)',brokerName:'유안타증권',writeDate:'2026-12-11'}]);
+    if(url.startsWith('https://m.stock.naver.com/api/research/market/38487'))return body({researchContent:{attachUrl:YUANTA_PDF,content:YUANTA_SUMMARY}});
+    if(url.startsWith('https://m.stock.naver.com/api/research/'))return body([]);
+    if(url===YUANTA_PDF)return new Response(pdf.ok?new Uint8Array([37,80,68,70]):'gone',{status:pdf.ok?200:404});
+    throw new Error('unexpected '+url);
+  }) as typeof fetch;
+}
+
+test('MO-84: collectWeeklyResearch adds the PDF outlook with broker, date and PDF link, and audits the PDF read', async () => {
+  const audit:Parameters<typeof collectWeeklyResearch>[2]=[];
+  const quotes=await collectWeeklyResearch(weekWindow('2026-12-13'),researchFetcher({ok:true}),audit,8,async bytes=>{assert.equal(bytes.length,4);return YUANTA_PDF_EXCERPT});
+  const outlook=quotes.find(item=>item.kind==='outlook');
+  assert.deepEqual(outlook,{broker:'유안타증권',title:'[주식시황 위클리] 주간:知 - 반등의 조건 (12월 3주)',date:'2026-12-11',url:YUANTA_PDF,sentence:YUANTA_OUTLOOK,kind:'outlook'});
+  assert.ok(quotes.some(item=>item.kind==='review'),'the summary review line is still used');
+  assert.deepEqual(audit.find(item=>item.sourceId==='naver-research-pdf:market:38487'),{sourceId:'naver-research-pdf:market:38487',url:YUANTA_PDF,status:'PASS',count:1,error:null});
+});
+
+test('MO-84: an unreadable PDF adds no outlook and is audited as FAILED, the review stays', async () => {
+  for(const [pdf,reader,error] of [[{ok:false},async()=>YUANTA_PDF_EXCERPT,'HTTP_404'],[{ok:true},async()=>{throw new Error('PDFTOTEXT_UNAVAILABLE')},'PDFTOTEXT_UNAVAILABLE']] as const){
+    const audit:Parameters<typeof collectWeeklyResearch>[2]=[];
+    const quotes=await collectWeeklyResearch(weekWindow('2026-12-13'),researchFetcher(pdf),audit,8,reader);
+    assert.equal(quotes.filter(item=>item.kind==='outlook').length,0);
+    assert.equal(quotes.filter(item=>item.kind==='review').length,1);
+    assert.equal(audit.find(item=>item.sourceId==='naver-research-pdf:market:38487')?.error,error);
+  }
 });
