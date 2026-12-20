@@ -72,7 +72,7 @@ test('a mixed up/down day keeps every sign and gives each group its own verb (�
   assert.match(body,/현대차\(-0\.71%\)는 내렸다\./);
   assert.doesNotMatch(body,/\((?:\d)/,'every change in parentheses carries a sign');
   assert.doesNotMatch(body,/\d+만[\d천]*원/,'no won price without a KRX close');
-  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…검색 상위 4종목 중 3종목 상승');
+  assert.equal(t.stockHead,'삼성전기·SK하이닉스 강세…투자자 관심 4종목 중 3종목 상승');
   // Owner 2026-12-02: the Naver summary key point names the price time too.
   assert.equal(t.keyPoints.at(-1),'검색 1위 삼성전자 +0.78%(넥스트레이드 포함 17시 10분 시세).');
 });
