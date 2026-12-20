@@ -1,7 +1,7 @@
 // LUIN AI 브리핑 블로그(blogId 5013668238073353776) 자동 게시 — 12/16 루치오 지시 "니가 혼자서 운영".
 // 재료: LUIN AI 글모음 공개 목록(articles.json). 제목·짧은 인용·원문 링크·'왜 화제인지'(사실)만 쓴다. 본문 전재 금지.
 // 사용: MODE=draft|live|preview node scripts/ai-briefing-post.mjs   (preview는 HTML만 만들고 게시 안 함)
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
 
 export const BLOG_ID = '5013668238073353776';
 const FEED = process.env.ARTICLES_URL || 'https://luin-media-hub.luinbiotech-cc1.workers.dev/articles/articles.json';
@@ -43,6 +43,40 @@ export function why(it) {
 }
 const quote = (s) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > 110 ? s.slice(0, 109) + '…' : s; };
 
+// 사람이 고친 원고(content/ai-briefing/<YYYY-MM-DD>.json: {date,title,html,labels})로 같은 날짜 공개 글을 바꾼다.
+// 12/18 루치오 "블로그는 이렇게 반영" — 기사 성격별 정리(v2). 같은 날짜 공개 글이 정확히 1개일 때만 고친다(fail closed).
+export function checkOverride(o) {
+  if (!o || !/^\d{4}\.\d{2}\.\d{2}$/.test(o.date || '')) throw new Error('OVERRIDE_BAD_DATE');
+  if (!String(o.title || '').endsWith(' · ' + o.date)) throw new Error('OVERRIDE_TITLE_NEEDS_DATE');
+  if (!o.html || o.html.length < 500) throw new Error('OVERRIDE_HTML_SHORT');
+  if (/<script/i.test(o.html)) throw new Error('OVERRIDE_SCRIPT');
+  return o;
+}
+async function replaceToday(auth, base) {
+  const day = process.env.OVERRIDE_DATE || kstDate(Date.now()).replace(/\./g, '-');
+  const o = checkOverride(JSON.parse(await readFile(`content/ai-briefing/${day}.json`, 'utf8')));
+  if (o.date.replace(/\./g, '-') !== day) throw new Error('OVERRIDE_DATE_MISMATCH ' + o.date + ' vs ' + day);
+  const lr = await fetch(`${base}/posts?status=live&maxResults=10&fetchBodies=false`, { headers: auth });
+  const list = await lr.json();
+  if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
+  const hit = (list.items || []).filter((p) => (p.title || '').endsWith(' · ' + o.date));
+  if (hit.length > 1) throw new Error('REPLACE_TARGET_COUNT ' + hit.length);
+  if (hit.length === 0) {
+    // 새 글은 오늘(KST) 날짜 원고일 때만 낸다. 지난 날짜는 목록 10개 밖일 수 있어 중복 위험 → 멈춤.
+    if (day !== kstDate(Date.now()).replace(/\./g, '-')) throw new Error('REPLACE_TARGET_COUNT 0 (지난 날짜는 새 글을 내지 않음)');
+    // 그날 공개 글이 아직 없으면 원고로 새 글을 낸다(매일 사람이 정리한 원고를 올리는 경로).
+    const c = await fetch(`${base}/posts?isDraft=false`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+    const cj = await c.json();
+    if (!c.ok) throw new Error('POST_FAIL ' + c.status + ' ' + JSON.stringify(cj.error || {}).slice(0, 200));
+    console.log(`POSTED live id=${cj.id} title="${cj.title}" url=${cj.url}`);
+    return;
+  }
+  const r = await fetch(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error('PATCH_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
+  console.log(`REPLACED id=${j.id} before="${hit[0].title}" after="${j.title}" url=${j.url}`);
+}
+
 export function render(items, nowMs) {
   const date = kstDate(nowMs);
   const title = `오늘의 AI 화제 TOP ${items.length} · ${date}`;
@@ -68,6 +102,17 @@ async function token() {
 async function main() {
   const mode = process.env.MODE || 'preview';
   const nowMs = Date.now();
+  if (mode === 'picks') {
+    // 그날 정리할 화제 글 목록만 출력한다(게시 없음). 원고를 쓰는 쪽이 읽는다.
+    const pub = await fetch(FEED, { signal: AbortSignal.timeout(20000) }).then((r) => { if (!r.ok) throw new Error('FEED ' + r.status); return r.json(); });
+    console.log(JSON.stringify({ generated_at: pub.generated_at, picks: pick(pub).map((i) => ({ title: i.title, url: i.url, source: i.source, category: i.category, published: i.published || i.date, also: i.also, summary: i.summary })) }, null, 1));
+    return;
+  }
+  if (mode === 'replace') {
+    const auth = await token();
+    const base = `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`;
+    return replaceToday(auth, base);
+  }
   const pub = await fetch(FEED, { signal: AbortSignal.timeout(20000) }).then((r) => { if (!r.ok) throw new Error('FEED ' + r.status); return r.json(); });
   const items = pick(pub);
   if (items.length < 3) { console.log(`SKIP 화제 글 ${items.length}개(3개 미만)`); return; }

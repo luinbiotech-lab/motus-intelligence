@@ -64,6 +64,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
         run: node scripts/telegram-members.mjs "data/traffic/$RUN_DATE"
+      - name: Record Bing index and search stats (read-only)
+        # Every post is submitted to Bing (#255); this records pages in index, crawl and clicks next to the traffic input.
+        continue-on-error: true
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
+        run: node scripts/bing-stats.mjs "data/traffic/$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
