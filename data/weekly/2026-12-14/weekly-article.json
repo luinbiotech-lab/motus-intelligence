@@ -66,7 +66,7 @@
     {
       "key": "weekly-pdf",
       "title": "PDF 리포트: 주간 시장 전략",
-      "intro": "그래프와 표로 한 주를 정리한 A4 3쪽 리포트입니다. 지수 3개월 추이, 업종별 수익률, 대형주 등락, 다음 주 일정을 담았습니다.",
+      "intro": "그래프와 표로 지난주를 정리한 A4 3쪽 리포트입니다. 지수 3개월 추이, 업종별 수익률, 대형주 등락, 이번 주 일정을 담았습니다.",
       "links": [
         {
           "label": "MOTUS 주간 시장 전략 (MOTUS_Weekly_2026-12-14_2026-12-18.pdf)",
@@ -137,8 +137,8 @@
           ],
           [
             "WTI 유가",
-            "$81.25",
-            "+5.25%"
+            "$80.69",
+            "+4.52%"
           ],
           [
             "금",
@@ -352,5 +352,11 @@
     }
   ],
   "readiness": "READY",
-  "reasons": []
+  "reasons": [],
+  "heroImage": {
+    "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/weekly/2026-12-14/hero-66432b5189f9.png",
+    "alt": "주간 증시 전망 2026년 12월 21일: 주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
+    "width": 1200,
+    "height": 630
+  }
 }
