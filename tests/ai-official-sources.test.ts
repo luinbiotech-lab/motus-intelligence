@@ -159,7 +159,7 @@ test('an article URL that redirects off the publisher domain is excluded',async(
     if(url.includes('blogs.nvidia.com/blog/kz')){const response=new Response(body);Object.defineProperty(response,'url',{value:'https://lookalike.example/kz'});return response}
     return new Response('<rss></rss>');}) as typeof fetch;
   const result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
-  assert.equal(result.state,'SKIP');assert.ok(result.audit.some(entry=>entry.error==='AI_REDIRECT_OFF_OFFICIAL_DOMAIN'));
+  assert.equal(result.state,'SKIP');assert.ok(result.audit.some(entry=>entry.error==='AI_REDIRECT_OFF_OFFICIAL_DOMAIN:lookalike.example'));
 });
 
 test('a single verified event still meets the production depth gate in the press layout',async()=>{

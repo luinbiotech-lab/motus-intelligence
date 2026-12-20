@@ -14,7 +14,9 @@ export type DeepParagraph=ArticleDeepParagraph;
 export type DeepSection=ArticleDeepSection;
 /** The card fields of a report, exactly as the broker published them. */
 export const reportCard=(report:BrokerReport):ArticleReportCard=>({company:report.company,broker:report.broker,analysts:report.analysts,date:report.date,title:report.title,rating:report.rating,target:report.targetPrice});
-export interface DeepComposition {sections:DeepSection[];leadAddition:string[];titleFocus:string|null;sources:Array<{label:string;url:string;publisher:string;date?:string}>;hasCoreCommentary?:boolean}
+export interface DeepComposition {sections:DeepSection[];leadAddition:string[];titleFocus:string|null;sources:Array<{label:string;url:string;publisher:string;date?:string}>;hasCoreCommentary?:boolean;
+  /** AI only: the second half of a stock-move title, from the printed bellwether moves (aiMoveTail). */
+  titleTail?:string|null}
 
 const quote=(value:string)=>`“${value.replace(/[“"]/g,'‘').replace(/[”]/g,'’').replace(/\s+/g,' ').trim().replace(/[.。]$/,'')}”`;
 /** “…”고 / “…”라고 / “…”이라고 by the ending of the quotation (see quotative). */
@@ -302,7 +304,7 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
     sections.push({key:'korea-stocks',placement:'early',role:'data',bars:input.searchTop.map(item=>({label:item.name,value:item.changePct})),...(records.length===input.searchTop.length?{records}:{}),title:'업종과 종목: 투자자 검색 상위',intro:'네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.',paragraphs});
     const top=input.searchTop[0]!;
     // #152 independent review (MAJOR): the headline has no room for a price time, so a Nextrade-inclusive figure stays out of it.
-    if(top.basis!=='INTEGRATED_DAILY')titleFocus=`검색 ${top.rank}위 ${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
+    if(top.basis!=='INTEGRATED_DAILY')titleFocus=`${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
   }
   const shown=new Set(input.searchTop.map(item=>item.code));
   const reviewDigests=digests.filter(({item})=>/Review|Preview|실적|목표주가|리뷰/.test(item.heading)&&!input.searchTop.some(stock=>item.heading.replace(/\s+/g,'').includes(stock.name.replace(/\s+/g,'')))).slice(0,3);
@@ -337,20 +339,40 @@ function ratingList(reports:BrokerReport[]):DeepParagraph[]{
 const AI_STRICT=/AI|인공지능|HBM|GPU|데이터센터|엔비디아|LLM/;
 const AI_ISSUE=/AI|인공지능|빅테크|알파벳|구글|마이크로소프트|\bMS\b|아마존|AWS|애저|Azure|메타(?!버스)|엔비디아|오라클|데이터센터|클라우드|설비투자|CapEx|반도체|HBM|GPU/;
 
+/**
+ * Benchmark batch 2 (2026-12-19): '…증권가가 짚은 AI 투자 쟁점' closed 7 of the last 24 AI titles. A wire headline says what
+ * else happened; the second half now comes from the same bellwether moves the stock section prints, and promises no cause:
+ * - every bellwether moved the same way: '엔비디아 12% 급등…AI 대표주 10종목 모두 상승'
+ * - the largest move against the headline stock, 2% or more: '오라클 9.9% 급등…엔비디아는 3.6% 하락'
+ * - otherwise the next largest move the same way, 3% or more: '엔비디아 5.7% 급락…AMD도 5.0% 급락'
+ * Anything else returns null and the caller keeps the old wording.
+ */
+export function aiMoveTail(focus:USAttentionStock,stocks:USAttentionStock[]):string|null {
+  const up=focus.changePct>0,others=stocks.filter(stock=>stock.symbol!==focus.symbol&&Number.isFinite(stock.changePct));
+  if(others.length<4)return null;
+  // The printed figure decides the word, so '5.0%' is never called '하락' because the raw value was 4.98.
+  const shown=(stock:USAttentionStock)=>{const size=Math.abs(stock.changePct),text=size.toFixed(size>=10?0:1);return `${text}% ${moveWord(Math.sign(stock.changePct)*Number(text))}`};
+  const bySize=(a:USAttentionStock,b:USAttentionStock)=>Math.abs(b.changePct)-Math.abs(a.changePct);
+  if(others.every(stock=>up?stock.changePct>=0.05:stock.changePct<=-0.05))return `AI 대표주 ${others.length+1}종목 모두 ${up?'상승':'하락'}`;
+  const against=others.filter(stock=>(up?stock.changePct<=-2:stock.changePct>=2)).sort(bySize)[0];
+  if(against)return `${josa(displayName(against),'은','는')} ${shown(against)}`;
+  const along=others.filter(stock=>(up?stock.changePct>=3:stock.changePct<=-3)).sort(bySize)[0];
+  return along?`${displayName(along)}도 ${shown(along)}`:null;
+}
 /** AI article: the day's AI issue as brokers explained the latest U.S. session, AI bellwether moves and AI research. */
 export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;stocks:USAttentionStock[];sessionDate:string|null}):DeepComposition {
   const sections:DeepSection[]=[],sources:DeepComposition['sources']=[],leadAddition:string[]=[];
   // The day's AI issue: broker morning comments on the U.S. session that name AI companies or AI investment.
   const issueBriefs=(input.bundle?.briefs??[]).map(brief=>({...brief,statements:brief.statements.filter(item=>item.region==='US'&&AI_ISSUE.test(item.text))})).filter(brief=>brief.statements.length);
   const issue=causeParagraphs(issueBriefs,'US');
-  let titleFocus:string|null=null;
+  let titleFocus:string|null=null,titleTail:string|null=null;
   if(issue.first){
     sections.push({key:'ai-issue',placement:'early',role:'broker',title:'오늘의 AI 쟁점: 증권가 시각',intro:'직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.',paragraphs:issue.paragraphs});
     // The headline names the AI bellwether with the largest move that the brokers themselves discussed.
     // Only a stock whose move is printed in the stock section and whose name appears in a quoted paragraph qualifies.
     const quoted=issue.paragraphs.map(p=>p.text).join('\n'),mentions=(name:string)=>new RegExp(`${name}(?!버스)`).test(quoted);
     const named=input.stocks.length>=3&&input.sessionDate?[...input.stocks].filter(stock=>stock.koreanName&&Math.abs(stock.changePct)>=3&&mentions(stock.koreanName)).sort((a,b)=>Math.abs(b.changePct)-Math.abs(a.changePct))[0]:undefined;
-    if(named){titleFocus=`${named.koreanName} ${Math.abs(named.changePct).toFixed(Math.abs(named.changePct)>=10?0:1)}% ${moveWord(named.changePct)}`;leadAddition.push(`직전 미국 정규장(${koreanDateLabel(input.sessionDate!)})에서 ${named.koreanName}(${named.symbol})${josa(named.koreanName!,'은','는').slice(named.koreanName!.length)} ${absPct(named.changePct)} ${moveWord(named.changePct)}했다.`)}
+    if(named){titleFocus=`${named.koreanName} ${Math.abs(named.changePct).toFixed(Math.abs(named.changePct)>=10?0:1)}% ${moveWord(named.changePct)}`;titleTail=aiMoveTail(named,input.stocks);leadAddition.push(`직전 미국 정규장(${koreanDateLabel(input.sessionDate!)})에서 ${named.koreanName}(${named.symbol})${josa(named.koreanName!,'은','는').slice(named.koreanName!.length)} ${absPct(named.changePct)} ${moveWord(named.changePct)}했다.`)}
   }
   if(input.stocks.length>=3&&input.sessionDate){
     const sorted=[...input.stocks].sort((a,b)=>b.changePct-a.changePct),best=sorted[0]!,worst=sorted.at(-1)!;
@@ -386,7 +408,7 @@ export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;st
   // Every report named in the rating list is cited, not only the first one (PR #198: 한화투자증권 was named without a source).
   if(sections.some(section=>section.key==='ai-broker-research'))for(const report of ratingOnly)used.add(report.url);
   for(const report of [...briefs.map(item=>item.report),...companies,...industry])if(used.has(report.url))sources.push(sourceEntry(report));
-  return {sections,leadAddition,titleFocus,hasCoreCommentary:Boolean(issue.first),sources:[...new Map(sources.map(item=>[item.url,item])).values()]};
+  return {sections,leadAddition,titleFocus,titleTail,hasCoreCommentary:Boolean(issue.first),sources:[...new Map(sources.map(item=>[item.url,item])).values()]};
 }
 
 export {indexMove};

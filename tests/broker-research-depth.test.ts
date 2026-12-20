@@ -124,7 +124,7 @@ test('composed sections quote named brokers with dates and links, and lead with 
   const report={kind:'MARKET' as const,date:'2026-10-29',title:'morning meeting brief',broker:'대신증권',analysts:'리서치센터',url:'https://consensus.hankyung.com/analysis/downpdf?report_idx=902',summary:[],targetPrice:null,rating:null,stockCode:null,company:null};
   const bundle={briefs:[{report,statements,digests}],company:parseConsensusList(listHtml,'COMPANY'),industry:[],economy:[],audit:[]};
   const korea=composeKoreaDeepSections({bundle,searchTop:[{rank:1,name:'HD현대중공업',code:'329180',close:285500,changePct:-3.81,date:'2026-10-28',url:'https://m.stock.naver.com/api/stock/329180/price?pageSize=5&page=1'}]});
-  assert.equal(korea.titleFocus,'검색 1위 HD현대중공업 3.8% 하락');
+  assert.equal(korea.titleFocus,'HD현대중공업 3.8% 하락');
   const html=korea.sections.map(deepSection).join('');
   assert.match(html.replace(/<[^>]+>/g,''),/대신증권 리서치센터는 「morning meeting brief」에서 “[^”]+”(?:이)?라고 진단했다/);assert.doesNotMatch(html,/MOTUS 정리: /,'a single broker yields no consensus sentence');
   assert.match(html.replace(/<[^>]+>/g,''),/검색 1위 HD현대중공업은 285,500원으로 3\.81% 하락했다\. 유진투자증권 양승윤 연구원은 10월 29일 「피크아웃 우려를 이겨낼 조선사」 리포트에서 투자의견 Buy, 목표주가 610,000원을 제시했다/);
@@ -169,7 +169,7 @@ test('the session check compares only the level printed for KOSPI, and the title
   assert.equal(contradictsKospi([{region:'KOREA',text:'코스피는 전 거래일 대비 2.1% 오른 5,638.3P로 마감',heading:null}],6012.44),true);
   const {composeKoreaDeepSections}=await import('../src/operations/market-deep-sections.js');
   const korea=composeKoreaDeepSections({bundle:null,searchTop:[{rank:2,name:'SK하이닉스',code:'000660',close:1508000,changePct:12.45,date:'2026-10-28',url:'https://m.stock.naver.com/api/stock/000660/price?pageSize=5&page=1'}]});
-  assert.equal(korea.titleFocus,'검색 2위 SK하이닉스 12.4% 급등');
+  assert.equal(korea.titleFocus,'SK하이닉스 12.4% 급등');
 });
 
 test('broker commentary is linked to a stock only by a whole ticker token or its Korean name',async()=>{
@@ -267,5 +267,5 @@ test('a Nextrade-inclusive search-top figure never reaches the headline, which h
   const nxt=composeKoreaDeepSections({bundle:null,searchTop:[{...base,basis:'INTEGRATED_DAILY' as const}]});
   assert.equal(nxt.titleFocus,null);
   const krx=composeKoreaDeepSections({bundle:null,searchTop:[{...base,basis:'KRX_REGULAR_CLOSE' as const}]});
-  assert.equal(krx.titleFocus,'검색 1위 SK하이닉스 12.4% 급등');
+  assert.equal(krx.titleFocus,'SK하이닉스 12.4% 급등');
 });

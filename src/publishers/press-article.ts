@@ -11,6 +11,7 @@
 import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
+import {scheduleClosing} from '../operations/next-schedule.js';
 import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {relatedCategoryHubs} from './related-posts.js';
@@ -71,17 +72,41 @@ function stocks(view:KoreaMarketDailyViewModel):{rows:Stock[];section?:ArticleDe
   if(section.records?.length)return {section,rows:section.records.filter(r=>Number.isFinite(r.changePct)).map(r=>({name:r.name,change:r.changePct,price:r.basis==='KRX_REGULAR_CLOSE'?r.price:null,basis:r.basis,observedAt:r.observedAt,source:r.source?.name}))};
   return {section,rows:section.bars!.filter(bar=>Number.isFinite(bar.value)).map(bar=>({name:bar.label,change:bar.value}))};
 }
-/** A complete attributed quote from the wire close reports (a truncated one, ending '..', is never printed). */
-function quote(view:KoreaMarketDailyViewModel):{publisher:string;body:string;url?:string}|null {
+/**
+ * 12/15 (KOSPI -2.36%, no cause in the lead): the wire's cause was a headline-form phrase ('AI 투자 불확실성·추가 긴축 우려에
+ * 투자심리 위축') that does not end in '다', so it was dropped and a side remark (ETF 분배금 가능성) was quoted instead.
+ * A sentiment phrase of that shape is accepted, and a quote that can lead (a cause line for the day's move) is preferred.
+ */
+const KR_SENTIMENT_DOWN=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:위축|악화|냉각|얼어붙어|꺾여)$/;
+const KR_SENTIMENT_UP=/(?:에|으로|로|여파에?|영향에?|속에?)\s+(?:투자\s?심리|투심|매수\s?심리)(?:가|이)?\s*(?:개선|회복|호전|살아나)$/;
+function sentimentPhrase(body:string):'down'|'up'|null {
+  if(KR_CAUSE_REJECT.test(body))return null;
+  return KR_SENTIMENT_DOWN.test(body)?'down':KR_SENTIMENT_UP.test(body)?'up':null;
+}
+/** A same-direction cause line for a 1%+ day: an index sentence, or a market-wide sentiment phrase. */
+function leadCause(body:string,change:number):boolean {
+  if(koreaCauseLine(body,change))return true;
+  if(Math.abs(change)<1)return false;
+  const mood=sentimentPhrase(body);
+  return mood!==null&&(mood==='down')===(change<0);
+}
+/** Complete attributed quotes from the wire close reports (a truncated one, ending '..', is never printed). */
+function quotes(view:KoreaMarketDailyViewModel):Array<{publisher:string;body:string;url?:string}> {
+  const out:Array<{publisher:string;body:string;url?:string}>=[];
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
     const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
-    if(!body||!publisher||/\.\.|…$/.test(body)||!/다\.?$/.test(body))continue;
+    if(!body||!publisher||/\.\.|…$/.test(body))continue;
+    if(!/다\.?$/.test(body)&&!sentimentPhrase(body))continue;
     // 12/14: a bond-market wire ('…국고채 금리가 장기물을 중심으로 하락 마감했다') was quoted as the stock article's cause.
     // A quote about rates or bonds that never names an index or a stock is skipped for the next one.
     if(/국고채|채권|국채|금리가|금리는/.test(body)&&!/코스피|코스닥|주가|지수|종목|주식/.test(body))continue;
-    return {publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})};
+    out.push({publisher,body:body.replace(/\.$/,''),...(p.source?.url?{url:p.source.url}:{})});
   }
-  return null;
+  return out;
+}
+function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
+  const all=quotes(view);
+  return (change!==null?all.find(item=>leadCause(item.body,change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
 }
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
 function reportSentence(section:ArticleDeepSection|undefined,company:string):string {
@@ -132,7 +157,7 @@ export function koreaCauseLine(body:string,change:number):boolean {
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
 export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
-  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view),fxv=fx(view),s=streak(view),high=tenDay(view);
+  const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view,indexes(view).kospi?.change??null),fxv=fx(view),s=streak(view),high=tenDay(view);
   const day=Number((view.sessionDate??view.issueDate).slice(8,10));
   const lead=flow.slice().sort((a,b)=>Math.abs(b.eok)-Math.abs(a.eok))[0];
   const paragraphs:string[]=[],dek:string[]=[];
@@ -168,12 +193,12 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&koreaCauseLine(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
+    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;
     const strong=index>=0?sorted.slice(0,2):sorted.slice(-2).reverse();
-    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…검색 상위 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
+    stockHead=`${strong.map(row=>row.name).join('·')} ${index>=0?'강세':'약세'}…투자자 관심 ${rows.length}종목 ${up===rows.length?'모두 올라':down===rows.length?'모두 내려':`중 ${up}종목 상승`}`;
     // MOT-060 (Luin DISAGREE 2026-12-01): Naver's daily row keeps moving with after-hours trading after 15:30, so the
     // price is not a verified regular-session close. No won price is printed; changes are stated at writing time.
     // Luin 2026-12-02: when some stocks have a proven KRX close and others do not, the proven ones are written as closes
@@ -187,7 +212,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`;
     // A row whose basis differs from the paragraph's names its own (Luin 2026-12-04: no borrowed time).
     const shared=sharedBasis(body),own=(row:Stock)=>body.includes(row)&&shared?'':`, ${basisLabel(row)}`;
-    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ');
+    const list=(items:Stock[])=>items.map(row=>`${row.name}(${signed(row.change)}${own(row)})`).join(', ');
     const restBeat=(index>=0?beat.slice(2):beat),restLag=(index>=0?lag:lag.slice(0,-2));
     const groups:Array<[Stock[],string]>=index>=0
       ?[[restBeat,'도 지수보다 많이 올랐다'],[restLag.filter(row=>row.change>0),'@ 지수 상승률에는 못 미쳤다'],[restLag.filter(row=>row.change===0),'@ 보합으로 마쳤다'],[restLag.filter(row=>row.change<0),'@ 내렸다']]
@@ -214,10 +239,12 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   if(fxv){
     fxHead=fxv.diff!==null?`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`:null;
     const foreign=flow.find(item=>/외국인/.test(item.actor));
-    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.${foreign&&fxv.diff!==null&&((foreign.eok>0)===fxv.down)?` 외국인 ${foreign.eok>0?'순매수와 원화 강세':'순매도와 원화 약세'}가 같은 날 나타났다.`:''}`;
+    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
-  const closing=foreign&&lead&&lead.actor===foreign.actor?`다음 거래일에는 외국인 ${foreign.eok>0?'매수세':'매도세'}가 이어질지가 관심이다.`:null;
+  // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
+  // schedule collected by the weekly article (12/19); without one the article ends on the facts.
+  const closing:string|null=scheduleClosing(view.nextSchedule);
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
@@ -349,7 +376,45 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
   // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
   const unique=[...new Set(out)],cause=(line:string)=>usCauseLine(view,line);
+  if(!unique.length){const wire=usWireQuote(view);return wire?[wire]:[]}
   return [...unique.filter(cause),...unique.filter(line=>!cause(line))].slice(0,2);
+}
+// MO-79 (12/13 유입 분석): the 12/11 session (Saturday KST) had no broker close note, so the article printed no reason at all
+// while us-causes held three wire close lines ('뉴시스는 “미국 증시는 11일(현지시각) 유가하락과 함께 … 반등했다”고 전했다').
+// Only when no broker quote is left, one complete wire line about the US market of this session is carried, verbatim and
+// attributed ('…고 전했다'). It is never the lead cause (that stays a broker line, #200), never another market or a forecast.
+const US_WIRE_REJECT=/코스피|코스닥|국내 ?증시|한국 ?증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|전망|예상|오늘 ?밤|금일|가능성|할 것/;
+export function usWireQuote(view:USMarketDailyViewModel):string|null {
+  const day=Number(usSessionDate(view).slice(8,10));
+  for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
+    const m=p.text.match(/^(\S+?)(?:은|는) “([^”]{20,})”(?:이라고|라고|고) 전했다\.?$/);if(!m||/증권|투자|리서치|자산/.test(m[1]!))continue;
+    // A wire lead starts with its dateline and byline ('(뉴욕=연합뉴스) 김연숙 특파원 = '); the quote is the sentence after it.
+    const body=m[2]!.replace(/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/,'').replace(/\.$/,'').trim();
+    if(body.length<20||body.length>200||/\.\.|…/.test(body)||truncatedClause(body)||!/다$/.test(body))continue;
+    if(US_WIRE_REJECT.test(body)||!/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body))continue;
+    const dated=body.match(/(\d{1,2})일\s*\(현지\s*시[각간]\)/);if(dated&&Number(dated[1])!==day)continue;
+    // Review fe7d36e: a recap of an earlier session ('전날 미국 증시는…', '지난주…') or an opening ('하락 출발') is not this close.
+    if(/^(?:전날|전일|지난주|지난\s|어제)|출발했다$|출발하/.test(body))continue;
+    if(!usWireDirectionAgrees(view,body))continue;
+    return `${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
+  }
+  return null;
+}
+// Review fe7d36e: the wire line's final move must match the measured indexes. '혼조' needs a mixed day, '일제히'/'3대 지수' needs
+// all three the same way, and an up (down) close needs at least one index up (down). No measured indexes means no line.
+const WIRE_UP=/상승|급등|강세|반등|오름|올라|올랐|오른|뛰었|치솟/,WIRE_DOWN=/하락|급락|약세|반락|내림|밀려|떨어|내렸|내린|미끄러/;
+function usWireDirectionAgrees(view:USMarketDailyViewModel,body:string):boolean {
+  const main=usIndexes(view).filter(item=>item.key!=='russell-2000');if(main.length!==3)return false;
+  const up=main.filter(item=>item.change>0).length,down=main.filter(item=>item.change<0).length;
+  if(/혼조/.test(body))return up>0&&down>0;
+  // Review 66a697c: the closing verb decides ('…금리 상승 부담에 3대 지수가 일제히 내렸다' is down), so the verb stems are
+  // included; phrases whose direction the last word does not give ('반등에 실패', '상승분을 반납', '낙폭 만회') are refused.
+  if(/실패|반납|만회|줄였|줄이며|축소/.test(body))return false;
+  const words=[...body.matchAll(new RegExp(`${WIRE_UP.source}|${WIRE_DOWN.source}`,'g'))].map(match=>match[0]),last=words.at(-1);
+  if(!last)return false;
+  const isUp=WIRE_UP.test(last);
+  if(/일제히|3대 (?:대표)?지수|모두/.test(body))return isUp?up===3:down===3;
+  return isUp?up>0:down>0;
 }
 // A quote that states why the US indexes moved this session (review 71b0af78): it names a US index, gives a cause before it,
 // moves the same way as every one of the three indexes, is not about another market, and is not a forecast or a recap.
@@ -360,7 +425,7 @@ const US_CAUSE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DA
 const US_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
 function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
   // '이에 …' points back to a sentence the lead does not carry (review 2550fc6).
-  const body=line.match(/"([^"]+)"/)?.[1];if(!body||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
+  const body=line.match(/"([^"]+)"/)?.[1];if(!body||/전했다\.$/.test(line)||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;
   const at=body.search(US_INDEX_WORD);if(at<=0)return false;
   // A cause clause ends before the index name: '…우려가 재부각되며 3대 지수', '…시사에 3대 지수'.
   if(!/(?:에|며|면서|으로|로|여파|영향|속)\s/.test(body.slice(0,at)+' '))return false;
