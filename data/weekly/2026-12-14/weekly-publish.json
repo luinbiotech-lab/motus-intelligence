@@ -1,10 +1,10 @@
 {
   "identity": "weekly|2026-12-14",
   "runDate": "2026-12-20",
-  "state": "HOLD",
-  "reasons": [
-    "WEEKLY_CALENDAR_NOT_ON_NEXT_WEEK"
-  ],
-  "title": "주간 증시 전망(12/21~12/25)｜주요 일정…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "postId": "2866145204919219323",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+  "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
+  "pdf": "https://drive.google.com/file/d/1O7AMHQvg10m89dXaccEJ2DV4h497aSW5/view?usp=drivesdk",
+  "publishCallCount": 1
 }
