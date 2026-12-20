@@ -1,0 +1,273 @@
+{
+ "state": "MEASURED",
+ "at": "2026-12-20T04:47:59.094Z",
+ "site": "https://motusnova.blogspot.com/",
+ "aiPerformance": {
+  "state": "BLOCKED",
+  "reason": "NO_API_ENDPOINT"
+ },
+ "errors": [],
+ "crawl": [
+  {
+   "date": "2026-12-06",
+   "InIndex": 4,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 4,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-07",
+   "InIndex": 7,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 7,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-08",
+   "InIndex": 8,
+   "CrawledPages": 2,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 8,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-09",
+   "InIndex": 8,
+   "CrawledPages": 0,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 8,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-10",
+   "InIndex": 10,
+   "CrawledPages": 3,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 10,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-11",
+   "InIndex": 11,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 11,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-12",
+   "InIndex": 12,
+   "CrawledPages": 2,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 12,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-13",
+   "InIndex": 14,
+   "CrawledPages": 0,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 14,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-14",
+   "InIndex": 15,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 15,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-15",
+   "InIndex": 16,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 16,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-16",
+   "InIndex": 16,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 17,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-17",
+   "InIndex": 17,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 18,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-18",
+   "InIndex": 18,
+   "CrawledPages": 11,
+   "CrawlErrors": 1,
+   "InLinks": 0,
+   "Code2xx": 19,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 1,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-19",
+   "InIndex": 19,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 20,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  }
+ ],
+ "traffic": [
+  {
+   "date": "2026-12-05",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-06",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-07",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-08",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-09",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-10",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-11",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-12",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-13",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-14",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-15",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-16",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-17",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-18",
+   "Clicks": 0,
+   "Impressions": 0
+  }
+ ],
+ "summary": {
+  "inIndex": 19,
+  "crawledPages": 1,
+  "crawlDate": "2026-12-19",
+  "clicks7d": 0,
+  "impressions7d": 0
+ }
+}
