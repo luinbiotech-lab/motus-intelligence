@@ -1,0 +1,1693 @@
+{
+  "date": "2026-12-21",
+  "articlesDay": "2026-12-20",
+  "collectedAt": "2026-12-21T04:41:27.044Z",
+  "pageviews": {
+    "state": "PASS",
+    "capturedAt": "2026-12-21T04:41:28.273Z",
+    "allTime": 2519,
+    "sevenDays": 218,
+    "thirtyDays": 1264,
+    "previous": {
+      "capturedAt": "2026-12-20T04:41:44.423Z",
+      "allTime": 2470
+    },
+    "sincePrevious": {
+      "views": 49,
+      "hours": 24
+    }
+  },
+  "articles": {
+    "state": "PASS",
+    "count": 1
+  },
+  "searchConsole": {
+    "state": "PASS",
+    "range": [
+      "2026-12-13",
+      "2026-12-21"
+    ],
+    "dataState": "all",
+    "lastDataDate": "2026-12-20",
+    "pageRows": 1,
+    "pages": [
+      {
+        "page": "https://motusnova.blogspot.com/2026/10/nasdaq.html",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9,
+        "dates": [
+          "2026-12-20"
+        ],
+        "variants": [
+          "https://motusnova.blogspot.com/2026/10/nasdaq.html"
+        ]
+      }
+    ],
+    "topQueries": []
+  },
+  "indexStatus": {
+    "state": "PASS",
+    "sitemaps": [
+      {
+        "path": "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+        "lastSubmitted": "2026-12-21T04:29:00.892Z",
+        "lastDownloaded": "2026-12-21T04:29:02.157Z",
+        "isPending": false,
+        "errors": "0",
+        "warnings": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "65",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://motusnova.blogspot.com/sitemap.xml",
+        "lastSubmitted": "2026-12-21T04:28:57.084Z",
+        "lastDownloaded": "2026-12-21T04:28:58.761Z",
+        "isPending": false,
+        "errors": "0",
+        "warnings": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "129",
+            "indexed": "0"
+          }
+        ]
+      }
+    ],
+    "sitemapFreshness": {
+      "state": "FRESH",
+      "lastDownloaded": "2026-12-21T04:29:02.157Z",
+      "hours": 0.3,
+      "maxHours": 48,
+      "checkedAt": "2026-12-21T04:47:27.716Z"
+    },
+    "inspected": 57,
+    "indexed": 2,
+    "inspectionSummary": {
+      "total": 57,
+      "measured": 57,
+      "unmeasured": 0,
+      "byReason": {},
+      "retried": 0,
+      "recoveredByRetry": 0
+    },
+    "carriedIndexed": {
+      "count": 2,
+      "inspected": 0,
+      "urls": [
+        {
+          "url": "https://motusnova.blogspot.com/",
+          "lastPassDate": "2026-12-20"
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+          "lastPassDate": "2026-12-20"
+        }
+      ]
+    },
+    "inspections": [
+      {
+        "url": "https://motusnova.blogspot.com/",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-02T12:40:33Z",
+        "googleCanonical": "https://motusnova.blogspot.com/",
+        "userCanonical": "https://motusnova.blogspot.com/",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/?m=1",
+          "https://motusnova.blogspot.com/2026/10/13-ai.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-13T08:00:13Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-05T14:35:59Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-05T14:35:44Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-05T14:36:34Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/3-58.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-05T14:36:45Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+        "source": "fixed",
+        "attempts": 1,
+        "verdict": "PASS",
+        "coverageState": "제출되고 색인이 생성되었습니다.",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-02T14:10:53Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/11/20-33.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/11/20-33.html",
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+        "source": "article",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:15:04Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:49:10Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:48:48Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T15:56:21Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:51:53Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default?alt=atom"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:13:05Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:43:13Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T13:46:39Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:39:02Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:40:30Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:47:12Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default",
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T13:45:38Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-17T14:40:45Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-16T13:57:24Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/31-ai.html",
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-16T15:11:49Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-16T15:25:25Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+        "referringUrls": [
+          "https://luinbiotech-lab.github.io/motus-intelligence/",
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-15T15:10:12Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-14T15:02:08Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-14T13:36:03Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T07:58:34Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T06:40:41Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T07:58:18Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html"
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T05:59:16Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T07:26:09Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T08:06:56Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T08:02:49Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:57:22Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-11T06:06:04Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T16:55:12Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/78-ai.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/78-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-12-20T18:28:24Z",
+        "googleCanonical": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-07T12:31:04Z",
+        "referringUrls": [
+          "https://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-06T15:53:43Z",
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12-11-3-87.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai_01316040356.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-06T15:53:48Z",
+        "referringUrls": [
+          "http://motusnova.blogspot.com/feeds/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-06T15:52:42Z",
+        "referringUrls": [
+          "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-04T10:45:01Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/32-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-03T12:19:05Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-03T12:16:21Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-03T12:19:04Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-03T12:33:48Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-03T12:33:28Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-01T13:29:25Z",
+        "referringUrls": [
+          "http://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/38-ai.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-01T13:29:01Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-01T13:29:25Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/11-30-621-522117-1-64.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-01T13:45:28Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/1130124royal-bank-of-canada-67-09.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-12-01T13:46:29Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/11-27-434-491568-1-43.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "리디렉션 오류",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "REDIRECT_ERROR",
+        "lastCrawlTime": "2026-11-30T05:16:45Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
+      },
+      {
+        "url": "https://motusnova.blogspot.com/2026/11/11-26-029-471121-1-05.html",
+        "source": "recent",
+        "attempts": 1,
+        "verdict": "NEUTRAL",
+        "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
+        "referringUrls": [
+          "https://www.blogger.com/feeds/3015267553244608361/posts/default"
+        ]
+      }
+    ],
+    "fixedSample": {
+      "paths": [
+        "/",
+        "/2026/11/3-70.html",
+        "/2026/11/062-5683-1-09.html",
+        "/2026/11/amd-37-ai.html",
+        "/2026/11/359-5648-1-31.html",
+        "/2026/11/3-58.html",
+        "/2026/11/20-33.html"
+      ],
+      "chains": [
+        {
+          "url": "https://motusnova.blogspot.com/",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgQUO_3yGNreotkGIi2oQ8RCbdSeUP53mTG7W9l_t_ppGP-hM07ICxn6eE6iuAKb1WsXUn6bEqLDnCUyAnJSWgFDYKaEi-y2wcHPnQE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/&q=EgQUO_3yGNveotkGIi2gltw1PHTXP15Qb7TFn71xaVMykUHl6K7IAqj2MQZcWVGWL2ShGh1GC3rleWcyAnJSWgFDYKnysqHnrubrGg"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgQUO_3yGNveotkGIi3tjTB61X_GTah6PmJNWCRHwC7vcvI1-Yc8O3wJEO6LjkhqIeHAnO3NhfzF4fMyAnJSWgFDYOPemo_Fj_GbGA"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/3-70.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-70.html&q=EgQUO_3yGNveotkGIi0rqJhF6QNWLZoCAK0ZvNOeBgIEONpjhYNBN0fIBByCKjiU6lrCtIiJK-9Ta64yAnJSWgFDYJWdz5np5diOCw"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/3-70.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html&q=EgQUO_3yGNzeotkGIi1UkjhJJcAbjVMAoYS8_EtTcwpPXYI5zlZ2q5Ok24vIwjMxNwt0ssEdG6p3vdkyAnJSWgFDYK-umpHL3vauqQE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/062-5683-1-09.html&q=EgQUO_3yGNzeotkGIi3Hi_JUJ_S48tdQl_YCwLrOWDdV6gQPT0LZcIbzXEUF68loZwSv-sVYZSP7DSQyAnJSWgFDYLrsytKc2rqNSA"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgQUO_3yGNzeotkGIi3J7LpB_1jDmBDMgyVYMn6xC9llMCzB6w0LBRtu97uLXkuzz934UNkAvnvjqs0yAnJSWgFDYOCXsdTPj4CA9wE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/amd-37-ai.html&q=EgQUO_3yGN3eotkGIi0JEKdb4QKF4Ql7lGSoIDySo539nXw5D9bpIhPqPWPtNWc5aJ2v9KDy6UettW0yAnJSWgFDYO3uwuzH1afHiwE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgQUO_3yGN3eotkGIi1pwW8kCa9i3fPyB8ArjFLML5OvNSEcqLjDVSVUBMpQLOcKTizVtPTMM-wEwWwyAnJSWgFDYL3F2rPfqqvacQ"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/359-5648-1-31.html&q=EgQUO_3yGN7eotkGIi0e_3Ch0NVOQn1YIbR1b2jqd4xRxkIhAAQMnv5QZ-VeylNJsAuMHV6mpVj2GP8yAnJSWgFDYICa7qnnwZikEA"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/3-58.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 200,
+              "location": null
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/3-58.html",
+          "measurement": "MEASURED",
+          "canonical": "https://motusnova.blogspot.com/2026/11/3-58.html"
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/3-58.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/3-58.html&q=EgQUO_3yGN7eotkGIi0hRcHy0Km4juFSHRSz7E7KHwAorqWbOtXYEFxjASqHnj5F53cCGnsqXS-U0FAyAnJSWgFDYOeSouDZm5rbvAE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/3-58.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+          "agent": "desktop",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgQUO_3yGN_eotkGIi3toXpxg1_35ovQdZA5CMLxoTYfS7glqAXUFY37GvFC-Cmq4y4Nzy1scItap0gyAnJSWgFDYLyPker_mNT3eg"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        },
+        {
+          "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+          "agent": "googlebot-smartphone",
+          "hops": [
+            {
+              "status": 302,
+              "location": "https://www.google.com/sorry/index?continue=https://motusnova.blogspot.com/2026/11/20-33.html&q=EgQUO_3yGN_eotkGIi0hFeP9GH54UP9M2TvEXdCZMmc0FTrgDeoMcxh5fVy9LYCYKdN7Jf2D65-v8X0yAnJSWgFDYOih0tb6icDs0wE"
+            }
+          ],
+          "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html",
+          "measurement": "RATE_LIMITED",
+          "reason": "GOOGLE_SORRY_REDIRECT",
+          "canonical": null
+        }
+      ],
+      "chainSummary": {
+        "total": 14,
+        "measured": 1,
+        "rateLimited": 13,
+        "errors": 0
+      }
+    }
+  },
+  "datalab": {
+    "state": "PASS"
+  },
+  "naverBlogSearch": {
+    "state": "PASS"
+  },
+  "ourArticles": [
+    {
+      "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
+      "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+      "labels": [
+        "주간 증시"
+      ],
+      "publishedKst": "2026-12-20 17:43",
+      "features": {
+        "textLength": 3317,
+        "imageCount": 1,
+        "chartCount": 0,
+        "headingCount": 8,
+        "tableCount": 3,
+        "linkCount": 22
+      },
+      "keywords": [
+        "주간 증시 전망",
+        "이번주 증시 전망"
+      ],
+      "searchConsole": [],
+      "datalab": [
+        {
+          "keyword": "주간 증시 전망",
+          "series": [
+            [
+              "2026-12-07",
+              29.84496
+            ],
+            [
+              "2026-12-08",
+              3.87596
+            ],
+            [
+              "2026-12-09",
+              1.93798
+            ],
+            [
+              "2026-12-11",
+              1.93798
+            ],
+            [
+              "2026-12-12",
+              58.52713
+            ],
+            [
+              "2026-12-13",
+              100
+            ],
+            [
+              "2026-12-14",
+              29.84496
+            ],
+            [
+              "2026-12-15",
+              4.26356
+            ],
+            [
+              "2026-12-16",
+              1.93798
+            ],
+            [
+              "2026-12-18",
+              2.71317
+            ],
+            [
+              "2026-12-19",
+              53.87596
+            ],
+            [
+              "2026-12-20",
+              93.79844
+            ]
+          ]
+        },
+        {
+          "keyword": "이번주 증시 전망",
+          "series": [
+            [
+              "2026-12-07",
+              6.20155
+            ],
+            [
+              "2026-12-13",
+              5.03875
+            ],
+            [
+              "2026-12-14",
+              3.10077
+            ],
+            [
+              "2026-12-19",
+              1.93798
+            ],
+            [
+              "2026-12-20",
+              9.68992
+            ]
+          ]
+        }
+      ],
+      "competitors": [
+        {
+          "keyword": "주간 증시 전망",
+          "top": [
+            {
+              "rank": 1,
+              "title": "12월 21일 주간증시전망｜나스닥 5.51% 반등, 코스피 5,150선과 미국 PCE ....",
+              "link": "https://blog.naver.com/rickybae/224524554230",
+              "blogger": "봉식이의 주식맛집",
+              "bloggerLink": "https://blog.naver.com/rickybae",
+              "postdate": "20261221",
+              "description": "가를 전망이다. ────────────────────  봉식이와 봉마담의 대화 공항 라운지에서 봉식이가 태블릿에 뜬 주간 증시 성적표를 보며 귀를 쫑긋 세운다. 봉식이: 산타랠리... ",
+              "features": {
+                "textLength": 4913,
+                "imageCount": 7,
+                "chartCount": 0,
+                "headingCount": 0,
+                "tableCount": 0,
+                "linkCount": 11
+              }
+            },
+            {
+              "rank": 2,
+              "title": "12월 셋째 주 주간 증시 결산과 12월 21일 국내 증시 전망, 반도체·거....",
+              "link": "https://blog.naver.com/zzangchicken/224524551487",
+              "blogger": "오늘도 맛있는 하루",
+              "bloggerLink": "https://blog.naver.com/zzangchicken",
+              "postdate": "20261221",
+              "description": "관련 뉴스 ① 美 반도체·AI 랠리와 코스피 전망 (12월 17일 보도) 2. 코스피·코스닥 주간 증시 결산 코스피는 5,150.48로 마감해 주간 1.70% 올랐고 코스닥은 746.92로 주간 5.52% 상승했습니다. 주 중반... ",
+              "features": {
+                "textLength": 6604,
+                "imageCount": 1,
+                "chartCount": 0,
+                "headingCount": 11,
+                "tableCount": 9,
+                "linkCount": 4
+              }
+            },
+            {
+              "rank": 3,
+              "title": "12월 21일 주간 증시 전망｜나스닥 반등, 코스피는 외국인 수급, 미국....",
+              "link": "https://blog.naver.com/ksfeel/224524543667",
+              "blogger": "오늘은......",
+              "bloggerLink": "https://blog.naver.com/ksfeel",
+              "postdate": "20261221",
+              "description": "12월 21일 주간 증시 전망｜나스닥은 5.5% 올랐는데, 코스피는 바로 따라갈까요? 26년 12월 21일 국내 증시 개장 전 기준 지난주 미국 증시를 정리하면서 눈에 들어온 건 나스닥 상승률보다 마이크론... ",
+              "features": {
+                "textLength": 2399,
+                "imageCount": 1,
+                "chartCount": 0,
+                "headingCount": 0,
+                "tableCount": 0,
+                "linkCount": 1
+              }
+            },
+            {
+              "rank": 4,
+              "title": "[주간 증시전망] 12월 21일~25일｜미국 PCE 물가, AI 반도체 실적 개선, 1....",
+              "link": "https://blog.naver.com/bigbro2/224524586876",
+              "blogger": "부산달팽이 경제연구소",
+              "bloggerLink": "https://blog.naver.com/bigbro2",
+              "postdate": "20261221",
+              "description": "[주간 증시전망] 12월 21일~25일｜미국 PCE 물가, AI 반도체 실적 개선, 1,400억 달러의 연말 수급과 산타랠리 부산달팽이 경제연구소 2026년 12월 20일 일요일 안녕하세요. 천천히 쉽게 이해하는 경제, 부산달팽이... ",
+              "features": {
+                "textLength": 29636,
+                "imageCount": 0,
+                "chartCount": 0,
+                "headingCount": 17,
+                "tableCount": 46,
+                "linkCount": 0
+              }
+            },
+            {
+              "rank": 5,
+              "title": "12월 21~25일 주간 증시 전망 미국 PCE와 연말 수급, 산타랠리의 조건은....",
+              "link": "https://blog.naver.com/aimscap/224524948696",
+              "blogger": "AIMSCAP KOREA",
+              "bloggerLink": "https://blog.naver.com/aimscap",
+              "postdate": "20261221",
+              "description": "수급 기술주에서 시작된 매수세가 연휴 이후 다른 업종으로 이어지는가 #주간증시전망 #12월증시 #미국증시 #PCE물가지수 #근원PCE #연준금리 #미국국채금리 #산타랠리 #연말리밸런싱 #외국인수급 #AI반도체... ",
+              "features": {
+                "textLength": 3461,
+                "imageCount": 6,
+                "chartCount": 0,
+                "headingCount": 7,
+                "tableCount": 0,
+                "linkCount": 6
+              }
+            },
+            {
+              "rank": 6,
+              "title": "미국 11월 PCE 물가지표 발표와 크리스마스 주간 증시 전망",
+              "link": "https://blog.naver.com/ktevglee/224524531686",
+              "blogger": "ktevglee님의블로그",
+              "bloggerLink": "https://blog.naver.com/ktevglee",
+              "postdate": "20261221",
+              "description": "현재 시장 전문가들이 내놓은 전망치를 살펴보면, 유가와 식료품을 모두... ■ 성탄절 단축 거래 주간과 1950년 이후의 산타 랠리 통계 거시경제의 긴장된 환경 속에서도 뉴욕증시는 주 후반 들어 뚜렷한... "
+            },
+            {
+              "rank": 7,
+              "title": "12월 둘째주 주간 미국 증시 총정리 &amp; 다음 주 한국 증시 전망",
+              "link": "https://blog.naver.com/dksuny/224514515836",
+              "blogger": "ESSET & INVESTMENT",
+              "bloggerLink": "https://blog.naver.com/dksuny",
+              "postdate": "20261213",
+              "description": "25%포인트 올렸고, 2027년 말 금리 전망 중간값은 4.625%로 상향돼 내년 추가 인상 가능성이... 6️⃣ 한주간 미국증시동향 미국 3대 지수는 2주 연속 하락했습니다. 주 후반 AI 자금난과 근원 CPI... "
+            },
+            {
+              "rank": 8,
+              "title": "[주간 증시 전망] 2026년 12월 4주차(12/20–12/26): 코스피 5,150선 출발, '....",
+              "link": "https://blog.naver.com/jmjun0823_/224523090970",
+              "blogger": "혜안",
+              "bloggerLink": "https://blog.naver.com/jmjun0823_",
+              "postdate": "20261219",
+              "description": "첨부파일 2026년 12월 4주차 주간 증시 전략 보고서.md.pdf ※ 본 정보는 2026년 12월 18일 기준 시장... (12/20~12/26) 증시 전망 원문의 16대 핵심 명제를 21년 장기 패널(2006~2026)과 2,000경로 몬테카를로 Python-R... "
+            },
+            {
+              "rank": 9,
+              "title": "연말 코스피 반등 가능할까? 미국 물가·한국 수출실적에 달린 산타....",
+              "link": "https://blog.naver.com/luvllyn/224524690740",
+              "blogger": "luvllyn님의 블로그",
+              "bloggerLink": "https://blog.naver.com/luvllyn",
+              "postdate": "20261221",
+              "description": "국내 증시의 방향을 결정할 핵심 변수가 될 전망입니다. 과연 코스피는 연말 반등에 성공할 수... 주간 기준으로는 1.70% 상승했지만 장중 4,800선까지 밀리는 등 상당한 변동성을 보였습니다. 2026년 12월 18일... "
+            },
+            {
+              "rank": 10,
+              "title": "[12월 3주차 증시 결산] 미국 증시 3일 연속 급반등, 마이크론은 왜 하....",
+              "link": "https://blog.naver.com/stockscope/224523055804",
+              "blogger": "시장 분석 · 실전 매매 기록",
+              "bloggerLink": "https://blog.naver.com/stockscope",
+              "postdate": "20261219",
+              "description": "미국 증시에서는 정보기술 업종의 상승세가 가장 두드러졌습니다. 업종 당일 등락률 주간 등락률 정보기술 +1.69% +7.82% 유틸리티... 성장 전망에 대한 불확실성 마이크론은 이러한 위험 요인을... "
+            }
+          ]
+        },
+        {
+          "keyword": "이번주 증시 전망",
+          "top": [
+            {
+              "rank": 1,
+              "title": "이번 주 증시 전망, 삼성전자·SK하이닉스 반등할까? 연말 증시 핵심 ....",
+              "link": "https://blog.naver.com/junekwon920/224524578834",
+              "blogger": "세상이야기",
+              "bloggerLink": "https://blog.naver.com/junekwon920",
+              "postdate": "20261221",
+              "description": "이번 주 코스피 전망과 산타랠리 가능성, 삼성전자와 SK하이닉스에 영향을 미칠 주요 경제 변수를... 미국의 향후 금리 전망과 글로벌 증시 방향에 영향을 줄 수 있는 주요 경제지표입니다.... ",
+              "features": {
+                "textLength": 2837,
+                "imageCount": 4,
+                "chartCount": 0,
+                "headingCount": 1,
+                "tableCount": 4,
+                "linkCount": 4
+              }
+            },
+            {
+              "rank": 2,
+              "title": "12월 23일 미국 GDP · PCE 물가 발표｜이번 주 한국·미국 증시 전망과 ....",
+              "link": "https://blog.naver.com/moneymoney000/224524563659",
+              "blogger": "돈나무 키우는 블로그",
+              "bloggerLink": "https://blog.naver.com/moneymoney000",
+              "postdate": "20261221",
+              "description": "■ 이번 주 증시 전망 핵심 요약 미국 GDP · PCE 물가 발표: 12월 23일 오후 10시 30분(한국시간) 미국... 이번 근원 PCE 물가 상승률의 시장 예상치는 3.3%입니다. 전체 PCE 물가가 둔화하더라도 근원 물가가... ",
+              "features": {
+                "textLength": 8554,
+                "imageCount": 15,
+                "chartCount": 0,
+                "headingCount": 0,
+                "tableCount": 10,
+                "linkCount": 28
+              }
+            },
+            {
+              "rank": 3,
+              "title": "카테고리: 국내증시 제목: [12월 20일 시황] 코스피 5,150·나스닥 +5.5% ....",
+              "link": "https://blog.naver.com/ahg9/224523597486",
+              "blogger": "ahg9",
+              "bloggerLink": "https://blog.naver.com/ahg9",
+              "postdate": "20261220",
+              "description": "휴장일인 일요일 아침에는 지난 한 주(12월 14~18일) 국내·미국 증시의 흐름을 짚어 보고, 성탄절 연휴가 낀 이번 주(12월 21~25일) 핵심 지표와 코스닥 상장 4종목 전략을 정리해 드리겠습니다. ■ 1.... ",
+              "features": {
+                "textLength": 2761,
+                "imageCount": 3,
+                "chartCount": 0,
+                "headingCount": 0,
+                "tableCount": 0,
+                "linkCount": 3
+              }
+            },
+            {
+              "rank": 4,
+              "title": "이번 주 증시 전망 4일장, 오늘 수출 지표랑 23일 PCE가 산타랠리 가른....",
+              "link": "https://blog.naver.com/investor-2/224524662275",
+              "blogger": "전업투자자의 주식기록",
+              "bloggerLink": "https://blog.naver.com/investor-2",
+              "postdate": "20261221",
+              "description": "증권가 전망은 NH투자증권은 이번 주 코스피 예상 범위를 4800~5800으로 제시했어요 범위가... 확인하는 주'로 봅니다 11거래일 연속 매도가 12일, 13일로 이어지는지 오늘 수출 숫자가 반도체 정점론을 얼마나... ",
+              "features": {
+                "textLength": 1526,
+                "imageCount": 7,
+                "chartCount": 0,
+                "headingCount": 6,
+                "tableCount": 0,
+                "linkCount": 7
+              }
+            },
+            {
+              "rank": 5,
+              "title": "코스피 5,000선 지켜낼까? 미국 증시 3일 연속 상승, 이번 주 반등을 ....",
+              "link": "https://blog.naver.com/hoho8435/224524607469",
+              "blogger": "콕이파 블로그",
+              "bloggerLink": "https://blog.naver.com/hoho8435",
+              "postdate": "20261221",
+              "description": "그렇다면 이번 주 국내 증시는 어떨까요? 개인적으로 이번 주는... 점에서 이번 PCE 발표가 시장에 미칠 충격은 이전보다 제한적일... 영향을 줄 수 있습니다. 이번 주에는 단순히 미국 반도체주가 상승하는지... ",
+              "features": {
+                "textLength": 4640,
+                "imageCount": 5,
+                "chartCount": 0,
+                "headingCount": 1,
+                "tableCount": 0,
+                "linkCount": 13
+              }
+            },
+            {
+              "rank": 6,
+              "title": "미국 증시 3일 연속 상승에도 코스피는 하락…중국 반도체 규제·일....",
+              "link": "https://blog.naver.com/cts780/224524569947",
+              "blogger": "데일리 머니브리핑",
+              "bloggerLink": "https://blog.naver.com/cts780",
+              "postdate": "20261221",
+              "description": "실제로 규제가 확대된다면 국내 반도체 기업에도 영향을 줄 수 있습니다. 특히 삼성전자와... 데일리 머니브리핑의 이번 주 증시 전망 이번 주 국내 증시는 단순히 미국 증시의 상승 여부만으로 판단하기... "
+            },
+            {
+              "rank": 7,
+              "title": "12월 21일 아침시황 나스닥 3일 연속 상승, 마이크론 급락에도 삼성전....",
+              "link": "https://blog.naver.com/stock_1216/224524584434",
+              "blogger": "오늘도 윤시담",
+              "bloggerLink": "https://blog.naver.com/stock_1216",
+              "postdate": "20261221",
+              "description": "지난 금요일 미국 증시와 이번 주 국내 증시에서 관심 있게... 실적 전망이 높아진 시장의 기대를 충분히 충족시키지 못하면서... 이번에는 마이크론의 하락이 반도체 업종 전체의 하락으로 이어지지... "
+            },
+            {
+              "rank": 8,
+              "title": "미국증시 주말 이슈 정리｜AI 투자 수익성 논란과 연준 금리 인상 우....",
+              "link": "https://blog.naver.com/sj7000/224515087991",
+              "blogger": "New World, New Life !!",
+              "bloggerLink": "https://blog.naver.com/sj7000",
+              "postdate": "20261214",
+              "description": "2026년 12월 14일 월요일 기준으로 지난주 미국증시는 기술주를... 마이크론의 실적과 향후 전망은 삼성전자와 SK하이닉스의 투자심리에도 영향을 줄 수 있습니다. 6. 이번 주 미국 경제지표에서 확인할... "
+            },
+            {
+              "rank": 9,
+              "title": "[12월 넷째 주 증시 브리핑] 이번 주 장 어떻게 흘러갈까? 산타랠리 ....",
+              "link": "https://blog.naver.com/lutzrei/224524559956",
+              "blogger": "우리들의 뉴스♡",
+              "bloggerLink": "https://blog.naver.com/lutzrei",
+              "postdate": "20261221",
+              "description": "것으로 전망됩니다. 반도체 '투 톱'의 자사주 매입이 지수 하단을 든든하게 방어해 주는 모습입니다. 3. 이번 주 체크 포인트 및 주요 일정 12월 넷째주 증시 체크포인트 및 주요일정 1) 반도체 수출통제 여파... "
+            },
+            {
+              "rank": 10,
+              "title": "코스피 5,150·원달러 1,343.5원…일본은행 1.5% 인상·23일 미 PCE, 이번 ....",
+              "link": "https://blog.naver.com/yeulmoo/224523575870",
+              "blogger": "봄이 아빠의 은퇴 생활",
+              "bloggerLink": "https://blog.naver.com/yeulmoo",
+              "postdate": "20261220",
+              "description": "코스피 5,150·원달러 1,343.5원…일본은행 1.5% 인상·23일 미 PCE, 이번 주 증시 4대 변수 안녕하세요! 2026년 12월 20일 일요일, 다음 주... 환율은 이번 주 1,340원 부근에서 등락할 것으로 전망됩니다.... "
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
