@@ -1,0 +1,32 @@
+// MOT-101 (2026-12-21): Anthropic's 'Expanding our safeguards on AI research' was headlined "앤트로픽, 모델 발표"
+// (10 characters, held by the editorial gate) because "how we train publicly released models, in order to …" was read as
+// an announcement of '모델', and 'safeguards' was not a security word, so the title fell to 'research'.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {summarizeAnnouncement} from '../src/operations/ai-announcement.js';
+import {classifyAIEvent,synthesizeEvidenceBoundAIEvent} from '../src/operations/ai-generic-synthesis.js';
+
+const title='Expanding our safeguards on AI research';
+// Key sentences of the official page (2026-12-18), shortened.
+const evidence='We are expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we have also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond current capabilities.';
+
+test('an adjectival "publicly released models" is not an announcement of 모델',()=>{
+  const summary=summarizeAnnouncement({title,evidence});
+  assert.ok(!summary||!summary.what.includes('모델'),JSON.stringify(summary));
+  assert.equal(summarizeAnnouncement({title:'x',evidence:'Today we released models for many tasks and more of them later this year.'}),null,'a bare generic noun is not an announced item');
+});
+
+test('safeguards classify as security, so the headline is the security topic, not "모델 발표"',()=>{
+  assert.equal(classifyAIEvent(title,evidence)?.type,'security');
+  const event=synthesizeEvidenceBoundAIEvent({topicId:'an',publisher:'Anthropic',sourceId:'anthropic-news',title,link:'https://www.anthropic.com/news/expanding-safeguards-ai-research',publishedAt:'2026-12-18T00:00:00Z',evidence,basis:'OFFICIAL_PAGE'});
+  if(event){
+    assert.doesNotMatch(event.headline,/모델 발표/);
+    assert.doesNotMatch(event.facts.join(' '),/모델을 내놓았다/);
+    assert.ok(event.headline.length>=12,event.headline);
+  }
+});
+
+test('a real announcement still reads: "announced two open models" keeps 공개 모델',()=>{
+  const summary=summarizeAnnouncement({title:'x',evidence:'At the event, NVIDIA announced two open models for robots and vehicles. GR00T 2 is an open model that helps robots move.'});
+  assert.ok(summary?.what.some(text=>text.includes('공개 모델')),JSON.stringify(summary));
+});
