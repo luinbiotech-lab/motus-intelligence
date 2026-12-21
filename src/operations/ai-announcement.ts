@@ -41,6 +41,7 @@ const GLOSSARY:Array<[string,string]>=[
   ['datasets','데이터셋'],['dataset','데이터셋'],['citations','인용'],['citation','인용'],['vehicles','차량'],['vehicle','차량'],['simulation','시뮬레이션'],['factories','공장'],['factory','공장'],
   ['plugin','플러그인'],['platform','플랫폼'],['api','API'],['sdk','SDK'],['open','공개'],['research','연구용'],['small','소형'],['coding','코딩'],['reasoning','추론'],['speech','음성'],['video','영상'],['image','이미지'],['images','이미지'],
 ];
+const GENERIC=new Set(['모델','도구','기능','에이전트','칩','로봇','플랫폼','데이터셋','차량','공장','이미지','영상','음성','연구용']);
 const DROP=new Set(['a','an','the','new','its','our','their','two','three','several']);
 // 'help(s) <who> <verb phrase>' purposes; the who-word becomes '…의'.
 const WHO:Record<string,string>={scientists:'과학자',researchers:'연구자',developers:'개발자',enterprises:'기업',businesses:'기업',customers:'고객',users:'사용자',teams:'팀',engineers:'엔지니어',doctors:'의사',students:'학생'};
@@ -84,9 +85,15 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
   // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
   for(const sentence of all.slice(0,4)){
-    const object=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i)?.[1];
-    if(!object)continue;
-    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko)what.push(ko)}
+    const verb=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i);
+    // 2026-12-21 (MOT-101): "how we train publicly released models, in order to …" (Anthropic, 'Expanding our safeguards on AI
+    // research') was read as an announcement of '모델' and headlined "앤트로픽, 모델 발표". A participle used as an adjective
+    // ('publicly released', 'previously announced', 'was launched') is not the announcement.
+    const before=verb?sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'':'';
+    if(!verb||/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before))continue;
+    const object=verb[1]!;
+    // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
+    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko))what.push(ko)}
     if(what.length){used.push(sentence);break}
   }
   // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.

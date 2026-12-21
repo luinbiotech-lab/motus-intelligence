@@ -22,7 +22,7 @@ export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'manu
 
 const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'infrastructure',pattern:/\b(?:data ?cent(?:er|re)s?|supercomput\w*|compute capacity|expands? compute|ai factor(?:y|ies)|gpu clusters?|gigawatts?|infrastructure|sovereign (?:ai|cloud)|compute for)\b/i},
-  {type:'security',pattern:/\b(?:secur\w*|safety|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse)\b/i},
+  {type:'security',pattern:/\b(?:secur\w*|safety|safeguards?|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse|misuse)\b/i},
   {type:'partnership',pattern:/\b(?:partner(?:s|ship|ships)?|collaborat\w*|teams? up|alliance|joins? forces|agreement with)\b/i},
   {type:'investment',pattern:/\b(?:invest(?:s|ment|ments|ing)?|funding|fund\b|commits? \$|\$\d[\d.,]* (?:billion|million|trillion))\b/i},
   {type:'education',pattern:/\b(?:literacy|skilling|upskill\w*|training programs?|skills? (?:training|programs?)|curricul\w*|educators?|teachers?|classrooms?|librar(?:y|ies))\b/i},
