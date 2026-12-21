@@ -1,0 +1,74 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-21T23:42:10.328Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-21:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+    "registeredAt": "2026-12-22T08:42:15+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-21:us",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-21:us|https://motusnova.blogspot.com/2026/12/12-21-3-54.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-21:us"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-21:us:sha256:e432be53856049b3f8b38139d334f41010e337a269a0e9e916a3b0a8fa94222d",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-21T23:42:10.328Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-21T23:42:10.328Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-21T23:42:10.328Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-22T08:42:15+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "4542679642299003612",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+  "publishedAt": "2026-12-22T08:42:15+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}
