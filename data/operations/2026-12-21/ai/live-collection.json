@@ -1,0 +1,14 @@
+{
+  "mode": "LIVE",
+  "sourceMode": "internal",
+  "date": "2026-12-21",
+  "observedDate": "2026-12-21",
+  "category": "AI_INTELLIGENCE",
+  "state": "HOLD",
+  "reasonCode": "editorial quality: title is not natural Korean-first editorial copy",
+  "verification": "REVIEW_REQUIRED",
+  "publishCallCount": 0,
+  "commerce": {
+    "enabled": false
+  }
+}

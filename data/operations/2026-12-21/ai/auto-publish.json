@@ -1,0 +1,21 @@
+{
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "title is not natural Korean-first editorial copy"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-21T03:34:11.246Z"
+  },
+  "reasonCodes": [
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "title is not natural Korean-first editorial copy"
+  ],
+  "reason": "verification is not VERIFIED; unresolved verification conflict; title is not natural Korean-first editorial copy",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
