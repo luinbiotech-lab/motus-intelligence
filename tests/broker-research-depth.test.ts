@@ -106,7 +106,7 @@ test('search ranking uses each stock’s own session close, not the live quote b
 
 test('U.S. attention prices each ticker on the covered session and collapses share classes',async()=>{
   const day=(date:string)=>Date.parse(date+'T20:00:00Z')/1000;
-  const spark=(symbol:string,closes:number[])=>({symbol,response:[{meta:{shortName:symbol+' Inc.',exchangeTimezoneName:'America/New_York'},timestamp:[day('2026-10-27'),day('2026-10-28'),day('2026-10-29')],indicators:{quote:[{close:closes}]}}]});
+  const spark=(symbol:string,closes:number[])=>({symbol,response:[{meta:{shortName:symbol+' Inc.',instrumentType:'EQUITY',exchangeTimezoneName:'America/New_York'},timestamp:[day('2026-10-27'),day('2026-10-28'),day('2026-10-29')],indicators:{quote:[{close:closes}]}}]});
   const fetcher=(async(input:RequestInfo|URL)=>{const url=decodeURIComponent(String(input));
     if(url.includes('/trending/'))return Response.json({finance:{result:[{quotes:[{symbol:'GOOG'},{symbol:'GOOGL'},{symbol:'NOW'}]}]}});
     if(url.includes('screener'))return Response.json({finance:{result:[{quotes:[{symbol:'NVDA',marketCap:5e12,quoteType:'EQUITY'}]}]}});

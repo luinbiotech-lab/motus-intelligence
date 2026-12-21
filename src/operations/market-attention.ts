@@ -112,12 +112,14 @@ export async function collectKoreaIndexSessions(sessionDate:string,fetcher:typeo
   return {rows,audit};
 }
 
-interface SparkResponse {spark?:{result?:Array<{symbol:string;response?:Array<{meta?:{shortName?:string;longName?:string;exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}>}}
+interface SparkResponse {spark?:{result?:Array<{symbol:string;response?:Array<{meta?:{shortName?:string;longName?:string;instrumentType?:string;exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}>}}
 function nyDate(seconds:number,zone='America/New_York'){return new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000))}
 
+/** `instrumentType` is Yahoo's own class for the symbol (EQUITY, ETF, MUTUALFUND, …); null when Yahoo did not say. */
+export interface SessionChange {name:string;close:number;changePct:number;instrumentType:string|null}
 /** Session change for each symbol from daily closes: the bar dated `sessionDate` against the bar before it. */
-export async function sessionChanges(symbols:string[],sessionDate:string,fetcher:typeof fetch=fetch,fetched:string[]=[]):Promise<Map<string,{name:string;close:number;changePct:number}>>{
-  const result=new Map<string,{name:string;close:number;changePct:number}>();
+export async function sessionChanges(symbols:string[],sessionDate:string,fetcher:typeof fetch=fetch,fetched:string[]=[]):Promise<Map<string,SessionChange>>{
+  const result=new Map<string,SessionChange>();
   for(let i=0;i<symbols.length;i+=20){
     const url=yahooSparkUrl(symbols.slice(i,i+20));const body=await json<SparkResponse>(fetcher,url);fetched.push(url);
     for(const item of body.spark?.result??[]){
@@ -128,7 +130,7 @@ export async function sessionChanges(symbols:string[],sessionDate:string,fetcher
       const meta=response?.meta,closedAt=meta?.regularMarketTime,afterClose=typeof closedAt==='number'&&nyDate(closedAt,zone)===sessionDate&&Number(new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',hourCycle:'h23'}).format(new Date(closedAt*1000)))>=16;
       const close=index>0?(typeof closes[index]==='number'?closes[index]:afterClose&&typeof meta?.regularMarketPrice==='number'?meta.regularMarketPrice:null):null;
       if(typeof close!=='number'||typeof previous!=='number'||!(close>0)||!(previous>0))continue;
-      result.set(item.symbol,{name:response?.meta?.shortName??response?.meta?.longName??item.symbol,close,changePct:(close-previous)/previous*100});
+      result.set(item.symbol,{name:response?.meta?.shortName??response?.meta?.longName??item.symbol,close,changePct:(close-previous)/previous*100,instrumentType:response?.meta?.instrumentType??null});
     }
   }
   return result;
@@ -144,13 +146,17 @@ export async function collectUSAttention(sessionDate:string,fetcher:typeof fetch
   const dedupe=(symbols:string[])=>{const seen=new Set<string>();return symbols.filter(symbol=>{const key=US_KOREAN_NAMES[symbol]??symbol;if(seen.has(key))return false;seen.add(key);return true})};
   const largeActive=active.filter(item=>(item.marketCap??0)>=20e9).map(item=>item.symbol);
   const symbols=dedupe([...trending.slice(0,12),...largeActive.slice(0,10)]),sectorSymbols=Object.keys(SECTOR_ETFS);
-  let changes=new Map<string,{name:string;close:number;changePct:number}>(),sectorChanges=new Map<string,{name:string;close:number;changePct:number}>();
+  let changes=new Map<string,SessionChange>(),sectorChanges=new Map<string,SessionChange>();
   const stockUrls:string[]=[],sectorUrls:string[]=[];
   try{if(symbols.length)changes=await sessionChanges(symbols,sessionDate,fetcher,stockUrls);for(const url of stockUrls)audit.push({sourceId:'yahoo:spark:stocks',url,status:'PASS',count:changes.size,error:null})}
   catch(error){audit.push({sourceId:'yahoo:spark:stocks',url:symbols.length?yahooSparkUrl(symbols.slice(0,20)):YAHOO_TRENDING,status:'FAILED',count:0,error:errorCode(error)})}
   try{sectorChanges=await sessionChanges(sectorSymbols,sessionDate,fetcher,sectorUrls);for(const url of sectorUrls)audit.push({sourceId:'yahoo:spark:sectors',url,status:'PASS',count:sectorChanges.size,error:null})}
   catch(error){audit.push({sourceId:'yahoo:spark:sectors',url:yahooSparkUrl(sectorSymbols),status:'FAILED',count:0,error:errorCode(error)})}
-  const stocks:USAttentionStock[]=symbols.flatMap(symbol=>{const change=changes.get(symbol);if(!change)return [];const trendingIndex=trending.indexOf(symbol),activeIndex=largeActive.indexOf(symbol),cap=active.find(item=>item.symbol===symbol)?.marketCap??null;return [{symbol,name:change.name.replace(/,? Inc\.?$|,? Corporation$|,? Corp\.?$|,? Inc$/,'').trim(),koreanName:US_KOREAN_NAMES[symbol]??null,changePct:change.changePct,close:change.close,date:sessionDate,trendingRank:trendingIndex>=0?trendingIndex+1:null,mostActiveRank:activeIndex>=0?activeIndex+1:null,marketCap:cap}]});
+  // Trending symbols can be mutual funds or ETFs (MOT-094: FSELX's NAV fell 13.31% on its capital-gain distribution date and
+  // was printed as a stock's '급락'). Only symbols Yahoo itself classes as EQUITY are stocks; an unstated class is excluded.
+  const notEquity=symbols.flatMap(symbol=>{const change=changes.get(symbol);return change&&change.instrumentType!=='EQUITY'?[`${symbol}=${change.instrumentType??'UNKNOWN'}`]:[]});
+  if(notEquity.length)audit.push({sourceId:'yahoo:trending:excluded-non-equity:'+notEquity.join(','),url:stockUrls[0]??YAHOO_TRENDING,status:'PASS',count:notEquity.length,error:null});
+  const stocks:USAttentionStock[]=symbols.flatMap(symbol=>{const change=changes.get(symbol);if(!change||change.instrumentType!=='EQUITY')return [];const trendingIndex=trending.indexOf(symbol),activeIndex=largeActive.indexOf(symbol),cap=active.find(item=>item.symbol===symbol)?.marketCap??null;return [{symbol,name:change.name.replace(/,? Inc\.?$|,? Corporation$|,? Corp\.?$|,? Inc$/,'').trim(),koreanName:US_KOREAN_NAMES[symbol]??null,changePct:change.changePct,close:change.close,date:sessionDate,trendingRank:trendingIndex>=0?trendingIndex+1:null,mostActiveRank:activeIndex>=0?activeIndex+1:null,marketCap:cap}]});
   const sectors:SectorMove[]=sectorSymbols.flatMap(symbol=>{const change=sectorChanges.get(symbol);return change?[{symbol,label:SECTOR_ETFS[symbol]!,changePct:change.changePct,date:sessionDate}]:[]}).sort((a,b)=>b.changePct-a.changePct);
   return {stocks,sectors,audit,stockUrls,sectorUrls};
 }
