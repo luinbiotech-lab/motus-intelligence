@@ -1,0 +1,79 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-21T08:11:48.480Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-22:korea",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+    "registeredAt": "2026-12-21T17:11:53+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-22:korea",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-22:korea|https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-22:korea"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-22:korea:sha256:8b9188a5ec8b38da52e5dfa8ee36667540aa0b932fca05d62abaca2a0c5d23b8",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-21T08:11:48.480Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-21T08:11:48.480Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-21T08:11:48.480Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-21T08:11:48.480Z",
+      "event": "PUBLIC_PAGE_RATE_LIMITED",
+      "detail": "HTTP 429; Blogger API published readback and content verification passed"
+    },
+    {
+      "at": "2026-12-21T17:11:53+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "8475649959972075066",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+  "publishedAt": "2026-12-21T17:11:53+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}

@@ -1,0 +1,20 @@
+{
+ "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+ "at": "2026-12-21T08:11:58.082Z",
+ "websub": [
+  {
+   "feed": "https://motusnova.blogspot.com/feeds/posts/default",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "feed": "https://motusnova.blogspot.com/atom.xml",
+   "status": 204,
+   "ok": true
+  }
+ ],
+ "bing": {
+  "state": "SUBMITTED",
+  "status": 200
+ }
+}
