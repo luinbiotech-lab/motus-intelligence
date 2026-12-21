@@ -22,7 +22,7 @@ export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'manu
 
 const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'infrastructure',pattern:/\b(?:data ?cent(?:er|re)s?|supercomput\w*|compute capacity|expands? compute|ai factor(?:y|ies)|gpu clusters?|gigawatts?|infrastructure|sovereign (?:ai|cloud)|compute for)\b/i},
-  {type:'security',pattern:/\b(?:secur\w*|safety|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse)\b/i},
+  {type:'security',pattern:/\b(?:secur\w*|safety|safeguards?|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse)\b/i},
   {type:'partnership',pattern:/\b(?:partner(?:s|ship|ships)?|collaborat\w*|teams? up|alliance|joins? forces|agreement with)\b/i},
   {type:'investment',pattern:/\b(?:invest(?:s|ment|ments|ing)?|funding|fund\b|commits? \$|\$\d[\d.,]* (?:billion|million|trillion))\b/i},
   {type:'education',pattern:/\b(?:literacy|skilling|upskill\w*|training programs?|skills? (?:training|programs?)|curricul\w*|educators?|teachers?|classrooms?|librar(?:y|ies))\b/i},
@@ -143,6 +143,9 @@ export function titleAvailableProduct(title:string):string|null {
   return name;
 }
 /** The product a post's title is about, if it names a known one. */
+/** 'X adds <product> in-region support in <place>' → '<product>'. */
+export function titleRegionalSupport(title:string):string|null {return title.match(/\badds ([A-Z][\w.-]*(?: [A-Z0-9][\w.-]*){0,3}) in-region (?:support|availability)\b/)?.[1]??null}
+export function isYearRecap(title:string):boolean {return /\byear in review\b|\b20\d\d highlights\b/i.test(title)}
 export function titleProduct(title:string):string|null {return title.match(PRODUCT)?.[0]??null}
 /** Wider availability of an existing model is not a product launch (#210, 12/11 AWS Claude Sonnet 5.5 in Japan). */
 export function availabilityAnalysis(product:string,place:string|null=null):string {
@@ -396,6 +399,8 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
   if(!classified)return null;
+  // 2026-12-21: a year-end recap ('Meta's 2026 Highlights', '2026 year in review') announces nothing new.
+  if(isYearRecap(input.title))return null;
   const partnerBlocked=partnerNotInTitle(input,classified);
   const company=companyKorean(input.publisher),type=TYPE_KO[classified.type];
   const places=findAll(text,PLACES),orgs=findAll(withoutApiMentions(text),COMPANIES).filter(name=>name!==company&&!company.startsWith(name)&&!name.startsWith(company));
@@ -443,6 +448,11 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   // MO-53: a body-only infrastructure/policy reading ranks below items whose title states the type, so it does not lead.
   const priority=(input.sourceId==='aws-whats-new'?-2:0)+(bodyOnly?-1:0);
   // Too little first-party detail to state anything beyond the headline: not an article item.
+  // 2026-12-21: 'Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)' is wider availability, not public-sector AI.
+  const regional=titleRegionalSupport(input.title);
+  if(regional)return {topicId:input.topicId,publisher:input.publisher,company,topic:`${regional} 이용 확대`,headline:`${company}, ${regional} 이용 확대`,
+    facts:[facts[0]!,`발표 제목은 ${place?`${place} `:''}리전 안에서 ${josa(regional,'을','를')} 지원한다는 내용이다.`],interpretation:availabilityAnalysis(regional,place),watch:TYPE_KO.launch.watch,
+    link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority};
   const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
   if(richness===0&&!announced)return null;
   // Only a product the title is about is named in the analysis ('Gemini 4 같은 제품' under an OpenAI post, 12/12).

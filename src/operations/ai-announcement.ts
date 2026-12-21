@@ -70,6 +70,12 @@ export function koreanNounPhrase(phrase:string):string|null {
   return out.length?out.join(' ').replace(/(\S+) \1/g,'$1'):null;
 }
 
+const BARE=new Set(GLOSSARY.filter(([english])=>!english.includes(' ')).map(([,korean])=>korean));
+/** Text before an '-ed' word: a determiner/preposition, or a manner adverb with no subject in front, makes it an adjective. */
+function isParticiple(before:string):boolean {
+  if(/\b(?:the|a|an|any|all|our|its|their|these|those|of|for|in|on|with)\s+$/i.test(before))return true;
+  return /\b(?:publicly|newly|previously|recently|already)\s+$/i.test(before)&&!/(?:\b(?:we|he|she|it|they|has|have|had|was|were|who|also|today)|\b[A-Z][\w.-]*)\s+(?:publicly|newly|previously|recently|already)\s+$/.test(before);
+}
 function sentences(text:string):string[] {
   return text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z“"])/).map(value=>value.trim()).filter(value=>value.length>=20);
 }
@@ -84,9 +90,13 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
   // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
   for(const sentence of all.slice(0,4)){
-    const object=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i)?.[1];
+    const found=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i);
+    // 2026-12-21: '… how we train publicly released models.' (Anthropic safeguards post) is a participle on a noun, not a release.
+    const object=found&&!isParticiple(sentence.slice(0,found.index))?found[1]:undefined;
     if(!object)continue;
     for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko)what.push(ko)}
+    // A bare category word ('모델') says nothing about what was announced: not a headline.
+    if(what.length===1&&BARE.has(what[0]!))what.length=0;
     if(what.length){used.push(sentence);break}
   }
   // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.
