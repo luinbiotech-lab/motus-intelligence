@@ -47,7 +47,7 @@ jobs:
         # answered 429 to all three tries (run 51059803644, 12/22). Checking first keeps the tag check off the rate limit.
         # Owner 2026-12-22 21:05 KST set GA4 G-YNMG66LK3L in Blogger. Checks the tag in public pages; the Data API part
         # runs only with a credential that has the analytics.readonly scope (else NOT_CONFIGURED / BLOCKED). Never fails the run.
-        timeout-minutes: 3
+        timeout-minutes: 5
         continue-on-error: true
         env:
           GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
