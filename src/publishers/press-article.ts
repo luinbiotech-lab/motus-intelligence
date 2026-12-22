@@ -234,6 +234,9 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가가 아니다.`)}
     const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
+    // MOT-061: the collected sentence naming a listed stock (korea-stocks-comment), only for stocks in this paragraph.
+    const reasons=((view.deepSections??[]).find(item=>item.key==='korea-stocks-comment')?.paragraphs??[]).map(p=>p.text).filter(text=>rows.some(row=>text.startsWith(`${row.name}(`)));
+    if(reasons.length)stockParagraphs.push(reasons.join(' '));
   }
   let fxHead:string|null=null,fxParagraph:string|null=null;
   if(fxv){
