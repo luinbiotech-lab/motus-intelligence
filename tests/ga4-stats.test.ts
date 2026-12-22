@@ -53,3 +53,22 @@ test('ga4: no post link found is NOT_TESTED, never PASS from the home page alone
   const f=(async()=>new Response(`<html>${TAG}</html>`)) as unknown as typeof fetch;
   assert.equal((await collect({env:{},fetch:f})).tag.state,'NOT_TESTED');
 });
+
+test('ga4: service-account key (GA4_SA_KEY) signs a JWT and reads channels and sources; no key material in the output',async()=>{
+  const {collect}=await load();
+  const {generateKeyPairSync,createVerify}=await import('node:crypto');
+  const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+  const pem=privateKey.export({type:'pkcs8',format:'pem'}).toString();
+  const env={GA4_SA_KEY:JSON.stringify({client_email:'luin-ga4-reader@p.iam.gserviceaccount.com',private_key:pem}),GA4_PROPERTY_ID:'123'};
+  let assertion='';
+  const report={rows:[{dimensionValues:[{value:'Organic Search'}],metricValues:[{value:'9'},{value:'8'}]}]};
+  const r=await collect({env,fetch:site(`<html>${TAG}<a href='https://motusnova.blogspot.com/2026/12/a.html'>x</a></html>`,(url,init)=>{
+    if(url.includes('oauth2')){assertion=new URLSearchParams(String(init?.body)).get('assertion')??'';return Response.json({access_token:'t'})}
+    return url.includes(':runReport')?Response.json(report):null;
+  })});
+  const [h,p,sig]=assertion.split('.');
+  assert.ok(createVerify('RSA-SHA256').update(`${h}.${p}`).verify(publicKey,Buffer.from(sig!,'base64url')));
+  assert.equal(JSON.parse(Buffer.from(p!,'base64url').toString()).scope,'https://www.googleapis.com/auth/analytics.readonly');
+  assert.equal(r.api.state,'MEASURED');
+  const text=JSON.stringify(r);assert.ok(!/PRIVATE KEY|"123"/.test(text),text);
+});

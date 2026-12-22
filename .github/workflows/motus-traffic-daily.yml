@@ -75,7 +75,8 @@ jobs:
         # runs only with a credential that has the analytics.readonly scope (else NOT_CONFIGURED / BLOCKED). Never fails the run.
         continue-on-error: true
         env:
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
           GA4_CLIENT_ID: ${{ secrets.GA4_CLIENT_ID }}
           GA4_CLIENT_SECRET: ${{ secrets.GA4_CLIENT_SECRET }}
           GA4_REFRESH_TOKEN: ${{ secrets.GA4_REFRESH_TOKEN }}
