@@ -30,3 +30,11 @@ test('a real announcement still reads: "announced two open models" keeps 공개 
   const summary=summarizeAnnouncement({title:'x',evidence:'At the event, NVIDIA announced two open models for robots and vehicles. GR00T 2 is an open model that helps robots move.'});
   assert.ok(summary?.what.some(text=>text.includes('공개 모델')),JSON.stringify(summary));
 });
+
+test('a qualifying adverb keeps a real announcement, and a later verb in the same sentence is still read (review 773cb2b)',()=>{
+  const officially=summarizeAnnouncement({title:'x',evidence:'At its event this week, NVIDIA officially announced open models for robots and vehicles.'});
+  assert.ok(officially?.what.some(text=>text.includes('공개 모델')),JSON.stringify(officially));
+  const later=summarizeAnnouncement({title:'x',evidence:'We have publicly released models before and today announced open models for robots.'});
+  assert.ok(later?.what.some(text=>text.includes('로봇용 공개 모델')),JSON.stringify(later));
+  assert.equal(summarizeAnnouncement({title:'x',evidence:'Since then we have changed how we train recently released models, in order to slow research.'}),null);
+});

@@ -85,15 +85,17 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
   // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
   for(const sentence of all.slice(0,4)){
-    const verb=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i);
     // 2026-12-21 (MOT-101): "how we train publicly released models, in order to …" (Anthropic, 'Expanding our safeguards on AI
     // research') was read as an announcement of '모델' and headlined "앤트로픽, 모델 발표". A participle used as an adjective
-    // ('publicly released', 'previously announced', 'was launched') is not the announcement.
-    const before=verb?sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'':'';
-    if(!verb||/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before))continue;
-    const object=verb[1]!;
-    // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
-    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko))what.push(ko)}
+    // ('publicly released', 'previously announced', 'was launched') is not the announcement. Adverbs that only qualify a real
+    // announcement ('officially announced', 'jointly unveiled') still count, and every verb in the sentence is tried, so
+    // "we have publicly released X and today announced Y" keeps Y (review 773cb2b).
+    for(const verb of sentence.matchAll(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?=\s+and\s+(?:today\s+|also\s+)?(?:announced|unveiled|introduced|launched|debuted|released)\b|\.|$)/gi)){
+      const before=sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'';
+      if(/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
+      // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
+      for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko))what.push(ko)}
+    }
     if(what.length){used.push(sentence);break}
   }
   // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.
