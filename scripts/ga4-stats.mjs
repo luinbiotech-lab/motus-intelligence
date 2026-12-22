@@ -9,7 +9,7 @@ const config=JSON.parse(readFileSync(new URL('../config/ga4.json',import.meta.ur
 const home=SITE.endsWith('/')?SITE:SITE+'/';
 
 export function tagState(html,id){
-  const loader=new RegExp(`googletagmanager\\.com/gtag/js\\?id=${id}`).test(html),config=new RegExp(`gtag\\(\\s*['"]config['"]\\s*,\\s*['"]${id}['"]`).test(html);
+  const loader=new RegExp(`googletagmanager\\.com/gtag/js\\?id=${id}(?![A-Z0-9])`).test(html),config=new RegExp(`gtag\\(\\s*['"]config['"]\\s*,\\s*['"]${id}['"]`).test(html);
   return {loader,config,present:loader||config};
 }
 async function page(url,fetch){
@@ -39,10 +39,13 @@ export function channelRows(report){
 export async function collect({env=process.env,fetch=globalThis.fetch,now=new Date()}={}){
   const out={at:now.toISOString(),measurementId:config.measurementId,tag:{},api:{state:'NOT_CONFIGURED'}};
   const homePage=await page(home,fetch);
-  const newest=(homePage.html.match(/href="(https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[^"#?]+\.html)"/)??[])[1];
+  // Blogger writes its links with single quotes (review b21d960); either quote is read. The first post link is a post page.
+  const newest=(homePage.html.match(/href=(['"])(https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[^'"#?]+\.html)\1/)??[])[2];
   const post=newest?await page(newest,fetch):null;
-  for(const [name,p] of [['home',homePage],['newestPost',post]])if(p)out.tag[name]={url:p.url,status:p.status,...tagState(p.html,config.measurementId),...(p.error?{error:p.error}:{})};
-  out.tag.state=Object.values(out.tag).every(t=>t.present)?'PASS':Object.values(out.tag).some(t=>t.status===200)?'FAIL':'NOT_TESTED';
+  for(const [name,p] of [['home',homePage],['postPage',post]])if(p)out.tag[name]={url:p.url,status:p.status,...tagState(p.html,config.measurementId),...(p.error?{error:p.error}:{})};
+  // PASS only when both pages were read and carry the tag; a page that was not read is NOT_TESTED, never PASS.
+  const pages=[out.tag.home,out.tag.postPage],read=pages.filter(t=>t&&t.status===200);
+  out.tag.state=read.some(t=>!t.present)?'FAIL':read.length===2?'PASS':'NOT_TESTED';
   let auth=null;try{auth=await token(env,fetch)}catch(e){auth={error:String(e.name??'ERROR')}}
   if(!auth)return out;
   if(auth.error){out.api={state:'FAILED',source:auth.source??null,error:auth.error};return out}
@@ -59,6 +62,6 @@ export async function collect({env=process.env,fetch=globalThis.fetch,now=new Da
 if(import.meta.url===`file://${process.argv[1]}`){
   const [dir]=process.argv.slice(2);
   try{const r=await collect();mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/ga4.json`,JSON.stringify(r,null,1)+'\n');
-    console.log(`ga4: tag ${r.tag.state} (home ${r.tag.home?.present} post ${r.tag.newestPost?.present}) api ${r.api.state}${r.api.error?' '+r.api.error:''}`);
+    console.log(`ga4: tag ${r.tag.state} (home ${r.tag.home?.present} post ${r.tag.postPage?.present}) api ${r.api.state}${r.api.error?' '+r.api.error:''}`);
   }catch(e){console.log(`::warning title=GA4 check failed::${e.code??e.name??'ERROR'}`)}
 }

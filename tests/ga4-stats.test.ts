@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-type Out={tag:{state:string;home?:{present:boolean};newestPost?:{present:boolean}};api:{state:string;error?:string;yesterday?:{channel:string;sessions:number}[]}};
+type Out={tag:{state:string;home?:{present:boolean};postPage?:{present:boolean}};api:{state:string;error?:string;yesterday?:{channel:string;sessions:number}[]}};
 const load=async()=>{const path='../../scripts/ga4-stats.mjs';return await import(path) as {collect:(a:{env:Record<string,string>;fetch:typeof fetch})=>Promise<Out>;tagState:(h:string,id:string)=>{present:boolean}}};
 const TAG='<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNMG66LK3L"></script><script>gtag(\'config\', \'G-YNMG66LK3L\');</script>';
 const HOME=`<html>${TAG}<a href="https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html">x</a></html>`;
@@ -22,7 +22,7 @@ test('ga4: tag found on home and newest post, no credential means API NOT_CONFIG
 test('ga4: a post without the tag fails the tag check',async()=>{
   const {collect}=await load();
   const r=await collect({env:{},fetch:site('<html>no tag</html>')});
-  assert.equal(r.tag.state,'FAIL');assert.equal(r.tag.newestPost?.present,false);
+  assert.equal(r.tag.state,'FAIL');assert.equal(r.tag.postPage?.present,false);
 });
 
 test('ga4: a token without the analytics scope is BLOCKED, not guessed',async()=>{
@@ -38,4 +38,18 @@ test('ga4: channel sessions are read when the scope is there',async()=>{
   const report={rows:[{dimensionValues:[{value:'Direct'}],metricValues:[{value:'4'},{value:'3'}]},{dimensionValues:[{value:'Organic Search'}],metricValues:[{value:'9'},{value:'8'}]}]};
   const r=await collect({env,fetch:site(`<html>${TAG}</html>`,url=>url.includes('oauth2')?Response.json({access_token:'t',scope:'https://www.googleapis.com/auth/analytics.readonly'}):url.includes(':runReport')?Response.json(report):null)});
   assert.equal(r.api.state,'MEASURED');assert.deepEqual(r.api.yesterday?.map(row=>row.channel),['Organic Search','Direct']);
+});
+
+test('ga4: Blogger single-quoted post link is followed; a post without the tag fails',async()=>{
+  const {collect}=await load();
+  const home=`<html>${TAG}<a href='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html'>x</a></html>`;
+  const f=(async(url:string)=>new Response(String(url).endsWith('/')?home:'<html>no tag</html>')) as unknown as typeof fetch;
+  const r=await collect({env:{},fetch:f});
+  assert.equal(r.tag.state,'FAIL');assert.equal(r.tag.postPage?.present,false);
+});
+
+test('ga4: no post link found is NOT_TESTED, never PASS from the home page alone',async()=>{
+  const {collect}=await load();
+  const f=(async()=>new Response(`<html>${TAG}</html>`)) as unknown as typeof fetch;
+  assert.equal((await collect({env:{},fetch:f})).tag.state,'NOT_TESTED');
 });
