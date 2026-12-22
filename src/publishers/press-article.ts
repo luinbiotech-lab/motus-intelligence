@@ -264,8 +264,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const parts=[buyers.length?clause(buyers,'순매수했다.'):'',sellers.length?clause(sellers,'순매도했다.'):''].filter(Boolean);
     // 12/22 length review: the KOSDAQ flows (same Naver trend API, same session) follow in the same form.
     const kq=flows({...view,investorFlows:view.kosdaqFlows??[]}),kqBuy=kq.filter(item=>item.eok>0).sort((a,b)=>b.eok-a.eok),kqSell=kq.filter(item=>item.eok<0).sort((a,b)=>a.eok-b.eok);
-    const kqParts=kq.length===3?[kqBuy.length?clause(kqBuy,'순매수했다.'):'',kqSell.length?clause(kqSell,'순매도했다.'):''].filter(Boolean):[];
-    if(parts.length)paragraphs.push(`유가증권시장에서 ${parts.join(' ')}${kqParts.length?` 코스닥시장에서는 ${kqParts.join(' ')}`:''}`);
+    // Review 474ee1f: subject marker 이/가 after '코스닥시장에서는' (no double topic marker), one sentence.
+    const subj=(list:Flow[],verb:string)=>list.length===1?`${josa(list[0]!.actor,'이','가')} ${eokWon(list[0]!.eok)}어치를 ${verb}`:`${list.slice(0,-1).map(item=>josa(item.actor,'과','와')).join(' ')} ${josa(list[list.length-1]!.actor,'이','가')} 각각 ${list.map(item=>eokWon(item.eok)).join(', ')}어치를 ${verb}`;
+    const kqText=kq.length===3?[kqBuy.length?subj(kqBuy,kqSell.length?'순매수했고,':'순매수했다.'):'',kqSell.length?subj(kqSell,'순매도했다.'):''].filter(Boolean).join(' '):'';
+    if(parts.length)paragraphs.push(`유가증권시장에서 ${parts.join(' ')}${kqText?` 코스닥시장에서는 ${kqText}`:''}`);
   }
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
