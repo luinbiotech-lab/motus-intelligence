@@ -136,13 +136,14 @@ import {hedge,watchLine} from '../src/publishers/press-article.js';
 import {AI_EVENT_TEMPLATES} from '../src/operations/ai-generic-synthesis.js';
 /** Every “…” quote in the article must appear verbatim inside a “…” quote of the view's attributed paragraphs. */
 function quotesFromView(view:{deepSections?:Array<{paragraphs:Array<{text:string}>}>}):string[] {return (view.deepSections??[]).flatMap(section=>section.paragraphs.flatMap(p=>[...p.text.matchAll(/“([^”]+)”/g)].map(m=>m[1]!)))}
-function printedQuotes(html:string):string[] {return [...html.replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').matchAll(/["“]([^"”]{8,})["”]/g)].map(m=>m[1]!)}
+function printedQuotes(html:string):string[] {return [...html.replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').matchAll(/["“]([^"”]{8,})["”]/g)].map(m=>m[1]!)}
 
 test('Luin 2026-12-01: every quote printed in the US and AI articles is verbatim from an attributed source quote; summaries are not quoted',()=>{
   for(const [view,html] of [[us(),renderUSPressArticle(us()).html],[ai(),renderAIPressArticle(ai()).html]] as const){
     const source=quotesFromView(view as never),printed=printedQuotes(html);
     assert.ok(printed.length>=2,'quotes are printed');
-    for(const quote of printed)assert.ok(source.some(original=>original.replace(/\.$/,'')===quote||original.startsWith(quote)),`not verbatim: ${quote}`);
+    // 12/22: a research list marker ('2)') is dropped before the verbatim sentence; nothing else may change.
+    for(const quote of printed)assert.ok(source.map(original=>original.replace(/^\d\)\s*/,'')).some(original=>original.replace(/\.$/,'')===quote||original.startsWith(quote)),`not verbatim: ${quote}`);
   }
   const text=renderUSPressArticle(us()).html;
   assert.doesNotMatch(text,/10월 PCE 물가는 전월대비 0\.3%/,'the iM증권 요약 line is not turned into a direct quote');

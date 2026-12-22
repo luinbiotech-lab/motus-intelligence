@@ -182,7 +182,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const run=s&&s.up===up&&s.days>=2?`${s.days}거래일 연속 ${s.up?'상승':'하락'}`:'',ten=high&&((high.mark==='높')===up)?`최근 ${high.days}거래일 종가 가운데 가장 ${high.mark}다`:'';
     const extra=run&&ten?` ${run}으로, ${ten}.`:run?` ${run}이다.`:ten?` ${ten}.`:'';
     const kq=kosdaq&&kosdaq.change!==null?` 코스닥지수는 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'오른':'내린'} ${ro(kosdaq.level)} 거래를 마쳤다.`:'';
-    paragraphs.push(`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.${extra}${kq}`);
+    // 12/22 length review: the press layout dropped the collected intraday range (korea-intraday). When the lead has not
+    // already told the session's swing, the range is stated as a fact after the close.
+    const range=!turned&&ki&&ki.low>0&&ki.high>ki.low&&ki.low<=ki.close&&ki.close<=ki.high&&Math.abs(ki.close-num(kospi.level))<0.005?` 장중에는 ${f2(ki.low)}에서 ${f2(ki.high)} 사이를 오갔다.`:'';
+    paragraphs.push(`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.${extra}${range}${kq}`);
     if(s&&s.up===up&&s.days>=2)dek.push(`${lead?`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}…`:''}${s.days===2?'이틀':s.days===3?'사흘':s.days===4?'나흘':`${s.days}거래일`}째 ${up?'올라':'내려'}${high&&((high.mark==='높')===up)?` ${high.days}거래일 중 ${up?'최고치':'최저치'}`:''}`);
     else if(lead)dek.push(`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}${kosdaq&&kosdaq.change!==null?`…코스닥 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'상승':'하락'}`:''}`);
   }
@@ -195,7 +198,13 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);}
+    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);
+    // 12/22 length review: a second outlet's cause quote (korea-causes) was collected but never printed. One more quote is
+    // added when it comes from another outlet, explains the move in the same direction and is not the same sentence.
+    // The session's own date ('21일 코스피가') and '3% 가까이' are read as the same day's move for this check only.
+    const sameDay=(body:string)=>body.replace(new RegExp(`(^|\\s)${day}일 `),'$1').replace(/([\d.]+)% 가까이 /,(all,n)=>kospi?.change!=null&&Number(n)>=Math.abs(kospi.change)?`${n}% `:all);
+    const change=kospi?.change??null,second=change===null?undefined:quotes(view).find(item=>item.publisher!==q.publisher&&/다$/.test(item.body)&&leadCause(sameDay(item.body),change)&&!item.body.includes(q.body)&&!q.body.includes(item.body));
+    if(second)paragraphs.splice(paragraphs.indexOf(line)+1,0,`${second.publisher}도 "${second.body}"${quotative(second.body)} 전했다.`);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){
     const index=kospi.change,sorted=rows.slice().sort((a,b)=>b.change-a.change),up=rows.filter(row=>row.change>0).length,down=rows.filter(row=>row.change<0).length;
@@ -815,7 +824,36 @@ function aiReports(view:AIIntelligenceDailyViewModel):string|null {
   const items=[...byBroker].map(([broker,list])=>list.length===1?`${josa(broker,'은','는')} ${list[0]!.company} 목표주가로 ${list[0]!.target}을 제시했다.`:`${josa(broker,'은','는')} ${list.slice(0,-1).map(item=>josa(item.company,'과','와')).join(' ')} ${list.at(-1)!.company} 목표주가를 각각 ${list.map(item=>item.target).join(', ')}으로 제시했다.`);
   return items.length?`AI 관련 종목 보고서도 나왔다. ${items.join(' ')}`:null;
 }
-export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];paragraphs:string[];newsHead:string|null;newsParagraphs:string[];keyPoints:string[]} {
+// 12/22 length review: the press layout printed none of the collected broker research (ai-broker-research), so AI articles
+// fell from about 1,900 to 550~880 Korean characters. Each report's AI-related quoted sentences are printed verbatim; market
+// recaps without an AI subject, truncated quotes and sentences already quoted in the article are left out.
+// The subject is read from a segment's first sentence (its heading), so a Korean-market recap that only mentions '반도체
+// 소부장' or '의료AI' further on is not printed as AI research. 'AI' must stand as its own word.
+// Review 10d56b9: a bare '반도체'/'메모리' heading is usually a Korean-session recap ('반도체 투톱 반등…', whose day-old facts
+// contradicted the article's own quotes), so only AI-specific words count, and index/market recaps are rejected outright.
+const AI_SUBJECT=/(?:^|[^가-힣A-Za-z])AI|인공지능|HBM|GPU|데이터센터|엔비디아|AI칩|클라우드|에이전트/;
+const MARKET_RECAP=/^(?:국내 양대 증시|국내 증시|뉴욕증시|뉴욕 증시|미국 시장|미국 증시|미 증시|3대 지수|코스피|코스닥|S&P500|나스닥|다우|여타 아시아)/;
+// A quote must end as a sentence ('…향후 AI 전력' was printed cut off, 12/4 KB증권), and a report's own introduction
+// ('…살펴보고자 한다', '…참관의 목적이다') is not analysis.
+const RESEARCH_END=/(?:다|함|음|임|됨|마감|전망|예상|지속|필요|유지|상승|하락|강세|약세|확대|축소|전환|기록|주목|부각|반등|급등|급락|우려|기대|체결|발표|제시|공개|통과|선임|지목|\)|%)$/;
+const RESEARCH_INTRO=/살펴보고자|알아보고자|목적이다|정리했다|점검해 보|다뤄 보/;
+const firstSentence=(text:string)=>text.split(/(?<=[다음함됨임]\.|\.)\s/)[0]??text;
+export function aiResearchParagraphs(view:AIIntelligenceDailyViewModel,printed:string[]):string[] {
+  const norm=(text:string)=>text.replace(/[.\s]+$/,'').replace(/\s+/g,' ').trim();
+  const seen=printed.flatMap(text=>[...text.matchAll(/["“]([^"”]+)["”]/g)].map(m=>norm(m[1]!))).filter(Boolean);
+  const out:string[]=[];
+  for(const p of (view.deepSections??[]).find(item=>item.key==='ai-broker-research')?.paragraphs??[]){
+    const m=p.text.match(new RegExp(`^(\\S+?)(?:은|는) (?:\\d+월 \\d+일 )?「(.+?)」(?: [가-힣]+ 리포트)?에서 ((?:“[^”]+”(?:, )?)+)(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));if(!m)continue;
+    const segs=[...m[3]!.matchAll(/“([^”]+)”/g)].map(q=>q[1]!.replace(/^\d\)\s*/,'').replace(/[.\s]+$/,'')).filter(seg=>seg.length>=15&&seg.length<=260&&!/\.\.|…/.test(seg)&&RESEARCH_END.test(seg)&&!truncatedClause(seg)&&!RESEARCH_INTRO.test(seg)&&!MARKET_RECAP.test(seg)&&AI_SUBJECT.test(firstSentence(seg))&&!seen.some(item=>item.includes(norm(seg))||norm(seg).includes(item))).slice(0,2);
+    if(!segs.length)continue;
+    seen.push(...segs.map(norm));
+    const last=segs.at(-1)!;
+    out.push(`${josa(m[1]!,'은','는')} 「${m[2]}」 보고서에서 ${segs.map(seg=>`"${seg}"`).join(', ')}${quotative(last)} ${m[4]}.`);
+    if(out.length>=3)break;
+  }
+  return out;
+}
+export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];paragraphs:string[];newsHead:string|null;newsParagraphs:string[];keyPoints:string[];researchParagraphs:string[]} {
   const {rows,session}=aiStocks(view),sorted=rows.slice().sort((a,b)=>b.change-a.change);
   const quotes=(view.deepSections??[]).filter(item=>item.key==='ai-issue').flatMap(item=>item.paragraphs.map(p=>wireQuote(p.text))).filter((text):text is string=>Boolean(text));
   // With the day's market issue explained by brokers, announcements are reported as facts only (2026-10-30 rule).
@@ -851,7 +889,7 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   // Without market data the first announcement leads the article.
   if(!paragraphs.length&&news.length)paragraphs.push(...news.shift()!);
   const keyPoints=[sorted.length?`AI 대표 종목: ${sorted.slice(0,1).concat(sorted.slice(-1)).map(row=>`${row.name} ${row.change>0?'+':row.change<0?'-':''}${pct2(row.change)}%`).join(', ')}.`:'',...view.issues.slice(0,2).map(issue=>`${issue.headline}.`)].filter(Boolean);
-  return {dek:dek.slice(0,2),paragraphs,newsHead:news.length?newsHead:null,newsParagraphs:news.flat(),keyPoints};
+  return {dek:dek.slice(0,2),paragraphs,newsHead:news.length?newsHead:null,newsParagraphs:news.flat(),keyPoints,researchParagraphs:aiResearchParagraphs(view,paragraphs)};
 }
 export function renderAIPressArticle(view:AIIntelligenceDailyViewModel):DailyMasterRenderResult {
   const text=aiPressText(view),{rows,session,section}=aiStocks(view);
@@ -866,6 +904,7 @@ export function renderAIPressArticle(view:AIIntelligenceDailyViewModel):DailyMas
     parts.push(figure('ai-stocks-figure',opsImage(image)||divergingSvg(rows.map(row=>({label:row.name,value:row.change})),'AI 대표 종목 등락률',`${label}, %`),`미국 상장 AI 대표 종목 ${rows.length}개의 ${label}${session?'(현지시간)':''} 등락률. 자료: 야후 파이낸스`));
   }
   if(text.newsHead&&text.newsParagraphs.length)parts.push(`<section data-section="ai-news">${H2(text.newsHead)}${text.newsParagraphs.map(p=>P(esc(p))).join('')}</section>`);
+  if(text.researchParagraphs.length)parts.push(`<section data-section="ai-research">${H2('증권가가 본 AI 산업')}${text.researchParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   parts.push(related(view.relatedPosts,'AI 인텔리전스'));
   parts.push(note(view.sources,'기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세'));
   return {html:wrap('ai-intelligence',view.title,parts),renderedSections:['press-head','lead','stocks','news','related','sources'],label:'AI 인텔리전스'};
