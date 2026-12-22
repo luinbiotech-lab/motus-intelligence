@@ -29,7 +29,7 @@ export function buildAIEditorialDecision(events:KoreanAIEvent[],search:PreRender
   // Owner 12/16 benchmark ("AI가 쓴 것처럼 작성하면 안 된다"): '…, 구글 움직임까지 읽기' was a fixed tail that said nothing
   // about the second item (12/16·12/17 titles). A two-item title now states both items the way a wire headline does.
   const title=major.announced?major.headline:(second?twoItemTitle(major,second):null)??aiHeadline(major);
-  const lead=second?`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${aiLeadSubject(major)} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
+  const lead=second?`${selfBranded(major)?`${major.topic} 공개가`:`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')}`} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${aiLeadSubject(major)} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
   const depthByTopic=Object.fromEntries(ordered.map((event,index)=>[event.topicId,index===0||event.topicId===search.selectedSecondaryTopicId?2:1]));
   if(selected){effects.push('TITLE','LEAD','DEPTH')}
   return {ordered,title,lead,depthByTopic,searchEffects:[...new Set(effects)]};
@@ -51,7 +51,7 @@ function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google 
 
 // The headline follows what kind of event it is, so a launch, a partnership and an infrastructure deal do not all read the same.
 const HEADLINE_BY_TYPE:Record<string,(company:string,topic:string)=>string>={
-  launch:(company,topic)=>`${josa(company,'이','가')} 공개한 ${topic}, 실제 도입으로 이어질까`,
+  launch:(company,topic)=>selfBrandedTitle({company,topic},'실제 도입으로 이어질까')??`${josa(company,'이','가')} 공개한 ${topic}, 실제 도입으로 이어질까`,
   infrastructure:(company,topic)=>`${company}의 ${topic}, AI 인프라 경쟁의 다음 단계`,
   partnership:(company,topic)=>`${company}의 ${topic}, 협력이 바꿀 AI 시장 구도`,
   adoption:(company,topic)=>`${company}의 ${topic}, 현장 도입이 보여 준 AI 활용 방식`,
@@ -75,7 +75,18 @@ const HEADLINE_IF_REPEATED:Record<string,{repeat:RegExp;build:(company:string,to
 };
 /** '구글이 공개한 X가' — but wider availability of a model is not something the publisher released (#210). */
 export function aiLeadSubject(event:{company:string;topic:string}):string {
-  return / (?:이용 확대|관련 소식)$/.test(event.topic)?`${event.company}의 ${josa(event.topic,'이','가')}`:`${josa(event.company,'이','가')} 공개한 ${josa(event.topic,'이','가')}`;
+  return / (?:이용 확대|관련 소식)$/.test(event.topic)?`${event.company}의 ${josa(event.topic,'이','가')}`:selfBranded(event)?`${event.topic} 공개가`:`${josa(event.company,'이','가')} 공개한 ${josa(event.topic,'이','가')}`;
+}
+// 2026-12-22 AI title "오픈AI가 공개한 OpenAI Voyager, …": a product whose official name starts with the publisher's own brand
+// already says who made it, so '<회사>가 공개한' repeats the company. The name is kept as written; only the subject is dropped.
+const BRANDS:Record<string,RegExp>={'오픈AI':/^OpenAI\s/,'구글':/^Google\s/,'구글 딥마인드':/^(?:Google DeepMind|Google|DeepMind)\s/,'엔비디아':/^NVIDIA\s/i,'마이크로소프트':/^Microsoft\s/,'앤트로픽':/^Anthropic\s/,'아마존웹서비스(AWS)':/^(?:AWS|Amazon)\s/,'메타':/^Meta\s/};
+export function selfBranded(event:{company:string;topic:string}):boolean {return Boolean(BRANDS[event.company]?.test(event.topic))}
+/** '<topic> 공개, <tail>' for a self-branded name, unless dropping the Korean subject leaves the title Latin-heavy (the
+ *  publication gate rejects Latin > 1.5 x Hangul; 1.2 keeps a margin, as twoItemTitle does). */
+function selfBrandedTitle(event:{company:string;topic:string},tail:string):string|null {
+  if(!selfBranded(event))return null;
+  const title=`${event.topic} 공개, ${tail}`,korean=(title.match(/[가-힣]/g)??[]).length,latin=(title.match(/[A-Za-z]/g)??[]).length;
+  return latin>korean*1.2?null:title;
 }
 export function aiHeadline(input:KoreanAIEvent&{eventType?:string}):string {
   // A partnership blocked to "… 관련 소식" (partner only in the body, #209) must not get partnership wording in the title.
@@ -87,5 +98,5 @@ export function aiHeadline(input:KoreanAIEvent&{eventType?:string}):string {
   if(/ 관련 소식$/.test(event.topic))return `${event.company} ${event.topic.replace(/ 관련 소식$/,'')} 관련 발표, 실제 이용으로 이어질까`;
   if(event.eventType==='launch'&&/이용 확대$/.test(event.topic))return `${event.company}의 ${event.topic}, 실제 도입으로 이어질까`;
   const build=event.eventType?HEADLINE_BY_TYPE[event.eventType]:undefined;
-  return build?build(event.company,event.topic):`${josa(event.company,'이','가')} 공개한 ${event.topic}, 실제 산업 변화로 이어질까`;
+  return build?build(event.company,event.topic):selfBrandedTitle(event,'실제 산업 변화로 이어질까')??`${josa(event.company,'이','가')} 공개한 ${event.topic}, 실제 산업 변화로 이어질까`;
 }
