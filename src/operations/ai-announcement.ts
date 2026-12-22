@@ -98,12 +98,21 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     const VERB='[Aa]nnounced|[Uu]nveiled|[Ii]ntroduced|[Ll]aunched|[Dd]ebuted|[Rr]eleased|is introducing|are introducing|is launching|are launching';
     const GAP='(?:(?:[A-Z][\\w.&-]*|we|it|also|today|then|has|have|officially|formally|jointly)\\s+){0,3}?';
     const CONTINUES=new RegExp(`,?\\s+(?:and|so|but)\\s+${GAP}$`);
-    let first=true;
+    // 2026-12-22: once a verb has counted, a capitalised gap name must be that verb's own subject. ', and Meta released …' after
+    // "Google announced X" is another company's announcement, not Google's. Before any verb counts (an adjectival 'publicly
+    // released' was skipped), the later subject is the sentence's announcer.
+    let first=true,subject:string|null=null;
     for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'g'))){
       const head=sentence.slice(0,verb.index),later=!first;first=false;
-      if(later&&!CONTINUES.test(head))continue;
+      if(later){
+        const gap=head.match(CONTINUES);
+        if(!gap)continue;
+        const names=gap[0].match(/\b[A-Z][\w.&-]*/g)??[];
+        if(subject!==null&&names.some(name=>!new RegExp(`(?:^|[^\\w.&-])${name.replace(/[.&-]/g,'\\$&')}(?![\\w.&-])`).test(subject!)))continue;
+      }
       const before=head.trim().split(/\s+/).pop()??'';
       if(/^(?:\w+ly|been|be|was|were|is|are|already|newly|not|never)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
+      if(subject===null)subject=head;
       // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
       for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko)&&!what.includes(ko))what.push(ko)}
     }
