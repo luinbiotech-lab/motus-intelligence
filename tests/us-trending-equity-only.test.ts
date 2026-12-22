@@ -39,3 +39,12 @@ test('MOT-094: no exclusion row when every trending symbol is a stock',async()=>
   const result=await collectUSAttention('2026-12-18',fetcher(['ANT','SMR']));
   assert.ok(!result.audit.some(row=>row.sourceId.includes('excluded')));
 });
+
+test('review 0b6bcc1: Yahoo stating no class at all is a visible failure, not a silent empty list',async()=>{
+  const none=Object.fromEntries(Object.entries(REAL).map(([symbol,[,name,previous,close]])=>[symbol,[undefined,name,previous,close]])) as typeof REAL;
+  const result=await collectUSAttention('2026-12-18',fetcher(['ANT','RGTI','SMR'],none));
+  assert.equal(result.stocks.length,0);
+  const row=result.audit.find(item=>item.sourceId==='yahoo:spark:instrument-type');
+  assert.equal(row?.status,'FAILED');assert.equal(row?.error,'YAHOO_INSTRUMENT_TYPE_MISSING');
+  assert.ok(!(await collectUSAttention('2026-12-18',fetcher(['ANT','RGTI','SMR']))).audit.some(item=>item.sourceId==='yahoo:spark:instrument-type'));
+});

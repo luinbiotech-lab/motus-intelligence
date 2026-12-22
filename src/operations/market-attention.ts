@@ -155,6 +155,9 @@ export async function collectUSAttention(sessionDate:string,fetcher:typeof fetch
   // Trending symbols can be mutual funds or ETFs (MOT-094: FSELX's NAV fell 13.31% on its capital-gain distribution date and
   // was printed as a stock's '급락'). Only symbols Yahoo itself classes as EQUITY are stocks; an unstated class is excluded.
   const notEquity=symbols.flatMap(symbol=>{const change=changes.get(symbol);return change&&change.instrumentType!=='EQUITY'?[`${symbol}=${change.instrumentType??'UNKNOWN'}`]:[]});
+  // Review 0b6bcc1: if Yahoo stops stating the class for every symbol, the stock list empties every day with no alarm.
+  const typed=[...changes.values()].filter(change=>change.instrumentType);
+  if(changes.size>=3&&!typed.length)audit.push({sourceId:'yahoo:spark:instrument-type',url:stockUrls[0]??YAHOO_TRENDING,status:'FAILED',count:0,error:'YAHOO_INSTRUMENT_TYPE_MISSING'});
   if(notEquity.length)audit.push({sourceId:'yahoo:trending:excluded-non-equity:'+notEquity.join(','),url:stockUrls[0]??YAHOO_TRENDING,status:'PASS',count:notEquity.length,error:null});
   const stocks:USAttentionStock[]=symbols.flatMap(symbol=>{const change=changes.get(symbol);if(!change||change.instrumentType!=='EQUITY')return [];const trendingIndex=trending.indexOf(symbol),activeIndex=largeActive.indexOf(symbol),cap=active.find(item=>item.symbol===symbol)?.marketCap??null;return [{symbol,name:change.name.replace(/,? Inc\.?$|,? Corporation$|,? Corp\.?$|,? Inc$/,'').trim(),koreanName:US_KOREAN_NAMES[symbol]??null,changePct:change.changePct,close:change.close,date:sessionDate,trendingRank:trendingIndex>=0?trendingIndex+1:null,mostActiveRank:activeIndex>=0?activeIndex+1:null,marketCap:cap}]});
   const sectors:SectorMove[]=sectorSymbols.flatMap(symbol=>{const change=sectorChanges.get(symbol);return change?[{symbol,label:SECTOR_ETFS[symbol]!,changePct:change.changePct,date:sessionDate}]:[]}).sort((a,b)=>b.changePct-a.changePct);
