@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 type Out={tag:{state:string;home?:{present:boolean};postPage?:{present:boolean}};api:{state:string;error?:string;yesterday?:{channel:string;sessions:number}[]}};
-const load=async()=>{const path='../../scripts/ga4-stats.mjs';return await import(path) as {collect:(a:{env:Record<string,string>;fetch:typeof fetch})=>Promise<Out>;tagState:(h:string,id:string)=>{present:boolean}}};
+const load=async()=>{const path='../../scripts/ga4-stats.mjs';return await import(path) as {collect:(a:{env:Record<string,string>;fetch:typeof fetch;wait?:(ms:number)=>Promise<void>})=>Promise<Out>;tagState:(h:string,id:string)=>{present:boolean}}};
 const TAG='<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNMG66LK3L"></script><script>gtag(\'config\', \'G-YNMG66LK3L\');</script>';
 const HOME=`<html>${TAG}<a href="https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html">x</a></html>`;
 const site=(html:string,extra:(url:string,init?:RequestInit)=>Response|null=()=>null)=>(async(url:string,init?:RequestInit)=>{
@@ -71,4 +71,14 @@ test('ga4: service-account key (GA4_SA_KEY) signs a JWT and reads channels and s
   assert.equal(JSON.parse(Buffer.from(p!,'base64url').toString()).scope,'https://www.googleapis.com/auth/analytics.readonly');
   assert.equal(r.api.state,'MEASURED');
   const text=JSON.stringify(r);assert.ok(!/PRIVATE KEY|"123"/.test(text),text);
+});
+
+test('ga4: a 429 from Blogger is retried before the page counts as unread',async()=>{
+  const {collect}=await load();let calls=0;
+  const f=(async(url:string)=>{if(String(url).endsWith('/')&&++calls<3)return new Response('slow',{status:429});
+    return new Response(String(url).endsWith('/')?HOME:`<html>${TAG}</html>`)}) as unknown as typeof fetch;
+  const r=await collect({env:{},fetch:f,wait:async()=>{}});
+  assert.equal(calls,3);assert.equal(r.tag.state,'PASS');
+  const never=(async()=>new Response('slow',{status:429})) as unknown as typeof fetch;
+  assert.equal((await collect({env:{},fetch:never,wait:async()=>{}})).tag.state,'NOT_TESTED');
 });
