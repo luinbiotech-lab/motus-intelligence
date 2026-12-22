@@ -130,12 +130,17 @@ function reportSentence(section:ArticleDeepSection|undefined,company:string):str
   return ` ${josa(report.broker,'은','는')} 지난 ${Number(report.date.slice(8,10))}일 낸 ${company} 보고서에서 ${what.length===2?`${josa(what[0]!,'과','와')} ${what[1]}`:what[0]}${josa(what.length===2?what[1]!:what[0]!,'을','를').slice(-1)} 제시했다.`;
 }
 function streak(view:KoreaMarketDailyViewModel):{days:number;up:boolean}|null {const match=(view.narrative?.analysis??[]).join(' ').match(/코스피는 (\d+)거래일 연속 (상승|하락)/);return match?{days:Number(match[1]),up:match[2]==='상승'}:null}
-function fiveDay(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥'):{pct:number;up:boolean}|null {
-  const m=((view.narrative?.facts??[]).find(item=>item.startsWith(name))??'').match(/최근 5거래일 기준으로는 ([\d.]+)% (상승|하락)했다/);
+// Review 3bb60d4: a facts line is used only when its close is the printed close (same session, same source).
+function indexFactLine(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥',level:string):string {
+  const line=(view.narrative?.facts??[]).find(item=>item.startsWith(name))??'',close=line.match(/^\S+ ([\d,]+(?:\.\d+)?)(?:으로|로) 마감해/)?.[1];
+  return close&&Math.abs(num(close)-num(level))<0.005?line:'';
+}
+function fiveDay(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥',level:string):{pct:number;up:boolean}|null {
+  const m=indexFactLine(view,name,level).match(/최근 5거래일 기준으로는 ([\d.]+)% (상승|하락)했다/);
   return m?{pct:Number(m[1]),up:m[2]==='상승'}:null;
 }
-function peakGap(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥'):{level:string;month:number;day:number;gap:number}|null {
-  const m=((view.narrative?.facts??[]).find(item=>item.startsWith(name))??'').match(/최근 10거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);
+function peakGap(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥',level:string):{level:string;month:number;day:number;gap:number}|null {
+  const m=indexFactLine(view,name,level).match(/최근 10거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);
   return m&&Number(m[4])>=0.05?{level:m[1]!,month:Number(m[2]),day:Number(m[3]),gap:Number(m[4])}:null;
 }
 function tenDay(view:KoreaMarketDailyViewModel):{days:number;mark:'높'|'낮'}|null {
@@ -174,8 +179,8 @@ export function koreaCauseLine(body:string,change:number):boolean {
   const p=Number((pct[1]??'').replace(/,/g,'')),a=Math.abs(change),q=pct[2];
   if(q==='넘게'||q==='이상')return p<=a&&a<p+2;
   if(q==='대')return Math.floor(a)===Math.floor(p);
-  // 'N% 가까이' says the move was just under N (review 8892afa).
-  if(q==='가까이')return p>=a&&p-a<1;
+  // 'N% 가까이' says the move was just under N (review 8892afa; within half a point, review 3bb60d4).
+  if(q==='가까이')return p>=a&&p-a<0.5;
   return Math.abs(p-a)<0.5;
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
@@ -208,10 +213,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const range=!turned&&ki&&ki.low>0&&ki.high>ki.low&&ki.low<=ki.close&&ki.close<=ki.high&&Math.abs(ki.close-num(kospi.level))<0.005?` 장중에는 ${f2(ki.low)}에서 ${f2(ki.high)} 사이를 오갔다.`:'';
     // 12/22 length review: the collected 5-session change and the gap to the 10-session closing high (narrative facts,
     // printed in the old layout) are stated after the range. A 10-day high already told by 'ten' is not repeated.
-    const wk=fiveDay(view,'코스피'),pk=ten?null:peakGap(view,'코스피');
+    const wk=fiveDay(view,'코스피',kospi.level),pk=ten?null:peakGap(view,'코스피',kospi.level);
     const week=wk&&wk.pct>0?` 최근 5거래일로는 ${pct2(wk.pct)}% ${wk.up?'올랐':'내렸'}${pk?'고':'다.'}`:'';
     const peak=pk?`${week?', ':' 최근 '}10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})보다 ${pct2(pk.gap)}% 낮다.`:'';
-    const kw=fiveDay(view,'코스닥'),kqWeek=kq&&kw&&kw.pct>0?` 최근 5거래일로는 ${pct2(kw.pct)}% ${kw.up?'올랐다':'내렸다'}.`:'';
+    const kw=kosdaq?fiveDay(view,'코스닥',kosdaq.level):null,kqWeek=kq&&kw&&kw.pct>0?` 5거래일로는 ${pct2(kw.pct)}% ${kw.up?'올랐다':'내렸다'}.`:'';
     paragraphs.push(`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.${extra}${range}${week}${peak}${kq}${kqWeek}`);
     if(s&&s.up===up&&s.days>=2)dek.push(`${lead?`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}…`:''}${s.days===2?'이틀':s.days===3?'사흘':s.days===4?'나흘':`${s.days}거래일`}째 ${up?'올라':'내려'}${high&&((high.mark==='높')===up)?` ${high.days}거래일 중 ${up?'최고치':'최저치'}`:''}`);
     else if(lead)dek.push(`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}${kosdaq&&kosdaq.change!==null?`…코스닥 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'상승':'하락'}`:''}`);

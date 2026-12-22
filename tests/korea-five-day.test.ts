@@ -11,10 +11,18 @@ const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-2026
 test('5-session change and the gap to the 10-session high follow the close',()=>{
   const text=koreaPressText(view).paragraphs.join(' ');
   assert.ok(text.includes('최근 5거래일로는 3.26% 올랐고, 10거래일 종가 고점(12월 10일 5,351.09)보다 3.32% 낮다.'),text);
-  assert.ok(text.includes('744.27로 거래를 마쳤다. 최근 5거래일로는 0.51% 올랐다.'),text);
+  assert.ok(text.includes('744.27로 거래를 마쳤다. 5거래일로는 0.51% 올랐다.'),text);
 });
 
 test('without the narrative facts nothing is added',()=>{
   const bare={...view,narrative:{...view.narrative!,facts:[]}} as KoreaMarketDailyViewModel;
-  assert.ok(!/최근 5거래일로는|종가 고점/.test(koreaPressText(bare).paragraphs.join(' ')));
+  assert.ok(!/5거래일로는|종가 고점/.test(koreaPressText(bare).paragraphs.join(' ')));
+});
+
+test('a facts line whose close is not the printed close is not used',()=>{
+  const facts=(view.narrative?.facts??[]).map(item=>item.startsWith('코스피')?item.replace(/^코스피는 [\d,.]+로/,'코스피는 5,000.00으로'):item);
+  const other={...view,narrative:{...view.narrative!,facts}} as KoreaMarketDailyViewModel;
+  const text=koreaPressText(other).paragraphs.join(' ');
+  assert.ok(!/최근 5거래일로는|종가 고점/.test(text),text);
+  assert.ok(text.includes('5거래일로는 0.51% 올랐다.'),text);
 });
