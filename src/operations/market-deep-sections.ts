@@ -122,8 +122,12 @@ const kstDay=(iso:string)=>new Date(Date.parse(iso)+9*3600000).toISOString().sli
 const wireHeadline=(title:string)=>title.replace(/^\s*\[[^\]]{1,8}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').trim();
 const wireSource=(report:WireReport)=>({label:`${report.publisher} 「${report.title}」 (${koreanDateLabel(kstDay(report.publishedAt))})`,url:report.url,kind:'article' as const});
 /** Fallback core commentary: news-wire close reports, quoted with publisher and date, used only when no broker brief explains the session. */
+// 12/22 국내 글: a wire lead's dateline and byline ('(서울=연합뉴스) 이지헌 기자 = ') was printed inside the quote. The
+// quote is the sentence after it.
+export const WIRE_DATELINE=/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/;
 function wireCause(reports:WireReport[],key:string,sources:DeepComposition['sources']):{section:DeepSection;lead:string}|null{
   if(!reports.length)return null;
+  reports=reports.map(report=>report.sentence?{...report,sentence:report.sentence.replace(WIRE_DATELINE,'')}:report);
   const paragraphs:DeepParagraph[]=reports.map(report=>({text:report.sentence?`${josa(report.publisher,'은','는')} ${said([quote(report.sentence)])} 전했다.`:`${josa(report.publisher,'은','는')} 이날 장을 ${said([quote(wireHeadline(report.title))])} 요약했다.`,source:wireSource(report)}));
   for(const report of reports)sources.push({label:`${report.publisher} 「${report.title}」 (${kstDay(report.publishedAt)})`,url:report.url,publisher:report.publisher,date:kstDay(report.publishedAt)});
   const first=reports[0]!;

@@ -94,7 +94,8 @@ function leadCause(body:string,change:number):boolean {
 function quotes(view:KoreaMarketDailyViewModel):Array<{publisher:string;body:string;url?:string}> {
   const out:Array<{publisher:string;body:string;url?:string}>=[];
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
-    const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
+    // 12/22: a dateline/byline kept in an already-collected quote is dropped here too (units rendered again).
+    const body=p.text.match(/[“"]([^”"]{20,})[”"]/)?.[1]?.replace(/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/,'').trim(),publisher=p.text.match(/^(\S+?)(?:은|는) /)?.[1];
     if(!body||!publisher||/\.\.|…$/.test(body))continue;
     if(!/다\.?$/.test(body)&&!sentimentPhrase(body))continue;
     // 12/14: a bond-market wire ('…국고채 금리가 장기물을 중심으로 하락 마감했다') was quoted as the stock article's cause.
@@ -104,9 +105,17 @@ function quotes(view:KoreaMarketDailyViewModel):Array<{publisher:string;body:str
   }
   return out;
 }
+/**
+ * The session's own date ('…코스피가 22일 2% 넘게 하락했다') and '3% 가까이' (only when 3 is at least the move) are read as
+ * the same day's move for the cause check; the printed quote keeps its own words. Before 12/22 such a same-day quote was
+ * rejected as a dated (other-day) line and printed after the flows instead of after the lead.
+ */
+function sameDayBody(body:string,day:number,change:number):string {
+  return body.replace(new RegExp(`(^|\\s)${day}일 `),'$1').replace(/([\d.]+)% 가까이 /,(all,n)=>Number(n)>=Math.abs(change)?`${n}% `:all);
+}
 function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
-  const all=quotes(view);
-  return (change!==null?all.find(item=>leadCause(item.body,change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
+  const all=quotes(view),day=Number((view.sessionDate??view.issueDate).slice(8,10));
+  return (change!==null?all.find(item=>leadCause(sameDayBody(item.body,day,change),change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
 }
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
 // Same as INDEX_SUBJECT in operations/market-deep-sections.ts (an index sentence is not a stock's reason, MOT-061).
@@ -198,12 +207,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&leadCause(q.body,kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);
+    if(kospi&&kospi.change!==null&&leadCause(sameDayBody(q.body,day,kospi.change),kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);
     // 12/22 length review: a second outlet's cause quote (korea-causes) was collected but never printed. One more quote is
     // added when it comes from another outlet, explains the move in the same direction and is not the same sentence.
-    // The session's own date ('21일 코스피가') and '3% 가까이' are read as the same day's move for this check only.
-    const sameDay=(body:string)=>body.replace(new RegExp(`(^|\\s)${day}일 `),'$1').replace(/([\d.]+)% 가까이 /,(all,n)=>kospi?.change!=null&&Number(n)>=Math.abs(kospi.change)?`${n}% `:all);
-    const change=kospi?.change??null,second=change===null?undefined:quotes(view).find(item=>item.publisher!==q.publisher&&/다$/.test(item.body)&&leadCause(sameDay(item.body),change)&&!item.body.includes(q.body)&&!q.body.includes(item.body));
+    const change=kospi?.change??null,second=change===null?undefined:quotes(view).find(item=>item.publisher!==q.publisher&&/다$/.test(item.body)&&leadCause(sameDayBody(item.body,day,change),change)&&!item.body.includes(q.body)&&!q.body.includes(item.body));
     if(second)paragraphs.splice(paragraphs.indexOf(line)+1,0,`${second.publisher}도 "${second.body}"${quotative(second.body)} 전했다.`);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
   if(rows.length>=2&&kospi&&kospi.change!==null){

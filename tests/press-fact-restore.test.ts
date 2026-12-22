@@ -20,9 +20,10 @@ test('korea: the intraday range follows the close when the lead did not tell the
 
 test('korea: a second outlet quote is added once, after the first',()=>{
   const list=koreaPressText(korea).paragraphs;
-  const first=list.findIndex(text=>text.startsWith('연합인포맥스는 "')),second=list.findIndex(text=>text.startsWith('연합뉴스도 "'));
+  const first=list.findIndex(text=>/^연합(?:뉴스|인포맥스)는 "/.test(text)),second=list.findIndex(text=>/^연합(?:뉴스|인포맥스)도 "/.test(text));
   assert.ok(first>=0&&second===first+1,JSON.stringify(list));
-  assert.equal(list.filter(text=>text.startsWith('연합뉴스')).length,1);
+  assert.notEqual(list[first]!.slice(0,4),list[second]!.slice(0,4).replace(/도$/,''),'two different outlets');
+  assert.equal(list.filter(text=>/^연합/.test(text)).length,2);
 });
 
 test('korea: no second quote from the same outlet, or one against the move',()=>{
