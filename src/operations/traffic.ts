@@ -179,3 +179,16 @@ export function canonicalHref(html:string):string|null {
   for(const tag of html.match(/<link\b[^>]*>/gi)??[]){if(/\brel=['"]canonical['"]/i.test(tag))return tag.match(/\bhref=['"]([^'"]+)['"]/i)?.[1]??null}
   return null;
 }
+
+/** MOT-040: the day's capture closest to the scheduled 13:40 KST run (see traffic-daily-cli). */
+export type Capture={capturedAt:string;allTime:number};
+export function anchorOf(input:{pageviews?:{capturedAt?:string;allTime?:number;anchor?:Partial<Capture>}}|null|undefined):Capture|null {
+  const anchor=input?.pageviews?.anchor;
+  if(anchor?.capturedAt&&typeof anchor.allTime==='number')return {capturedAt:anchor.capturedAt,allTime:anchor.allTime};
+  const pageviews=input?.pageviews;
+  return pageviews?.capturedAt&&typeof pageviews.allTime==='number'?{capturedAt:pageviews.capturedAt,allTime:pageviews.allTime}:null;
+}
+export function closerToSchedule(day:string,a:Capture|null,b:Capture):Capture {
+  const target=Date.parse(`${day}T04:40:00Z`),distance=(item:Capture)=>Math.abs(Date.parse(item.capturedAt)-target);
+  return a&&distance(a)<=distance(b)?a:b;
+}
