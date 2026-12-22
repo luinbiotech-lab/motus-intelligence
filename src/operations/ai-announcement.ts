@@ -41,6 +41,7 @@ const GLOSSARY:Array<[string,string]>=[
   ['datasets','데이터셋'],['dataset','데이터셋'],['citations','인용'],['citation','인용'],['vehicles','차량'],['vehicle','차량'],['simulation','시뮬레이션'],['factories','공장'],['factory','공장'],
   ['plugin','플러그인'],['platform','플랫폼'],['api','API'],['sdk','SDK'],['open','공개'],['research','연구용'],['small','소형'],['coding','코딩'],['reasoning','추론'],['speech','음성'],['video','영상'],['image','이미지'],['images','이미지'],
 ];
+const GENERIC=new Set(['모델','도구','기능','에이전트','칩','로봇','플랫폼','데이터셋','차량','공장','이미지','영상','음성','연구용']);
 const DROP=new Set(['a','an','the','new','its','our','their','two','three','several']);
 // 'help(s) <who> <verb phrase>' purposes; the who-word becomes '…의'.
 const WHO:Record<string,string>={scientists:'과학자',researchers:'연구자',developers:'개발자',enterprises:'기업',businesses:'기업',customers:'고객',users:'사용자',teams:'팀',engineers:'엔지니어',doctors:'의사',students:'학생'};
@@ -84,9 +85,37 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
   // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
   for(const sentence of all.slice(0,4)){
-    const object=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i)?.[1];
-    if(!object)continue;
-    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko)what.push(ko)}
+    // 2026-12-21 (MOT-101): "how we train publicly released models, in order to …" (Anthropic, 'Expanding our safeguards on AI
+    // research') was read as an announcement of '모델' and headlined "앤트로픽, 모델 발표". A participle used as an adjective
+    // ('publicly released', 'previously announced', 'was launched') is not the announcement. Adverbs that only qualify a real
+    // announcement ('officially announced', 'jointly unveiled') still count, and every verb in the sentence is tried, so
+    // "we have publicly released X and today announced Y" keeps Y (review 773cb2b). The object is captured inside a lookahead so
+    // a skipped verb does not swallow the next one; it stops before ', and NVIDIA today announced …' (review 580ead7).
+    // A later verb counts only when it continues the same subject: ', and (NVIDIA|we)? (also|today|then)? announced …'. Gap words
+    // are a capitalised name or a few adverbs, never another clause's subject ('so partners released …') or a negation
+    // ('but has not released …') (review e3af6bb).
+    // Case-sensitive on purpose: GAP's capitalised name must not match any lowercase word (review 473d9a9).
+    const VERB='[Aa]nnounced|[Uu]nveiled|[Ii]ntroduced|[Ll]aunched|[Dd]ebuted|[Rr]eleased|is introducing|are introducing|is launching|are launching';
+    const GAP='(?:(?:[A-Z][\\w.&-]*|we|it|also|today|then|has|have|officially|formally|jointly)\\s+){0,3}?';
+    const CONTINUES=new RegExp(`,?\\s+(?:and|so|but)\\s+${GAP}$`);
+    // 2026-12-22: once a verb has counted, a capitalised gap name must be that verb's own subject. ', and Meta released …' after
+    // "Google announced X" is another company's announcement, not Google's. Before any verb counts (an adjectival 'publicly
+    // released' was skipped), the later subject is the sentence's announcer.
+    let first=true,subject:string|null=null;
+    for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'g'))){
+      const head=sentence.slice(0,verb.index),later=!first;first=false;
+      if(later){
+        const gap=head.match(CONTINUES);
+        if(!gap)continue;
+        const names=gap[0].match(/\b[A-Z][\w.&-]*/g)??[];
+        if(subject!==null&&names.some(name=>!new RegExp(`(?:^|[^\\w.&-])${name.replace(/[.&-]/g,'\\$&')}(?![\\w.&-])`).test(subject!)))continue;
+      }
+      const before=head.trim().split(/\s+/).pop()??'';
+      if(/^(?:\w+ly|been|be|was|were|is|are|already|newly|not|never)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
+      if(subject===null)subject=head;
+      // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
+      for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko)&&!what.includes(ko))what.push(ko)}
+    }
     if(what.length){used.push(sentence);break}
   }
   // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.

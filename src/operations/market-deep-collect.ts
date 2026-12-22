@@ -102,6 +102,11 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     // MO-22 (#97): the movers chart gets the collected sentence that names each stock; others are left out.
     const moverComment=composeKoreaMoverComment({movers:input.movers??[],bundle,wire:wire?.reports??[]});
     if(moverComment){composition.sections.push(moverComment);for(const p of moverComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
+    // MOT-061 (재발 12/17 '안랩 25.71%·엔키화이트햇 23.34%'): the press article (#249) shows the search-top stocks, not the movers
+    // chart, so the movers comment never reached it. The same collected-sentence rule now runs for the search-top names; a
+    // stock with no collected sentence is still left out (owner 2026-11-22: no guessed reason, no label).
+    const searchComment=composeKoreaMoverComment({movers:(search?.stocks??[]).map(item=>({name:item.name,changePct:item.changePct})),bundle,wire:wire?.reports??[]});
+    if(searchComment){composition.sections.push({...searchComment,key:'korea-stocks-comment'});for(const p of searchComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
     const sources=[...composition.sources];
     if(composition.sections.some(section=>section.key==='korea-stocks')){sources.push({label:'네이버페이 증권 검색 상위 종목',url:NAVER_SEARCH_TOP,publisher:'네이버페이 증권'});for(const stock of search?.stocks??[])sources.push({label:stock.basis==='KRX_REGULAR_CLOSE'?`야후 파이낸스 ${stock.name} 일별 종가(한국거래소 정규장)`:`네이버페이 증권 ${stock.name} 일별 시세`,url:stock.url,publisher:'네이버페이 증권'})}
     recordListed(input.audit,sources,'KOREA_MARKET',input.at);

@@ -167,7 +167,9 @@ export function pickBrokerSentences(sentences:string[]):{review:string|null;outl
 // Review 52cafdc: in a note written on Friday '이번 주' is the week that just ended, so only '다음 주'·'차주' name the week ahead,
 // and a sentence that reports a finished move in the past tense ('…2.1% 하락했습니다') is a review, not an outlook.
 const PDF_NEXT_WEEK=/다음\s?주|차주/;
-const PDF_PAST=/(?:했|였|됐|었|졌|웠)(?:습니다|다)\.$/;
+// 2026-12-22 (#276 review note): Yuanta-style terse endings report the same finished move ('…2.1% 하락함.', '…약세 마감함.',
+// '…하락하였음.'). A view in the same terse style ('…주목할 필요 있음.', '…상승 예상됨.') does not end in a finished-move verb.
+const PDF_PAST=/(?:했|였|됐|었|졌|웠)(?:습니다|다|음)\.$|(?:하락|상승|마감|기록|반등|반락|급락|급등|순매도|순매수|약세|강세)함\.$/;
 const PDF_VIEW=/전망|예상|예정|남아|가능성|주목|관건|변수|조건|유지합니다|유지한다/;
 const PDF_BOILERPLATE=/본 자료|투자 판단|투자판단|Compliance|무단|작성자|당사|금융투자분석사|조사분석|Yuanta Research/i;
 /** Sentences of a broker PDF's text (pdftotext output): wrapped lines are joined into paragraphs at bullets and blank lines. */

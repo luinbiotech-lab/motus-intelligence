@@ -24,6 +24,8 @@ export function contentFeatures(html:string):ContentFeatures {
  * dropped; nouns that merely end in the same syllable ('주가', '전문가', '회의', '효과', '디스플레이') are kept.
  */
 const ANNOUNCE_VERB=/^(?:(?:공개|발표|출시|투자|인수|도입|확대|추진|제시|강조)한|내놓은|선보인|밝힌|꼽은|짚은)$/;
+// 2026-12-22 (#279 review): '<제품> 공개, …' titles left a bare announcing noun in the keyword ('OpenAI Voyager 공개').
+const BARE_ANNOUNCE=/^(?:공개|발표|출시)$/;
 const KEEP_ENDING=/(?:주의|효과|결과|성과)$/;
 function stripParticle(word:string,next:string|undefined):string {
   if(KEEP_ENDING.test(word))return word;
@@ -37,7 +39,7 @@ function stripParticle(word:string,next:string|undefined):string {
 /** The headline's first words without figures (search phrase candidates). */
 function headlineWords(title:string):string[] {
   const words=(title.split(/…|\.\.\.|,|·/)[0]??'').replace(/\[[^\]]*\]/g,' ').replace(/[\d.,]+%?|[▲▼+\-−%()]/g,' ').split(/\s+/).filter(Boolean);
-  return words.map((word,index)=>stripParticle(word,words[index+1])).filter(word=>word.length>=2&&!ANNOUNCE_VERB.test(word)&&!/^(급락해|급등해|상승해|하락해|마감|기록)$/.test(word));
+  return words.map((word,index)=>stripParticle(word,words[index+1])).filter(word=>word.length>=2&&!ANNOUNCE_VERB.test(word)&&!/^(급락해|급등해|상승해|하락해|마감|기록)$/.test(word)&&!BARE_ANNOUNCE.test(word));
 }
 function categoryPhrase(labels:string[]):string|null {
   return labels.some(label=>/국내증시/.test(label))?'코스피 마감':labels.some(label=>/미국증시/.test(label))?'뉴욕증시 마감':labels.some(label=>/AI/.test(label))?'AI 뉴스':labels.some(label=>/주간/.test(label))?'주간 증시 전망':null;
@@ -176,4 +178,17 @@ export function summarizeInspections(inspections:Array<{error?:string;attempts?:
 export function canonicalHref(html:string):string|null {
   for(const tag of html.match(/<link\b[^>]*>/gi)??[]){if(/\brel=['"]canonical['"]/i.test(tag))return tag.match(/\bhref=['"]([^'"]+)['"]/i)?.[1]??null}
   return null;
+}
+
+/** MOT-040: the day's capture closest to the scheduled 13:40 KST run (see traffic-daily-cli). */
+export type Capture={capturedAt:string;allTime:number};
+export function anchorOf(input:{pageviews?:{capturedAt?:string;allTime?:number;anchor?:Partial<Capture>}}|null|undefined):Capture|null {
+  const anchor=input?.pageviews?.anchor;
+  if(anchor?.capturedAt&&typeof anchor.allTime==='number')return {capturedAt:anchor.capturedAt,allTime:anchor.allTime};
+  const pageviews=input?.pageviews;
+  return pageviews?.capturedAt&&typeof pageviews.allTime==='number'?{capturedAt:pageviews.capturedAt,allTime:pageviews.allTime}:null;
+}
+export function closerToSchedule(day:string,a:Capture|null,b:Capture):Capture {
+  const target=Date.parse(`${day}T04:40:00Z`),distance=(item:Capture)=>Math.abs(Date.parse(item.capturedAt)-target);
+  return a&&distance(a)<=distance(b)?a:b;
 }

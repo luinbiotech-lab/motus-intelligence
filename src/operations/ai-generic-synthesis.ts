@@ -22,7 +22,7 @@ export type AIEventType='infrastructure'|'launch'|'partnership'|'adoption'|'manu
 
 const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'infrastructure',pattern:/\b(?:data ?cent(?:er|re)s?|supercomput\w*|compute capacity|expands? compute|ai factor(?:y|ies)|gpu clusters?|gigawatts?|infrastructure|sovereign (?:ai|cloud)|compute for)\b/i},
-  {type:'security',pattern:/\b(?:secur\w*|safety|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse)\b/i},
+  {type:'security',pattern:/\b(?:secur\w*|safety|safeguards?|vulnerabilit\w*|threats?|cyber\w*|fraud|abuse|misuse)\b/i},
   {type:'partnership',pattern:/\b(?:partner(?:s|ship|ships)?|collaborat\w*|teams? up|alliance|joins? forces|agreement with)\b/i},
   {type:'investment',pattern:/\b(?:invest(?:s|ment|ments|ing)?|funding|fund\b|commits? \$|\$\d[\d.,]* (?:billion|million|trillion))\b/i},
   {type:'education',pattern:/\b(?:literacy|skilling|upskill\w*|training programs?|skills? (?:training|programs?)|curricul\w*|educators?|teachers?|classrooms?|librar(?:y|ies))\b/i},
@@ -99,7 +99,7 @@ const asciiDashes=(text:string)=>text.replace(/[\u2010-\u2015\u2212]/g,'-');
  * publisher itself into a product, so such captures are rejected and the caller keeps its previous behavior.
  */
 const TITLE_STOP=/\s*[:,|]|\s+[-–—]\s|\s+(?:for|in|on|to|with|that|now|is|are|at|by|from|of|and|as|into|across|via|through)\s/i;
-const GENERIC_TITLE_WORD=/^(?:partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|alliances?|datacenters?|data|centers?|labs?|campus|facilit(?:y|ies)|institutes?|foundation|council)$/i;
+const GENERIC_TITLE_WORD=/^(?:access|expanded|expanding|wider|broader|general|limited|early|partnerships?|investments?|planned|financial|results|earnings|quarter|fiscal|dividends?|upcoming|events?|research|updates?|support|plans?|collaborations?|agreements?|programs?|initiatives?|funds?|funding|grants?|awards?|winners|reports?|acquisitions?|expansions?|commitments?|milestones?|features?|capabilities|improvements?|tools?|ways?|availability|pricing|preview|news|changes|leadership|board|ceo|executive|appointments?|conference|keynote|summit|forum|webinar|series|days?|week|alliances?|datacenters?|data|centers?|labs?|campus|facilit(?:y|ies)|institutes?|foundation|council)$/i;
 export function titleNamedProduct(title:string,publisher=''):string|null {
   const text=asciiDashes(title).trim();
   const leading=/^(?:introducing|meet|announcing|launching)\s+(?:the\s+|new\s+)?/i.exec(text);
