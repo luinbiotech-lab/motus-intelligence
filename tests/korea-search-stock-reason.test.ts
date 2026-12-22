@@ -37,7 +37,8 @@ test('review dbe9553: a sentence already quoted, quoted for another stock, or ab
 
 test('review 1604aeb: an index sentence with a date prefix is not a reason',()=>{
   for(const text of ['이날 코스피는 삼성SDI와 안랩의 강세에 힘입어 1.3% 올랐다.','14일 유가증권시장에서 코스피는 안랩 강세에 올랐다.','코스닥시장에서 지수는 안랩 강세에 올랐다.'])assert.ok(INDEX_SUBJECT.test(text),text);
-  assert.ok(!INDEX_SUBJECT.test('안랩은 보안 예산 확대 기대에 급등했다.'));
+  for(const text of ['안랩은 보안 예산 확대 기대에 급등했다.','14일 코스닥시장에서 안랩은 정부 예산 확대 기대감에 23% 급등했다.','이날 유가증권시장에서 삼성전자는 HBM 공급 기대에 5% 올랐다.','코스닥시장에서 안랩은 급등했다.'])assert.ok(!INDEX_SUBJECT.test(text),`a stock subject after the market location is kept (review d6b734e): ${text}`);
+  assert.ok(INDEX_SUBJECT.test('14일 코스닥시장에서 코스닥지수는 1% 올랐다.')&&INDEX_SUBJECT.test('코스닥시장은 올랐다.'));
   const wire=[{publisher:'연합뉴스',title:'코스피 마감',url:'https://example.com/e',publishedAt:'2026-12-14T06:40:00Z',sentence:'이날 코스피는 2차전지주인 삼성SDI와 보안주 안랩의 강세에 힘입어 1.3% 올랐다.'}];
   assert.equal(composeKoreaMoverComment({movers:[{name:'안랩',changePct:23.95}],bundle:null,wire:wire as never})?.paragraphs.some(p=>p.text.includes('이날 코스피는'))??false,false);
 });
