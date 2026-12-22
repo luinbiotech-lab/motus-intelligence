@@ -48,3 +48,11 @@ test('review 580ead7: a skipped verb does not swallow later verbs; repeated item
   for(const [evidence,want] of cases){const s=summarizeAnnouncement({title:'x',evidence});assert.ok(s?.what.includes(want),`${evidence} → ${JSON.stringify(s?.what)}`)}
   assert.deepEqual(summarizeAnnouncement({title:'x',evidence:'NVIDIA announced open models and announced open models.'})?.what,['공개 모델']);
 });
+
+test('review e3af6bb: another clause subject or a negation never adds an item, and the object is not cut short',()=>{
+  assert.deepEqual(summarizeAnnouncement({title:'x',evidence:'NVIDIA announced open models for robots and vehicles, so partners released coding agents.'})?.what,['로봇·차량용 공개 모델']);
+  for(const evidence of ['NVIDIA announced open models and robot chips, but has not released coding agents.','NVIDIA announced open models and robot chips, but never released coding agents.']){
+    assert.ok(!summarizeAnnouncement({title:'x',evidence})?.what.includes('코딩 에이전트'),evidence);
+  }
+  assert.ok(summarizeAnnouncement({title:'x',evidence:'Previously released models were slow, so NVIDIA announced open models for robots.'})?.what.includes('로봇용 공개 모델'));
+});

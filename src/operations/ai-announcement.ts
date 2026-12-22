@@ -91,9 +91,18 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     // announcement ('officially announced', 'jointly unveiled') still count, and every verb in the sentence is tried, so
     // "we have publicly released X and today announced Y" keeps Y (review 773cb2b). The object is captured inside a lookahead so
     // a skipped verb does not swallow the next one; it stops before ', and NVIDIA today announced …' (review 580ead7).
-    for(const verb of sentence.matchAll(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(?=(.+?)(?:,?\s+(?:and|so|but)\s+(?:\S+\s+){0,3}?(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\b|\.|$))/gi)){
-      const before=sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'';
-      if(/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
+    // A later verb counts only when it continues the same subject: ', and (NVIDIA|we)? (also|today|then)? announced …'. Gap words
+    // are a capitalised name or a few adverbs, never another clause's subject ('so partners released …') or a negation
+    // ('but has not released …') (review e3af6bb).
+    const VERB='announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching';
+    const GAP='(?:(?:[A-Z][\\w.&-]*|we|it|also|today|then|has|have|officially|formally|jointly)\\s+){0,3}?';
+    const CONTINUES=new RegExp(`,?\\s+(?:and|so|but)\\s+${GAP}$`);
+    let first=true;
+    for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'gi'))){
+      const head=sentence.slice(0,verb.index),later=!first;first=false;
+      if(later&&!CONTINUES.test(head))continue;
+      const before=head.trim().split(/\s+/).pop()??'';
+      if(/^(?:\w+ly|been|be|was|were|is|are|already|newly|not|never)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
       // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
       for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko)&&!what.includes(ko))what.push(ko)}
     }
