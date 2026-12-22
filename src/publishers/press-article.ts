@@ -354,8 +354,10 @@ function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):s
 // Owner request 2026-12-08 (blog promotion): every article ends with the public Telegram channel where new articles are posted.
 // It sits after the sources section, so source-link checks never count it as a source.
 export const TELEGRAM_CHANNEL_URL='https://t.me/motus_briefing';
+// Backlog M8 (subscribe, 2026-12-22): a second, quieter way to follow new articles: the blog's public Atom feed.
+export const RSS_FEED_URL='https://motusnova.blogspot.com/feeds/posts/default';
 // 2026-12-11: subscribers were 0 after 3 days with a small grey line; make it a visible box with a button-styled link.
-const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a></div>`;
+const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style="margin:10px 0 0;font-size:13px;color:#56657a">RSS 리더를 쓴다면 <a href="${RSS_FEED_URL}" target="_blank" rel="noopener" style="color:#56657a;text-decoration:underline">MOTUS RSS 주소</a>를 추가해 새 기사를 받아 볼 수 있다.</p></div>`;
 // 2026-12-11 (M6/AI tone): internal source labels such as 'YAHOO_FINANCE KOSPI' or '네이버금융 KOSPI 전일 마감' (on a same-day close)
 // leaked to readers. Rewrite them to the names a newsroom would print; only the visible text changes, URLs stay.
 const KR_FIELD:Record<string,string>={KOSPI:'코스피',KOSDAQ:'코스닥',USD_KRW:'원·달러 환율'};
