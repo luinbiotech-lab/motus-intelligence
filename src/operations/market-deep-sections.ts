@@ -540,17 +540,21 @@ function sentenceNaming(text:string,name:string):string|null {
  * (2026-11-22 press-style decision).
  * Nothing is inferred from a sector or theme: only a sentence that names the stock counts.
  */
+// Review 1604aeb: close reports open with '이날 '·'14일 '·'유가증권시장에서 ' before the index subject.
+export const INDEX_SUBJECT=/^(?:(?:이날|오늘|\d{1,2}일)\s+)?(?:(?:국내\s+)?(?:유가증권시장|코스닥시장)에서\s+)?(?:코스피|코스닥(?!시장에서)|지수|증시|국내 증시|유가증권시장(?!에서))/;
 export function composeKoreaMoverComment(input:{movers:Array<{name:string;changePct:number}>;bundle:BrokerResearchBundle|null;wire?:WireReport[]}):DeepSection|null{
   const movers=input.movers.filter(item=>item.name.trim()&&Number.isFinite(item.changePct)).slice(0,5);
   if(!movers.length)return null;
   const statements=(input.bundle?.briefs??[]).flatMap(brief=>brief.statements.filter(item=>item.region==='KOREA').map(item=>({text:item.text,report:brief.report})));
-  const paragraphs:DeepParagraph[]=[];
+  const paragraphs:DeepParagraph[]=[],used=new Set<string>();
   for(const mover of movers){
     const head=`${mover.name}(${signedPct(mover.changePct)})`;
-    const broker=statements.map(item=>({item,sentence:sentenceNaming(item.text,mover.name)})).find(entry=>entry.sentence&&entry.sentence.length<=200);
-    if(broker){paragraphs.push({text:`${head}에 대해 ${subject(broker.item.report)} 「${broker.item.report.title}」에서 ${said([quote(broker.sentence!)])} 분석했다.`,source:reportSource(broker.item.report)});continue}
-    const wire=(input.wire??[]).map(report=>({report,sentence:report.sentence&&namesStock(report.sentence,mover.name)?report.sentence:namesStock(report.title,mover.name)?wireHeadline(report.title):null})).find(entry=>entry.sentence);
-    if(wire){paragraphs.push({text:`${head}에 대해 ${josa(wire.report.publisher,'은','는')} ${said([quote(wire.sentence!)])} 전했다.`,source:wireSource(wire.report)});continue}
+    const broker=statements.map(item=>({item,sentence:sentenceNaming(item.text,mover.name)})).find(entry=>entry.sentence&&entry.sentence.length<=200&&!used.has(entry.sentence)&&!INDEX_SUBJECT.test(entry.sentence));
+    if(broker){used.add(broker.sentence!);paragraphs.push({text:`${head}에 대해 ${subject(broker.item.report)} 「${broker.item.report.title}」에서 ${said([quote(broker.sentence!)])} 분석했다.`,source:reportSource(broker.item.report)});continue}
+    // Review dbe9553 (#283): an index sentence ('코스피는 … 안랩의 강세에 힘입어 올랐다') is not the stock's reason, and a
+    // sentence already used for an earlier stock is not quoted again.
+    const wire=(input.wire??[]).map(report=>({report,sentence:report.sentence&&namesStock(report.sentence,mover.name)&&!INDEX_SUBJECT.test(report.sentence)?report.sentence:namesStock(report.title,mover.name)?wireHeadline(report.title):null})).find(entry=>entry.sentence&&!used.has(entry.sentence));
+    if(wire){used.add(wire.sentence!);paragraphs.push({text:`${head}에 대해 ${josa(wire.report.publisher,'은','는')} ${said([quote(wire.sentence!)])} 전했다.`,source:wireSource(wire.report)});continue}
   }
   // 2026-11-22 owner (press style): a mover with no collected sentence is left out, not labelled; no guessed reason.
   if(!paragraphs.length)return null;

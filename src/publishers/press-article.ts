@@ -109,6 +109,8 @@ function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:str
   return (change!==null?all.find(item=>leadCause(item.body,change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
 }
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
+// Same as INDEX_SUBJECT in operations/market-deep-sections.ts (an index sentence is not a stock's reason, MOT-061).
+const INDEX_SUBJECT=/^(?:(?:이날|오늘|\d{1,2}일)\s+)?(?:(?:국내\s+)?(?:유가증권시장|코스닥시장)에서\s+)?(?:코스피|코스닥(?!시장에서)|지수|증시|국내 증시|유가증권시장(?!에서))/;
 function reportSentence(section:ArticleDeepSection|undefined,company:string):string {
   const report=section?.paragraphs.find(p=>p.report&&(p.report.company??'')===company)?.report;if(!report||!report.date)return '';
   const rating=report.rating?(RATING[report.rating.trim().toLowerCase()]??report.rating.trim()):'',target=report.target?num(report.target):NaN;
@@ -234,6 +236,18 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가가 아니다.`)}
     const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
+    // MOT-061: the collected sentence naming a listed stock (korea-stocks-comment), only for stocks in this paragraph.
+    // Review dbe9553: a sentence already quoted in this article (the cause line, an earlier stock) is not quoted again
+    // (RB-MOTUS-INTEG-152 rule), and an index sentence ('코스피는 … 안랩의 강세에 힘입어 올랐다') is not a stock's reason.
+    const norm=(body:string)=>body.replace(/[.\s]+$/,'').trim(),quotedBody=(text:string)=>{const m=text.match(/["“]([^"”]+)["”]/);return m?norm(m[1]!):null},seen=new Set([...paragraphs,...stockParagraphs].flatMap(text=>[...text.matchAll(/["“]([^"”]+)["”]/g)].map(m=>norm(m[1]!))));
+    const reasons:string[]=[];
+    for(const text of ((view.deepSections??[]).find(item=>item.key==='korea-stocks-comment')?.paragraphs??[]).map(p=>p.text)){
+      const body=quotedBody(text);
+      // Review 1604aeb: a sentence inside a longer quote already printed (a broker statement used as the cause line) counts too.
+      if(!rows.some(row=>text.startsWith(`${row.name}(`))||!body||[...seen].some(item=>item.includes(body)||body.includes(item))||INDEX_SUBJECT.test(body))continue;
+      seen.add(body);reasons.push(text);
+    }
+    if(reasons.length)stockParagraphs.push(reasons.join(' '));
   }
   let fxHead:string|null=null,fxParagraph:string|null=null;
   if(fxv){
