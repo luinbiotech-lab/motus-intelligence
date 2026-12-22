@@ -12,8 +12,8 @@ const withIntraday=(view:KoreaMarketDailyViewModel,patch:(row:any)=>any)=>({...v
 
 test('previous-session reversal, never-crossed range and KOSDAQ range are stated',()=>{
   const text=koreaPressText(close).paragraphs.join(' ');
-  assert.ok(text.includes('전 거래일 2.72% 올랐던 지수는 하루 만에 하락 전환했다.'),text);
-  assert.ok(text.includes('장중에는 5,152.49에서 5,289.79 사이를 오갔고, 한 번도 상승 전환하지 않았다.'),text);
+  assert.ok(text.includes('직전 거래일 2.72% 오른 뒤 하락으로 돌아섰다.'),text);
+  assert.ok(text.includes('장중에는 5,152.49에서 5,289.79 사이를 오갔고, 장중 내내 전 거래일 종가를 밑돌았다.'),text);
   assert.ok(text.includes('전 거래일 1.64% 오른 뒤 하락 전환했다. 장중 고점은 759.99, 저점은 741.34였다.'),text);
 });
 
@@ -22,14 +22,14 @@ test('never-crossed is not claimed when the high is within the rounding of the p
   const view=withIntraday(close,row=>row.index==='KOSPI'?{...row,high:5290.3}:row);
   const text=koreaPressText(view).paragraphs.join(' ');
   assert.ok(text.includes('장중에는 5,152.49에서 5,290.30 사이를 오갔다.'),text);
-  assert.ok(!text.includes('한 번도'),text);
+  assert.ok(!text.includes('장중 내내'),text);
 });
 
 test('no reversal sentence when the previous session moved the same way or is unknown',()=>{
   const same=withIntraday(close,row=>({...row,prevChangePct:-0.5}));
-  assert.ok(!/하루 만에|뒤 하락 전환/.test(koreaPressText(same).paragraphs.join(' ')));
+  assert.ok(!/돌아섰다|뒤 하락 전환/.test(koreaPressText(same).paragraphs.join(' ')));
   const none=withIntraday(close,row=>({...row,prevChangePct:null}));
-  assert.ok(!/하루 만에|뒤 하락 전환/.test(koreaPressText(none).paragraphs.join(' ')));
+  assert.ok(!/돌아섰다|뒤 하락 전환/.test(koreaPressText(none).paragraphs.join(' ')));
 });
 
 test('KOSDAQ low takes the right copula after the last digit',()=>{
