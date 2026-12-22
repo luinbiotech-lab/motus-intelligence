@@ -2,7 +2,7 @@
   "publicationId": "motus-live-2026-12-22:ai",
   "category": "AI_INTELLIGENCE",
   "observedDate": "2026-12-22",
-  "title": "오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
+  "title": "아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
   "label": "AI 인텔리전스",
   "sourceCount": 7,
   "itemCount": 3,
@@ -18,9 +18,9 @@
   "draftPostId": null,
   "publicPostUrl": null,
   "duplicateCount": 0,
-  "contentFingerprint": "2967d61efc09b6266107eb789c5813f8fc6619eb75c2cdb0c050fddb843a3c47",
+  "contentFingerprint": "d6d3e55a3539c8f76bb36f8e48a64280321837093bb0ff89f0832720833b7e11",
   "render": {
-    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 9개 상승…알파벳 2.72%·브로드컴 2.24% 강세</p><p style=\"margin:0\">오픈AI, OpenAI Voyager 공개</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.22</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 9개가 올랐다. 알파벳이 2.72%, 브로드컴이 2.24% 올랐고 AMD는 1.54% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;국채 금리가 일제히 뛰어오르는 와중에도 엔비디아의 신규 칩 공급 소식과 마이크론 실적 호조가 성장주 전반의 AI 트레이드에 다시 불을 지피며, 나스닥이 연중 최고의 이틀 상승을 완성한 하루였습니다&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;미국 시장은 반도체 우려와 필수소비재 등 매물에도 대형 기술주 중심 강세 지속. S&amp;P500 +0.7%, NASDAQ +0.5%, Dow +0.5%&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유진투자증권은 보고서에서 &quot;빅테크 주도 S&amp;P500 4 연속 상승, 장비주는 수출통제 법안에 급락&quot;이라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 &quot;中 반도체 수출통제법, 美 상원 이어 하원도 만장일치 통과하며 Trump 서명 대기&quot;라고 경계했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-22/ai/chart-899a6d03d31a.png\" alt=\"AI 인텔리전스 2026년 12월 22일 AI 대표 종목의 주가 흐름: 알파벳 GOOGL +2.72%, 브로드컴 AVGO +2.24%, 아마존 AMZN +1.98%, 마이크로소프트 MSFT +1.46%, 메타 META +1.41%, 팔란티어 PLTR +1.36%, TSMC TSM +0.84%, 오라클 ORCL +0.43%, 엔비디아 NVDA +0.16%, AMD AMD -1.54%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">오픈AI·앤트로픽·아마존웹서비스(AWS) 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">오픈AI는 21일(한국 시간) 공식 블로그에 「Introducing OpenAI Voyager」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">앤트로픽은 21일(한국 시간) 공식 뉴스 페이지에 「Updating Claude’s constitution」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">Claude Opus 5.6은 이제 이용할 수 있다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-21-3-54.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등</a><a href=\"https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 7건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://openai.com/index/voyager\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">오픈AI 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://www.anthropic.com/news/updating-claudes-constitution\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">앤트로픽 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261222_market_395457000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.22)」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261222_market_653858000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 22일)」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261222_market_145421000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 산타 대신 아틀라스」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 AI 대표 종목 일별 종가</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 9개 상승…알파벳 2.72%·브로드컴 2.24% 강세</p><p style=\"margin:0\">아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.22</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 9개가 올랐다. 알파벳이 2.72%, 브로드컴이 2.24% 올랐고 AMD는 1.54% 내렸다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;국채 금리가 일제히 뛰어오르는 와중에도 엔비디아의 신규 칩 공급 소식과 마이크론 실적 호조가 성장주 전반의 AI 트레이드에 다시 불을 지피며, 나스닥이 연중 최고의 이틀 상승을 완성한 하루였습니다&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 보고서에서 &quot;미국 시장은 반도체 우려와 필수소비재 등 매물에도 대형 기술주 중심 강세 지속. S&amp;P500 +0.7%, NASDAQ +0.5%, Dow +0.5%&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유진투자증권은 보고서에서 &quot;빅테크 주도 S&amp;P500 4 연속 상승, 장비주는 수출통제 법안에 급락&quot;이라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신한투자증권은 &quot;中 반도체 수출통제법, 美 상원 이어 하원도 만장일치 통과하며 Trump 서명 대기&quot;라고 경계했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-22/ai/chart-899a6d03d31a.png\" alt=\"AI 인텔리전스 2026년 12월 22일 AI 대표 종목의 주가 흐름: 알파벳 GOOGL +2.72%, 브로드컴 AVGO +2.24%, 아마존 AMZN +1.98%, 마이크로소프트 MSFT +1.46%, 메타 META +1.41%, 팔란티어 PLTR +1.36%, TSMC TSM +0.84%, 오라클 ORCL +0.43%, 엔비디아 NVDA +0.16%, AMD AMD -1.54%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">아마존웹서비스(AWS)·구글 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 22일(한국 시간) 공식 What’s New 공지에 「Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">OpenAI는 이제 이용할 수 있다. GPT-6.2 Cyber는 이제 이용할 수 있다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 22일(한국 시간) 공식 블로그에 「70 of our most helpful tips and prompts of 2026」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">아마존웹서비스(AWS)는 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS」 제목의 글을 올렸다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">Claude Opus 5.6은 이제 이용할 수 있다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 22일 코스피 마감, 2.21% 급락 5,173.41…외국인 1조1천억 순매도</a><a href=\"https://motusnova.blogspot.com/2026/12/12-21-3-54.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등</a><a href=\"https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 7건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">아마존웹서비스(AWS) 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261222_market_395457000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.22)」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/21/20261222_market_653858000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">신한투자증권 「Daily Market Digest (12월 22일)」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/63/20261222_market_145421000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유진투자증권 「Eugene Daily Snapshot - 산타 대신 아틀라스」 (2026-12-22)</a></li><li style=\"margin:4px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 AI 대표 종목 일별 종가</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a></div></article></body></html>",
     "renderedSections": [
       "press-head",
       "lead",
@@ -35,65 +35,29 @@
     "publicationId": "motus-live-2026-12-22:ai",
     "issueDate": "2026-12-22",
     "issueNumber": 20261222,
-    "title": "오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
+    "title": "아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
     "subtitle": "증권가 분석과 공식 발표로 읽는 AI 산업",
     "category": "AI_INTELLIGENCE",
     "canonicalLabel": "AI Intelligence",
     "displayLabel": "AI 인텔리전스 (AI Intelligence)",
     "todayCore": {
-      "headline": "오픈AI, OpenAI Voyager 공개",
-      "summary": "오픈AI가 공개한 OpenAI Voyager가 오늘 AI 산업의 중심축이다. 여기에 앤트로픽의 Claude 관련 소식을 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 18건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
+      "headline": "아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
+      "summary": "아마존웹서비스(AWS)가 공개한 OpenAI·GPT-6.2 Cyber가 오늘 AI 산업의 중심축이다. 여기에 구글의 AI 연구 성과 공개를 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다. 공식 AI 채널 11곳에서 최근 4일간 게시된 AI 발표 12건을 확인했고, 원문 출처와 발표일이 검증된 3건을 골라 정리했다.",
       "bullets": [
-        "오픈AI, OpenAI Voyager 공개",
-        "앤트로픽, Claude 관련 소식",
-        "아마존웹서비스(AWS), Claude Opus 5.6 이용 확대"
+        "아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
+        "구글, AI 연구 성과 공개",
+        "아마존웹서비스(AWS), Claude Opus 5.6 공개"
       ]
     },
     "issues": [
       {
-        "headline": "오픈AI, OpenAI Voyager 공개",
+        "headline": "아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
         "whatHappened": [
-          "오픈AI는 2026년 12월 21일(한국 시간) 공식 블로그에 「Introducing OpenAI Voyager」 제목의 발표를 게시했다.",
-          "발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 OpenAI Voyager이다."
+          "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock」 제목의 발표를 게시했다.",
+          "OpenAI는 이제 이용할 수 있다. GPT-6.2 Cyber는 이제 이용할 수 있다."
         ],
         "coreContent": "",
-        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. OpenAI Voyager 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
-        "relatedCompaniesIndustries": [
-          "오픈AI",
-          "AI 산업"
-        ],
-        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
-        "institutionView": null,
-        "evidenceRefs": [
-          "https://openai.com/index/voyager"
-        ]
-      },
-      {
-        "headline": "앤트로픽, Claude 관련 소식",
-        "whatHappened": [
-          "앤트로픽은 2026년 12월 21일(한국 시간) 공식 뉴스 페이지에 「Updating Claude’s constitution」 제목의 발표를 게시했다.",
-          "발표의 중심 제품·플랫폼은 Claude이다."
-        ],
-        "coreContent": "",
-        "whyItMatters": "MOTUS 분석: Claude 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.",
-        "relatedCompaniesIndustries": [
-          "앤트로픽",
-          "AI 산업"
-        ],
-        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
-        "institutionView": null,
-        "evidenceRefs": [
-          "https://www.anthropic.com/news/updating-claudes-constitution"
-        ]
-      },
-      {
-        "headline": "아마존웹서비스(AWS), Claude Opus 5.6 이용 확대",
-        "whatHappened": [
-          "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)」 제목의 발표를 게시했다.",
-          "Claude Opus 5.6은 이제 이용할 수 있다."
-        ],
-        "coreContent": "",
-        "whyItMatters": "MOTUS 분석: 이미 공개된 Claude Opus 5.6을 더 많은 지역에서 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. 새로 제공되는 지역의 기업이 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.",
+        "whyItMatters": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. OpenAI 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
         "relatedCompaniesIndustries": [
           "아마존웹서비스(AWS)",
           "AI 산업"
@@ -101,7 +65,43 @@
         "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
         "institutionView": null,
         "evidenceRefs": [
-          "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
+        ]
+      },
+      {
+        "headline": "구글, AI 연구 성과 공개",
+        "whatHappened": [
+          "구글은 2026년 12월 22일(한국 시간) 공식 블로그에 「70 of our most helpful tips and prompts of 2026」 제목의 발표를 게시했다.",
+          "원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Gemini이다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "relatedCompaniesIndustries": [
+          "구글",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+        ]
+      },
+      {
+        "headline": "아마존웹서비스(AWS), Claude Opus 5.6 공개",
+        "whatHappened": [
+          "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS」 제목의 발표를 게시했다.",
+          "Claude Opus 5.6은 이제 이용할 수 있다."
+        ],
+        "coreContent": "",
+        "whyItMatters": "",
+        "relatedCompaniesIndustries": [
+          "아마존웹서비스(AWS)",
+          "AI 산업"
+        ],
+        "marketConnection": "시장 평가는 발표 이후 고객 채택, 매출 기여와 인프라 투자 자료가 확인된 뒤 판단해야 한다.",
+        "institutionView": null,
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
         ]
       }
     ],
@@ -232,36 +232,8 @@
     ],
     "industryConnections": [
       {
-        "title": "오픈AI 발표의 산업 연결",
-        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. OpenAI Voyager 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
-        "connectedCompanies": [
-          "오픈AI"
-        ],
-        "connectedIndustries": [
-          "AI 산업"
-        ],
-        "evidenceRefs": [
-          "https://openai.com/index/voyager"
-        ],
-        "optionalWatchPoint": ""
-      },
-      {
-        "title": "앤트로픽 발표의 산업 연결",
-        "explanation": "MOTUS 분석: Claude 관련 발표의 의미는 실제 이용자와 매출이 늘어나는지로 판단해야 한다.",
-        "connectedCompanies": [
-          "앤트로픽"
-        ],
-        "connectedIndustries": [
-          "AI 산업"
-        ],
-        "evidenceRefs": [
-          "https://www.anthropic.com/news/updating-claudes-constitution"
-        ],
-        "optionalWatchPoint": ""
-      },
-      {
         "title": "아마존웹서비스(AWS) 발표의 산업 연결",
-        "explanation": "MOTUS 분석: 이미 공개된 Claude Opus 5.6을 더 많은 지역에서 쓸 수 있게 된 것으로, 새 제품 출시와는 성격이 다른 것으로 풀이된다. 새로 제공되는 지역의 기업이 데이터 보관·응답 속도 요건을 충족할 수 있게 되면 실제 사용량이 늘어날 수 있다.",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. OpenAI 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
         "connectedCompanies": [
           "아마존웹서비스(AWS)"
         ],
@@ -269,42 +241,70 @@
           "AI 산업"
         ],
         "evidenceRefs": [
-          "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "구글 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 연구 성과는 곧바로 매출로 이어지지는 않지만, 공개된 데이터·모델이 다른 연구자와 기업에 활용될 때 산업적 의미가 생긴다. 제품 적용 일정이 제시되는지가 다음 확인 지점이다.",
+        "connectedCompanies": [
+          "구글"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+        ],
+        "optionalWatchPoint": ""
+      },
+      {
+        "title": "아마존웹서비스(AWS) 발표의 산업 연결",
+        "explanation": "MOTUS 분석: 신규 기능 공개의 의미는 기술 사양보다 실제로 쓰는 고객이 얼마나 빨리 늘어나는지와 과금 구조에 달려 있다. Claude Opus 5.6 같은 제품이 기존 고객 기반에 기본 기능으로 붙으면 확산 속도가 빨라질 수 있지만, 사용량 지표가 공개되기 전까지는 효과를 단정하기 어렵다.",
+        "connectedCompanies": [
+          "아마존웹서비스(AWS)"
+        ],
+        "connectedIndustries": [
+          "AI 산업"
+        ],
+        "evidenceRefs": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
         ],
         "optionalWatchPoint": ""
       }
     ],
     "whatToWatch": [
       {
-        "headline": "오픈AI OpenAI Voyager",
+        "headline": "아마존웹서비스(AWS) OpenAI·GPT-6.2 Cyber",
         "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
         "validityHorizon": "NEXT_30_DAYS"
       },
       {
-        "headline": "앤트로픽 Claude 관련 소식",
-        "watchFor": "후속 이용 지표와 적용 사례가 공개되는지 확인할 필요가 있다.",
+        "headline": "구글 AI 연구 성과 공개",
+        "watchFor": "재현 가능성, 공개 데이터·모델 여부, 실제 제품 적용 계획을 확인할 필요가 있다.",
         "validityHorizon": "NEXT_30_DAYS"
       },
       {
-        "headline": "아마존웹서비스(AWS) Claude Opus 5.6 이용 확대",
+        "headline": "아마존웹서비스(AWS) Claude Opus 5.6",
         "watchFor": "제공 지역과 가격, 기존 고객의 실제 사용량과 경쟁 서비스 대비 차별점을 확인할 필요가 있다.",
         "validityHorizon": "NEXT_30_DAYS"
       }
     ],
     "sources": [
       {
-        "label": "오픈AI 공식 발표",
-        "url": "https://openai.com/index/voyager",
-        "publisher": "OpenAI"
+        "label": "아마존웹서비스(AWS) 공식 발표",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
+        "publisher": "Amazon AWS"
       },
       {
-        "label": "앤트로픽 공식 발표",
-        "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-        "publisher": "Anthropic"
+        "label": "구글 공식 발표",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "publisher": "Google AI"
       },
       {
         "label": "아마존웹서비스(AWS) 공식 발표",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
         "publisher": "Amazon AWS"
       },
       {
@@ -334,16 +334,16 @@
     ],
     "relatedPosts": [
       {
+        "title": "12월 22일 코스피 마감, 2.21% 급락 5,173.41…외국인 1조1천억 순매도",
+        "url": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+        "label": "국내증시",
+        "published": "2026-12-22"
+      },
+      {
         "title": "12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등",
         "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
         "label": "미국증시",
         "published": "2026-12-22"
-      },
-      {
-        "title": "12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승",
-        "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
-        "label": "국내증시",
-        "published": "2026-12-21"
       },
       {
         "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
@@ -358,21 +358,21 @@
         "published": "2026-12-21"
       },
       {
-        "title": "12월 3일 뉴욕증시 마감, 3대 지수 혼조…AMD 7.1% 급등",
-        "url": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
+        "title": "12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
         "label": "미국증시",
-        "published": "2026-12-04"
+        "published": "2026-12-16"
       },
       {
-        "title": "12월 16일 코스피 마감, 0.59% 올라 5,039.69…삼성전자 1.3% 상승",
-        "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+        "title": "12월 3일 코스피 마감, 3.17% 급등 5,518.27…검색 1위 삼성전자 2.3% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html",
         "label": "국내증시",
-        "published": "2026-12-16"
+        "published": "2026-12-03"
       }
     ],
     "heroImage": {
-      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-22/ai/hero-a2a96fe69a51.png",
-      "alt": "AI 인텔리전스 2026년 12월 22일: 오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-22/ai/hero-89fd09bdc28b.png",
+      "alt": "AI 인텔리전스 2026년 12월 22일: 아마존웹서비스(AWS), OpenAI·GPT-6.2 Cyber 공개",
       "width": 1200,
       "height": 630
     }

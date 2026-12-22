@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "b7aabd86f5f5d58b",
+  "bundleHash": "49168524b1bca90f",
   "operationDate": "2026-12-22",
   "sessionDate": null,
   "facts": [
@@ -13,23 +13,23 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "오픈AI는 2026년 12월 21일(한국 시간) 공식 블로그에 「Introducing OpenAI Voyager」 제목의 발표를 게시했다. 발표 제목과 본문은 신규 AI 제품·기능 공개에 관한 내용을 다룬다. 발표의 중심 제품·플랫폼은 OpenAI Voyager이다.",
-      "publisher": "오픈AI",
-      "sourceUrl": "https://openai.com/index/voyager"
+      "text": "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock」 제목의 발표를 게시했다. OpenAI는 이제 이용할 수 있다. GPT-6.2 Cyber는 이제 이용할 수 있다.",
+      "publisher": "아마존웹서비스(AWS)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "앤트로픽은 2026년 12월 21일(한국 시간) 공식 뉴스 페이지에 「Updating Claude’s constitution」 제목의 발표를 게시했다. 발표의 중심 제품·플랫폼은 Claude이다.",
-      "publisher": "앤트로픽",
-      "sourceUrl": "https://www.anthropic.com/news/updating-claudes-constitution"
+      "text": "구글은 2026년 12월 22일(한국 시간) 공식 블로그에 「70 of our most helpful tips and prompts of 2026」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 Gemini이다.",
+      "publisher": "구글",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
     },
     {
       "id": "F4",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)」 제목의 발표를 게시했다. Claude Opus 5.6은 이제 이용할 수 있다.",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS」 제목의 발표를 게시했다. Claude Opus 5.6은 이제 이용할 수 있다.",
       "publisher": "아마존웹서비스(AWS)",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
     },
     {
       "id": "F5",
