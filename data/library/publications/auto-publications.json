@@ -694,5 +694,11 @@
     "publicationId": "motus-live-2026-12-22:ai",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
     "publishedAt": "2026-12-22T12:34:24+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-23:korea|https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+    "publicationId": "motus-live-2026-12-23:korea",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+    "publishedAt": "2026-12-22T17:12:39+09:00"
   }
 ]
