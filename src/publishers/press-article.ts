@@ -409,8 +409,8 @@ function usWireDirectionAgrees(view:USMarketDailyViewModel,body:string):boolean 
   if(/혼조/.test(body))return up>0&&down>0;
   // Review 66a697c: the closing verb decides ('…금리 상승 부담에 3대 지수가 일제히 내렸다' is down), so the verb stems are
   // included; phrases whose direction the last word does not give ('반등에 실패', '상승분을 반납', '낙폭 만회') are refused.
-  // '상승세가 꺾였다'·'하락세에서 벗어났다' turn on what was turned (12/21 follow-up): refused like the phrases above.
-  if(/실패|반납|만회|줄였|줄이며|축소|꺾였|꺾이|벗어났|벗어나/.test(body))return false;
+  // '상승세가 꺾였다'·'하락세를 꺾었다'·'하락세에서 벗어난'·'하락을 끊었다'·'약세에서 탈출' turn on what was turned (review 515f46d): stems refused.
+  if(/실패|반납|만회|줄였|줄이며|축소|꺾|벗어|끊|탈출|멈췄|멈추/.test(body))return false;
   const words=[...body.matchAll(new RegExp(`${WIRE_UP.source}|${WIRE_DOWN.source}`,'g'))].map(match=>match[0]),last=words.at(-1);
   if(!last)return false;
   const isUp=WIRE_UP.test(last);

@@ -67,7 +67,7 @@ test('12/21 follow-up: 밀렸 is a down close; 꺾였·벗어났 depend on what 
   const at=(text:string,v:USMarketDailyViewModel)=>usWireQuote({...v,deepSections:withCauses([text]).deepSections} as USMarketDailyViewModel);
   assert.ok(at('연합뉴스는 “뉴욕증시는 국채금리 급등 부담에 3대 지수가 일제히 밀렸다”고 전했다.',idx(-1,-1.5,-0.5)));
   assert.equal(at('연합뉴스는 “뉴욕증시는 국채금리 급등 부담에 3대 지수가 일제히 밀렸다”고 전했다.',idx(1,1.5,0.5)),null);
-  for(const text of ['연합뉴스는 “뉴욕증시는 금리 부담에 3대 지수의 상승세가 꺾였다”고 전했다.','연합뉴스는 “뉴욕증시는 저가 매수에 3대 지수가 하락세에서 벗어났다”고 전했다.']){
+  for(const text of ['연합뉴스는 “뉴욕증시는 금리 부담에 3대 지수의 상승세가 꺾였다”고 전했다.','연합뉴스는 “뉴욕증시는 저가 매수에 3대 지수가 하락세에서 벗어났다”고 전했다.','연합뉴스는 “뉴욕증시는 저가 매수에 하락세를 꺾었다”고 전했다.','연합뉴스는 “뉴욕증시는 저가 매수에 하락세에서 벗어난 채 장을 마쳤다”고 전했다.','연합뉴스는 “뉴욕증시는 사흘 연속 하락을 끊었다”고 전했다.','연합뉴스는 “뉴욕증시는 약세에서 탈출했다”고 전했다.']){
     assert.equal(at(text,idx(1,1.5,0.5)),null,text);assert.equal(at(text,idx(-1,-1.5,-0.5)),null,text);
   }
 });
