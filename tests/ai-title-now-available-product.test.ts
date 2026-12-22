@@ -42,3 +42,8 @@ test('"with <catalogued>" keeps the catalogued name when nothing capitalised clo
   assert.equal(titleSubject('Coding with Gemini in Android Studio','Gemini')?.name,'Gemini','words after are not at the very end');
   assert.equal(titleSubject('Build with the Gemini API','Gemini')?.name,'Gemini API','suffix rule unchanged');
 });
+
+test('12/21 follow-up: "Expanded Access Is Now Available" names no product', () => {
+  for(const title of ['Expanded Access Is Now Available','Wider Access Is Now Available','Early Access Is Now Available','General Availability Is Now Available'])assert.equal(titleAvailableProduct(title),null,title);
+  assert.equal(titleAvailableProduct('Gemini 5 Is Now Available'),'Gemini 5');
+});
