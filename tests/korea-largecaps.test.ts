@@ -8,7 +8,7 @@ import {koreaPressText,largeCaps,renderKoreaPressArticle} from '../src/publisher
 import type {KoreaMarketDailyViewModel,StockQuoteRecord} from '../src/intelligence/daily-masters.js';
 
 const base=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261222-close.json',import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
-const rec=(name:string,changePct:number,price=100000,basis:StockQuoteRecord['basis']='KRX_REGULAR_CLOSE'):StockQuoteRecord=>({name,code:'000000',rank:1,tradeDate:'2026-12-22',exchange:'KRX',basis,price,changePct,observedAt:'2026-12-22T17:12:00+09:00',source:{name:'야후 파이낸스 일별 종가(한국거래소 정규장)',url:'https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d'}});
+const rec=(name:string,changePct:number,price=100000,basis:StockQuoteRecord['basis']='KRX_REGULAR_CLOSE'):StockQuoteRecord=>({name,code:'000000',rank:1,tradeDate:'2026-12-22',exchange:'KRX',basis,price,changePct,observedAt:'2026-12-22T17:12:00+09:00',source:{name:'야후 파이낸스 일별 종가(한국거래소 정규장)',url:'https://query1.finance.yahoo.com/v8/finance/chart/000270.KS?range=5d&interval=1d'}});
 const withCaps=(records:StockQuoteRecord[])=>({...base,deepSections:[...(base.deepSections??[]),{key:'korea-largecaps',title:'주요 대형주',placement:'early',role:'data',records,paragraphs:[]}]}) as KoreaMarketDailyViewModel;
 const day=(date:string)=>Date.parse(`${date}T00:00:00Z`)/1000;
 const yahoo=(rows:Array<[string,number|null]>,tz='Asia/Seoul')=>({chart:{result:[{meta:{exchangeTimezoneName:tz},timestamp:rows.map(([d])=>day(d)),indicators:{quote:[{close:rows.map(([,c])=>c)}]}}]}});
@@ -51,5 +51,33 @@ test('the article prints the section after the search-top stocks and before FX',
   const at=html.indexOf('data-section="korea-largecaps"');
   assert.ok(at>0,'section missing');
   assert.ok(html.indexOf('data-section="korea-stocks"')<at&&at<html.indexOf('data-section="korea-fx"'));
-  assert.ok(html.includes('주요 대형주 3종목 중 3종목 하락'));
+  assert.ok(html.includes('주요 대형주 3종목 모두 하락'));
+  assert.ok(html.includes('야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)'),'source line missing');
+});
+
+test('review 50b91e1: flat index, a move equal to the index, all flat, and the tally without zero counts',()=>{
+  const flatIdx=largeCaps(withCaps([rec('기아',1.2),rec('NAVER',-0.8),rec('셀트리온',0)]),new Set(),0)!;
+  assert.equal(flatIdx.text,'주요 대형주 3종목은 1종목이 오르고 1종목이 내렸다(보합 1종목). 기아(+1.20%)는 올랐다. NAVER(-0.80%)는 내렸다.');
+  assert.equal(flatIdx.head,'주요 대형주 3종목 혼조');
+  const eq=largeCaps(withCaps([rec('기아',-3.0,90000),rec('NAVER',-2.21),rec('셀트리온',-1)]),new Set(),-2.21)!;
+  assert.ok(eq.text.includes('NAVER(-2.21%)는 지수와 같은 폭으로 내렸다.'),eq.text);
+  assert.ok(eq.text.includes('셀트리온(-1.00%)은 지수보다 덜 내렸다.'),eq.text);
+  const allFlat=largeCaps(withCaps([rec('기아',0),rec('NAVER',0),rec('셀트리온',0)]),new Set(),1)!;
+  assert.equal(allFlat.head,'주요 대형주 3종목 모두 보합');
+  assert.ok(allFlat.text.startsWith('주요 대형주 3종목은 모두 보합으로 마쳤다.'),allFlat.text);
+  const noUp=largeCaps(withCaps([rec('기아',0),rec('NAVER',-1),rec('셀트리온',-2)]),new Set(),-1.5)!;
+  assert.ok(noUp.text.startsWith('주요 대형주 3종목은 2종목이 내렸다(보합 1종목).'),noUp.text);
+});
+
+test('review 50b91e1: no paragraph, no source line',()=>{
+  const html=renderKoreaPressArticle(withCaps([rec('기아',-1.1),rec('셀트리온',-3.4)])).html;
+  assert.ok(!html.includes('korea-largecaps')&&!html.includes('주요 대형주 일별 종가'));
+});
+
+test('review 50b91e1: two 429s in a row stop the large-cap requests',async()=>{
+  let calls=0;
+  const fetcher=(async()=>{calls++;return new Response('x',{status:429})}) as unknown as typeof fetch;
+  const {stocks,audit}=await collectKoreaLargeCaps('2026-12-22',fetcher);
+  assert.equal(calls,2);assert.equal(stocks.length,0);
+  assert.equal(audit.filter(a=>a.error==='SKIPPED_AFTER_429').length,Object.keys(KOREA_LARGE_CAPS).length-2);
 });

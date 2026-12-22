@@ -103,10 +103,9 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     const caps=await collectKoreaLargeCaps(input.sessionDate,input.fetcher).catch(()=>null);
     if(caps){record(input.audit,caps.audit,'KOREA_MARKET',input.at,input.sessionDate);
       if(caps.stocks.length>=3){const records=caps.stocks.map(item=>({name:item.name,code:item.code,rank:item.rank,tradeDate:item.date,exchange:'KRX' as const,basis:'KRX_REGULAR_CLOSE' as const,price:item.close,changePct:item.changePct,observedAt:item.observedAt!,source:{name:item.sourceName!,url:item.url}}));
-        composition.sections.push({key:'korea-largecaps',placement:'early',role:'data',title:'주요 대형주',bars:caps.stocks.map(item=>({label:item.name,value:item.changePct})),records,
-          paragraphs:[{text:`주요 대형주 ${caps.stocks.length}종목의 정규장 종가는 ${caps.stocks.map(item=>`${item.name} ${item.close.toLocaleString('en-US')}원(${item.changePct>0?'+':item.changePct<0?'-':''}${Math.abs(item.changePct).toFixed(2)}%)`).join(', ')}이다.`,source:{label:'야후 파이낸스 일별 종가(한국거래소 정규장)',url:caps.stocks[0]!.url}}]});
-        // One source line for the group (the first stock's daily-row URL); each record keeps its own URL.
-        if(!composition.sources.some(entry=>entry.url===caps.stocks[0]!.url))composition.sources.push({label:`야후 파이낸스 주요 대형주 ${caps.stocks.length}종목 일별 종가(한국거래소 정규장)`,url:caps.stocks[0]!.url,publisher:'야후 파이낸스'});}}
+        // No bars: a bars section gets a hero-card PNG (attachChartImages) that names Naver as its source (review 50b91e1).
+        composition.sections.push({key:'korea-largecaps',placement:'early',role:'data',title:'주요 대형주',records,
+          paragraphs:[{text:`주요 대형주 ${caps.stocks.length}종목의 정규장 종가는 ${caps.stocks.map(item=>`${item.name} ${item.close.toLocaleString('en-US')}원(${item.changePct>0?'+':item.changePct<0?'-':''}${Math.abs(item.changePct).toFixed(2)}%)`).join(', ')}이다.`,source:{label:'야후 파이낸스 일별 종가(한국거래소 정규장)',url:caps.stocks[0]!.url}}]});}}
     // MO-22 (#97): the movers chart gets the collected sentence that names each stock; others are left out.
     const moverComment=composeKoreaMoverComment({movers:input.movers??[],bundle,wire:wire?.reports??[]});
     if(moverComment){composition.sections.push(moverComment);for(const p of moverComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
