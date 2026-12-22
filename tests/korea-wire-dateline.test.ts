@@ -47,6 +47,7 @@ test("'N% 가까이' matches a move just under N only",()=>{
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-2.7),true);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-3.2),false);
   assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-1.5),false);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-2.05),false);
 });
 
 test('a dateline opening a later paragraph is dropped from the wire cause sentence',()=>{
