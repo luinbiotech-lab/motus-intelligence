@@ -202,7 +202,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     // 12/22 length review: a second outlet's cause quote (korea-causes) was collected but never printed. One more quote is
     // added when it comes from another outlet, explains the move in the same direction and is not the same sentence.
     // The session's own date ('21일 코스피가') and '3% 가까이' are read as the same day's move for this check only.
-    const sameDay=(body:string)=>body.replace(new RegExp(`(^|\\s)${day}일 `),'$1').replace(/% 가까이 /,'% ');
+    const sameDay=(body:string)=>body.replace(new RegExp(`(^|\\s)${day}일 `),'$1').replace(/([\d.]+)% 가까이 /,(all,n)=>kospi?.change!=null&&Number(n)>=Math.abs(kospi.change)?`${n}% `:all);
     const change=kospi?.change??null,second=change===null?undefined:quotes(view).find(item=>item.publisher!==q.publisher&&/다$/.test(item.body)&&leadCause(sameDay(item.body),change)&&!item.body.includes(q.body)&&!q.body.includes(item.body));
     if(second)paragraphs.splice(paragraphs.indexOf(line)+1,0,`${second.publisher}도 "${second.body}"${quotative(second.body)} 전했다.`);}
   let stockHead:string|null=null;const stockParagraphs:string[]=[];
@@ -829,7 +829,14 @@ function aiReports(view:AIIntelligenceDailyViewModel):string|null {
 // recaps without an AI subject, truncated quotes and sentences already quoted in the article are left out.
 // The subject is read from a segment's first sentence (its heading), so a Korean-market recap that only mentions '반도체
 // 소부장' or '의료AI' further on is not printed as AI research. 'AI' must stand as its own word.
-const AI_SUBJECT=/(?:^|[^가-힣A-Za-z])AI|인공지능|반도체|HBM|GPU|데이터센터|엔비디아|칩|메모리|클라우드|에이전트/;
+// Review 10d56b9: a bare '반도체'/'메모리' heading is usually a Korean-session recap ('반도체 투톱 반등…', whose day-old facts
+// contradicted the article's own quotes), so only AI-specific words count, and index/market recaps are rejected outright.
+const AI_SUBJECT=/(?:^|[^가-힣A-Za-z])AI|인공지능|HBM|GPU|데이터센터|엔비디아|AI칩|클라우드|에이전트/;
+const MARKET_RECAP=/^(?:국내 양대 증시|국내 증시|뉴욕증시|뉴욕 증시|미국 시장|미국 증시|미 증시|3대 지수|코스피|코스닥|S&P500|나스닥|다우|여타 아시아)/;
+// A quote must end as a sentence ('…향후 AI 전력' was printed cut off, 12/4 KB증권), and a report's own introduction
+// ('…살펴보고자 한다', '…참관의 목적이다') is not analysis.
+const RESEARCH_END=/(?:다|함|음|임|됨|마감|전망|예상|지속|필요|유지|상승|하락|강세|약세|확대|축소|전환|기록|주목|부각|반등|급등|급락|우려|기대|체결|발표|제시|공개|통과|선임|지목|\)|%)$/;
+const RESEARCH_INTRO=/살펴보고자|알아보고자|목적이다|정리했다|점검해 보|다뤄 보/;
 const firstSentence=(text:string)=>text.split(/(?<=[다음함됨임]\.|\.)\s/)[0]??text;
 export function aiResearchParagraphs(view:AIIntelligenceDailyViewModel,printed:string[]):string[] {
   const norm=(text:string)=>text.replace(/[.\s]+$/,'').replace(/\s+/g,' ').trim();
@@ -837,7 +844,7 @@ export function aiResearchParagraphs(view:AIIntelligenceDailyViewModel,printed:s
   const out:string[]=[];
   for(const p of (view.deepSections??[]).find(item=>item.key==='ai-broker-research')?.paragraphs??[]){
     const m=p.text.match(new RegExp(`^(\\S+?)(?:은|는) (?:\\d+월 \\d+일 )?「(.+?)」(?: [가-힣]+ 리포트)?에서 ((?:“[^”]+”(?:, )?)+)(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));if(!m)continue;
-    const segs=[...m[3]!.matchAll(/“([^”]+)”/g)].map(q=>q[1]!.replace(/^\d\)\s*/,'').replace(/[.\s]+$/,'')).filter(seg=>seg.length>=15&&seg.length<=260&&!/\.\.|…/.test(seg)&&AI_SUBJECT.test(firstSentence(seg))&&!seen.some(item=>item.includes(norm(seg))||norm(seg).includes(item))).slice(0,2);
+    const segs=[...m[3]!.matchAll(/“([^”]+)”/g)].map(q=>q[1]!.replace(/^\d\)\s*/,'').replace(/[.\s]+$/,'')).filter(seg=>seg.length>=15&&seg.length<=260&&!/\.\.|…/.test(seg)&&RESEARCH_END.test(seg)&&!truncatedClause(seg)&&!RESEARCH_INTRO.test(seg)&&!MARKET_RECAP.test(seg)&&AI_SUBJECT.test(firstSentence(seg))&&!seen.some(item=>item.includes(norm(seg))||norm(seg).includes(item))).slice(0,2);
     if(!segs.length)continue;
     seen.push(...segs.map(norm));
     const last=segs.at(-1)!;

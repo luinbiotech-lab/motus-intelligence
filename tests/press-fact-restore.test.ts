@@ -33,14 +33,24 @@ test('korea: no second quote from the same outlet, or one against the move',()=>
   assert.ok(!koreaPressText(same).paragraphs.some(text=>/^연합인포맥스도/.test(text)));
 });
 
-test('ai: AI-related research sentences are printed verbatim; recaps without an AI subject are not',()=>{
-  const list=aiPressText(ai).researchParagraphs;
-  assert.equal(list.length,1,JSON.stringify(list));
-  assert.ok(list[0]!.startsWith('유진투자증권은 「빅테크 주도 S&P500 4연속 상승, 장비주는 수출통제 법안에 급락」 보고서에서 "반도체 투톱 반등.'),list[0]);
-  assert.ok(!list[0]!.includes('비대면진료'),'a 코스닥 recap that names 반도체 later is not AI research');
-  assert.ok(!list[0]!.includes('현대차그룹 로봇'),'the Korean-market lead quote has no AI subject');
-  const html=renderAIPressArticle(ai).html;
+test('ai: a Korean-session recap led by 반도체 is not AI research (review 10d56b9: day-old House-vote fact)',()=>{
+  assert.deepEqual(aiPressText(ai).researchParagraphs,[]);
+  assert.ok(!renderAIPressArticle(ai).html.includes('data-section="ai-research"'),'no empty section');
+});
+
+test('ai: AI research quotes are verbatim and the section renders',()=>{
+  const list=aiPressText(ai16).researchParagraphs;
+  assert.ok(list[0]!.startsWith('유안타증권은 「⑤ 클라우드플레어, 역대 최대 86억 달러 AI 계약」 보고서에서 "클라우드플레어가'),list[0]);
+  const html=renderAIPressArticle(ai16).html;
   assert.ok(html.includes('data-section="ai-research"')&&html.includes('증권가가 본 AI 산업'));
+});
+
+test('ai: cut-off quotes, report introductions and index recaps are not printed',()=>{
+  const para=(text:string)=>({...ai16,deepSections:[{key:'ai-broker-research',placement:'late',role:'analysis',title:'x',paragraphs:[{text}]}]}) as AIIntelligenceDailyViewModel;
+  assert.deepEqual(aiPressText(para('KB증권은 「프로젝트 개발이 용이한 구조로 변화」에서 “또한, 이번 BAAJA 하원 통과는 초당적 AI 정책 기조가 구체화된 결과로, 향후 AI 전력”이라고 밝혔다.')).researchParagraphs,[]);
+  assert.deepEqual(aiPressText(para('SK증권은 12월 17일 「CES 2027 Preview」 산업 리포트에서 “AI 수익화 과정에서 누가 돈을 버는지 살펴보고자 한다. 수혜 기업을 찾는 것이 이번 참관의 목적이다”고 분석했다.')).researchParagraphs,[]);
+  assert.deepEqual(aiPressText(para('유진투자증권은 「X」에서 “국내 양대 증시는 오라클발 AI 투자 수익성 우려 & 외국인 대규모 순매도에 혼조. 코스피 -2.4%”라고 밝혔다.')).researchParagraphs,[]);
+  assert.equal(aiPressText(para('유안타증권은 「⑤ 브로드컴 실적」에서 “브로드컴이 AI 칩 매출 245% 급증에 힘입어 실적 호조와 강한 가이던스 제시”라고 밝혔다.')).researchParagraphs.length,1);
 });
 
 test('ai: several reports keep their order, at most two quotes each, and skip a PPI recap that mentions AI later',()=>{
@@ -62,5 +72,5 @@ test('ai: a sentence already quoted in the article is not repeated',()=>{
 test('restored articles are longer and still render',()=>{
   const hangul=(html:string)=>(html.split('data-section="related"')[0]!.replace(/<[^>]+>/g,' ').match(/[가-힣]/g)??[]).length;
   assert.ok(hangul(renderKoreaPressArticle(korea).html)>=530);
-  assert.ok(hangul(renderAIPressArticle(ai).html)>=550);
+  assert.ok(hangul(renderAIPressArticle(ai16).html)>=550);
 });
