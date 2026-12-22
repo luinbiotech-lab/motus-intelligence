@@ -402,14 +402,15 @@ export function usWireQuote(view:USMarketDailyViewModel):string|null {
 }
 // Review fe7d36e: the wire line's final move must match the measured indexes. '혼조' needs a mixed day, '일제히'/'3대 지수' needs
 // all three the same way, and an up (down) close needs at least one index up (down). No measured indexes means no line.
-const WIRE_UP=/상승|급등|강세|반등|오름|올라|올랐|오른|뛰었|치솟/,WIRE_DOWN=/하락|급락|약세|반락|내림|밀려|떨어|내렸|내린|미끄러/;
+const WIRE_UP=/상승|급등|강세|반등|오름|올라|올랐|오른|뛰었|치솟/,WIRE_DOWN=/하락|급락|약세|반락|내림|밀려|밀렸|떨어|내렸|내린|미끄러/;
 function usWireDirectionAgrees(view:USMarketDailyViewModel,body:string):boolean {
   const main=usIndexes(view).filter(item=>item.key!=='russell-2000');if(main.length!==3)return false;
   const up=main.filter(item=>item.change>0).length,down=main.filter(item=>item.change<0).length;
   if(/혼조/.test(body))return up>0&&down>0;
   // Review 66a697c: the closing verb decides ('…금리 상승 부담에 3대 지수가 일제히 내렸다' is down), so the verb stems are
   // included; phrases whose direction the last word does not give ('반등에 실패', '상승분을 반납', '낙폭 만회') are refused.
-  if(/실패|반납|만회|줄였|줄이며|축소/.test(body))return false;
+  // '상승세가 꺾였다'·'하락세에서 벗어났다' turn on what was turned (12/21 follow-up): refused like the phrases above.
+  if(/실패|반납|만회|줄였|줄이며|축소|꺾였|꺾이|벗어났|벗어나/.test(body))return false;
   const words=[...body.matchAll(new RegExp(`${WIRE_UP.source}|${WIRE_DOWN.source}`,'g'))].map(match=>match[0]),last=words.at(-1);
   if(!last)return false;
   const isUp=WIRE_UP.test(last);
@@ -422,7 +423,7 @@ function usWireDirectionAgrees(view:USMarketDailyViewModel,body:string):boolean 
 // '다우케미칼'·'나스닥 상장 …' name a company, not the index (review 2550fc6).
 const US_INDEX_WORD=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 증시|美 증시|다우(?!케미|듀폰)|나스닥(?! ?상장)|S&P/;
 const US_CAUSE_REJECT=/코스피|코스닥|국내 증시|한국 증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|VIX|반도체지수|SOX|전망|예상|오늘 ?밤|금일|지난주|지난달|전일|전날|어제|이번 ?주|다음 ?주|가능성|할 것|여부|했으나|였으나|지만/;
-const US_DOWN=/하락|급락|약세|반락|내림|밀려|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
+const US_DOWN=/하락|급락|약세|반락|내림|밀려|밀렸|떨어/,US_UP=/상승|급등|강세|반등|오름|올라/;
 function usCauseLine(view:USMarketDailyViewModel,line:string):boolean {
   // '이에 …' points back to a sentence the lead does not carry (review 2550fc6).
   const body=line.match(/"([^"]+)"/)?.[1];if(!body||/전했다\.$/.test(line)||US_CAUSE_REJECT.test(body)||/기대$/.test(body)||/^(?:이에|이로 인해|이 때문에|이에 따라)\s/.test(body))return false;

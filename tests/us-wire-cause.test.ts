@@ -61,3 +61,13 @@ test('review fe7d36e: the wire line must agree with the measured moves; recaps a
   for(const text of ['연합뉴스는 “미국 증시는 기술주 매도에 반등에 실패했다”고 전했다.','연합뉴스는 “미국 증시는 금리 부담에 장 초반 상승분을 모두 반납했다”고 전했다.'])
     assert.equal(at(text,idx(1,1.5,0.5)),null,text);
 });
+
+test('12/21 follow-up: 밀렸 is a down close; 꺾였·벗어났 depend on what turned and are refused', () => {
+  const idx=(sp:number,nq:number,dj:number):USMarketDailyViewModel=>({...view,marketHistory:{...view.marketHistory,series:view.marketHistory.series.map(item=>item.key==='sp500'?{...item,latestChangePct:sp}:item.key==='nasdaq'?{...item,latestChangePct:nq}:item.key==='dow-jones'?{...item,latestChangePct:dj}:item)}} as USMarketDailyViewModel);
+  const at=(text:string,v:USMarketDailyViewModel)=>usWireQuote({...v,deepSections:withCauses([text]).deepSections} as USMarketDailyViewModel);
+  assert.ok(at('연합뉴스는 “뉴욕증시는 국채금리 급등 부담에 3대 지수가 일제히 밀렸다”고 전했다.',idx(-1,-1.5,-0.5)));
+  assert.equal(at('연합뉴스는 “뉴욕증시는 국채금리 급등 부담에 3대 지수가 일제히 밀렸다”고 전했다.',idx(1,1.5,0.5)),null);
+  for(const text of ['연합뉴스는 “뉴욕증시는 금리 부담에 3대 지수의 상승세가 꺾였다”고 전했다.','연합뉴스는 “뉴욕증시는 저가 매수에 3대 지수가 하락세에서 벗어났다”고 전했다.']){
+    assert.equal(at(text,idx(1,1.5,0.5)),null,text);assert.equal(at(text,idx(-1,-1.5,-0.5)),null,text);
+  }
+});
