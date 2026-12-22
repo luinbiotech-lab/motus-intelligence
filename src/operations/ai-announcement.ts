@@ -89,12 +89,13 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     // research') was read as an announcement of '모델' and headlined "앤트로픽, 모델 발표". A participle used as an adjective
     // ('publicly released', 'previously announced', 'was launched') is not the announcement. Adverbs that only qualify a real
     // announcement ('officially announced', 'jointly unveiled') still count, and every verb in the sentence is tried, so
-    // "we have publicly released X and today announced Y" keeps Y (review 773cb2b).
-    for(const verb of sentence.matchAll(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?=\s+and\s+(?:today\s+|also\s+)?(?:announced|unveiled|introduced|launched|debuted|released)\b|\.|$)/gi)){
+    // "we have publicly released X and today announced Y" keeps Y (review 773cb2b). The object is captured inside a lookahead so
+    // a skipped verb does not swallow the next one; it stops before ', and NVIDIA today announced …' (review 580ead7).
+    for(const verb of sentence.matchAll(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(?=(.+?)(?:,?\s+(?:and|so|but)\s+(?:\S+\s+){0,3}?(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\b|\.|$))/gi)){
       const before=sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'';
       if(/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
       // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
-      for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko))what.push(ko)}
+      for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko)&&!what.includes(ko))what.push(ko)}
     }
     if(what.length){used.push(sentence);break}
   }

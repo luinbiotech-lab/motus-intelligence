@@ -38,3 +38,13 @@ test('a qualifying adverb keeps a real announcement, and a later verb in the sam
   assert.ok(later?.what.some(text=>text.includes('로봇용 공개 모델')),JSON.stringify(later));
   assert.equal(summarizeAnnouncement({title:'x',evidence:'Since then we have changed how we train recently released models, in order to slow research.'}),null);
 });
+
+test('review 580ead7: a skipped verb does not swallow later verbs; repeated items are named once',()=>{
+  const cases:Array<[string,string]>=[
+    ['We have publicly released models, and NVIDIA today announced open models for robots.','로봇용 공개 모델'],
+    ['NVIDIA formally unveiled open models and jointly launched robot chips.','로봇 칩'],
+    ['NVIDIA announced coding agents and is launching robot chips.','로봇 칩'],
+  ];
+  for(const [evidence,want] of cases){const s=summarizeAnnouncement({title:'x',evidence});assert.ok(s?.what.includes(want),`${evidence} → ${JSON.stringify(s?.what)}`)}
+  assert.deepEqual(summarizeAnnouncement({title:'x',evidence:'NVIDIA announced open models and announced open models.'})?.what,['공개 모델']);
+});
