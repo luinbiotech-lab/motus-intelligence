@@ -105,7 +105,7 @@ export async function collectKoreaLargeCaps(sessionDate:string,fetcher:typeof fe
   for(const [index,[symbol,name]] of Object.entries(KOREA_LARGE_CAPS).entries()){
     const url=yahooKrxDailyUrl(symbol);
     // Review 50b91e1/54cf786: two 429s or timeouts in a row stop the loop so a slow or rate-limited Yahoo does not hold the 17:10 run.
-    if(limited>=2){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'SKIPPED_AFTER_429'});continue}
+    if(limited>=2){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'SKIPPED_AFTER_429_OR_TIMEOUT'});continue}
     try{
       const krx=krxRegularClose(await json<YahooDaily>(fetcher,url),sessionDate);
       if(!krx){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'KRX_CLOSE_NOT_PROVEN'});continue}
