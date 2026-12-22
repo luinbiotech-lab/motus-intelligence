@@ -7,7 +7,7 @@
  * titles. Nothing here invents a cause, a forecast or a schedule.
  */
 import {josa} from './ai-generic-synthesis.js';
-import {BOK_MPC_SOURCE,KOSPI200_REBALANCE_SOURCE,KRX_DERIVATIVES_SOURCE,NYSE_CALENDAR_SOURCE,newYorkOffsetHours,officialSchedule} from './official-schedule.js';
+import {BOK_MPC_SOURCE,KOSPI200_REBALANCE_SOURCE,KRX_DERIVATIVES_SOURCE,KRX_HOLIDAY_SOURCE,NYSE_CALENDAR_SOURCE,newYorkOffsetHours,officialSchedule} from './official-schedule.js';
 import {koreanDateLabel} from './broker-briefs.js';
 import {US_KOREAN_NAMES,US_MEGACAPS,signedPct} from './market-attention.js';
 import {listNaverResearch,naverResearchDetail,naverResearchPageUrl,summaryText,type NaverResearchCategory,type NaverResearchItem} from './naver-research.js';
@@ -315,12 +315,14 @@ export function withOfficialSchedule(events:CalendarEvent[],window:WeekWindow,au
   for(const item of schedule.items){
     // KRX rows: expiry is the 15:20 KST close of the second Thursday; the rebalance applies from that day's open (09:00).
     if(item.kind==='KRX_EXPIRY'||item.kind==='KOSPI200_REBALANCE'){const expiry=item.kind==='KRX_EXPIRY';out.push({at:new Date(Date.parse(`${item.date}T${expiry?'15:20':'09:00'}:00+09:00`)).toISOString(),kstLabel:shortDayLabel(item.date),country:'KRW',countryLabel:'한국',title:expiry?'KOSPI200 Derivatives Expiry':'KOSPI200 Rebalance',koreanTitle:item.koreanTitle,group:null,impact:'Medium',forecast:'',previous:'',source:'KRX'});continue}
+    // MO-98: a KRX holiday sorts at that day's 09:00 KST open and is shown by date only.
+    if(item.kind==='KRX_HOLIDAY'){out.push({at:new Date(Date.parse(`${item.date}T09:00:00+09:00`)).toISOString(),kstLabel:shortDayLabel(item.date),country:'KRW',countryLabel:'한국',title:'KRX Holiday',koreanTitle:item.koreanTitle,group:null,impact:'Medium',forecast:'',previous:'',source:'KRX'});continue}
     if(item.kind==='BOK_MPC'){out.push({at:new Date(Date.parse(`${item.date}T00:00:00+09:00`)).toISOString(),kstLabel:shortDayLabel(item.date),country:'KRW',countryLabel:'한국',title:'BOK Monetary Policy Decision',koreanTitle:item.koreanTitle,group:'한은 금통위',impact:'High',forecast:'',previous:'',source:'BOK'});continue}
     // NYSE dates are New York dates. Holidays sort at that day's 09:30 ET open; early closes at 13:00 ET.
     const offset=newYorkOffsetHours(item.date),at=(hhmm:string)=>new Date(Date.parse(`${item.date}T${hhmm}:00Z`)-offset*3600000).toISOString();
     out.push({at:item.kind==='NYSE_HOLIDAY'?at('09:30'):at('13:00'),kstLabel:item.kind==='NYSE_HOLIDAY'?`${shortDayLabel(item.date)} 미국 현지`:item.kstClose!,country:'USD',countryLabel:'미국',title:item.kind==='NYSE_HOLIDAY'?'NYSE Holiday':'NYSE Early Close',koreanTitle:item.koreanTitle,group:null,impact:'Medium',forecast:'',previous:'',source:'NYSE'});
   }
-  const kindsOf={BOK_MPC:['BOK_MPC'],NYSE:['NYSE_HOLIDAY','NYSE_EARLY_CLOSE'],KRX:['KRX_EXPIRY','KOSPI200_REBALANCE']} as const;
+  const kindsOf={BOK_MPC:['BOK_MPC'],NYSE:['NYSE_HOLIDAY','NYSE_EARLY_CLOSE'],KRX:['KRX_EXPIRY','KOSPI200_REBALANCE','KRX_HOLIDAY']} as const;
   for(const [source,info,id] of [['BOK_MPC',BOK_MPC_SOURCE,'bok:mpc-schedule'],['NYSE',NYSE_CALENDAR_SOURCE,'nyse:holiday-calendar'],['KRX',KRX_DERIVATIVES_SOURCE,'krx:derivatives-schedule']] as const){
     const kinds:readonly string[]=kindsOf[source];
     const gap=schedule.uncovered.filter(item=>item.source===source),count=schedule.items.filter(item=>kinds.includes(item.kind)).length;
@@ -527,7 +529,9 @@ export function calendarNote(events:CalendarEvent[]):string {
   if(events.some(item=>!item.source))parts.push('예상치는 Forex Factory 집계 기준이다.');
   if(events.some(item=>item.source==='BOK'))parts.push('금통위 날짜는 한국은행 발표 일정 기준이다.');
   if(events.some(item=>item.source==='NYSE'))parts.push('휴장·조기 마감은 NYSE 공식 일정 기준이다.');
-  if(events.some(item=>item.source==='KRX'))parts.push('만기·정기변경은 한국거래소 규정·발표 기준이다.');
+  const krx=events.filter(item=>item.source==='KRX'),krxHoliday=krx.some(item=>item.title==='KRX Holiday'),krxOther=krx.some(item=>item.title!=='KRX Holiday');
+  if(krxOther)parts.push('만기·정기변경은 한국거래소 규정·발표 기준이다.');
+  if(krxHoliday)parts.push('국내 휴장은 한국거래소 휴장일 기준이다.');
   parts.push('일정은 발표 기관 사정에 따라 바뀔 수 있다.');
   return parts.join(' ');
 }
@@ -589,6 +593,7 @@ export function buildWeeklyArticle(evidence:WeeklyEvidence,options:{requireCalen
   if(evidence.calendar.some(item=>item.source==='NYSE'))sourceList.push(['nyse',NYSE_CALENDAR_SOURCE]);
   if(evidence.calendar.some(item=>item.koreanTitle?.includes('만기')&&item.source==='KRX'))sourceList.push(['krx',KRX_DERIVATIVES_SOURCE]);
   if(evidence.calendar.some(item=>item.koreanTitle?.includes('정기변경')&&item.source==='KRX'))sourceList.push(['krx-rebalance',KOSPI200_REBALANCE_SOURCE]);
+  if(evidence.calendar.some(item=>item.title==='KRX Holiday'&&item.source==='KRX'))sourceList.push(['krx-holiday',KRX_HOLIDAY_SOURCE]);
   if(earnings.length)sourceList.push(['nasdaq',{label:'Nasdaq 실적 발표 캘린더',url:NASDAQ_EARNINGS_PAGE}]);
   const sources=[...new Map(sourceList).values()];
   return {publicationId:`motus-weekly-${window.weekStart}`,weekStart:window.weekStart,weekEnd:window.weekEnd,title,subtitle,lead:leadParts.join(' '),sections,sources,readiness:reasons.length?'HOLD':'READY',reasons};

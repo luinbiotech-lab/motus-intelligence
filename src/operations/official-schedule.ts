@@ -2,12 +2,14 @@
  * Official market schedules the Forex Factory feed does not carry (MO-29, MOT-058):
  * - Bank of Korea monetary policy (통화정책방향 결정) meetings,
  * - NYSE holidays and early closes,
- * - KRX KOSPI200 derivatives expiry (옵션 만기, quarterly 선물·옵션 동시만기) and the KOSPI200 periodic rebalance (MO-57).
+ * - KRX KOSPI200 derivatives expiry (옵션 만기, quarterly 선물·옵션 동시만기) and the KOSPI200 periodic rebalance (MO-57),
+ * - KRX market holidays (국내 증시 휴장, MO-98) from the same verified list market-calendar.ts uses for the daily runs.
  *
  * Both are published once a year by the institution, so they are kept here as dated tables with their source.
  * A week outside the covered range is reported as NOT covered (never guessed): the caller writes a FAILED audit row
  * so the gap is visible in evidence.json, and the table is simply missing those rows.
  */
+import {KRX_SOURCE,koreaHolidayCoverage,koreaMarketHolidays} from './market-calendar.js';
 
 /** BOK 금통위 통화정책방향 결정회의 dates (KST calendar dates). */
 export const BOK_MPC_SOURCE={label:'한국은행 통화정책방향 결정회의 일정',url:'https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755'};
@@ -50,6 +52,16 @@ export const KRX_DERIVATIVES_COVERAGE={from:'2026-11-01',to:'2027-04-30'};
 export const KOSPI200_REBALANCE_SOURCE={label:'머니투데이방송 보도(한국거래소 코스피200 정기변경 발표, 2026-11-18)',url:'https://news.mtn.co.kr/article/2026111816262536506'};
 export const KOSPI200_REBALANCE_DATES:readonly string[]=['2026-12-11'];
 export const KOSPI200_REBALANCE_COVERAGE={from:'2026-11-18',to:'2027-04-30'};
+/**
+ * MO-98: the 12/21~25 weekly showed only the NYSE 12/25 holiday, not the KRX one. The dates are market-calendar.ts
+ * KOREA_HOLIDAYS (one list, no second copy). Names are given only where the reason is certain; any other date reads
+ * '국내 증시 휴장' without a reason rather than a guessed one.
+ */
+export const KRX_HOLIDAY_SOURCE={label:'한국거래소 휴장일 안내',url:KRX_SOURCE};
+export const KRX_HOLIDAY_NAMES:Readonly<Record<string,string>>={
+  '2026-12-25':'성탄절','2026-12-31':'연말 휴장','2027-01-01':'새해 첫날','2027-02-08':'설 연휴','2027-02-09':'설 연휴',
+  '2027-03-01':'삼일절','2027-05-05':'어린이날','2027-09-14':'추석 연휴','2027-09-15':'추석 연휴','2027-09-16':'추석 연휴','2027-12-31':'연말 휴장',
+};
 const QUARTERLY_MONTHS=new Set([3,6,9,12]);
 /** Second Thursday of a month (YYYY-MM), as YYYY-MM-DD. */
 export function secondThursday(month:string):string {
@@ -60,7 +72,7 @@ export function secondThursday(month:string):string {
 export interface OfficialScheduleItem {
   /** Calendar date in the institution's own zone (KST for BOK, ET for NYSE). */
   date:string;
-  kind:'BOK_MPC'|'NYSE_HOLIDAY'|'NYSE_EARLY_CLOSE'|'KRX_EXPIRY'|'KOSPI200_REBALANCE';
+  kind:'BOK_MPC'|'NYSE_HOLIDAY'|'NYSE_EARLY_CLOSE'|'KRX_EXPIRY'|'KOSPI200_REBALANCE'|'KRX_HOLIDAY';
   koreanTitle:string;
   /** For an early close: the 13:00 ET close in KST, e.g. '11/28(토) 03:00'. */
   kstClose:string|null;
@@ -107,6 +119,8 @@ export function officialSchedule(from:string,to:string):OfficialSchedule {
     items.push({date,kind:'KRX_EXPIRY',koreanTitle:QUARTERLY_MONTHS.has(Number(month.slice(5,7)))?'코스피200 선물·옵션 동시만기':'코스피200 옵션 만기',kstClose:null});
   }
   for(const date of KOSPI200_REBALANCE_DATES)if(date>=from&&date<=to&&inRange(date,KOSPI200_REBALANCE_COVERAGE))items.push({date,kind:'KOSPI200_REBALANCE',koreanTitle:'코스피200 정기변경 적용',kstClose:null});
+  const krxHolidays=koreaHolidayCoverage();
+  for(const date of koreaMarketHolidays())if(date>=from&&date<=to&&inRange(date,krxHolidays)){const name=KRX_HOLIDAY_NAMES[date];items.push({date,kind:'KRX_HOLIDAY',koreanTitle:name?`국내 증시 휴장(${name})`:'국내 증시 휴장',kstClose:null})}
   items.sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind));
   return {items,uncovered};
 }

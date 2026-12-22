@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {WEEKLY_TITLE_MAX,buildWeeklyArticle,collectWeeklyResearch,pdfSummarySentences,pickPdfOutlook,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote,titleEarningsNames} from '../src/operations/weekly-review.js';
 import type {EarningsEvent} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
-import {officialSchedule,earlyCloseKst,secondThursday} from '../src/operations/official-schedule.js';
+import {officialSchedule,earlyCloseKst,secondThursday,KRX_HOLIDAY_NAMES} from '../src/operations/official-schedule.js';
+import {koreaMarketHolidays} from '../src/operations/market-calendar.js';
 import {renderWeeklyEditorialArticle} from '../src/publishers/editorial-article.js';
 
 test('a weekend or weekday run reviews the last completed Monday-Friday week', () => {
@@ -393,4 +394,36 @@ test('MO-84: an unreadable PDF adds no outlook and is audited as FAILED, the rev
     assert.equal(quotes.filter(item=>item.kind==='review').length,1);
     assert.equal(audit.find(item=>item.sourceId==='naver-research-pdf:market:38487')?.error,error);
   }
+});
+
+// MO-98: the 12/21~25 weekly table showed the NYSE 12/25 holiday only; KRX was closed that day too (and 12/31·1/1 next).
+test('MO-98: KRX holidays come from the market calendar list into the weekly table, named only where certain', () => {
+  assert.deepEqual(officialSchedule('2026-12-21','2026-12-25').items.filter(item=>item.kind==='KRX_HOLIDAY').map(item=>[item.date,item.koreanTitle]),[['2026-12-25','국내 증시 휴장(성탄절)']]);
+  assert.deepEqual(officialSchedule('2026-12-28','2027-01-01').items.filter(item=>item.kind==='KRX_HOLIDAY').map(item=>[item.date,item.koreanTitle]),[['2026-12-31','국내 증시 휴장(연말 휴장)'],['2027-01-01','국내 증시 휴장(새해 첫날)']]);
+  for(const date of Object.keys(KRX_HOLIDAY_NAMES))assert.ok(koreaMarketHolidays().includes(date),`named date ${date} must be a KRX holiday in market-calendar.ts`);
+  assert.equal(officialSchedule('2027-07-19','2027-07-19').items[0]!.koreanTitle,'국내 증시 휴장','an unnamed holiday carries no guessed reason');
+  assert.deepEqual(officialSchedule('2026-11-30','2026-12-04').items,[],'a week without one is still empty');
+  assert.equal(officialSchedule('2029-01-01','2029-01-05').items.some(item=>item.kind==='KRX_HOLIDAY'),false,'an unverified year adds no holiday');
+});
+
+test('MO-98: the 12/28 week table shows 국내 휴장 12/31·1/1 next to the NYSE 1/1 row, with the KRX note and source', () => {
+  const window=weekWindow('2026-12-27');
+  assert.equal(window.nextStart,'2026-12-28');
+  const raw=[{title:'CB Consumer Confidence',country:'USD',date:'2026-12-29T10:00:00-05:00',impact:'High',forecast:'',previous:''}];
+  const audit:Parameters<typeof withOfficialSchedule>[2]=[];
+  const calendar=withOfficialSchedule(parseForexFactory(raw,window).events,window,audit);
+  assert.deepEqual(audit.find(item=>item.sourceId==='krx:derivatives-schedule')&&[audit.find(item=>item.sourceId==='krx:derivatives-schedule')!.status,audit.find(item=>item.sourceId==='krx:derivatives-schedule')!.count],['PASS',2]);
+  const article=buildWeeklyArticle(evidence({window,calendar}));
+  const table=article.sections.find(item=>item.key==='weekly-calendar')!.table!;
+  const rows=table.rows.map(row=>row.slice(0,2).join(' | '));
+  assert.ok(rows.includes('12/31(목) | 한국 국내 증시 휴장(연말 휴장)'),rows.join('\n'));
+  assert.ok(rows.includes('1/1(금) | 한국 국내 증시 휴장(새해 첫날)'),rows.join('\n'));
+  assert.ok(rows.some(row=>/뉴욕증시 휴장\(새해 첫날\)/.test(row)),rows.join('\n'));
+  assert.match(table.note!,/국내 휴장은 한국거래소 휴장일 기준이다/);
+  assert.doesNotMatch(table.note!,/만기·정기변경/,'the note names only what is in the table');
+  assert.ok(article.sources.some(item=>item.label==='한국거래소 휴장일 안내'&&/krx\.co\.kr/.test(item.url)));
+  assert.doesNotMatch(article.title,/휴장/,'title priority is unchanged (Medium rows never lead)');
+  const christmas=withOfficialSchedule([],weekWindow('2026-12-20'),[]);
+  assert.deepEqual(christmas.filter(item=>item.source==='KRX').map(item=>item.koreanTitle),['국내 증시 휴장(성탄절)']);
+  assert.ok(christmas.some(item=>item.source==='NYSE'&&item.koreanTitle==='뉴욕증시 휴장(성탄절)'));
 });
