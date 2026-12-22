@@ -194,15 +194,19 @@ export function largeCaps(view:KoreaMarketDailyViewModel,shown:Set<string>,index
   // Compared as printed (two decimals): review 50b91e1 — a move equal to the index is neither above nor below it.
   const r2=(value:number)=>Math.round(value*100)/100,idx=r2(index),ch=(r:StockQuoteRecord)=>r2(r.changePct);
   const up=rows.filter(r=>ch(r)>0),down=rows.filter(r=>ch(r)<0),flat=rows.filter(r=>ch(r)===0),sorted=rows.slice().sort((a,b)=>ch(b)-ch(a));
-  const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`,list=(items:typeof rows)=>items.map(r=>`${r.name}(${signed(r.changePct)})`).join(', ');
+  // Printed with the rounded change the groups use (review 54cf786: +0.004% was '+0.00%' in the 보합 group).
+  const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`,list=(items:typeof rows)=>items.map(r=>`${r.name}(${signed(ch(r))})`).join(', ');
   const count=[up.length?`${up.length}종목이 오르고`:'',down.length?`${down.length}종목이 내렸다`:''].filter(Boolean).join(' ');
   const tally=up.length===rows.length?'모두 올랐다':down.length===rows.length?'모두 내렸다':flat.length===rows.length?'모두 보합으로 마쳤다'
     :`${count.endsWith('오르고')?count.replace(/오르고$/,'올랐다'):count}${flat.length?`(보합 ${flat.length}종목)`:''}`;
   const parts=[`${shown.size?'검색 상위 종목 밖의 ':''}주요 대형주 ${rows.length}종목은 ${tally}.`];
   if(idx===0){
     // A flat index has no direction to compare with: the stocks are listed by their own move.
-    for(const [items,verb] of [[up,'올랐다'],[down,'내렸다']] as Array<[StockQuoteRecord[],string]>)if(items.length){const text=list(items);parts.push(`${text}${josa(text,'은','는').slice(-1)} ${verb}.`)}
-  }else{
+    // Review 54cf786: when the tally already says 모두, the per-stock list is printed once, sorted, without repeating the verb.
+    const one=up.length===rows.length||down.length===rows.length||flat.length===rows.length;
+    if(one&&!flat.length)parts.push(`${list(up.length?sorted:sorted.slice().reverse())} 순으로 많이 ${up.length?'올랐다':'내렸다'}.`);
+    else for(const [items,verb] of [[sorted.filter(r=>ch(r)>0),'올랐다'],[sorted.filter(r=>ch(r)<0).reverse(),'내렸다']] as Array<[StockQuoteRecord[],string]>)if(!one&&items.length){const text=list(items);parts.push(`${text}${josa(text,'은','는').slice(-1)} ${verb}.`)}
+  }else if(flat.length<rows.length){
     const upDay=idx>0,top=upDay?sorted[0]!:sorted.at(-1)!;
     // The biggest mover is named only when it moved with the index ('가장 많이 오른' never names a stock that fell).
     const lead=(upDay?ch(top)>0:ch(top)<0)?top:null;

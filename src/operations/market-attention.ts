@@ -104,7 +104,7 @@ export async function collectKoreaLargeCaps(sessionDate:string,fetcher:typeof fe
   let limited=0;
   for(const [index,[symbol,name]] of Object.entries(KOREA_LARGE_CAPS).entries()){
     const url=yahooKrxDailyUrl(symbol);
-    // Review 50b91e1: two 429s in a row stop the loop so a rate-limited Yahoo does not hold the 17:10 run.
+    // Review 50b91e1/54cf786: two 429s or timeouts in a row stop the loop so a slow or rate-limited Yahoo does not hold the 17:10 run.
     if(limited>=2){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'SKIPPED_AFTER_429'});continue}
     try{
       const krx=krxRegularClose(await json<YahooDaily>(fetcher,url),sessionDate);
@@ -112,7 +112,7 @@ export async function collectKoreaLargeCaps(sessionDate:string,fetcher:typeof fe
       stocks.push({rank:index+1,name,code:symbol.replace(/\.K[SQ]$/,''),close:krx.close,changePct:krx.changePct,date:sessionDate,url,basis:'KRX_REGULAR_CLOSE',exchange:'KRX',observedAt:kstStamp(now()),sourceName:'야후 파이낸스 일별 종가(한국거래소 정규장)'});
       audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'PASS',count:1,error:null});
       limited=0;
-    }catch(error){const code=errorCode(error);limited=code==='ATTENTION_HTTP_429'?limited+1:0;audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:code})}
+    }catch(error){const code=errorCode(error),timedOut=error instanceof Error&&/TimeoutError|aborted/i.test(`${error.name} ${error.message}`);limited=code==='ATTENTION_HTTP_429'||timedOut?limited+1:0;audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:code})}
   }
   return {stocks,audit};
 }
