@@ -81,3 +81,16 @@ test('review 50b91e1: two 429s in a row stop the large-cap requests',async()=>{
   assert.equal(calls,2);assert.equal(stocks.length,0);
   assert.equal(audit.filter(a=>a.error==='SKIPPED_AFTER_429').length,Object.keys(KOREA_LARGE_CAPS).length-2);
 });
+
+test('review 54cf786: no repeated list, rounded signs, timeouts stop the loop',async()=>{
+  const allDown=largeCaps(withCaps([rec('기아',-1),rec('NAVER',-2),rec('셀트리온',-0.5)]),new Set(),0)!;
+  assert.equal(allDown.text,'주요 대형주 3종목은 모두 내렸다. NAVER(-2.00%), 기아(-1.00%), 셀트리온(-0.50%) 순으로 많이 내렸다.');
+  const allFlat=largeCaps(withCaps([rec('기아',0),rec('NAVER',0.004),rec('셀트리온',0)]),new Set(),1.2)!;
+  assert.equal(allFlat.text,'주요 대형주 3종목은 모두 보합으로 마쳤다.');
+  const tiny=largeCaps(withCaps([rec('기아',0.004),rec('NAVER',2),rec('셀트리온',-1)]),new Set(),1)!;
+  assert.ok(tiny.text.includes('기아(0.00%)는 보합으로 마쳤다.'),tiny.text);
+  let calls=0;
+  const fetcher=(async()=>{calls++;const e=new Error('The operation was aborted due to timeout');e.name='TimeoutError';throw e}) as unknown as typeof fetch;
+  await collectKoreaLargeCaps('2026-12-22',fetcher);
+  assert.equal(calls,2);
+});
