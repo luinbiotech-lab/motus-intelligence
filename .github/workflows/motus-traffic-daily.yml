@@ -42,6 +42,23 @@ jobs:
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - run: npm run build
+      - name: Record the GA4 tag and sessions by channel (read-only)
+        # Runs before the traffic collector: that step reads many blogspot pages for ~6 min and the home page then
+        # answered 429 to all three tries (run 51059803644, 12/22). Checking first keeps the tag check off the rate limit.
+        # Owner 2026-12-22 21:05 KST set GA4 G-YNMG66LK3L in Blogger. Checks the tag in public pages; the Data API part
+        # runs only with a credential that has the analytics.readonly scope (else NOT_CONFIGURED / BLOCKED). Never fails the run.
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
+          GA4_CLIENT_ID: ${{ secrets.GA4_CLIENT_ID }}
+          GA4_CLIENT_SECRET: ${{ secrets.GA4_CLIENT_SECRET }}
+          GA4_REFRESH_TOKEN: ${{ secrets.GA4_REFRESH_TOKEN }}
+          SEARCH_CONSOLE_CLIENT_ID: ${{ secrets.SEARCH_CONSOLE_CLIENT_ID }}
+          SEARCH_CONSOLE_CLIENT_SECRET: ${{ secrets.SEARCH_CONSOLE_CLIENT_SECRET }}
+          SEARCH_CONSOLE_REFRESH_TOKEN: ${{ secrets.SEARCH_CONSOLE_REFRESH_TOKEN }}
+        run: node scripts/ga4-stats.mjs "data/traffic/$RUN_DATE"
       - name: Collect the traffic analysis input
         env:
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
@@ -70,20 +87,6 @@ jobs:
         env:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
         run: node scripts/bing-stats.mjs "data/traffic/$RUN_DATE"
-      - name: Record the GA4 tag and sessions by channel (read-only)
-        # Owner 2026-12-22 21:05 KST set GA4 G-YNMG66LK3L in Blogger. Checks the tag in public pages; the Data API part
-        # runs only with a credential that has the analytics.readonly scope (else NOT_CONFIGURED / BLOCKED). Never fails the run.
-        continue-on-error: true
-        env:
-          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
-          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
-          GA4_CLIENT_ID: ${{ secrets.GA4_CLIENT_ID }}
-          GA4_CLIENT_SECRET: ${{ secrets.GA4_CLIENT_SECRET }}
-          GA4_REFRESH_TOKEN: ${{ secrets.GA4_REFRESH_TOKEN }}
-          SEARCH_CONSOLE_CLIENT_ID: ${{ secrets.SEARCH_CONSOLE_CLIENT_ID }}
-          SEARCH_CONSOLE_CLIENT_SECRET: ${{ secrets.SEARCH_CONSOLE_CLIENT_SECRET }}
-          SEARCH_CONSOLE_REFRESH_TOKEN: ${{ secrets.SEARCH_CONSOLE_REFRESH_TOKEN }}
-        run: node scripts/ga4-stats.mjs "data/traffic/$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
