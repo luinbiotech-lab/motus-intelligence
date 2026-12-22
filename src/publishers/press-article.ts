@@ -8,7 +8,7 @@
  * role cards, method notes or per-figure colours. Every sentence is built from the view model's verified figures and
  * attributed quotes; nothing is inferred that the data does not state. The Blogger post title stays the page title.
  */
-import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult} from '../intelligence/daily-masters.js';
+import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult,StockQuoteRecord} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
 import {scheduleClosing} from '../operations/next-schedule.js';
@@ -183,8 +183,45 @@ export function koreaCauseLine(body:string,change:number):boolean {
   if(q==='가까이')return p>=a&&p-a<0.5;
   return Math.abs(p-a)<0.5;
 }
+/**
+ * 12/22 length review: the large caps (korea-largecaps, KRX regular closes only) that are not already in the search-top
+ * paragraph, grouped against the KOSPI move like that paragraph. Fewer than three left, or no KOSPI change: nothing.
+ */
+export function largeCaps(view:KoreaMarketDailyViewModel,shown:Set<string>,index:number|null):{head:string;text:string}|null {
+  const section=(view.deepSections??[]).find(item=>item.key==='korea-largecaps');
+  const rows=(section?.records??[]).filter(r=>r.basis==='KRX_REGULAR_CLOSE'&&r.price>0&&Number.isFinite(r.changePct)&&!shown.has(r.name));
+  if(rows.length<3||index===null)return null;
+  // Compared as printed (two decimals): review 50b91e1 — a move equal to the index is neither above nor below it.
+  const r2=(value:number)=>Math.round(value*100)/100,idx=r2(index),ch=(r:StockQuoteRecord)=>r2(r.changePct);
+  const up=rows.filter(r=>ch(r)>0),down=rows.filter(r=>ch(r)<0),flat=rows.filter(r=>ch(r)===0),sorted=rows.slice().sort((a,b)=>ch(b)-ch(a));
+  const signed=(value:number)=>`${value>0?'+':value<0?'-':''}${pct2(value)}%`,list=(items:typeof rows)=>items.map(r=>`${r.name}(${signed(r.changePct)})`).join(', ');
+  const count=[up.length?`${up.length}종목이 오르고`:'',down.length?`${down.length}종목이 내렸다`:''].filter(Boolean).join(' ');
+  const tally=up.length===rows.length?'모두 올랐다':down.length===rows.length?'모두 내렸다':flat.length===rows.length?'모두 보합으로 마쳤다'
+    :`${count.endsWith('오르고')?count.replace(/오르고$/,'올랐다'):count}${flat.length?`(보합 ${flat.length}종목)`:''}`;
+  const parts=[`${shown.size?'검색 상위 종목 밖의 ':''}주요 대형주 ${rows.length}종목은 ${tally}.`];
+  if(idx===0){
+    // A flat index has no direction to compare with: the stocks are listed by their own move.
+    for(const [items,verb] of [[up,'올랐다'],[down,'내렸다']] as Array<[StockQuoteRecord[],string]>)if(items.length){const text=list(items);parts.push(`${text}${josa(text,'은','는').slice(-1)} ${verb}.`)}
+  }else{
+    const upDay=idx>0,top=upDay?sorted[0]!:sorted.at(-1)!;
+    // The biggest mover is named only when it moved with the index ('가장 많이 오른' never names a stock that fell).
+    const lead=(upDay?ch(top)>0:ch(top)<0)?top:null;
+    if(lead)parts.push(`${upDay?'가장 많이 오른':'가장 많이 내린'} 종목은 ${ro(lead.name)} ${pct2(lead.changePct)}% ${upDay?'오른':'내린'} ${wonPrice(lead.price)}에 마감했다.`);
+    const rest=sorted.filter(r=>r!==lead);
+    const beat=rest.filter(r=>upDay?ch(r)>idx:ch(r)<idx),equal=rest.filter(r=>ch(r)===idx),same=rest.filter(r=>upDay?ch(r)>0&&ch(r)<idx:ch(r)<0&&ch(r)>idx);
+    const zero=rest.filter(r=>ch(r)===0),other=rest.filter(r=>upDay?ch(r)<0:ch(r)>0);
+    if(beat.length)parts.push(`${list(upDay?beat:beat.slice().reverse())}${lead?'도':josa(list(beat),'은','는').slice(-1)} 지수보다 ${upDay?'많이 올랐다':'많이 내렸다'}.`);
+    const say=(items:StockQuoteRecord[],verb:string)=>{if(items.length){const text=list(items);parts.push(`${text}${josa(text,'은','는').slice(-1)} ${verb}.`)}};
+    say(equal,`지수와 같은 폭으로 ${upDay?'올랐다':'내렸다'}`);
+    say(same,upDay?'지수 상승률에는 못 미쳤다':'지수보다 덜 내렸다');
+    say(zero,'보합으로 마쳤다');
+    say(other,`지수와 반대로 ${upDay?'내렸다':'올랐다'}`);
+  }
+  const head=up.length===rows.length?'모두 상승':down.length===rows.length?'모두 하락':flat.length===rows.length?'모두 보합':up.length>down.length?`중 ${up.length}종목 상승`:down.length>up.length?`중 ${down.length}종목 하락`:'혼조';
+  return {head:`주요 대형주 ${rows.length}종목 ${head}`,text:parts.join(' ')};
+}
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
-export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
+export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];stockHead:string|null;stockParagraphs:string[];capHead:string|null;capParagraph:string|null;fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
   const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view,indexes(view).kospi?.change??null),fxv=fx(view),s=streak(view),high=tenDay(view);
   const day=Number((view.sessionDate??view.issueDate).slice(8,10));
   const lead=flow.slice().sort((a,b)=>Math.abs(b.eok)-Math.abs(a.eok))[0];
@@ -288,6 +325,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     }
     if(reasons.length)stockParagraphs.push(reasons.join(' '));
   }
+  const caps=largeCaps(view,new Set(rows.map(row=>row.name)),kospi?.change??null);
   let fxHead:string|null=null,fxParagraph:string|null=null;
   if(fxv){
     fxHead=fxv.diff!==null?`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`:null;
@@ -300,7 +338,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   const closing:string|null=scheduleClosing(view.nextSchedule);
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
-  return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,fxHead,fxParagraph,closing,keyPoints};
+  return {dek:dek.slice(0,2),paragraphs,stockHead,stockParagraphs,capHead:caps?.head??null,capParagraph:caps?.text??null,fxHead,fxParagraph,closing,keyPoints};
 }
 
 function chartSvg(rows:Stock[],index:number|null,dateLabel:string):string {
@@ -335,14 +373,18 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
     if(graphic)parts.push(`<figure data-section="korea-stocks-figure" style="margin:6px 0 26px">${graphic}<figcaption style="font-size:13px;color:${MUTED};line-height:1.5;margin-top:8px">${esc(caption)}</figcaption></figure>`);
   }
   if(text.stockHead&&text.stockParagraphs.length)parts.push(`<section data-section="korea-stocks">${H2(text.stockHead)}${text.stockParagraphs.map(p=>P(esc(p))).join('')}</section>`);
+  if(text.capHead&&text.capParagraph)parts.push(`<section data-section="korea-largecaps">${H2(text.capHead)}${P(esc(text.capParagraph))}</section>`);
   if(text.fxParagraph)parts.push(`<section data-section="korea-fx">${text.fxHead?H2(text.fxHead):''}${P(esc(text.fxParagraph))}</section>`);
   const rowsHtml=[kospi?['코스피',kospi.level,kospi.change]:null,kosdaq?['코스닥',kosdaq.level,kosdaq.change]:null].filter((row):row is [string,string,number|null]=>Boolean(row)).map(([name,level,change])=>`<tr><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left">${name}</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right">${esc(level)}</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:${change===null?MUTED:change>=0?UP:DOWN}">${change===null?'-':`${change>=0?'▲':'▼'}${pct2(change)}%`}</td></tr>`);
   if(fxv)rowsHtml.push(`<tr><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left">원·달러 환율</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right">${esc(fxv.level)}원</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:${fxv.diff===null?MUTED:fxv.down?DOWN:UP}">${fxv.diff===null?'-':`${fxv.down?'▼':'▲'}${fxv.diff}원`}</td></tr>`);
   if(rowsHtml.length)parts.push(`<div data-section="korea-indexes"><table style="width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums"><thead><tr><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:left;font-weight:500;color:#666;font-size:13px">지표</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">종가</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">등락</th></tr></thead><tbody>${rowsHtml.join('')}</tbody></table><p style="font-size:12.5px;color:#888;margin:0 0 24px">자료: 네이버페이 증권${fxv?'. 환율은 기사 작성 시점':''}. 투자자별 매매 금액은 장 마감 직후 잠정치.</p></div>`);
   if(text.closing)parts.push(P(esc(text.closing)));
   parts.push(related(view.relatedPosts,'국내증시'));
-  parts.push(note(view.sources,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도'));
-  return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead','stocks','fx','indexes','related','sources'],label:'국내증시'};
+  // Review 50b91e1: the large-cap source is listed only when its paragraph is printed.
+  const capRecord=text.capParagraph?(view.deepSections??[]).find(item=>item.key==='korea-largecaps')?.records?.[0]:undefined;
+  const sourceList=capRecord&&!view.sources.some(item=>item.url===capRecord.source.url)?[...view.sources,{label:'야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)',url:capRecord.source.url,publisher:'야후 파이낸스'}]:view.sources;
+  parts.push(note(sourceList,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도'));
+  return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead','stocks',...(text.capParagraph?['largecaps']:[]),'fx','indexes','related','sources'],label:'국내증시'};
 }
 
 function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):string {

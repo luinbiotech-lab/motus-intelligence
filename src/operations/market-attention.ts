@@ -93,6 +93,30 @@ export async function collectKoreaSearchTop(sessionDate:string,fetcher:typeof fe
   return {stocks,audit};
 }
 
+/** The large caps the weekly article tracks (moved here from weekly-review so the daily Korea article can use them). */
+export const KOREA_LARGE_CAPS:Record<string,string>={'005930.KS':'삼성전자','000660.KS':'SK하이닉스','373220.KS':'LG에너지솔루션','207940.KS':'삼성바이오로직스','005380.KS':'현대차','000270.KS':'기아','012450.KS':'한화에어로스페이스','105560.KS':'KB금융','035420.KS':'NAVER','329180.KS':'HD현대중공업','068270.KS':'셀트리온','034020.KS':'두산에너빌리티'};
+/**
+ * 12/22 length review (556 Korean characters vs ~1,500-2,000 in the top posts): the large caps' session, as facts. Only a
+ * close proven as the KRX regular close from Yahoo's daily row is kept (MOT-060 round 4); a stock without one is left out.
+ */
+export async function collectKoreaLargeCaps(sessionDate:string,fetcher:typeof fetch=fetch,now:()=>Date=()=>new Date()):Promise<{stocks:KoreaSearchStock[];audit:AttentionAudit[]}>{
+  const audit:AttentionAudit[]=[],stocks:KoreaSearchStock[]=[];
+  let limited=0;
+  for(const [index,[symbol,name]] of Object.entries(KOREA_LARGE_CAPS).entries()){
+    const url=yahooKrxDailyUrl(symbol);
+    // Review 50b91e1: two 429s in a row stop the loop so a rate-limited Yahoo does not hold the 17:10 run.
+    if(limited>=2){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'SKIPPED_AFTER_429'});continue}
+    try{
+      const krx=krxRegularClose(await json<YahooDaily>(fetcher,url),sessionDate);
+      if(!krx){audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:'KRX_CLOSE_NOT_PROVEN'});continue}
+      stocks.push({rank:index+1,name,code:symbol.replace(/\.K[SQ]$/,''),close:krx.close,changePct:krx.changePct,date:sessionDate,url,basis:'KRX_REGULAR_CLOSE',exchange:'KRX',observedAt:kstStamp(now()),sourceName:'야후 파이낸스 일별 종가(한국거래소 정규장)'});
+      audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'PASS',count:1,error:null});
+      limited=0;
+    }catch(error){const code=errorCode(error);limited=code==='ATTENTION_HTTP_429'?limited+1:0;audit.push({sourceId:'yahoo:krx-largecap:'+symbol,url,status:'FAILED',count:0,error:code})}
+  }
+  return {stocks,audit};
+}
+
 export const naverIndexPriceUrl=(index:'KOSPI'|'KOSDAQ')=>`https://m.stock.naver.com/api/index/${index}/price?pageSize=3&page=1`;
 /** Open, high, low and close of each index on `sessionDate`, with the previous session's change (for '하락 전환'). */
 export async function collectKoreaIndexSessions(sessionDate:string,fetcher:typeof fetch=fetch):Promise<{rows:import('../intelligence/daily-masters.js').IndexSessionRecord[];audit:AttentionAudit[]}>{
