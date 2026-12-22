@@ -172,16 +172,20 @@ jobs:
       - run: node --test --experimental-test-isolation=none dist/tests/auto-publish-live.test.js dist/tests/daily-operations.test.js dist/tests/live-editorial-publish.test.js
       - name: Install PDF text extraction for broker research
         continue-on-error: true
-        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+        run: command -v pdftotext >/dev/null || (sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; sudo apt-get update -qq || true; sudo apt-get install -y -qq poppler-utils)
       # Representative image (owner 2026-11-07): headless Chromium and Korean fonts for the 1200x630 card. If this
       # step fails the article is published without an image (src/publishers/hero-card.ts never blocks publication).
       - name: Install the hero image renderer (Chromium) and Korean fonts
         continue-on-error: true
         shell: bash
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          # MOT-099 (12/21 Korea post had no image): apt-get update failed on a third-party runner list (packages.microsoft.com 403)
+          # and '&&' skipped the fonts and Chromium. Drop that list, and let each install run on its own with a visible warning.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources || true
+          sudo apt-get update -qq || echo '::warning title=apt-get update::failed; installing from cached lists'
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null || echo '::warning title=Hero image::fonts-noto-cjk not installed'
           npm install --no-save playwright-core@1.56.0 >/dev/null
-          npx playwright-core install --with-deps chromium >/dev/null
+          npx playwright-core install --with-deps chromium >/dev/null || npx playwright-core install chromium >/dev/null
       # MOT-040: the same-day Korea evening edition publishes into the next trading day's slot, so it does not collide
       # with this morning's edition and the next morning's run skips it. Mornings keep the requested date.
       - name: Resolve the Korea publication slot (evening edition uses the next trading day)

@@ -286,6 +286,10 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   const date=view.sessionDate??view.issueDate,dateLabel=`${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일`;
   const parts:string[]=[];
   parts.push(head(text.dek,view.issueDate));
+  // Owner 2026-12-22 ('이미지는 당연히 하나씩은'): the flows chart is inline SVG, which search engines and feeds do not
+  // count as an image, so since the 12/7 press layout every Korea post had 0 images while the top posts had 4-11.
+  // The day's hero card (MOTUS ops-data URL only) goes above the body like a news photo, as in the AI press layout.
+  const hero=opsImage(view.heroImage);if(hero)parts.push(`<figure data-section="hero" style="margin:0 0 22px">${hero}</figure>`);
   // The first body paragraph keeps the 'editorial-lead' marker: the daily-PDF and weekly tools insert after it.
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
   // Luin MINOR 2026-12-02: one chart that explains the session. Investor flows come first; the search-top chart is used
@@ -308,7 +312,7 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   if(text.closing)parts.push(P(esc(text.closing)));
   parts.push(related(view.relatedPosts,'국내증시'));
   parts.push(note(view.sources,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도'));
-  return {html:wrap('korea-market',view.title,parts),renderedSections:['press-head','lead','stocks','fx','indexes','related','sources'],label:'국내증시'};
+  return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead','stocks','fx','indexes','related','sources'],label:'국내증시'};
 }
 
 function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):string {

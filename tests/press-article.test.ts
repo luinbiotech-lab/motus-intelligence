@@ -186,3 +186,16 @@ test('press articles end with the Telegram channel link, after (not inside) the 
     assert.match(sources,/<\/section><div data-section="telegram"[^>]*>[\s\S]*?<a href="https:\/\/t\.me\/motus_briefing"[^>]*>텔레그램 채널 MOTUS 브리핑 구독하기<\/a><\/div>/);
   }
 });
+
+// MOT-099 (owner 2026-12-22 '이미지는 당연히 하나씩은'): the Korea press post had 0 <img> since 12/7 (flows chart is inline SVG).
+test('MOT-099: the Korea press post carries the day\'s hero card as an image, and only a MOTUS ops-data URL', () => {
+  const heroImage={url:'https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-11-30/korea/hero-abc.png',alt:'국내증시 11월 30일',width:1200,height:630};
+  const result=renderKoreaPressArticle(view({heroImage} as Partial<KoreaMarketDailyViewModel>));
+  assert.equal((result.html.match(/<img /g)??[]).length>=1,true);
+  assert.match(result.html,/<figure data-section="hero"[^>]*><img src="https:\/\/raw\.githubusercontent\.com\/luinbiotech-lab\/motus-intelligence\/ops-data\/[^"]+hero-abc\.png"/);
+  assert.ok(result.html.indexOf('data-section="hero"')<result.html.indexOf('data-section="editorial-lead"'),'the picture sits above the body');
+  assert.ok(result.renderedSections.includes('hero'));
+  const foreign=renderKoreaPressArticle(view({heroImage:{...heroImage,url:'https://example.com/x.png'}} as Partial<KoreaMarketDailyViewModel>));
+  assert.doesNotMatch(foreign.html,/data-section="hero"/,'an image outside ops-data is never embedded');
+  assert.doesNotMatch(renderKoreaPressArticle(view()).html,/data-section="hero"/,'no card rendered → no empty figure');
+});
