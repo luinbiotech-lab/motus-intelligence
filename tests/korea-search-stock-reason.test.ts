@@ -24,3 +24,13 @@ test('without a comment the stock paragraphs are unchanged',()=>{
   const foreign={...base,deepSections:[...(base.deepSections??[]),{key:'korea-stocks-comment',placement:'early',role:'analysis',title:'x',paragraphs:[{text:'카카오(+3.00%)에 대해 연합뉴스는 "…"고 전했다.'}]}]} as KoreaMarketDailyViewModel;
   assert.equal(koreaPressText(foreign).stockParagraphs.length,koreaPressText(base).stockParagraphs.length,'a stock not in the list is not added');
 });
+
+test('review dbe9553: a sentence already quoted, quoted for another stock, or about the index is not repeated',()=>{
+  const sentence='코스피는 2차전지주인 삼성SDI와 보안주 안랩의 강세에 힘입어 1.3% 올랐다.';
+  const wire=[{publisher:'연합뉴스',title:'코스피 마감',url:'https://example.com/c',publishedAt:'2026-12-14T06:40:00Z',sentence},{publisher:'뉴스1',title:'안랩 급등',url:'https://example.com/d',publishedAt:'2026-12-14T06:50:00Z',sentence:'안랩과 삼성SDI는 보안·배터리 수주 기대에 동반 급등했다.'}];
+  const comment=composeKoreaMoverComment({movers:[{name:'안랩',changePct:23.95},{name:'삼성SDI',changePct:6.84}],bundle:null,wire:wire as never})!;
+  const view={...base,deepSections:[...(base.deepSections??[]),{...comment,key:'korea-stocks-comment'}]} as KoreaMarketDailyViewModel;
+  const {paragraphs,stockParagraphs}=koreaPressText(view),all=[...paragraphs,...stockParagraphs].join(' ');
+  assert.equal(all.split('코스피는 2차전지주인').length-1,0,'the index sentence is not a stock reason');
+  assert.equal(all.split('동반 급등했다').length-1,1,'one sentence naming two stocks is quoted once');
+});

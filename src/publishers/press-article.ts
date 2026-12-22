@@ -235,7 +235,15 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
     // MOT-061: the collected sentence naming a listed stock (korea-stocks-comment), only for stocks in this paragraph.
-    const reasons=((view.deepSections??[]).find(item=>item.key==='korea-stocks-comment')?.paragraphs??[]).map(p=>p.text).filter(text=>rows.some(row=>text.startsWith(`${row.name}(`)));
+    // Review dbe9553: a sentence already quoted in this article (the cause line, an earlier stock) is not quoted again
+    // (RB-MOTUS-INTEG-152 rule), and an index sentence ('코스피는 … 안랩의 강세에 힘입어 올랐다') is not a stock's reason.
+    const norm=(body:string)=>body.replace(/[.\s]+$/,'').trim(),quotedBody=(text:string)=>{const m=text.match(/["“]([^"”]+)["”]/);return m?norm(m[1]!):null},seen=new Set([...paragraphs,...stockParagraphs].flatMap(text=>[...text.matchAll(/["“]([^"”]+)["”]/g)].map(m=>norm(m[1]!))));
+    const reasons:string[]=[];
+    for(const text of ((view.deepSections??[]).find(item=>item.key==='korea-stocks-comment')?.paragraphs??[]).map(p=>p.text)){
+      const body=quotedBody(text);
+      if(!rows.some(row=>text.startsWith(`${row.name}(`))||!body||seen.has(body)||/^(?:코스피|코스닥|지수|증시|국내 증시|유가증권시장)/.test(body))continue;
+      seen.add(body);reasons.push(text);
+    }
     if(reasons.length)stockParagraphs.push(reasons.join(' '));
   }
   let fxHead:string|null=null,fxParagraph:string|null=null;
