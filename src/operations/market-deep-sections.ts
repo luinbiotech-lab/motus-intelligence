@@ -540,7 +540,8 @@ function sentenceNaming(text:string,name:string):string|null {
  * (2026-11-22 press-style decision).
  * Nothing is inferred from a sector or theme: only a sentence that names the stock counts.
  */
-const INDEX_SUBJECT=/^(?:코스피|코스닥|지수|증시|국내 증시|유가증권시장)/;
+// Review 1604aeb: close reports open with '이날 '·'14일 '·'유가증권시장에서 ' before the index subject.
+export const INDEX_SUBJECT=/^(?:(?:이날|오늘|\d{1,2}일)\s+)?(?:(?:국내\s+)?(?:유가증권시장|코스닥시장)에서\s+)?(?:코스피|코스닥|지수|증시|국내 증시|유가증권시장)/;
 export function composeKoreaMoverComment(input:{movers:Array<{name:string;changePct:number}>;bundle:BrokerResearchBundle|null;wire?:WireReport[]}):DeepSection|null{
   const movers=input.movers.filter(item=>item.name.trim()&&Number.isFinite(item.changePct)).slice(0,5);
   if(!movers.length)return null;
