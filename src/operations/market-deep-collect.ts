@@ -1,7 +1,7 @@
 /** Collection wrapper that turns broker research and attention signals into audited deep sections. */
 import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
-import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
+import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -99,9 +99,21 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     if(sessions){record(input.audit,sessions.audit,'KOREA_MARKET',input.at,input.sessionDate);const kospi=sessions.rows.find(row=>row.index==='KOSPI');
       if(kospi&&Math.abs(kospi.close-input.kospiClose)<0.005){const fmt=(v:number)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
         composition.sections.push({key:'korea-intraday',placement:'early',role:'data',title:'장중 흐름',intraday:sessions.rows,paragraphs:[{text:`코스피는 장중 ${fmt(kospi.low)}~${fmt(kospi.high)} 사이에서 움직였고 ${fmt(kospi.close)}로 마감했다.`,source:{label:kospi.source.name,url:kospi.source.url}}]})}}
+    // 12/22 length review: the large caps on the KRX regular close (Yahoo daily row only), as data for the press article.
+    const caps=await collectKoreaLargeCaps(input.sessionDate,input.fetcher).catch(()=>null);
+    if(caps){record(input.audit,caps.audit,'KOREA_MARKET',input.at,input.sessionDate);
+      if(caps.stocks.length>=3){const records=caps.stocks.map(item=>({name:item.name,code:item.code,rank:item.rank,tradeDate:item.date,exchange:'KRX' as const,basis:'KRX_REGULAR_CLOSE' as const,price:item.close,changePct:item.changePct,observedAt:item.observedAt!,source:{name:item.sourceName!,url:item.url}}));
+        // No bars: a bars section gets a hero-card PNG (attachChartImages) that names Naver as its source (review 50b91e1).
+        composition.sections.push({key:'korea-largecaps',placement:'early',role:'data',title:'주요 대형주',records,
+          paragraphs:[{text:`주요 대형주 ${caps.stocks.length}종목의 정규장 종가는 ${caps.stocks.map(item=>`${item.name} ${item.close.toLocaleString('en-US')}원(${item.changePct>0?'+':item.changePct<0?'-':''}${Math.abs(item.changePct).toFixed(2)}%)`).join(', ')}이다.`,source:{label:'야후 파이낸스 일별 종가(한국거래소 정규장)',url:caps.stocks[0]!.url}}]});}}
     // MO-22 (#97): the movers chart gets the collected sentence that names each stock; others are left out.
     const moverComment=composeKoreaMoverComment({movers:input.movers??[],bundle,wire:wire?.reports??[]});
     if(moverComment){composition.sections.push(moverComment);for(const p of moverComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
+    // MOT-061 (재발 12/17 '안랩 25.71%·엔키화이트햇 23.34%'): the press article (#249) shows the search-top stocks, not the movers
+    // chart, so the movers comment never reached it. The same collected-sentence rule now runs for the search-top names; a
+    // stock with no collected sentence is still left out (owner 2026-11-22: no guessed reason, no label).
+    const searchComment=composeKoreaMoverComment({movers:(search?.stocks??[]).map(item=>({name:item.name,changePct:item.changePct})),bundle,wire:wire?.reports??[]});
+    if(searchComment){composition.sections.push({...searchComment,key:'korea-stocks-comment'});for(const p of searchComment.paragraphs)if(p.source&&!composition.sources.some(item=>item.url===p.source!.url))composition.sources.push({label:p.source.label,url:p.source.url,publisher:p.source.label.split(' ')[0]!})}
     const sources=[...composition.sources];
     if(composition.sections.some(section=>section.key==='korea-stocks')){sources.push({label:'네이버페이 증권 검색 상위 종목',url:NAVER_SEARCH_TOP,publisher:'네이버페이 증권'});for(const stock of search?.stocks??[])sources.push({label:stock.basis==='KRX_REGULAR_CLOSE'?`야후 파이낸스 ${stock.name} 일별 종가(한국거래소 정규장)`:`네이버페이 증권 ${stock.name} 일별 시세`,url:stock.url,publisher:'네이버페이 증권'})}
     recordListed(input.audit,sources,'KOREA_MARKET',input.at);

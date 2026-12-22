@@ -74,6 +74,8 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   deepSections?:ArticleDeepSection[];
   operationDate?:string;sessionDate?:string;edition?:'PREVIOUS_SESSION_MORNING'|'SAME_DAY_CLOSE'|'MANUAL_RECOVERY_CLOSE';fxBasis?:'BOK_REFERENCE_RATE'|'CURRENT_AT_COLLECTION';
   fxAndSupporting:KoreaMarketNewsletterMetric[];investorFlows:KoreaMarketNewsletterMetric[];
+  /** KOSDAQ investor flows (same Naver trend API, same session only; 12/22 length review). */
+  kosdaqFlows?:KoreaMarketNewsletterMetric[];
   sectors:KoreaMarketNewsletterMetric[];movers:KoreaMarketNewsletterMetric[];research:KoreaResearchNewsletterEntry[];
   marketCommentary:string[];checkpoints:NewsletterWatchItem[];marketHistory?:MajorIndexHistory;
   narrative?:{facts:string[];analysis:string[]};

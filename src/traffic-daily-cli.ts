@@ -16,7 +16,7 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {canonicalHref,articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
+import {anchorOf,closerToSchedule,type Capture,canonicalHref,articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
 import {sitemapFreshness} from './production/run-record.js';
 import {carriedIndexedUrls,inspectionUrlOrder,type PriorCapture} from './operations/index-sample.js';
 
@@ -35,12 +35,18 @@ async function googleToken(clientId:string,clientSecret:string,refreshToken:stri
   if(!body.access_token)throw new Error(`token: ${body.error??response.status}`);
   return body.access_token;
 }
-async function previousCapture():Promise<{capturedAt:string;allTime:number}|null> {
+// MOT-040 (3rd time, 12/20 sincePrevious 52 views/16.2h): a same-day re-run overwrote the day's file, so the next day's
+// baseline moved. Each day keeps an `anchor`: of its captures, the one closest to the scheduled 13:40 KST (04:40Z). A re-run
+// keeps the earlier anchor unless it is closer to 13:40, and the daily delta is anchor to anchor.
+async function previousCapture():Promise<Capture|null> {
   const base=join(process.cwd(),'data','traffic');if(!existsSync(base))return null;
   for(const folder of (await readdir(base)).filter(name=>/^\d{4}-\d{2}-\d{2}$/.test(name)&&name<date).sort().reverse()){
-    try{const prior=JSON.parse(await readFile(join(base,folder,'traffic-input.json'),'utf8')) as {pageviews?:{capturedAt?:string;allTime?:number}};if(prior.pageviews?.capturedAt&&typeof prior.pageviews.allTime==='number')return {capturedAt:prior.pageviews.capturedAt,allTime:prior.pageviews.allTime}}catch{/* next */}
+    try{const prior=anchorOf(JSON.parse(await readFile(join(base,folder,'traffic-input.json'),'utf8')));if(prior)return prior}catch{/* next */}
   }
   return null;
+}
+async function todayAnchor():Promise<Capture|null> {
+  try{return anchorOf(JSON.parse(await readFile(join(root,'traffic-input.json'),'utf8')))}catch{return null}
 }
 
 const result:Record<string,unknown>={date,articlesDay:day,collectedAt:new Date().toISOString()};
@@ -54,7 +60,10 @@ try{
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const counts=(await response.json() as {counts?:Array<{timeRange?:string;count?:string}>}).counts??[],count=(range:string)=>Number(counts.find(item=>item.timeRange===range)?.count??NaN);
   const capturedAt=new Date().toISOString(),allTime=count('ALL_TIME'),prior=await previousCapture();
-  result.pageviews={state:'PASS',capturedAt,allTime,sevenDays:count('SEVEN_DAYS'),thirtyDays:count('THIRTY_DAYS'),previous:prior,sincePrevious:prior?{views:allTime-prior.allTime,hours:Math.round((Date.parse(capturedAt)-Date.parse(prior.capturedAt))/360000)/10}:null};
+  const anchor=closerToSchedule(date,await todayAnchor(),{capturedAt,allTime});
+  const delta=(from:Capture,to:Capture)=>({views:to.allTime-from.allTime,hours:Math.round((Date.parse(to.capturedAt)-Date.parse(from.capturedAt))/360000)/10});
+  // sincePrevious is anchor to anchor (the daily value reports use); latestSincePrevious is this capture's own delta.
+  result.pageviews={state:'PASS',capturedAt,allTime,sevenDays:count('SEVEN_DAYS'),thirtyDays:count('THIRTY_DAYS'),anchor,previous:prior,sincePrevious:prior?delta(prior,anchor):null,latestSincePrevious:prior?delta(prior,{capturedAt,allTime}):null};
 }catch(error){result.pageviews={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 2) Our articles of that KST day (public feed; published-min/max in KST).

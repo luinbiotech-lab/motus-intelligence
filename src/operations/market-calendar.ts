@@ -2,7 +2,7 @@ export type MarketSessionState='REGULAR'|'EARLY_CLOSE'|'HOLIDAY'|'NOT_COMPLETED'
 export interface MarketSession {market:'US'|'KOREA';date:string;state:MarketSessionState;closeLocal:string;sourceUrl:string;reason:string}
 
 const NYSE_SOURCE='https://www.nyse.com/trade/hours-calendars';
-const KRX_SOURCE='https://global.krx.co.kr/contents/GLB/06/0602/0602020204/GLB0602020204T1.jsp';
+export const KRX_SOURCE='https://global.krx.co.kr/contents/GLB/06/0602/0602020204/GLB0602020204T1.jsp';
 // One verified table per calendar year. A year that is not listed fails closed (<market>_CALENDAR_YEAR_UNVERIFIED).
 // 2026: NYSE/KRX official calendars. 2027 (MOT-038, 2026-12-18):
 //  - NYSE: ICE "NYSE Group Announces 2025, 2026 and 2027 Holiday and Early Closings Calendar" (holidays + 11/26 13:00 early close; no 2027 Christmas Eve early close).
@@ -20,6 +20,11 @@ const KOREA_HOLIDAYS:Record<string,ReadonlySet<string>>={
   '2026':new Set(['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-02','2026-05-01','2026-05-05','2026-05-25','2026-06-03','2026-08-17','2026-09-24','2026-09-25','2026-09-28','2026-10-05','2026-10-09','2026-12-25','2026-12-31']),
   '2027':new Set(['2027-01-01','2027-02-08','2027-02-09','2027-03-01','2027-05-03','2027-05-05','2027-05-13','2027-07-19','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-04','2027-10-11','2027-12-27','2027-12-31']),
 };
+
+/** KRX market holidays (weekdays) of the verified calendar years, sorted (MO-98: the weekly schedule table reads the same list). */
+export function koreaMarketHolidays():string[] {return Object.values(KOREA_HOLIDAYS).flatMap(set=>[...set]).sort()}
+/** First and last date of the verified KRX calendar years. */
+export function koreaHolidayCoverage():{from:string;to:string} {const years=Object.keys(KOREA_HOLIDAYS).sort();return {from:`${years[0]}-01-01`,to:`${years[years.length-1]}-12-31`}}
 
 export function marketSession(market:'US'|'KOREA',date:string):MarketSession {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('market session date must be YYYY-MM-DD');
