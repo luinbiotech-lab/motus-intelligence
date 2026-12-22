@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:589231aa4cf4df876549e4cb7c3689ca6f94df375681856be43f54320c040133",
+  "articleFingerprint": "sha256:aebd82e75ed74144fa5910eb2a1d8761cabb040ce17af56e35d74c3283dd7349",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-22T08:12:12.038Z",
-  "expiresAt": "2026-12-22T09:42:12.038Z",
+  "verifiedAt": "2026-12-22T10:55:13.444Z",
+  "expiresAt": "2026-12-22T12:25:13.444Z",
   "sourceAuditIds": [
     "deep:consensus:list:company",
     "deep:consensus:list:economy",
