@@ -13,9 +13,15 @@ export function tagState(html,id){
   const loader=new RegExp(`googletagmanager\\.com/gtag/js\\?id=${id}(?![A-Z0-9])`).test(html),config=new RegExp(`gtag\\(\\s*['"]config['"]\\s*,\\s*['"]${id}['"]`).test(html);
   return {loader,config,present:loader||config};
 }
-async function page(url,fetch){
-  try{const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers:{'user-agent':'motus-traffic-check'}});return {url,status:r.status,html:r.ok?await r.text():''}}
-  catch(e){return {url,status:null,html:'',error:String(e.name??'ERROR')}}
+// 12/22 first run: the runner got HTTP 429 from Blogger for the home page. A 429/5xx is retried twice with a pause.
+async function page(url,fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))){
+  let last;
+  for(const pause of [0,20000,45000]){
+    if(pause)await wait(pause);
+    try{const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers:{'user-agent':'Mozilla/5.0 (compatible; motus-traffic-check)'}});last={url,status:r.status,html:r.ok?await r.text():''};if(r.status!==429&&r.status<500)return last}
+    catch(e){last={url,status:null,html:'',error:String(e.name??'ERROR')}}
+  }
+  return {...last,attempts:3};
 }
 const b64=value=>Buffer.from(typeof value==='string'?value:JSON.stringify(value)).toString('base64url');
 /** Service-account key (GA4_SA_KEY, JSON) → short-lived read-only token by the JWT bearer grant (12/22 coordinator plan). */
@@ -50,12 +56,12 @@ export function channelRows(report){
   return (report?.rows??[]).map(row=>({channel:row.dimensionValues?.[0]?.value??'',sessions:Number(row.metricValues?.[0]?.value??0),users:Number(row.metricValues?.[1]?.value??0)}))
     .filter(row=>row.channel).sort((a,b)=>b.sessions-a.sessions);
 }
-export async function collect({env=process.env,fetch=globalThis.fetch,now=new Date()}={}){
+export async function collect({env=process.env,fetch=globalThis.fetch,now=new Date(),wait}={}){
   const out={at:now.toISOString(),measurementId:config.measurementId,tag:{},api:{state:'NOT_CONFIGURED'}};
-  const homePage=await page(home,fetch);
+  const homePage=await page(home,fetch,wait);
   // Blogger writes its links with single quotes (review b21d960); either quote is read. The first post link is a post page.
   const newest=(homePage.html.match(/href=(['"])(https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[^'"#?]+\.html)\1/)??[])[2];
-  const post=newest?await page(newest,fetch):null;
+  const post=newest?await page(newest,fetch,wait):null;
   for(const [name,p] of [['home',homePage],['postPage',post]])if(p)out.tag[name]={url:p.url,status:p.status,...tagState(p.html,config.measurementId),...(p.error?{error:p.error}:{})};
   // PASS only when both pages were read and carry the tag; a page that was not read is NOT_TESTED, never PASS.
   const pages=[out.tag.home,out.tag.postPage],read=pages.filter(t=>t&&t.status===200);
