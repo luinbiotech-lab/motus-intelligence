@@ -85,15 +85,28 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   const item=(raw:string)=>{const name=cleanName(raw);if(!name)return null;let found=items.get(name);if(!found){found={name,facts:[]};items.set(name,found)}return found};
   // 1. The announcement sentence near the top: '… (he|we|NVIDIA) announced <list>'.
   for(const sentence of all.slice(0,4)){
-    const verb=sentence.match(/\b(?:announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching)\s+(.+?)(?:\.|$)/i);
     // 2026-12-21 (MOT-101): "how we train publicly released models, in order to …" (Anthropic, 'Expanding our safeguards on AI
     // research') was read as an announcement of '모델' and headlined "앤트로픽, 모델 발표". A participle used as an adjective
-    // ('publicly released', 'previously announced', 'was launched') is not the announcement.
-    const before=verb?sentence.slice(0,verb.index).trim().split(/\s+/).pop()??'':'';
-    if(!verb||/^(?:\w+ly|been|be|was|were|is|are|already|newly)$/i.test(before))continue;
-    const object=verb[1]!;
-    // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
-    for(const phrase of object.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko))what.push(ko)}
+    // ('publicly released', 'previously announced', 'was launched') is not the announcement. Adverbs that only qualify a real
+    // announcement ('officially announced', 'jointly unveiled') still count, and every verb in the sentence is tried, so
+    // "we have publicly released X and today announced Y" keeps Y (review 773cb2b). The object is captured inside a lookahead so
+    // a skipped verb does not swallow the next one; it stops before ', and NVIDIA today announced …' (review 580ead7).
+    // A later verb counts only when it continues the same subject: ', and (NVIDIA|we)? (also|today|then)? announced …'. Gap words
+    // are a capitalised name or a few adverbs, never another clause's subject ('so partners released …') or a negation
+    // ('but has not released …') (review e3af6bb).
+    // Case-sensitive on purpose: GAP's capitalised name must not match any lowercase word (review 473d9a9).
+    const VERB='[Aa]nnounced|[Uu]nveiled|[Ii]ntroduced|[Ll]aunched|[Dd]ebuted|[Rr]eleased|is introducing|are introducing|is launching|are launching';
+    const GAP='(?:(?:[A-Z][\\w.&-]*|we|it|also|today|then|has|have|officially|formally|jointly)\\s+){0,3}?';
+    const CONTINUES=new RegExp(`,?\\s+(?:and|so|but)\\s+${GAP}$`);
+    let first=true;
+    for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'g'))){
+      const head=sentence.slice(0,verb.index),later=!first;first=false;
+      if(later&&!CONTINUES.test(head))continue;
+      const before=head.trim().split(/\s+/).pop()??'';
+      if(/^(?:\w+ly|been|be|was|were|is|are|already|newly|not|never)$/i.test(before)&&!/^(?:officially|formally|jointly|today)$/i.test(before))continue;
+      // A bare generic noun ('models', 'new tools') says nothing about what was announced: not an announced item.
+      for(const phrase of verb[1]!.split(/,\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|new|its)\s)/i)){const ko=koreanNounPhrase(phrase);if(ko&&!GENERIC.has(ko)&&!what.includes(ko))what.push(ko)}
+    }
     if(what.length){used.push(sentence);break}
   }
   // 2. A named list: 'new literature skills, Dataset Curator and Citation Checker, help scientists curate datasets …'.
