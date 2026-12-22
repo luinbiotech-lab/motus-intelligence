@@ -1,0 +1,79 @@
+{
+  "gate": {
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-22T03:34:18.509Z"
+  },
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-22:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+    "registeredAt": "2026-12-22T12:34:24+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-22:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-22:ai|https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-22:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-22:ai:sha256:2967d61efc09b6266107eb789c5813f8fc6619eb75c2cdb0c050fddb843a3c47",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-22T03:34:18.509Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-22T03:34:18.509Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-22T03:34:18.509Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-22T03:34:18.509Z",
+      "event": "PUBLIC_PAGE_RATE_LIMITED",
+      "detail": "HTTP 429; Blogger API published readback and content verification passed"
+    },
+    {
+      "at": "2026-12-22T12:34:24+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
+  ],
+  "state": "PUBLISHED",
+  "draftPostId": "1693507671875437074",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+  "publishedAt": "2026-12-22T12:34:24+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
+}
