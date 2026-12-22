@@ -9,7 +9,7 @@
 import {josa} from './ai-generic-synthesis.js';
 import {BOK_MPC_SOURCE,KOSPI200_REBALANCE_SOURCE,KRX_DERIVATIVES_SOURCE,KRX_HOLIDAY_SOURCE,NYSE_CALENDAR_SOURCE,newYorkOffsetHours,officialSchedule} from './official-schedule.js';
 import {koreanDateLabel} from './broker-briefs.js';
-import {US_KOREAN_NAMES,US_MEGACAPS,signedPct} from './market-attention.js';
+import {KOREA_LARGE_CAPS,US_KOREAN_NAMES,US_MEGACAPS,signedPct} from './market-attention.js';
 import {listNaverResearch,naverResearchDetail,naverResearchPageUrl,summaryText,type NaverResearchCategory,type NaverResearchItem} from './naver-research.js';
 
 const DAY=86400000;
@@ -70,7 +70,7 @@ export const WEEKLY_INSTRUMENTS:Array<{symbol:string;label:string;group:WeeklyQu
   {symbol:'CL=F',label:'WTI 유가',group:'MACRO',unit:'price'},
   {symbol:'GC=F',label:'금',group:'MACRO',unit:'price'},
 ];
-export const KOREA_LARGE_CAPS:Record<string,string>={'005930.KS':'삼성전자','000660.KS':'SK하이닉스','373220.KS':'LG에너지솔루션','207940.KS':'삼성바이오로직스','005380.KS':'현대차','000270.KS':'기아','012450.KS':'한화에어로스페이스','105560.KS':'KB금융','035420.KS':'NAVER','329180.KS':'HD현대중공업','068270.KS':'셀트리온','034020.KS':'두산에너빌리티'};
+export {KOREA_LARGE_CAPS} from './market-attention.js';
 
 interface SparkSeries {symbol:string;response?:Array<{meta?:{exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}
 const localDate=(seconds:number,zone:string)=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000));
