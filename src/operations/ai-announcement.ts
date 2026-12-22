@@ -94,11 +94,12 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     // A later verb counts only when it continues the same subject: ', and (NVIDIA|we)? (also|today|then)? announced …'. Gap words
     // are a capitalised name or a few adverbs, never another clause's subject ('so partners released …') or a negation
     // ('but has not released …') (review e3af6bb).
-    const VERB='announced|unveiled|introduced|launched|debuted|released|is introducing|are introducing|is launching|are launching';
+    // Case-sensitive on purpose: GAP's capitalised name must not match any lowercase word (review 473d9a9).
+    const VERB='[Aa]nnounced|[Uu]nveiled|[Ii]ntroduced|[Ll]aunched|[Dd]ebuted|[Rr]eleased|is introducing|are introducing|is launching|are launching';
     const GAP='(?:(?:[A-Z][\\w.&-]*|we|it|also|today|then|has|have|officially|formally|jointly)\\s+){0,3}?';
     const CONTINUES=new RegExp(`,?\\s+(?:and|so|but)\\s+${GAP}$`);
     let first=true;
-    for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'gi'))){
+    for(const verb of sentence.matchAll(new RegExp(`\\b(?:${VERB})\\s+(?=(.+?)(?:,?\\s+(?:and|so|but)\\s+${GAP}(?:${VERB})\\b|\\.|$))`,'g'))){
       const head=sentence.slice(0,verb.index),later=!first;first=false;
       if(later&&!CONTINUES.test(head))continue;
       const before=head.trim().split(/\s+/).pop()??'';

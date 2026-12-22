@@ -56,3 +56,10 @@ test('review e3af6bb: another clause subject or a negation never adds an item, a
   }
   assert.ok(summarizeAnnouncement({title:'x',evidence:'Previously released models were slow, so NVIDIA announced open models for robots.'})?.what.includes('로봇용 공개 모델'));
 });
+
+test('review 473d9a9: a lowercase word is never a gap name, so the first object is not cut short',()=>{
+  for(const evidence of ['NVIDIA announced open models for robots and vehicles that partners released.','NVIDIA announced open models for robots and vehicles partners launched.']){
+    const what=summarizeAnnouncement({title:'x',evidence})?.what??[];
+    assert.ok(!what.includes('로봇용 공개 모델'),`${evidence} → ${JSON.stringify(what)}`);
+  }
+});
