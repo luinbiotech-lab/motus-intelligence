@@ -58,8 +58,11 @@ export function otherMarketSentence(region:WireRegion,sentence:string):boolean {
   return region==='KOREA'&&OTHER_MARKET_SUBJECT.test(sentence)&&!STOCK_SUBJECT.test(sentence);
 }
 /** The first sentence of the summary that gives a reason for the move (pure index-level lines are skipped). */
+/** A wire dateline and byline ('(서울=연합뉴스) 이지헌 기자 = '), which leads a paragraph, not a cause (MOT-103). */
+export const WIRE_DATELINE=/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/;
 export function causalSentence(description:string,region?:WireRegion):string|null {
-  const sentences=description.replace(/^\s*[[(][^\])]{0,40}[\])]\s*[^=]{0,30}=\s*/,'').split(/(?<=다\.)\s*|\n+/).map(item=>item.trim()).filter(Boolean);
+  // MOT-103 review: the dateline also opens later paragraphs of a fetched article, so it is dropped from every sentence.
+  const sentences=description.replace(/^\s*[[(][^\])]{0,40}[\])]\s*[^=]{0,30}=\s*/,'').split(/(?<=다\.)\s*|\n+/).map(item=>item.trim().replace(WIRE_DATELINE,'').trim()).filter(Boolean);
   for(const sentence of sentences){
     if(sentence.length<15||sentence.length>150)continue;
     const digits=(sentence.match(/\d/g)??[]).length/sentence.length;

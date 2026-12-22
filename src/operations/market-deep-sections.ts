@@ -7,6 +7,7 @@ import {josa} from './ai-generic-synthesis.js';
 import {analystLabel,koreanDateLabel,type BrokerBrief,type BrokerDigest,type BrokerReport,type BrokerResearchBundle} from './broker-briefs.js';
 import {displayName,moveWord,signedPct,absPct,US_KOREAN_NAMES,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
 import type {WireReport} from './market-wire.js';
+import {WIRE_DATELINE} from './market-wire.js';
 import {pressEok,pressFlow,quotative} from './market-narrative.js';
 
 import type {ArticleDeepParagraph,ArticleDeepSection,ArticleReportCard,StockQuoteRecord} from '../intelligence/daily-masters.js';
@@ -124,7 +125,7 @@ const wireSource=(report:WireReport)=>({label:`${report.publisher} 「${report.t
 /** Fallback core commentary: news-wire close reports, quoted with publisher and date, used only when no broker brief explains the session. */
 // 12/22 국내 글: a wire lead's dateline and byline ('(서울=연합뉴스) 이지헌 기자 = ') was printed inside the quote. The
 // quote is the sentence after it.
-export const WIRE_DATELINE=/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/;
+export {WIRE_DATELINE};
 function wireCause(reports:WireReport[],key:string,sources:DeepComposition['sources']):{section:DeepSection;lead:string}|null{
   if(!reports.length)return null;
   reports=reports.map(report=>report.sentence?{...report,sentence:report.sentence.replace(WIRE_DATELINE,'')}:report);

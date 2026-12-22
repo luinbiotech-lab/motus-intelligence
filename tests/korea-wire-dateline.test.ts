@@ -32,3 +32,25 @@ test('a quote dated another day is still not the lead cause',()=>{
   const other={...view,deepSections:(view.deepSections??[]).map(item=>item.key!=='korea-causes'?item:{...causes,paragraphs:[{text:'연합뉴스는 “반도체 우려에 코스피가 19일 2% 넘게 하락했다”고 전했다.'}]})} as KoreaMarketDailyViewModel;
   assert.ok(!koreaPressText(other).paragraphs[1]?.startsWith('연합뉴스는'));
 });
+
+// Review findings on 8892afa.
+import {koreaCauseLine} from '../src/publishers/press-article.js';
+import {causalSentence} from '../src/operations/market-wire.js';
+
+test('a session day after a month name is another day, not this session',()=>{
+  const causes=(view.deepSections??[]).find(item=>item.key==='korea-causes')!;
+  const other={...view,deepSections:(view.deepSections??[]).map(item=>item.key!=='korea-causes'?item:{...causes,paragraphs:[{text:'연합뉴스는 “반도체 우려에 코스피가 11월 22일 2% 넘게 하락했다”고 전했다.'}]})} as KoreaMarketDailyViewModel;
+  assert.ok(!koreaPressText(other).paragraphs[1]?.startsWith('연합뉴스는'),JSON.stringify(koreaPressText(other).paragraphs));
+});
+
+test("'N% 가까이' matches a move just under N only",()=>{
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-2.7),true);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-3.2),false);
+  assert.equal(koreaCauseLine('외국인 매도에 코스피가 3% 가까이 하락했다',-1.5),false);
+});
+
+test('a dateline opening a later paragraph is dropped from the wire cause sentence',()=>{
+  const text='코스피 마감 시황입니다.\n(서울=연합뉴스) 이지헌 기자 = 외국인 매도 영향으로 코스피가 2% 넘게 하락했다.';
+  const sentence=causalSentence(text,'KOREA');
+  assert.ok(sentence&&!/연합뉴스|기자 =/.test(sentence),String(sentence));
+});
