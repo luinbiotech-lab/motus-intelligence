@@ -4,6 +4,7 @@
 //     credential with the analytics.readonly scope is available. Without one the API part is NOT_CONFIGURED, not guessed.
 // Writes data/traffic/<date>/ga4.json; never prints credentials and never fails the run.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createSign} from 'node:crypto';
 import {SITE} from './search-notify.mjs';
 const config=JSON.parse(readFileSync(new URL('../config/ga4.json',import.meta.url),'utf8'));
 const home=SITE.endsWith('/')?SITE:SITE+'/';
@@ -16,7 +17,20 @@ async function page(url,fetch){
   try{const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers:{'user-agent':'motus-traffic-check'}});return {url,status:r.status,html:r.ok?await r.text():''}}
   catch(e){return {url,status:null,html:'',error:String(e.name??'ERROR')}}
 }
-async function token(env,fetch){
+const b64=value=>Buffer.from(typeof value==='string'?value:JSON.stringify(value)).toString('base64url');
+/** Service-account key (GA4_SA_KEY, JSON) → short-lived read-only token by the JWT bearer grant (12/22 coordinator plan). */
+async function serviceToken(raw,fetch,now){
+  let key;try{key=JSON.parse(raw)}catch{return {source:'ga4-service-account',error:'GA4_SA_KEY_NOT_JSON'}}
+  if(!key.client_email||!key.private_key)return {source:'ga4-service-account',error:'GA4_SA_KEY_FIELDS_MISSING'};
+  const iat=Math.floor(now.getTime()/1000),scope='https://www.googleapis.com/auth/analytics.readonly';
+  const unsigned=`${b64({alg:'RS256',typ:'JWT'})}.${b64({iss:key.client_email,scope,aud:'https://oauth2.googleapis.com/token',iat,exp:iat+3600})}`;
+  const signature=createSign('RSA-SHA256').update(unsigned).sign(key.private_key).toString('base64url');
+  const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',signal:AbortSignal.timeout(20000),body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:`${unsigned}.${signature}`})});
+  if(!r.ok)return {source:'ga4-service-account',error:`OAUTH_${r.status}`};
+  const j=await r.json();return {source:'ga4-service-account',access:j.access_token,scope:String(j.scope??scope)};
+}
+async function token(env,fetch,now=new Date()){
+  if(env.GA4_SA_KEY)return serviceToken(env.GA4_SA_KEY,fetch,now);
   const pairs=[['GA4_CLIENT_ID','GA4_CLIENT_SECRET','GA4_REFRESH_TOKEN','ga4'],['SEARCH_CONSOLE_CLIENT_ID','SEARCH_CONSOLE_CLIENT_SECRET','SEARCH_CONSOLE_REFRESH_TOKEN','search-console']];
   for(const [id,secret,refresh,name] of pairs){
     if(!env[id]||!env[secret]||!env[refresh])continue;
@@ -46,7 +60,7 @@ export async function collect({env=process.env,fetch=globalThis.fetch,now=new Da
   // PASS only when both pages were read and carry the tag; a page that was not read is NOT_TESTED, never PASS.
   const pages=[out.tag.home,out.tag.postPage],read=pages.filter(t=>t&&t.status===200);
   out.tag.state=read.some(t=>!t.present)?'FAIL':read.length===2?'PASS':'NOT_TESTED';
-  let auth=null;try{auth=await token(env,fetch)}catch(e){auth={error:String(e.name??'ERROR')}}
+  let auth=null;try{auth=await token(env,fetch,now)}catch(e){auth={error:String(e.name??'ERROR')}}
   if(!auth)return out;
   if(auth.error){out.api={state:'FAILED',source:auth.source??null,error:auth.error};return out}
   if(!/analytics/.test(auth.scope)){out.api={state:'BLOCKED',source:auth.source,error:'INSUFFICIENT_SCOPE'};return out}
@@ -55,7 +69,8 @@ export async function collect({env=process.env,fetch=globalThis.fetch,now=new Da
     if(!property){const s=await api('https://analyticsadmin.googleapis.com/v1beta/accountSummaries',auth.access,fetch);property=(s.accountSummaries??[]).flatMap(a=>a.propertySummaries??[]).map(p=>String(p.property).replace('properties/',''))[0]??''}
     if(!property){out.api={state:'BLOCKED',source:auth.source,error:'NO_PROPERTY'};return out}
     const run=range=>api(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`,auth.access,fetch,{dateRanges:[range],dimensions:[{name:'sessionDefaultChannelGroup'}],metrics:[{name:'sessions'},{name:'totalUsers'}]});
-    out.api={state:'MEASURED',source:auth.source,property,yesterday:channelRows(await run({startDate:'yesterday',endDate:'yesterday'})),last7d:channelRows(await run({startDate:'7daysAgo',endDate:'yesterday'}))};
+    const sources=async()=>channelRows(await api(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`,auth.access,fetch,{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],dimensions:[{name:'sessionSource'}],metrics:[{name:'sessions'},{name:'totalUsers'}],limit:15}));
+    out.api={state:'MEASURED',source:auth.source,yesterday:channelRows(await run({startDate:'yesterday',endDate:'yesterday'})),last7d:channelRows(await run({startDate:'7daysAgo',endDate:'yesterday'})),sources7d:await sources()};
   }catch(e){out.api={state:'FAILED',source:auth.source,error:String(e.code??e.name??'ERROR')}}
   return out;
 }
