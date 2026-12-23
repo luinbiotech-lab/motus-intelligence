@@ -46,6 +46,13 @@ on:
     # before midnight KST is still the evening edition, a start after midnight skips (KOREA_MORNING_EDITION_RETIRED),
     # and an already-published session skips (ALREADY_PUBLISHED_IN_PERSISTED_LEDGER).
     - cron: '40 9 * * 1-5'
+    # MOT-104 (12/23): GitHub delivered schedules 39-1,422 minutes late in Nov-Dec (median 5-8 hours, ops-data runs), so
+    # the 18:40 backup above usually starts after midnight and skips. Earlier fallbacks whose usual delay lands inside
+    # the evening window publish the same-day edition without any outside dispatch (estimated from the 107 delays of the
+    # 01:25-03:30 UTC schedules: 11:40 KST lands in 16:40-24:00 KST 79% of the time, 13:40 KST 69%). An early start
+    # skips like a retired morning run; a start after the 17:10 article skips as already published.
+    - cron: '40 2 * * 1-5'
+    - cron: '40 4 * * 1-5'
 
 permissions:
   contents: read
@@ -54,7 +61,7 @@ concurrency:
   # One queue per category: a delayed run of one category must never be cancelled as the
   # superseded "pending" run when another category's schedule fires (GitHub keeps only one
   # pending run per group). Same-category runs still serialize.
-  group: motus-production-${{ (github.event.schedule == '45 21 * * 1-5' || github.event.schedule == '40 23 * * 1-5' || github.event.schedule == '40 1 * * 2-6') && 'us' || github.event.schedule == '30 3 * * 1-5' && 'ai' || (github.event.schedule == '17 21 * * 0-4' || github.event.schedule == '25 23 * * 0-4' || github.event.schedule == '25 1 * * 1-5' || github.event.schedule == '40 9 * * 1-5') && 'korea' || inputs.category || 'manual' }}
+  group: motus-production-${{ (github.event.schedule == '45 21 * * 1-5' || github.event.schedule == '40 23 * * 1-5' || github.event.schedule == '40 1 * * 2-6') && 'us' || github.event.schedule == '30 3 * * 1-5' && 'ai' || (github.event.schedule == '17 21 * * 0-4' || github.event.schedule == '25 23 * * 0-4' || github.event.schedule == '25 1 * * 1-5' || github.event.schedule == '40 2 * * 1-5' || github.event.schedule == '40 4 * * 1-5' || github.event.schedule == '40 9 * * 1-5') && 'korea' || inputs.category || 'manual' }}
   cancel-in-progress: false
 
 jobs:
@@ -127,7 +134,7 @@ jobs:
           case "$SCHEDULE" in
             "45 21 * * 1-5"|"40 23 * * 1-5"|"40 1 * * 2-6") CATEGORY=us ;;
             "30 3 * * 1-5") CATEGORY=ai ;;
-            "17 21 * * 0-4"|"25 23 * * 0-4"|"25 1 * * 1-5"|"40 9 * * 1-5") CATEGORY=korea ;;
+            "17 21 * * 0-4"|"25 23 * * 0-4"|"25 1 * * 1-5"|"40 2 * * 1-5"|"40 4 * * 1-5"|"40 9 * * 1-5") CATEGORY=korea ;;
             *) CATEGORY="${INPUT_CATEGORY:-us}" ;;
           esac
           RUN_DATE="${INPUT_DATE:-$(date +%F)}"
@@ -142,7 +149,7 @@ jobs:
           fi
           [[ "$RUN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
           LIVE_PUBLISH=false
-          if [[ ( "$SCHEDULE" == "30 3 * * 1-5" && "$CATEGORY" == "ai" ) || ( ( "$SCHEDULE" == "45 21 * * 1-5" || "$SCHEDULE" == "40 23 * * 1-5" || "$SCHEDULE" == "40 1 * * 2-6" ) && "$CATEGORY" == "us" ) || ( ( "$SCHEDULE" == "17 21 * * 0-4" || "$SCHEDULE" == "25 23 * * 0-4" || "$SCHEDULE" == "25 1 * * 1-5" || "$SCHEDULE" == "40 9 * * 1-5" ) && "$CATEGORY" == "korea" ) ]]; then
+          if [[ ( "$SCHEDULE" == "30 3 * * 1-5" && "$CATEGORY" == "ai" ) || ( ( "$SCHEDULE" == "45 21 * * 1-5" || "$SCHEDULE" == "40 23 * * 1-5" || "$SCHEDULE" == "40 1 * * 2-6" ) && "$CATEGORY" == "us" ) || ( ( "$SCHEDULE" == "17 21 * * 0-4" || "$SCHEDULE" == "25 23 * * 0-4" || "$SCHEDULE" == "25 1 * * 1-5" || "$SCHEDULE" == "40 2 * * 1-5" || "$SCHEDULE" == "40 4 * * 1-5" || "$SCHEDULE" == "40 9 * * 1-5" ) && "$CATEGORY" == "korea" ) ]]; then
             LIVE_PUBLISH=true
           elif [[ "$INPUT_EXECUTE_PUBLISH" == "true" ]]; then
             LIVE_PUBLISH=true
