@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-22T02:23:36.681Z",
+  "updatedAt": "2026-12-23T00:44:27.280Z",
   "items": [
     {
-      "postId": "4806594374314363639",
-      "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
-      "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
+      "postId": "9045903015881678365",
+      "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+      "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
       "labels": [
         "AI 인텔리전스"
       ],
-      "originalSha256": "sha256:77bd4a973894e38037b7e2f25ddc63e6edc69005109d1254d66bd8275e3aeb9c",
-      "proposedSha256": "sha256:c636acd191e7d4e2d5e743f5e5c8a58fe9c14dc2df756d62623a6831b426dc0d",
+      "originalSha256": "sha256:4f1501f1b95a20323095a9734d0548c4309c898a8a59c0961e531a116b8c9ee4",
+      "proposedSha256": "sha256:3d187fa5a5b9ac452daa1c1bff2f564c01e31201af1110d8dd42f796f137fc3a",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "9059845293277128070",
-      "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
-      "title": "12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등",
+      "postId": "3548886061430928793",
+      "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+      "title": "12월 18일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.9% 상승…테슬라 4.6% 상승",
       "labels": [
         "미국증시"
       ],
-      "originalSha256": "sha256:cf02ca357273711b4dd645c19b6b8435eec0460e9bd94f177d4fd427666ba6ea",
-      "proposedSha256": "sha256:717c3bbd4d595ebef8a8ac63d1d2e693b861975a59da0826bf88550a6f1a4b6b",
+      "originalSha256": "sha256:a48fdaede3271c561b8d899515b4b6b034f64d0a0017d83c652def67345317f8",
+      "proposedSha256": "sha256:7600c7d01a4d957878a4474a345d18d0526af79c1532b130c1e72a6ec57d9c1d",
       "image": null,
       "relatedCount": 6
     },
     {
-      "postId": "6275667272762318828",
-      "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
-      "title": "12월 18일 코스피 마감, 0.06% 내려 5,150.48…삼성전자 0.5% 하락",
+      "postId": "2866145204919219323",
+      "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+      "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
       "labels": [
-        "국내증시"
+        "주간 증시"
       ],
-      "originalSha256": "sha256:75887ac51cb9761a1f000b3f10665988bb95b19268d6dfbdb2419a9975602928",
-      "proposedSha256": "sha256:3c33a17f94ecab97823264f8ff70e8c4c7b3187c3e52db951ceed286005ad936",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-c88227a9402f.png",
+      "originalSha256": "sha256:a98bb63786890cf21c7905088b48316d75873bf12822dc36af4b8c5897d2459e",
+      "proposedSha256": "sha256:594e8a22c107ff6b52c0cb3e151f5977faf917e4a51cbabc32cb846b3fb5599e",
+      "image": null,
       "relatedCount": 6
     }
   ]
