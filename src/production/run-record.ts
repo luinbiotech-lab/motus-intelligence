@@ -37,7 +37,15 @@ export async function currentRunOutcome(categoryRoot:string,startedAt:string):Pr
   if(!pick)return {state:'NOT_RUN',reason:'no publication outcome file',publicPostUrl:null};
   const gate=pick.gate as {reasons?:unknown}|undefined,reasons=Array.isArray(gate?.reasons)?gate!.reasons as string[]:[];
   const reason=String(pick.reasonCode??pick.reason??pick.error??reasons.join('; ')??'');
-  return {state:String(pick.state??'UNKNOWN'),reason:reason.slice(0,300),publicPostUrl:typeof pick.publicPostUrl==='string'?pick.publicPostUrl:null};
+  let state=String(pick.state??'UNKNOWN');
+  // MOT-044 (12/21·12/23): a correction republish left auto-publish state PUBLISHED, so runs.jsonl showed two PUBLISHED rows for
+  // one new post (12/23 korea: 08:11Z publish + 10:54Z republish). A run whose only ledger event since it started is REPUBLISHED
+  // is recorded as REPUBLISHED, so 'PUBLISHED rows = new posts' holds.
+  if(state==='PUBLISHED'&&Number.isFinite(started)){
+    const since=(await readLedgerEvents(categoryRoot)).filter(entry=>Date.parse(String(entry.at??''))>=started).map(entry=>entry.event);
+    if(since.includes('REPUBLISHED')&&!since.includes('PUBLISHED'))state='REPUBLISHED';
+  }
+  return {state,reason:reason.slice(0,300),publicPostUrl:typeof pick.publicPostUrl==='string'?pick.publicPostUrl:null};
 }
 
 const CATEGORIES=[['us','미국증시'],['ai','AI 인텔리전스'],['korea','국내증시']] as const;
@@ -75,14 +83,14 @@ function kstClock(iso:string):string|null {
   return `${String(kst.getUTCHours()).padStart(2,'0')}:${String(kst.getUTCMinutes()).padStart(2,'0')}`;
 }
 
-async function readLedgerEvents(root:string):Promise<Array<{event?:string;publicPostUrl?:string|null}>> {
-  try{return (await readFile(join(root,'publish-ledger.jsonl'),'utf8')).split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line) as {event?:string;publicPostUrl?:string|null})}catch{return []}
+async function readLedgerEvents(root:string):Promise<Array<{event?:string;at?:string;publicPostUrl?:string|null}>> {
+  try{return (await readFile(join(root,'publish-ledger.jsonl'),'utf8')).split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line) as {event?:string;at?:string;publicPostUrl?:string|null})}catch{return []}
 }
 async function outcomeFile(root:string):Promise<Record<string,unknown>|null> {
   for(const name of ['auto-publish-latest-run.json','auto-publish.json']){try{return JSON.parse(await readFile(join(root,name),'utf8')) as Record<string,unknown>}catch{}}
   return null;
 }
-function koreanState(state:string):string {return state==='SKIP'?'SKIP':state==='FAILED'?'실패':state==='PUBLISHED'?'발행':state==='AUTO_PUBLISH_READY'?'발행 가능(시뮬레이션)':state?'HOLD':'미실행'}
+function koreanState(state:string):string {return state==='SKIP'?'SKIP':state==='FAILED'?'실패':state==='PUBLISHED'?'발행':state==='REPUBLISHED'?'재발행':state==='AUTO_PUBLISH_READY'?'발행 가능(시뮬레이션)':state?'HOLD':'미실행'}
 function escapeCell(value:string):string {return value.replace(/\|/g,'/').replace(/\s+/g,' ').trim()}
 
 /**

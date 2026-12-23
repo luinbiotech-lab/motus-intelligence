@@ -91,3 +91,15 @@ test('publishing-run cell: scheduled publisher, unpublished day, and ledger with
  assert.equal(publishingRunCell([run({state:'SKIP',delayMinutes:323})],true),'발행 실행 기록 없음','a published day never shows a skipped cron delay');
  assert.equal(publishingRunCell([],false),'');
 });
+
+test('a correction republish is recorded as REPUBLISHED, not a second PUBLISHED (MOT-044, 12/23 korea)',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'motus-republish-'));
+ try{
+  await writeFile(join(root,'auto-publish.json'),JSON.stringify({state:'PUBLISHED',publicPostUrl:'https://motusnova.blogspot.com/2026/12/x.html'}));
+  const publishStart='2026-12-22T08:11:00Z',republishStart='2026-12-22T10:54:00Z';
+  await writeFile(join(root,'publish-ledger.jsonl'),[{event:'PUBLISHED',at:'2026-12-22T08:12:39Z'},{event:'REPUBLISHED',at:'2026-12-22T10:55:14Z'}].map(row=>JSON.stringify(row)).join('\n')+'\n');
+  assert.equal((await currentRunOutcome(root,publishStart)).state,'PUBLISHED','the first run published the post');
+  assert.equal((await currentRunOutcome(root,republishStart)).state,'REPUBLISHED');
+  assert.equal((await currentRunOutcome(root,'2026-12-22T12:00:00Z')).state,'PUBLISHED','a later run with no ledger event keeps the file state');
+ }finally{await rm(root,{recursive:true,force:true})}
+});
