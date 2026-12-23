@@ -53,6 +53,8 @@ const MONTH:Record<string,number>={january:1,february:2,march:3,april:4,may:5,ju
 const BRAND=/^(?:NVIDIA|Google|Microsoft|Amazon|AWS|OpenAI|Meta|Anthropic|Apple|Intel|AMD|Qualcomm|Samsung)\s+/;
 // A product name: capitalised or numeric tokens, at least one with a digit, an inner capital or two capitals in a row,
 // or two or more tokens ('Agile ONE SN', 'IGX Thor', 'GR00T 2', 'Dataset Curator').
+const DAY_OR_MONTH=/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+const AVAILABLE_FACT=/ 이제 (?:정식으로 )?이용할 수 있다\.$/;
 const NAME_SRC="(?:[A-Z][\\w\\u00C0-\\u017F+.-]*|\\d[\\w.]*)(?: (?:[A-Z][\\w\\u00C0-\\u017F+.-]*|\\d[\\w.]*)){0,3}";
 const isName=(value:string)=>{const words=value.split(' ');return words.length>=2||/\d|[a-z][A-Z]|[A-Z]{2}/.test(value)};
 const cleanName=(raw:string)=>{const value=raw.replace(/^(?:The|A|An|This|Our|Its|Supporting this,?)\s+/,'');const name=value.replace(BRAND,'').trim();return name&&isName(name)?name:isName(value)?value:''};
@@ -146,13 +148,19 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
       if(/\bopen\b/.test(match[2]!))found.open=true;found.facts.push(`${josa(found.name,'은','는')} ${ko}이다.`);hit=true;
     }
     // 2026-12-23: "GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock" (AWS What's New) gave "OpenAI는 이제 이용할 수
-    // 있다." and the headline "OpenAI·GPT-6.2 Cyber 공개": the maker after 'from' was read as the subject. A name right after
-    // 'from|by|of|with' (or inside a word, 'Open|AI') is not a subject; 'X from Y' keeps X, and a platform named with 'on|through|
-    // via' is kept ('… Amazon Bedrock에서'). 'in …' stays out: that is the regional rollout case (isRegionalRollout/rolloutPlace).
-    for(const match of sentence.matchAll(new RegExp(`(?<![\\w.-])(?<!\\b(?:from|by|of|with) )(${NAME_SRC})(?: from ${NAME_SRC})? (?:is|are) now (generally )?available(?: (?:on|through|via) (${NAME_SRC}))?`,'g'))){
-      // One availability fact per item: a second, vaguer sentence ('… is now available in Amazon Bedrock for …') adds nothing.
-      const found=item(match[1]!),platform=match[3]?.replace(/\.+$/,'');if(!found)continue;
-      if(!found.facts.some(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)))found.facts.push(`${josa(found.name,'은','는')} ${platform?`${platform}에서 `:''}이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`);hit=true;
+    // 있다." and the headline "OpenAI·GPT-6.2 Cyber 공개": the maker after 'from' was read as the subject. A match may not start
+    // inside a word ('Open|AI') or anywhere in a name after 'from|by' ('from Mistral AI' → not 'AI'); 'of|with' are not guarded,
+    // so 'version of Claude Opus 6' keeps the whole name (review ace6b35). 'X from Y' keeps X. A platform after 'on|through|via' is
+    // kept ('… Amazon Bedrock에서') unless it is a day or month ('on Monday') or the sentence is a regional rollout, where the place
+    // matters and ai-correction adds it. 'in …' never counts as a platform.
+    for(const match of sentence.matchAll(new RegExp(`(?<![\\w.+-])(?<!\\b(?:from|by) (?:[A-Z\\d][\\w.+-]* ){0,3})(${NAME_SRC})(?: from ${NAME_SRC})? (?:is|are) now (generally )?available(?: (?:on|through|via) (${NAME_SRC}))?`,'g'))){
+      const found=item(match[1]!);if(!found)continue;
+      const raw=match[3]?.replace(/\.+$/,''),platform=raw&&!DAY_OR_MONTH.test(raw)&&!isRegionalRollout(sentence)&&!/\bRegions?\b/.test(sentence)?raw:null;
+      const fact=`${josa(found.name,'은','는')} ${platform?`${platform}에서 `:''}이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`;
+      // One availability fact per item; a later one replaces an earlier one only when it says more (정식, a platform).
+      const at=found.facts.findIndex(existing=>AVAILABLE_FACT.test(existing)),score=(text:string)=>(/정식으로/.test(text)?1:0)+(/에서 이제/.test(text)?1:0);
+      if(at<0)found.facts.push(fact);else if(score(fact)>score(found.facts[at]!))found.facts[at]=fact;else continue;
+      hit=true;
     }
     if(hit&&!used.includes(sentence))used.push(sentence);
   }

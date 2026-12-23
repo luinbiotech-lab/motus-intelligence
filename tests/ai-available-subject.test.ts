@@ -22,3 +22,19 @@ test('plain availability and regional wording stay as before', () => {
   const s=summarizeAnnouncement({title:'Gemini 5 is here',evidence:'Gemini 5 is now available in the Gemini app and the Gemini API.'});
   assert.ok(s && s.facts.includes('Gemini 5는 이제 이용할 수 있다.'), s?.facts.join(' / '));
 });
+
+test('review ace6b35: whole names after "of", multi-word makers, non-platform "on", richer fact wins', () => {
+  const of=summarizeAnnouncement({title:'Claude Opus 6',evidence:'The latest version of Claude Opus 6 is now available to all users.'});
+  assert.ok(of && of.items.some(item=>item.name==='Claude Opus 6'), JSON.stringify(of?.items));
+  const gpt=summarizeAnnouncement({title:'GPT-6',evidence:'A new version of GPT-6 is now available today.'});
+  assert.ok(gpt && gpt.items.some(item=>item.name==='GPT-6'), JSON.stringify(gpt?.items));
+  const maker=summarizeAnnouncement({title:'Codestral 3',evidence:'A coding model from Mistral AI is now available on Amazon Bedrock.'});
+  assert.ok(!maker || !maker.items.some(item=>item.name==='AI'), JSON.stringify(maker?.items));
+  const day=summarizeAnnouncement({title:'Gemini 5 Pro',evidence:'Gemini 5 Pro is now available on Monday for everyone.'});
+  assert.ok(day && day.facts.includes('Gemini 5 Pro는 이제 이용할 수 있다.'), day?.facts.join(' / '));
+  const ga=summarizeAnnouncement({title:'Claude Sonnet 5.5',evidence:'Claude Sonnet 5.5 is now available. Claude Sonnet 5.5 is now generally available on Amazon Bedrock.'});
+  assert.ok(ga && ga.facts.includes('Claude Sonnet 5.5는 Amazon Bedrock에서 이제 정식으로 이용할 수 있다.'), ga?.facts.join(' / '));
+  assert.equal(ga!.facts.filter(fact=>/이용할 수 있다/.test(fact)).length,1);
+  const region=summarizeAnnouncement({title:'Claude Sonnet 5.5 Tokyo',evidence:'Claude Sonnet 5.5 is now available on Amazon Bedrock in the Asia Pacific (Tokyo) Region.'});
+  assert.ok(region && region.facts.includes('Claude Sonnet 5.5는 이제 이용할 수 있다.'), region?.facts.join(' / '));
+});

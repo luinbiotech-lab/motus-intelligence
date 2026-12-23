@@ -56,7 +56,8 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
       changes.push({kind:'RENAMED_REGIONAL_AVAILABILITY',before:issue.headline,after:headline,evidence:item.ref});
       const place=rolloutPlace(title);
       // The stored fact ('X는 이제 이용할 수 있다.') read like a general release; the place from the title is added (review 6dee069).
-      const whatHappened=place?[issue.whatHappened[0]!,...facts.map(fact=>fact.replace(/ 이제 (정식으로 )?이용할 수 있다\.$/,(_,ga)=>` 이제 ${place}에서도 ${ga??''}이용할 수 있다.`))]:issue.whatHappened;
+      // A platform phrase ('X는 Amazon Bedrock에서 이제 …') gives way to the place, so the sentence never has two '에서' (review ace6b35).
+      const whatHappened=place?[issue.whatHappened[0]!,...facts.map(fact=>fact.replace(/ (?:\S+(?: \S+){0,3}에서 )?이제 (정식으로 )?이용할 수 있다\.$/,(_,ga)=>` 이제 ${place}에서도 ${ga??''}이용할 수 있다.`))]:issue.whatHappened;
       item.analysis=availabilityAnalysis(item.topic,place);item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?item.analysis:issue.whyItMatters};item.topic=`${item.topic} 이용 확대`;item.announced=true;kept.push(item);continue;
     }
     // #212 (12/11 AI article): a body product ('원문에서 언급된 제품·플랫폼은 Gemini 4') stood in for the product the
