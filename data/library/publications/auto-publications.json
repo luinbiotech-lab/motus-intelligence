@@ -718,5 +718,11 @@
     "publicationId": "motus-live-2026-12-24:korea",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
     "publishedAt": "2026-12-23T17:15:14+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-23:us|https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+    "publicationId": "motus-live-2026-12-23:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+    "publishedAt": "2026-12-24T08:42:22+09:00"
   }
 ]
