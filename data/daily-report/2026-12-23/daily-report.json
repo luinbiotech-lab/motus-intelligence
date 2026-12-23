@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "at": "2026-12-23T03:35:33.948Z",
+  "state": "PDF_ONLY",
+  "title": "[데일리 리포트] 2026년 12월 23일 국내 증시·미국 증시·AI 핵심 정리",
+  "pdf": "https://drive.google.com/file/d/1hJBi8_AbC138-Hq21I-e9p1NQhv2D_ON/view?usp=drivesdk",
+  "fileName": "MOTUS_Daily_Report_2026-12-23.pdf",
+  "pages": 7,
+  "missing": [],
+  "noData": [],
+  "verification": {
+    "korea": "VERIFIED_SNAPSHOT",
+    "us": "VERIFIED_SNAPSHOT",
+    "ai": "VERIFIED_SNAPSHOT"
+  },
+  "publishCallCount": 0
+}
