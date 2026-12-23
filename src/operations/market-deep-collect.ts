@@ -124,7 +124,13 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     const flowFocus=koreaFlowFocus(input.kospiChangePct,input.flows??[]);
     if(flowFocus)composition.titleFocus=flowFocus;
     const head=koreaTitleHead(input.kospiChangePct,input.kospiClose,composition.titleFocus);
-    return {composition,title:head&&composition.titleFocus?`${sessionDatePrefix(input.sessionDate)}${head}…${composition.titleFocus}`:null,sources,driver:sessionDriver(bundle?.briefs??[],'KOREA',wire?.reports??[])};
+    const driver=sessionDriver(bundle?.briefs??[],'KOREA',wire?.reports??[]);
+    // MO-2 (#97 12/23): the 12/22 title said only '외국인 1조1천억 순매도' while the quoted wire ('美반도체 수출통제법 불똥
+    // 우려') gave the reason; top 'kospi close' posts #3·#4 put it in the title and #2·#5 asked why. The cause is taken only
+    // from what the article itself quotes or sources, and only when its topic is printed in the body.
+    const body=[...composition.leadAddition,...composition.sections.flatMap(section=>section.paragraphs.map(p=>p.text))].join(' ');
+    const cause=koreaTitleCause([driver?.text??'',...(wire?.reports??[]).flatMap(report=>[report.title,report.sentence??''])],input.kospiChangePct,body);
+    return {composition,title:head&&composition.titleFocus?koreaTitle(sessionDatePrefix(input.sessionDate),head,cause,composition.titleFocus):null,sources,driver};
   }catch{return empty}
 }
 
@@ -141,6 +147,42 @@ export async function collectAIDeep(input:{operationDate:string;candidateUSSessi
     recordListed(input.audit,sources,'AI_INTELLIGENCE',input.at);
     return {composition,title:composition.titleFocus?`${composition.titleFocus}…${composition.titleTail??'증권가가 짚은 AI 투자 쟁점'}`:null,sources};
   }catch{return empty}
+}
+// Known Korea-session topics only (same rule as usTitleCause: a free noun phrase could be another market's or a past cause).
+const KOREA_CAUSE_TOPICS:Array<[RegExp,string]>=[
+  [/반도체 ?수출 ?통제/,'반도체 수출통제'],[/반도체 ?수출 ?규제/,'반도체 수출규제'],[/수출 ?통제/,'수출통제'],[/수출 ?규제/,'수출규제'],
+  [/관세/,'관세'],[/금리 ?인상/,'금리 인상'],[/금리 ?인하/,'금리 인하'],[/긴축/,'긴축'],[/AI ?버블/i,'AI 버블'],[/실적/,'실적'],[/유가/,'유가'],[/지정학/,'지정학'],
+];
+const KOREA_CAUSE_REJECT=/전망|예상|\?|오늘밤|내일|다음 ?주|이번 ?주|주간|지난주|뉴욕|미 ?증시|미국 ?증시|나스닥|다우|S&P|닛케이|항셍|상하이|국고채|채권|선물/i;
+/**
+ * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Only on a 1%+ KOSPI day, from a line that names the
+ * KOSPI, moves the same way (and not the other way) and is not about a forecast, another market or bonds. The noun must
+ * fit the day (negative on a fall, positive on a rise) and must not be conceded or eased ('우려에도', '우려 완화'). The topic
+ * must also be printed in the article body, so the title never says what the article does not.
+ */
+export function koreaTitleCause(lines:string[],change:number|null,body:string):string|null {
+  if(change===null||Math.abs(change)<1)return null;
+  const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
+  const same=down?/하락|급락|약세|내려|내린|떨어|밀려/:/상승|급등|강세|올라|오른|뛰어/,other=down?/상승|급등|강세|올라|오른|반등|뛰어/:/하락|급락|약세|내려|내린|떨어|밀려|반락/;
+  const compactBody=body.replace(/\s+/g,'');
+  for(const raw of lines){
+    const text=raw.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+    if(!text||!/코스피/.test(text)||KOREA_CAUSE_REJECT.test(text)||!same.test(text)||other.test(text))continue;
+    for(const [pattern,label] of KOREA_CAUSE_TOPICS){
+      const shape=new RegExp(String.raw`${pattern.source}(?:법안?|안)?(?: ?(?:불똥|여파|충격|통과|강화|확산|재부각|부각))? (${noun})(?!에도|에 ?불구|\s?(?:완화|해소|진정|후퇴|둔화|불식|딛고|극복))`,pattern.flags);
+      const m=text.match(shape);
+      if(!m||!compactBody.includes(label.replace(/\s+/g,'')))continue;
+      return `${label} ${m[1]}`;
+    }
+  }
+  return null;
+}
+/** The Korea title with the cause after '코스피 마감, ' ('…반도체 수출통제 우려에 2.21% 급락 5,173.41…'); without it past 65 characters. */
+export function koreaTitle(prefix:string,head:string,cause:string|null,focus:string):string {
+  const plain=`${prefix}${head}…${focus}`;
+  if(!cause||!head.startsWith('코스피 마감, '))return plain;
+  const withCause=`${prefix}코스피 마감, ${cause}에 ${head.slice('코스피 마감, '.length)}…${focus}`;
+  return withCause.length<=65?withCause:plain;
 }
 /** '코스피 마감, 3.59% 급락 5,648.79' (null without a change). When the stock focus repeats the same word
  * ('…삼성전자 4.8% 하락'), the index takes the verb form ('1.24% 내려') so the headline does not say '하락…하락'. */
