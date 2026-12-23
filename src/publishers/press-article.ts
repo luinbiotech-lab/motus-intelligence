@@ -146,11 +146,11 @@ function peakGap(view:KoreaMarketDailyViewModel,name:'코스피'|'코스닥',lev
 function tenDay(view:KoreaMarketDailyViewModel):{days:number;mark:'높'|'낮'}|null {
   const kospiFacts=(view.narrative?.facts??[]).find(item=>item.startsWith('코스피'))??'',analysis=(view.narrative?.analysis??[]).join(' ').split(/코스닥/)[0]??'';
   const match=`${kospiFacts} ${analysis}`.match(/최근 (\d+)거래일 종가 가운데 가장 (높|낮)/);return match?{days:Number(match[1]),mark:match[2] as '높'|'낮'}:null}
-function fx(view:KoreaMarketDailyViewModel):{level:string;diff:number|null;down:boolean}|null {
+function fx(view:KoreaMarketDailyViewModel):{level:string;diff:number|null;pct:string|null;down:boolean}|null {
   const item=view.fxAndSupporting.find(metric=>/원·달러|USD/i.test(metric.label));if(!item)return null;
   const comment=(view.deepSections??[]).find(section=>section.key==='korea-fx-comment')?.paragraphs.map(p=>p.text).join(' ')??'';
-  const match=comment.match(/([\d.]+)원\([\d.]+%\) (내렸|내린|올랐|오른)/);
-  return {level:item.displayValue.replace(/\s*\(.*\)\s*$/,'').replace(/\s*원$/,''),diff:match?Number(match[1]):null,down:match?/^내/.test(match[2]!):item.direction==='DOWN'};
+  const match=comment.match(/([\d.]+)원\(([\d.]+)%\) (내렸|내린|올랐|오른)/);
+  return {level:item.displayValue.replace(/\s*\(.*\)\s*$/,'').replace(/\s*원$/,''),diff:match?Number(match[1]):null,pct:match?match[2]!:null,down:match?/^내/.test(match[3]!):item.direction==='DOWN'};
 }
 
 const P=(text:string)=>`<p style="font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px">${text}</p>`;
@@ -251,14 +251,25 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const kq=kosdaq&&kosdaq.change!==null?` 코스닥지수는 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'오른':'내린'} ${ro(kosdaq.level)} 거래를 마쳤다.`:'';
     // 12/22 length review: the press layout dropped the collected intraday range (korea-intraday). When the lead has not
     // already told the session's swing, the range is stated as a fact after the close.
-    const range=!turned&&ki&&ki.low>0&&ki.high>ki.low&&ki.low<=ki.close&&ki.close<=ki.high&&Math.abs(ki.close-num(kospi.level))<0.005?` 장중에는 ${f2(ki.low)}에서 ${f2(ki.high)} 사이를 오갔다.`:'';
+    const okDay=(row:typeof ki,level:string)=>!!row&&row.low>0&&row.high>row.low&&row.low<=row.close&&row.close<=row.high&&Math.abs(row.close-num(level))<0.005;
+    // 12/22 length review: whether the index ever crossed the previous close. The previous close is derived from the
+    // 2-decimal change, so the claim is made only when the day's high (low) clears every close that rounds to it.
+    const never=(row:NonNullable<typeof ki>)=>row.changePct<0?row.high<row.close/(1+(row.changePct+0.005)/100):row.changePct>0&&row.low>row.close/(1+(row.changePct-0.005)/100);
+    const range=!turned&&okDay(ki,kospi.level)?` 장중에는 ${f2(ki!.low)}에서 ${f2(ki!.high)} 사이를 오갔${never(ki!)?`고, 장중 내내 전 거래일 종가를 ${up?'웃돌았다':'밑돌았다'}.`:'다.'}`:'';
+    // The previous session's move (korea-intraday prevChangePct) when today reversed it: '전 거래일 2.72% 올랐던 지수는 하루 만에 하락 전환했다'.
+    const flip=(row:typeof ki)=>row&&row.prevChangePct!==null&&row.prevChangePct!==0&&row.changePct!==0&&Math.sign(row.prevChangePct)!==Math.sign(row.changePct)?row:null;
+    // Review 46b71a4: only the previous session is collected, so the length of the earlier run ('N일 만에') is not claimed.
+    const kpFlip=okDay(ki,kospi.level)?flip(ki):null,back=kpFlip&&!reversed?` 직전 거래일 ${pct2(Math.abs(kpFlip.prevChangePct!))}% ${kpFlip.prevChangePct!>0?'오른':'내린'} 뒤 ${kpFlip.changePct>0?'상승':'하락'}으로 돌아섰다.`:'';
     // 12/22 length review: the collected 5-session change and the gap to the 10-session closing high (narrative facts,
     // printed in the old layout) are stated after the range. A 10-day high already told by 'ten' is not repeated.
     const wk=fiveDay(view,'코스피',kospi.level),pk=ten?null:peakGap(view,'코스피',kospi.level);
     const week=wk&&wk.pct>0?` 최근 5거래일로는 ${pct2(wk.pct)}% ${wk.up?'올랐':'내렸'}${pk?'고':'다.'}`:'';
     const peak=pk?`${week?', ':' 최근 '}10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})보다 ${pct2(pk.gap)}% 낮다.`:'';
     const kw=kosdaq?fiveDay(view,'코스닥',kosdaq.level):null,kqWeek=kq&&kw&&kw.pct>0?` 5거래일로는 ${pct2(kw.pct)}% ${kw.up?'올랐다':'내렸다'}.`:'';
-    paragraphs.push(`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.${extra}${range}${week}${peak}${kq}${kqWeek}`);
+    // KOSDAQ gets the same collected facts: the reversal of the previous session (unless the lead already said it) and the day's range.
+    const kqFlip=kq&&kosdaq&&!(turned&&kqTurn)&&okDay(kqi,kosdaq.level)?flip(kqi):null,kqBack=kqFlip?` 전 거래일 ${pct2(Math.abs(kqFlip.prevChangePct!))}% ${kqFlip.prevChangePct!>0?'오른':'내린'} 뒤 ${kqFlip.changePct>0?'상승':'하락'} 전환했다.`:'';
+    const kqRange=kq&&kosdaq&&okDay(kqi,kosdaq.level)?` 장중 고점은 ${f2(kqi!.high)}, 저점은 ${josa(f2(kqi!.low),'이었다','였다')}.`:'';
+    paragraphs.push(`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.${extra}${back}${range}${week}${peak}${kq}${kqBack}${kqRange}${kqWeek}`);
     if(s&&s.up===up&&s.days>=2)dek.push(`${lead?`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}…`:''}${s.days===2?'이틀':s.days===3?'사흘':s.days===4?'나흘':`${s.days}거래일`}째 ${up?'올라':'내려'}${high&&((high.mark==='높')===up)?` ${high.days}거래일 중 ${up?'최고치':'최저치'}`:''}`);
     else if(lead)dek.push(`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}${kosdaq&&kosdaq.change!==null?`…코스닥 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'상승':'하락'}`:''}`);
   }
@@ -339,7 +350,10 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   if(fxv){
     fxHead=fxv.diff!==null?`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`:null;
     const foreign=flow.find(item=>/외국인/.test(item.actor));
-    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원 ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.`;
+    // 12/22 length review: the collected percentage and the foreign-flow pairing (korea-fx-comment) are stated as facts;
+    // the comment's 'seems driven by factors outside equity flows' reading is not printed.
+    const pair=foreign&&fxv.diff!==null&&fxv.diff>=1&&foreign.eok!==0?` 외국인${foreign.eok<0?' 순매도':' 순매수'}${(foreign.eok<0)===!fxv.down?' 속에 원화도':'에도 원화는'} ${fxv.down?'강세':'약세'}를 보였다.`:'';
+    fxParagraph=`원·달러 환율은 ${fxv.level}원으로 ${fxv.diff!==null?`전 거래일보다 ${fxv.diff}원${fxv.pct?`(${fxv.pct}%)`:''} ${fxv.down?'내렸다':'올랐다'}`:'집계됐다'}.${pair}`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
   // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
