@@ -1,0 +1,15 @@
+{
+  "schema": "motus.ai-narrative-outcome/1",
+  "mode": "SHADOW",
+  "bundleHash": "48cf5953e0242cbd",
+  "status": "VALID",
+  "reason": null,
+  "attempts": 1,
+  "errors": [],
+  "model": "claude-sonnet-5-5",
+  "durationMs": 21670,
+  "editorialQuality": {
+    "pass": true,
+    "reasons": []
+  }
+}
