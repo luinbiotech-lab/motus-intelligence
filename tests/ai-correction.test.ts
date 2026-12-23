@@ -127,3 +127,10 @@ test('review 784640b: a connection shared by two items is judged by the same ref
   const first=correctAIView(view);
   assert.equal(first===null?null:correctAIView(first.view),null,'a second run finds nothing left to change');
 });
+
+test('a platform fact under a regional title keeps the whole subject (review f730362)', () => {
+  const view=published();
+  view.issues[1]!.whatHappened[1]='Claude Sonnet 5.5는 Amazon Bedrock에서 이제 이용할 수 있다.';
+  const corrected=correctAIView(view)!.view;
+  assert.equal(corrected.issues[1]!.whatHappened[1],'Claude Sonnet 5.5는 이제 일본에서도 이용할 수 있다.');
+});
