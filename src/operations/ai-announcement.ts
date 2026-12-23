@@ -145,8 +145,14 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
       const found=item(match[1]!),ko=koreanNounPhrase(match[2]!);if(!found||!ko||found.facts.some(fact=>fact.endsWith(`${ko}이다.`)))continue;
       if(/\bopen\b/.test(match[2]!))found.open=true;found.facts.push(`${josa(found.name,'은','는')} ${ko}이다.`);hit=true;
     }
-    for(const match of sentence.matchAll(new RegExp(`(${NAME_SRC}) (?:is|are) now (generally )?available`,'g'))){
-      const found=item(match[1]!);if(found){found.facts.push(`${josa(found.name,'은','는')} 이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`);hit=true}
+    // 2026-12-23: "GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock" (AWS What's New) gave "OpenAI는 이제 이용할 수
+    // 있다." and the headline "OpenAI·GPT-6.2 Cyber 공개": the maker after 'from' was read as the subject. A name right after
+    // 'from|by|of|with' (or inside a word, 'Open|AI') is not a subject; 'X from Y' keeps X, and a platform named with 'on|through|
+    // via' is kept ('… Amazon Bedrock에서'). 'in …' stays out: that is the regional rollout case (isRegionalRollout/rolloutPlace).
+    for(const match of sentence.matchAll(new RegExp(`(?<![\\w.-])(?<!\\b(?:from|by|of|with) )(${NAME_SRC})(?: from ${NAME_SRC})? (?:is|are) now (generally )?available(?: (?:on|through|via) (${NAME_SRC}))?`,'g'))){
+      // One availability fact per item: a second, vaguer sentence ('… is now available in Amazon Bedrock for …') adds nothing.
+      const found=item(match[1]!),platform=match[3]?.replace(/\.+$/,'');if(!found)continue;
+      if(!found.facts.some(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)))found.facts.push(`${josa(found.name,'은','는')} ${platform?`${platform}에서 `:''}이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`);hit=true;
     }
     if(hit&&!used.includes(sentence))used.push(sentence);
   }
