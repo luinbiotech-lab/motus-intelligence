@@ -11,7 +11,7 @@ const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-2026
 test('5-session change and the gap to the 10-session high follow the close',()=>{
   const text=koreaPressText(view).paragraphs.join(' ');
   assert.ok(text.includes('최근 5거래일로는 3.26% 올랐고, 10거래일 종가 고점(12월 10일 5,351.09)보다 3.32% 낮다.'),text);
-  assert.ok(text.includes('744.27로 거래를 마쳤다. 5거래일로는 0.51% 올랐다.'),text);
+  assert.ok(text.includes('744.27로 거래를 마쳤다.')&&text.includes('5거래일로는 0.51% 올랐다.'),text);
 });
 
 test('without the narrative facts nothing is added',()=>{

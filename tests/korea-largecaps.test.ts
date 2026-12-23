@@ -79,7 +79,7 @@ test('review 50b91e1: two 429s in a row stop the large-cap requests',async()=>{
   const fetcher=(async()=>{calls++;return new Response('x',{status:429})}) as unknown as typeof fetch;
   const {stocks,audit}=await collectKoreaLargeCaps('2026-12-22',fetcher);
   assert.equal(calls,2);assert.equal(stocks.length,0);
-  assert.equal(audit.filter(a=>a.error==='SKIPPED_AFTER_429').length,Object.keys(KOREA_LARGE_CAPS).length-2);
+  assert.equal(audit.filter(a=>a.error==='SKIPPED_AFTER_429_OR_TIMEOUT').length,Object.keys(KOREA_LARGE_CAPS).length-2);
 });
 
 test('review 54cf786: no repeated list, rounded signs, timeouts stop the loop',async()=>{
@@ -93,4 +93,12 @@ test('review 54cf786: no repeated list, rounded signs, timeouts stop the loop',a
   const fetcher=(async()=>{calls++;const e=new Error('The operation was aborted due to timeout');e.name='TimeoutError';throw e}) as unknown as typeof fetch;
   await collectKoreaLargeCaps('2026-12-22',fetcher);
   assert.equal(calls,2);
+});
+
+test('a flat previous KOSDAQ session is not called a reversal in the lead',async()=>{
+  const {koreaPressText}=await import('../src/publishers/press-article.js');
+  const {readFileSync}=await import('node:fs');
+  const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261215.json',import.meta.url),'utf8'));
+  view.deepSections=view.deepSections.map((s:any)=>s.key==='korea-intraday'?{...s,intraday:s.intraday.map((r:any)=>r.index==='KOSDAQ'?{...r,prevChangePct:0}:r)}:s);
+  assert.ok(!koreaPressText(view).paragraphs[0]!.includes('전환했다'),koreaPressText(view).paragraphs[0]);
 });
