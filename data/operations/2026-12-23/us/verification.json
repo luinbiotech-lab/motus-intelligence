@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:867cd3ac26952bec6b16854637888d7ee3b62a74c5e8a5eeb738c53ac875f191",
+  "articleFingerprint": "sha256:d07f7d8d43b8f6770b0c6f6900c1a41abd711ee27062e9dd4ceb141db925868e",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-23T01:47:10.041Z",
-  "expiresAt": "2026-12-23T03:17:10.041Z",
+  "verifiedAt": "2026-12-23T03:39:11.514Z",
+  "expiresAt": "2026-12-23T05:09:11.514Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -45,7 +45,7 @@
     "deep:yahoo:spark:stocks",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "deep:yahoo:trending:excluded-non-equity:IBIT=ETF",
+    "deep:yahoo:trending:excluded-non-equity:QQQ=ETF,SOXL=ETF",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -53,8 +53,8 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-22/gold-holds-three-day-drop-as-higher-oil-fans-inflation-risks",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-22/stock-market-today-dow-s-p-live-updates",
-    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-22/china-s-market-rescue-squad-video",
     "market-research:article:https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html",
     "market-research:article:https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
     "treasury:10y:2026",
@@ -64,7 +64,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:97b31e4f769e6c0da198fbe0f397b2ed07a533b68fd9265bc3f8b399d2f85211",
+  "sourceAuditFingerprint": "sha256:d6275f21cdc072b49fc8658afd188a089ddbc0560a14ea0836ad7d737bfc73f9",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
