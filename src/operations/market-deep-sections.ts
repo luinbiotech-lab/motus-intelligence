@@ -350,7 +350,7 @@ function ratingList(reports:BrokerReport[]):DeepParagraph[]{
 const RATING_AI=/(?<![A-Za-z])(?:AI|AIDC|GenAI)(?![A-Za-z])|인공지능|HBM|GPU|엔비디아|LLM/;
 // A leading results tag is not the subject: '3Q26 Review : 나도 AI, 자회사도 AI' (11/13) is about '나도 AI' (review of 8ff749d).
 // Only at the very start of the subject: '삼성전자 4Q Preview: HBM3E 공급 확대' keeps 'Preview' in its first clause.
-const RESULTS_TAG=/^(?:\d?Q\d{0,4}|\dH\d{0,4}|FY\d{2,4})?\s*(?:\(P\)\s*)?(?:Review|Preview|리뷰|프리뷰)\s*[:：]\s*/i;
+export const RESULTS_TAG=/^(?:\d?Q\d{0,4}|\dH\d{0,4}|FY\d{2,4})?\s*(?:\(P\)\s*)?(?:Review|Preview|리뷰|프리뷰)\s*[:：]\s*/i;
 export function aiRatingTitle(title:string):boolean {
   const subject=title.replace(/^[^()]+?\((?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d)\)\s*/,'').replace(RESULTS_TAG,'');
   return RATING_AI.test(subject.split(/[,，;:]|\s[-–—]\s/)[0]!);
