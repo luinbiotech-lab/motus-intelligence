@@ -4,9 +4,9 @@ const URL_A='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html';
 test('our exact post and any of our posts are found by rank, m. and ?m=1 variants included',()=>{
  const items=[{link:'https://news.example.com/a',title:'<b>코스피</b>'},{link:'https://m.motusnova.blogspot.com/2026/12/other.html'},{link:URL_A+'?m=1'}];
  const p=presenceOf(items,URL_A);
- assert.equal(p.exactRank,3);assert.equal(p.siteRank,2);assert.equal(p.top3[0].title,'코스피');
+ assert.equal(p.exactRank,3);assert.equal(p.siteRank,2);assert.deepEqual(p.top3Hosts,['news.example.com','m.motusnova.blogspot.com','motusnova.blogspot.com']);
  assert.equal(isOurs('https://motusnova.blogspot.com.evil.com/x'),false);
- assert.deepEqual(presenceOf([],URL_A),{exactRank:null,siteRank:null,siteLinks:[],top3:[]});
+ assert.deepEqual(presenceOf([],URL_A),{exactRank:null,siteRank:null,siteLinks:[],top3Hosts:[]});
 });
 test('collect queries each feed title, keeps the key out of the output and summarizes',async()=>{
  const calls=[];

@@ -11,11 +11,11 @@ const API='https://naverapihub.apigw.ntruss.com/search/v1/webkr';
 const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
 export const isOurs=link=>{try{const url=new URL(String(link));return url.hostname===HOST||url.hostname===`m.${HOST}`}catch{return false}};
 export const samePost=(link,url)=>{try{const a=new URL(String(link)),b=new URL(String(url));return a.pathname===b.pathname}catch{return false}};
-// One title's result: where (1-based) our exact post and any of our posts first appear in the top results.
+// One title's result (other sites' titles/links are not kept: the persist secret scan must never trip on them): where (1-based) our exact post and any of our posts first appear in the top results.
 export function presenceOf(items,url){
  const list=(Array.isArray(items)?items:[]).map((item,index)=>({rank:index+1,link:String(item.link??''),title:strip(item.title)}));
  const ours=list.filter(item=>isOurs(item.link));
- return {exactRank:ours.find(item=>samePost(item.link,url))?.rank??null,siteRank:ours[0]?.rank??null,siteLinks:ours.map(item=>item.link),top3:list.slice(0,3)};
+ return {exactRank:ours.find(item=>samePost(item.link,url))?.rank??null,siteRank:ours[0]?.rank??null,siteLinks:ours.map(item=>item.link),top3Hosts:list.slice(0,3).map(item=>{try{return new URL(item.link).hostname}catch{return null}})};
 }
 export function summarize(posts){
  const measured=posts.filter(post=>!post.error);
