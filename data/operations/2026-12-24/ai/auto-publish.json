@@ -1,0 +1,23 @@
+{
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "provenance validation failed",
+      "title is not natural Korean-first editorial copy"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-24T03:34:15.438Z"
+  },
+  "reasonCodes": [
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "provenance validation failed",
+    "title is not natural Korean-first editorial copy"
+  ],
+  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed; title is not natural Korean-first editorial copy",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
