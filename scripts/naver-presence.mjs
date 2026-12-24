@@ -1,0 +1,49 @@
+// Coordinator 2026-12-24 ("MOTUS 유입·색인 늘리기": 하루 유입 300, 현재 38): Google is measured by Search Console URL
+// inspection and Bing by its Webmaster API, but nothing measured whether Naver — the largest Korean search engine —
+// shows our posts at all. This records, for the latest posts in the public feed, whether a Naver web-document search
+// for the post's own title returns a motusnova.blogspot.com link in the top 10 (read-only, existing API Hub search key).
+// Writes data/traffic/<date>/naver-presence.json; never prints the key and never fails the run.
+// Daum has no search key in this repository, so it is recorded as BLOCKED, not guessed.
+import {writeFileSync,mkdirSync} from 'node:fs';
+const BLOG='https://motusnova.blogspot.com';
+const HOST='motusnova.blogspot.com';
+const API='https://naverapihub.apigw.ntruss.com/search/v1/webkr';
+const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
+export const isOurs=link=>{try{const url=new URL(String(link));return url.hostname===HOST||url.hostname===`m.${HOST}`}catch{return false}};
+export const samePost=(link,url)=>{try{const a=new URL(String(link)),b=new URL(String(url));return a.pathname===b.pathname}catch{return false}};
+// One title's result (other sites' titles/links are not kept: the persist secret scan must never trip on them): where (1-based) our exact post and any of our posts first appear in the top results.
+export function presenceOf(items,url){
+ const list=(Array.isArray(items)?items:[]).map((item,index)=>({rank:index+1,link:String(item.link??''),title:strip(item.title)}));
+ const ours=list.filter(item=>isOurs(item.link));
+ return {exactRank:ours.find(item=>samePost(item.link,url))?.rank??null,siteRank:ours[0]?.rank??null,siteLinks:ours.map(item=>item.link),top3Hosts:list.slice(0,3).map(item=>{try{return new URL(item.link).hostname}catch{return null}})};
+}
+export function summarize(posts){
+ const measured=posts.filter(post=>!post.error);
+ return {posts:posts.length,measured:measured.length,exactFound:measured.filter(post=>post.exactRank).length,siteFound:measured.filter(post=>post.siteRank).length};
+}
+export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
+ const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
+ if(!id||!secret)return {...out,state:'NOT_CONFIGURED'};
+ const feed=await fetch(`${BLOG}/feeds/posts/default?alt=json&max-results=${limit}`,{signal:AbortSignal.timeout(20000)});
+ if(!feed.ok)return {...out,state:'FAILED',errors:[`FEED_${feed.status}`]};
+ const entries=((await feed.json())?.feed?.entry??[]).map(entry=>({title:entry.title?.$t??'',url:entry.link?.find(link=>link.rel==='alternate')?.href??'',published:entry.published?.$t??''})).filter(entry=>entry.title&&entry.url);
+ const posts=[];
+ for(const entry of entries){
+  try{
+   const response=await fetch(`${API}?query=${encodeURIComponent(entry.title)}&display=10`,{headers:{'X-NCP-APIGW-API-KEY-ID':id,'X-NCP-APIGW-API-KEY':secret},signal:AbortSignal.timeout(20000)});
+   if(!response.ok){posts.push({...entry,error:`HTTP_${response.status}`});continue}
+   const body=await response.json();
+   posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url)});
+  }catch(error){posts.push({...entry,error:String(error?.name??'ERROR')})}
+ }
+ out.posts=posts;out.summary=summarize(posts);
+ const errors=[...new Set(posts.map(post=>post.error).filter(Boolean))];out.errors=errors;
+ if(posts.length&&out.summary.measured===0)out.state='FAILED';
+ return out;
+}
+if(import.meta.url===`file://${process.argv[1]}`){
+ const [dir]=process.argv.slice(2);
+ try{const r=await collect({id:process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret:process.env.NAVER_SEARCH_CLIENT_SECRET?.trim()});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
+  const s=r.summary;console.log(`naver-presence: ${r.state} exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} errors ${r.errors?.join(',')||'-'}`);
+ }catch(e){console.log(`::warning title=Naver presence failed::${e.code??e.name??'ERROR'}`);}
+}

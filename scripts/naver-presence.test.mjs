@@ -1,0 +1,27 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {collect,isOurs,presenceOf,summarize} from './naver-presence.mjs';
+const URL_A='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html';
+test('our exact post and any of our posts are found by rank, m. and ?m=1 variants included',()=>{
+ const items=[{link:'https://news.example.com/a',title:'<b>코스피</b>'},{link:'https://m.motusnova.blogspot.com/2026/12/other.html'},{link:URL_A+'?m=1'}];
+ const p=presenceOf(items,URL_A);
+ assert.equal(p.exactRank,3);assert.equal(p.siteRank,2);assert.deepEqual(p.top3Hosts,['news.example.com','m.motusnova.blogspot.com','motusnova.blogspot.com']);
+ assert.equal(isOurs('https://motusnova.blogspot.com.evil.com/x'),false);
+ assert.deepEqual(presenceOf([],URL_A),{exactRank:null,siteRank:null,siteLinks:[],top3Hosts:[]});
+});
+test('collect queries each feed title, keeps the key out of the output and summarizes',async()=>{
+ const calls=[];
+ const fetch=async(u,o)=>{calls.push([u,o]);
+  if(u.includes('/feeds/posts/default'))return {ok:true,json:async()=>({feed:{entry:[{title:{$t:'글 하나'},link:[{rel:'alternate',href:URL_A}]},{title:{$t:'글 둘'},link:[{rel:'alternate',href:'https://motusnova.blogspot.com/2026/12/b.html'}]}]}})};
+  if(u.includes(encodeURIComponent('글 하나')))return {ok:true,json:async()=>({total:5,items:[{link:URL_A}]})};
+  return {ok:false,status:429,json:async()=>({})};
+ };
+ const r=await collect({id:'ID_X',secret:'SECRET_Y',fetch,now:new Date('2026-12-24T00:00:00Z')});
+ assert.equal(r.state,'MEASURED');assert.deepEqual(r.summary,{posts:2,measured:1,exactFound:1,siteFound:1});
+ assert.deepEqual(r.errors,['HTTP_429']);assert.equal(r.daum.state,'BLOCKED');
+ assert.equal(calls[1][1].headers['X-NCP-APIGW-API-KEY'],'SECRET_Y');
+ assert.equal(JSON.stringify(r).includes('SECRET_Y'),false);
+});
+test('no key means NOT_CONFIGURED without any request',async()=>{
+ let n=0;const r=await collect({fetch:async()=>{n++}});assert.equal(r.state,'NOT_CONFIGURED');assert.equal(n,0);
+ assert.deepEqual(summarize([{error:'x'}]),{posts:1,measured:0,exactFound:0,siteFound:0});
+});

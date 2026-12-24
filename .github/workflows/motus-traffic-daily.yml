@@ -87,6 +87,13 @@ jobs:
         env:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
         run: node scripts/bing-stats.mjs "data/traffic/$RUN_DATE"
+      - name: Record whether Naver web search shows our latest posts (read-only)
+        # 2026-12-24: Google and Bing are measured above; this records Naver (title search, top 10) for the latest 20 posts.
+        continue-on-error: true
+        env:
+          NAVER_SEARCH_CLIENT_ID: ${{ secrets.NAVER_SEARCH_CLIENT_ID }}
+          NAVER_SEARCH_CLIENT_SECRET: ${{ secrets.NAVER_SEARCH_CLIENT_SECRET }}
+        run: node scripts/naver-presence.mjs "data/traffic/$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
