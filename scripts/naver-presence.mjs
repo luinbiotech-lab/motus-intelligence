@@ -8,6 +8,10 @@ import {writeFileSync,mkdirSync} from 'node:fs';
 const BLOG='https://motusnova.blogspot.com';
 const HOST='motusnova.blogspot.com';
 const API='https://naverapihub.apigw.ntruss.com/search/v1/webkr';
+const BLOG_API='https://naverapihub.apigw.ntruss.com/search/v1/blog';
+// Our Naver blog (daily summaries are posted there by hand, with a link back to the article).
+export const NAVER_BLOG='blog.naver.com/divine_calling';
+export const isOurNaverPost=item=>`${item?.link??''} ${item?.bloggerlink??''}`.includes(NAVER_BLOG);
 const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
 export const isOurs=link=>{try{const url=new URL(String(link));return url.hostname===HOST||url.hostname===`m.${HOST}`}catch{return false}};
 export const samePost=(link,url)=>{try{const a=new URL(String(link)),b=new URL(String(url));return a.pathname===b.pathname}catch{return false}};
@@ -19,7 +23,9 @@ export function presenceOf(items,url){
 }
 export function summarize(posts){
  const measured=posts.filter(post=>!post.error);
- return {posts:posts.length,measured:measured.length,exactFound:measured.filter(post=>post.exactRank).length,siteFound:measured.filter(post=>post.siteRank).length};
+ const blog=posts.filter(post=>!post.blogError&&'naverBlogRank' in post);
+ return {posts:posts.length,measured:measured.length,exactFound:measured.filter(post=>post.exactRank).length,siteFound:measured.filter(post=>post.siteRank).length,
+  blogMeasured:blog.length,naverBlogFound:blog.filter(post=>post.naverBlogRank).length};
 }
 export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
  const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
@@ -31,19 +37,29 @@ export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),l
  for(const entry of entries){
   try{
    const response=await fetch(`${API}?query=${encodeURIComponent(entry.title)}&display=10`,{headers:{'X-NCP-APIGW-API-KEY-ID':id,'X-NCP-APIGW-API-KEY':secret},signal:AbortSignal.timeout(20000)});
-   if(!response.ok){posts.push({...entry,error:`HTTP_${response.status}`});continue}
-   const body=await response.json();
-   posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url)});
+   if(!response.ok)posts.push({...entry,error:`HTTP_${response.status}`});
+   else{const body=await response.json();posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url)})}
   }catch(error){posts.push({...entry,error:String(error?.name??'ERROR')})}
+  // 2026-12-24 first run: the API Hub application answers 401 for webkr (only blog search is subscribed), so the blog
+  // search is recorded too: does our Naver blog summary (or the article itself) show in the top 10 for the title?
+  try{
+   const response=await fetch(`${BLOG_API}?query=${encodeURIComponent(entry.title)}&display=10&sort=sim`,{headers:{'X-NCP-APIGW-API-KEY-ID':id,'X-NCP-APIGW-API-KEY':secret},signal:AbortSignal.timeout(20000)});
+   const post=posts.at(-1);
+   if(!response.ok)post.blogError=`HTTP_${response.status}`;
+   else{const items=(await response.json())?.items??[];
+    post.naverBlogRank=items.findIndex(item=>isOurNaverPost(item))+1||null;
+    post.blogSiteRank=items.findIndex(item=>isOurs(item.link))+1||null}
+  }catch(error){posts.at(-1).blogError=String(error?.name??'ERROR')}
  }
  out.posts=posts;out.summary=summarize(posts);
- const errors=[...new Set(posts.map(post=>post.error).filter(Boolean))];out.errors=errors;
- if(posts.length&&out.summary.measured===0)out.state='FAILED';
+ const errors=[...new Set(posts.flatMap(post=>[post.error&&`webkr:${post.error}`,post.blogError&&`blog:${post.blogError}`]).filter(Boolean))];out.errors=errors;
+ if(posts.length&&out.summary.measured===0&&out.summary.blogMeasured===0)out.state='FAILED';
+ else if(posts.length&&out.summary.measured===0)out.state='PARTIAL';
  return out;
 }
 if(import.meta.url===`file://${process.argv[1]}`){
  const [dir]=process.argv.slice(2);
  try{const r=await collect({id:process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret:process.env.NAVER_SEARCH_CLIENT_SECRET?.trim()});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
-  const s=r.summary;console.log(`naver-presence: ${r.state} exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} errors ${r.errors?.join(',')||'-'}`);
+  const s=r.summary;console.log(`naver-presence: ${r.state} web exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} naver-blog ${s?.naverBlogFound??'-'}/${s?.blogMeasured??'-'} errors ${r.errors?.join(',')||'-'}`);
  }catch(e){console.log(`::warning title=Naver presence failed::${e.code??e.name??'ERROR'}`);}
 }
