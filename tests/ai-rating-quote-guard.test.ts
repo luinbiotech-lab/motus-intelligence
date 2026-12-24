@@ -68,18 +68,12 @@ test('a cut that would leave out a following 다만/하지만/그러나 sentence
   assert.equal(wireQuote('KB증권은 「X」 보고서에서 “AI 수요는 견조하다. 실적도 개선됐다. 그러나 재고가 늘었다”라고 진단했다.'),null);
 });
 
-test('the per-broker budget covers the market-issue quotes in print order', () => {
-  const budget=new Map<string,number>();
-  assert.ok(wireQuote('KB증권은 「A」 보고서에서 “엔비디아 급락. AI 투자 우려 부각”이라고 진단했다.',budget));
-  assert.equal(wireQuote('KB증권은 「B」 보고서에서 “반도체 중심 하락 마감”이라고 진단했다.',budget),null,'KB증권 already has two sentences');
-  assert.ok(wireQuote('SK증권은 「C」 보고서에서 “반도체 중심 하락 마감”이라고 진단했다.',budget),'other brokers keep their own budget');
-  // Real 12/8 KB증권 quotes (ops-data 2026-12-08/ai ai-issue): quoted twice, one sentence each, so the Citi downgrade stays.
+test('market-issue quotes keep their own two-sentence cap; a broker quoted twice keeps both quotes', () => {
+  // Real 12/8 KB증권 quotes (ops-data 2026-12-08/ai ai-issue). No cross-quote budget: both session facts stay (coordinator, #196).
   const v={title:'x',issues:[],whatToWatch:[],industryConnections:[],sources:[],deepSections:[{key:'ai-issue',placement:'early',role:'broker',title:'x',paragraphs:[
     {text:'KB증권은 12월 8일 아침 리포트 「12/8 KB 리서치 모닝코멘트」에서 “엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세. 12월 FOMC 25bp 인상이 유력한 점도 부담”이라고 진단했다.'},
     {text:'KB증권은 “씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향”이라고 경계했다.'}]}]} as unknown as AIIntelligenceDailyViewModel;
-  assert.deepEqual(aiPressText(v).paragraphs,['KB증권은 8일 아침 보고서에서 "엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세"라고 진단했다.','KB증권은 "씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향"이라고 경계했다.']);
-  const three={...v,deepSections:[{...v.deepSections![0]!,paragraphs:[...v.deepSections![0]!.paragraphs,{text:'KB증권은 「C」 보고서에서 “메모리 가격 하락 우려가 반도체 전반으로 번졌다”라고 진단했다.'}]}]} as AIIntelligenceDailyViewModel;
-  assert.equal(aiPressText(three).paragraphs.length,2,'a third quote from the same broker is over budget');
+  assert.deepEqual(aiPressText(v).paragraphs,['KB증권은 8일 아침 보고서에서 "엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세. 12월 FOMC 25bp 인상이 유력한 점도 부담"이라고 진단했다.','KB증권은 "씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향"이라고 경계했다.']);
 });
 
 test('results tags do not hide the subject; AIDC and GenAI count; the current HBM-after-Preview case stays out', () => {
