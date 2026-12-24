@@ -320,7 +320,12 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     const [group,groupMove,index,rest]=a?[a[3],a[4],a[5]!,a[6]!]:[b![3],b![4],b![5]!,b![6]!];
     // The cause clause must name something American (re-review 01a5d97: '헝다에 대한 부채 우려에', '노르웨이 중앙은행 결정에
     // 금리 인상 우려에' passed with no US subject). The 12/10 KB line names 'AI 기업들'.
-    if(!TITLE_US_ANCHOR.test(text.slice(0,text.length-rest.length)))continue;
+    // Review a34438b (B1): only the cause clause counts — the text up to the end of the topic+noun or the event, before the
+    // link word, any stock group and the index. A group word ('기술주', 'AI주') or '미 증시' never makes a cause American.
+    const cause=a?`${a[1]} ${a[2]}`:(b![1]??b![2]!),clauseEnd=text.indexOf(cause,m.index!)+cause.length;
+    if(clauseEnd<cause.length||!TITLE_US_ANCHOR.test(text.slice(0,clauseEnd)))continue;
+    // Review a34438b (N1): a topic that carries its own sign takes only nouns of that sign.
+    if(a&&(down?US_UP_TOPIC:US_DOWN_TOPIC).test(a[1]!))continue;
     const move=tail.exec(rest.trim());if(!move)continue;
     if(down!==US_DOWN_WORD.test(move[4]!)||(group&&down!==US_DOWN_WORD.test(groupMove!)))continue;
     if(!usPctFits(index,move[1]?move:null,changes,names))continue;
@@ -328,7 +333,12 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
   }
   return null;
 }
-const TITLE_US_ANCHOR=/미국|美|(?<![가-힣])미 |연준|Fed|FOMC|파월|트럼프|월가|AI|빅테크|기술주|반도체주|엔비디아|애플|마이크로소프트|테슬라|아마존|메타|알파벳|구글|미 국채|美 국채|CPI|PCE|ISM|고용지표|비농업|셧다운|부채한도|관세/;
+// Actors and US-only releases. '관세' is a topic, not an actor (review a34438b): a Vietnamese or EU tariff is not American.
+const TITLE_US_ANCHOR=/미국|美|(?<![가-힣])미 (?!증시)|연준|Fed|FOMC|파월|트럼프|월가|AI|빅테크|기술주|반도체주|엔비디아|애플|마이크로소프트|테슬라|아마존|메타|알파벳|구글|미 국채|美 국채|CPI|PCE|ISM|고용지표|비농업|셧다운|부채한도/;
+// Topics whose own sign is fixed: a down topic never takes 기대감/호재 (금리 인상, 경기 침체, 관세…), an up topic never takes
+// 우려/충격 (금리 인하).
+const US_DOWN_TOPIC=/강등|수출 ?(?:통제|규제)|버블|거품|금리 ?인상|침체|관세|긴축|셧다운|자금난|부채|인플레/;
+const US_UP_TOPIC=/금리 ?인하/;
 // A foreign country or a past date in the line makes the cause unsafe to print without it (re-review 64e84d0).
 const TITLE_FOREIGN=/일본|중국|영국|독일|프랑스|인도|아시아|BOJ|ECB|BOE|PBOC|日|中|英|獨|佛|유로|홍콩|남미|중남미|캐나다|멕시코|브라질|이탈리아|스페인|호주|러시아|우크라이나|이스라엘|중동|신흥국|엔화|엔캐리|일銀|위안|대만|튀르키예|터키|아르헨|스위스|SNB|RBA|\d+월|한주|주간|금요일|월요일|화요일|수요일|목요일|지난밤|간밤|지난번|과거|\d+년|작년|지난해|당시|만약|1기|2기/i;
 

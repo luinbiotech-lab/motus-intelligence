@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {usTitleCause,usTitle,usCloseTitle,type USTitleParts} from '../src/operations/market-deep-collect.js';
-import {printedUSQuotes} from '../src/publishers/press-article.js';
+import {printedUSQuotes,usPressText} from '../src/publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 
 // The 12/22 session in the order the collector passes it (history.series: S&P 500, Nasdaq, Dow).
@@ -62,7 +62,7 @@ test('the cause comes only from a quote the article prints', () => {
 test('natural anchored shapes give a cause that fits the day', () => {
   const D=[-1.4,-2.1,-0.9],U=[1.2,1.6,1.1];
   for(const [line,cause] of [
-    ['반도체 수출통제 우려에 반도체주 급락, 나스닥 2%대 하락','반도체 수출통제 우려'],
+    ['美 반도체 수출통제 우려에 반도체주 급락, 나스닥 2%대 하락','반도체 수출통제 우려'],
     ['美 반도체 수출 규제 우려에 반도체주 급락하며 3대 지수 하락','반도체 수출규제 우려'],
     ['엔비디아 신용등급 강등에 3대 지수 하락','엔비디아 신용등급 강등'],
     ['미국 관세 부과에 3대 지수 일제히 하락 마감했다.','관세 부과'],
@@ -118,9 +118,51 @@ test('negative probes: easing, recap, forecast, another market, wrong direction,
   // An up day takes no down cause; a down cause on an up-shaped line is refused too.
   for(const line of ['엔비디아 신용등급 강등에 3대 지수 상승','반도체 수출통제 우려에 반도체주 급락, 나스닥 1%대 상승','연준 금리 인하에 3대 지수 상승할 듯'])assert.equal(usTitleCause([line],U,NAMES),null,line);
   // A named index with a percentage and no names to check it against: no cause (fail closed).
-  assert.equal(usTitleCause(['반도체 수출통제 우려에 반도체주 급락, 나스닥 2%대 하락'],D),null);
+  assert.equal(usTitleCause(['美 반도체 수출통제 우려에 반도체주 급락, 나스닥 2%대 하락'],D),null);
   // Small or mixed days never get a cause.
   assert.equal(usTitleCause([SK],[-0.4,-0.6,-0.1],NAMES),null);
   assert.equal(usTitleCause([SK],[-0.42,-1.08,0.04],NAMES),null);
   assert.equal(usTitleCause([SK],[0.42,1.08,0.04],NAMES),null);
+});
+
+test('review a34438b (B1): a stock group or the index never makes a foreign cause American; 관세 is not an actor', () => {
+  const D=[-1.4,-2.1,-1.1];
+  const lines=[
+    '베이징 당국 발표로 수출 통제 우려에 기술주 하락, 3대 지수 하락','헝다 사태로 부채 우려에 AI주 하락, 3대 지수 하락',
+    '칠레 사태로 부채 우려에 반도체주 하락, 3대 지수 하락','OPEC 감산으로 유가 부담에 기술주 하락, 3대 지수 하락',
+    '한은 결정으로 금리 인상 우려에 기술주 하락, 3대 지수 하락','리크스방크 결정으로 금리 인상 우려에 기술주 약세, 나스닥 2.1% 하락',
+    '삼성전자 실적 부진으로 반도체 우려에 반도체주 하락, 3대 지수 하락','TSMC 실적 부진으로 반도체 우려에 반도체주 하락, 3대 지수 하락',
+    'SK하이닉스 실적 부진으로 반도체 우려에 반도체주 하락, 3대 지수 하락','ASML 실적 부진으로 반도체 우려에 반도체주 하락, 3대 지수 하락',
+    '북한 도발으로 지정학 우려에 기술주 하락, 3대 지수 하락','이란 공습으로 지정학 우려에 기술주 하락, 3대 지수 하락','폴란드 총선으로 지정학 우려에 기술주 하락, 3대 지수 하락',
+    '베트남 정부 발표로 관세 우려에 3대 지수 하락','EU 집행위 결정으로 관세 우려에 3대 지수 하락',
+    '헝다 사태로 부채 우려에 미 증시 하락','베이징 당국 발표로 수출 통제 우려에 미 증시 하락',
+  ];
+  for(const line of lines)assert.equal(usTitleCause([line],D,NAMES),null,line);
+  // The anchor in the cause clause itself still counts.
+  assert.equal(usTitleCause(['미국 부채 우려에 기술주 하락, 3대 지수 하락'],D,NAMES),'부채 우려');
+  assert.equal(usTitleCause([SK],C1222,NAMES),'엔비디아 신용등급 강등');
+  assert.equal(usTitleCause(LINES_1222,C1222,NAMES),'엔비디아 신용등급 강등');
+});
+
+test('review a34438b (N1): a topic with its own sign takes only nouns of that sign', () => {
+  const D=[-1.4,-2.1,-1.1],U=[1.2,1.6,1.1];
+  for(const line of ['엔비디아 신용등급 강등 기대감에 3대 지수 상승','美 반도체 수출통제 기대감에 3대 지수 상승','美 수출 규제 호재에 3대 지수 상승','AI 버블 기대감에 3대 지수 상승',
+    'AI 거품 호재에 3대 지수 상승','연준 금리 인상 기대감에 3대 지수 상승','미국 경기 침체 기대감에 3대 지수 상승','미국 관세 기대감에 3대 지수 상승','미국 관세 호재에 3대 지수 상승'])
+    assert.equal(usTitleCause([line],U,NAMES),null,line);
+  for(const line of ['연준 금리 인하 충격에 3대 지수 하락','연준 금리 인하 우려에 3대 지수 하락','연준 금리 인하 쇼크에 3대 지수 하락'])assert.equal(usTitleCause([line],D,NAMES),null,line);
+  assert.equal(usTitleCause(['연준 금리 인하 기대감에 3대 지수 상승'],U,NAMES),'금리 인하 기대감');
+  assert.equal(usTitleCause(['연준 금리 인상 우려에 3대 지수 하락'],D,NAMES),'금리 인상 우려');
+});
+
+test('review a34438b (N2): the dollar paragraph counts as printed only with the rates paragraph', () => {
+  // 12/18 prints an IBK dollar-index quote under the rates heading.
+  const d18=load('us-view-20261218.json'),fxQuote=(view:USMarketDailyViewModel)=>usPressText(view).fxParagraph?.match(/"([^"]+)"/)?.[1]?.trim();
+  const q=fxQuote(d18);assert.ok(q);
+  assert.ok(usPressText(d18).rateParagraph);
+  assert.ok(printedUSQuotes(d18).includes(q!));
+  // Without a 10-year reading there is no rates block, so the dollar paragraph is not printed and its quote does not count.
+  const noRates={...d18,deepSections:(d18.deepSections??[]).filter(item=>item.key!=='us-rates-comment'),supportingMetrics:d18.supportingMetrics.filter(item=>!/10년물|10Y/.test(item.label))} as USMarketDailyViewModel;
+  assert.equal(usPressText(noRates).rateParagraph,null);
+  assert.equal(fxQuote(noRates),q);
+  assert.ok(!printedUSQuotes(noRates).includes(q!));
 });

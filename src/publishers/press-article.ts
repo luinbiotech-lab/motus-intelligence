@@ -911,12 +911,14 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
 
 /**
  * MOT-110: the quote bodies the US article actually prints (lead and broker quotes, sector-stock notes, rates and dollar
- * paragraphs), in print order. The US title takes its cause only from these (same rule as printedKoreaCauseQuote), so the
+ * paragraphs), in print order. The dollar paragraph is printed only under the rates heading (renderUSPressArticle). The US title takes its cause only from these (same rule as printedKoreaCauseQuote), so the
  * title never says what the article does not.
  */
 export function printedUSQuotes(view:USMarketDailyViewModel):string[] {
   const text=usPressText(view);
-  return [...text.paragraphs,...text.sectorParagraphs,text.rateParagraph??'',text.fxParagraph??''].flatMap(paragraph=>[...paragraph.matchAll(/["“]([^"”]+)["”]/g)].map(m=>m[1]!.trim()));
+  // Same condition as renderUSPressArticle's rate block: the rate and dollar paragraphs are printed only under the rates heading.
+  const rates=text.rateParagraph&&text.rateHead?[text.rateParagraph,text.fxParagraph??'']:[];
+  return [...text.paragraphs,...text.sectorParagraphs,...rates].flatMap(paragraph=>[...paragraph.matchAll(/["“]([^"”]+)["”]/g)].map(m=>m[1]!.trim()));
 }
 
 function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:string,format:(value:number)=>string=pct2):string {
