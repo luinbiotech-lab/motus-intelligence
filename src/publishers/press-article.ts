@@ -524,30 +524,86 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   // and no currency line (a dollar-index line is printed only beside the measured DXY close, usFxParagraph).
   // Review cdc86de: an extra must also come from a note dated the KST morning after the session (an undated line is refused).
   const morning=usMorning(view);
-  const extra=ranked.slice(2).filter(line=>noteOf.get(line)===morning&&usExtraQuoteOk(view,line)).slice(0,2);
+  const extra=ranked.slice(2).filter(line=>noteOf.get(line)===morning).map(line=>usExtraQuote(view,line)).filter((line):line is string=>Boolean(line)).slice(0,2);
   return [...ranked.slice(0,2),...extra];
 }
-// Review DISAGREE cdc86de (B1): the first filter let a Korean airline line ('대한항공·진에어 등 항공주 52주 신고가', 12/15)
-// and a PDF-spaced valuation line ('S&P 500 의 12MF PER 은 10 월 6 일 …', 11/25) through. An extra is now fail-closed: it
-// must name a US index, a US stock in the day's data or a US-marked subject, and anything about another market, the won,
-// a forecast or schedule, an earlier day, a list item, a follow-on sentence or broken PDF spacing is refused.
+/*
+ * Extra quotes (third and fourth) are positive and fact-checked (re-review 5e8f590: blacklists kept leaking).
+ * - Provenance: a note dated the KST morning after the session (checked in usQuotes).
+ * - Subject: the quote names a measured US index (3대 지수/뉴욕증시, 다우, S&P 500, 나스닥, 러셀, SOX), a stock in the day's
+ *   movers, or a US megacap.
+ * - Every direction claim (a direction word or a signed %) belongs to the nearest measured subject before it in the same
+ *   clause and must match that subject's measured sign (a signed % also within 0.6%p). A claim with no measured owner, or
+ *   about a megacap that is not in the day's data, drops the quote.
+ * - Refused outright: other markets and Korean names, currencies, forecasts and schedules, any day other than the session
+ *   day and recap words, list markers and follow-on openings, and broken PDF spacing ('3 조 달러', 'S&P 500 의').
+ * - The verb is ours, not the collector's: '경계했다' only when the quote ends on a fall or burden word and has no easing or
+ *   rise in it (12/18 '…우려 완화되며 엔비디아 +11.8%' had been printed as 경계했다); otherwise '진단했다'.
+ */
 const US_EXTRA_REJECT=new RegExp([
-  '코스피|코스닥|KOSPI|KOSDAQ|국내|한국|韓|대한항공|진에어|아시아나|삼성|하이닉스|현대|LG|네이버|카카오|셀트리온|포스코|외국인|기관 순|개인 순',
-  '원화|환율|원·?달러|원/달러|달러화|달러인덱스|달러 ?인덱스|DXY|엔화|유로화|위안',
-  '홍콩|항셍|일본|닛케이|중국 ?증시|상해|상하이|선전|대만|가권|유럽|DAX|유로스톡스|인도|베트남',
-  '전망|예상|다음 ?주|내일|예정|것으로|관측|유력|오늘 ?밤|금일|가능성|할 것|여부|주목|관심',
-  '전일|전날|어제|지난주|지난달|지난 ?\\d+일|이번 ?주|시간외',
-].join('|'));
+  '코스피|코스닥|kospi|kosdaq|국내|한국|韓|대한항공|진에어|아시아나|삼성|하이닉스|현대|LG|네이버|카카오|셀트리온|포스코|외국인|기관 순|개인 순',
+  '원화|환율|원 ?·? ?달러|원/달러|달러화|달러인덱스|달러 ?인덱스|DXY|엔화|유로화|위안',
+  '홍콩|항셍|일본|닛케이|니케이|TOPIX|중국 ?증시|상해|상하이|선전|대만|가권|유럽|DAX|유로스톡스|독일|영국|프랑스|인도|베트남',
+  '전망|예상|다음 ?주|내일|예정|것으로|관측|유력|오늘 ?밤|금일|가능성|할 것|여부|주목|관심|수 있다|내년|향후|다음 거래일|듯|목표|연말',
+  '전일|전날|어제|지난주|지난달|지난 ?\\d+일|지난 ?[월화수목금토일]요일|이번 ?주|시간외|전 거래일|이어|급등분|되돌',
+].join('|'),'i');
 const US_EXTRA_LEAD=/^(?:이에|이는|또한|한편|\d+\)|[①-⑳]|[-•·▶■□※])/;
-// PDF text keeps the gaps around digits and particles ('10 월 6 일', 'S&P 500 의', 'PER 은').
-const US_EXTRA_PDF=/\d [월일]|\s(?:의|은|는|이|가|을|를|에|로|와|과)\s/;
-// 'US' alone is not enough: '최근 미국 디젤 가격은 …'(12/4) is about fuel, not US equities.
-const US_EXTRA_SUBJECT=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 ?(?:증시|주식|시장|기술주|반도체주|대형주|성장주)|美 ?증시|다우(?!케미|듀폰)|나스닥|NASDAQ|S&P ?500|필라델피아|필리 지수|SOX|러셀|빅테크|매그니피센트|M7|엔비디아|애플|마이크로소프트|알파벳|구글|아마존|메타|테슬라|브로드컴|AMD|마이크론|인텔|퀄컴|오라클|팔란티어|TSMC/;
-export function usExtraQuoteOk(view:USMarketDailyViewModel,line:string):boolean {
+// PDF text keeps the gaps around digits and particles ('10 월 6 일', '3 조 달러', '3 대 지수', 'S&P 500 의', 'PER 은').
+const US_EXTRA_PDF=/\d [월일]|\d [가-힣](?=[\s,.)&]|$)|\s(?:의|은|는|이|가|을|를|에|로|와|과)\s/;
+// Word-bounded so that 메타버스 and 인텔리전스 are not Meta and Intel; a particle may follow.
+const usWord=(name:string)=>`(?<![가-힣A-Za-z])${name}(?=$|[^가-힣]|(?:은|는|이|가|을|를|의|도|와|과|에)(?:$|[^가-힣]))`;
+const US_MEGACAPS=['엔비디아','애플','마이크로소프트','알파벳','구글','아마존','메타','테슬라','브로드컴','AMD','마이크론','인텔','퀄컴','오라클','팔란티어','넷플릭스'];
+const US_MEGACAP_RE=new RegExp(US_MEGACAPS.map(usWord).join('|'),'g');
+const US_INDEX_SUBJECTS:Array<[string,RegExp]>=[
+  ['trio',/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 ?(?:증시|주식시장|시장)|美 ?증시/g],
+  ['dow-jones',/다우(?!케미|듀폰)|\bDow\b/g],['sp500',/S&P ?500/g],['nasdaq',/나스닥|NASDAQ|Nasdaq/g],['russell-2000',/러셀/g],
+  ['sox',/SOX|필라델피아 반도체|필리 ?지수/g],
+];
+const US_CLAIM=/[+\-−]\d+(?:\.\d+)?%|혼조|강보합|약보합|상승|급등|강세|반등|오름|올라|올랐|오른|상회|회복|신고가|최고|뛰었|치솟|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|최저|미끄러|부진/g;
+const US_CLAIM_DOWN=/^(?:-|−)|약보합|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|최저|미끄러|부진/;
+const escRe=(text:string)=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/** The extra quote, re-voiced with our verb, or null when it cannot be checked against the session's measured data. */
+export function usExtraQuote(view:USMarketDailyViewModel,line:string):string|null {
   const body=line.match(/"([^"]+)"/)?.[1]??'',verb=line.match(/(\S+?)했다\.$/)?.[1]??'';
-  if(body.length<12||/전망/.test(verb)||US_EXTRA_LEAD.test(body)||US_EXTRA_REJECT.test(body)||US_EXTRA_PDF.test(body)||/\?$/.test(body))return false;
-  const names=usMovers(view).flatMap(item=>[item.name,item.ticker]).filter(name=>name.length>=2);
-  return US_EXTRA_SUBJECT.test(body)||names.some(name=>body.includes(name));
+  if(body.length<12||/전망/.test(verb)||US_EXTRA_LEAD.test(body)||US_EXTRA_REJECT.test(body)||US_EXTRA_PDF.test(body)||/\?$/.test(body))return null;
+  const day=Number(usSessionDate(view).slice(8,10));
+  if([...body.matchAll(/(\d+)일/g)].some(m=>Number(m[1])!==day))return null;
+  const movers=usMovers(view),idx=usIndexes(view),sox=usSox(view),main=idx.filter(item=>item.key!=='russell-2000');
+  // Korean company names in a '·' list must be US names we know (US megacaps or the day's movers): '대한항공·진에어' is not.
+  const known=new Set([...US_MEGACAPS,...movers.map(item=>item.name),'다우','나스닥','러셀']);
+  for(const m of body.matchAll(/([가-힣]{2,})·|·([가-힣]{2,})/g)){const name=(m[1]??m[2])!;if(![...known].some(k=>name===k||name.startsWith(k)))return null}
+  type Subject={at:number;end:number;measured:number|null|'trio';key:string};
+  const subjects:Subject[]=[];
+  for(const [key,re] of US_INDEX_SUBJECTS)for(const m of body.matchAll(re)){
+    const measured=key==='trio'?'trio':key==='sox'?sox?.change??null:idx.find(item=>item.key===key)?.change??null;
+    subjects.push({at:m.index!,end:m.index!+m[0].length,measured,key});
+  }
+  for(const item of movers)for(const name of [item.name,item.ticker].filter(n=>n.length>=2))
+    for(const m of body.matchAll(new RegExp(usWord(escRe(name)),'g')))subjects.push({at:m.index!,end:m.index!+m[0].length,measured:item.change,key:item.ticker});
+  for(const m of body.matchAll(US_MEGACAP_RE))if(!subjects.some(s=>s.at<=m.index!&&m.index!<s.end))subjects.push({at:m.index!,end:m.index!+m[0].length,measured:null,key:m[0]});
+  if(!subjects.length)return null;
+  subjects.sort((a,b)=>a.at-b.at);
+  // Clauses: a comma, semicolon, a spaced '&' ('S&P' is not one) or a sentence stop ('+11.8%' keeps its decimal point).
+  const bounds=[0,...[...body.matchAll(/[,;]|\s&\s|\.(?=\s|$)/g)].map(m=>m.index!+m[0].length),body.length+1];
+  const clauseOf=(at:number)=>bounds.findIndex((b,i)=>at>=b&&at<bounds[i+1]!);
+  for(const claim of body.matchAll(US_CLAIM)){
+    const at=claim.index!,c=clauseOf(at);
+    const before=subjects.filter(s=>s.end<=at&&clauseOf(s.at)===c);
+    const owner=before.at(-1);if(!owner)return null;
+    // '엔비디아·AMD 급락': subjects joined by '·'/'와'/'과' share the claim.
+    const owners=[owner];for(let k=before.length-2;k>=0;k--){const gap=body.slice(before[k]!.end,owners[0]!.at);if(/^\s*(?:·|와|과|및)\s*$/.test(gap))owners.unshift(before[k]!);else break}
+    const word=claim[0]!;
+    for(const s of owners){
+      if(word==='혼조'){if(s.measured!=='trio')continue;if(main.length!==3||!main.some(i=>i.change>0)||!main.some(i=>i.change<0))return null;continue}
+      const down=US_CLAIM_DOWN.test(word);
+      const signs=s.measured==='trio'?(main.length===3?main.map(i=>i.change):[]):s.measured===null?[]:[s.measured];
+      if(!signs.length||signs.some(v=>v===0||(v<0)!==down))return null;
+      const pct=word.match(/^[+\-−](\d+(?:\.\d+)?)%$/);
+      if(pct&&(signs.length!==1||Math.abs(Number(pct[1])-Math.abs(signs[0]!))>0.6))return null;
+    }
+  }
+  const caution=/(?:하락|급락|약세|부담|우려|경계|둔화|매도|낙폭|하회|반락|위축|악화|부진)$/.test(body)&&!/완화|반등|급등|강세|상승/.test(body);
+  return line.replace(/\S+?했다\.$/,caution?'경계했다.':'진단했다.');
 }
 // MO-79 (12/13 유입 분석): the 12/11 session (Saturday KST) had no broker close note, so the article printed no reason at all
 // while us-causes held three wire close lines ('뉴시스는 “미국 증시는 11일(현지시각) 유가하락과 함께 … 반등했다”고 전했다').
