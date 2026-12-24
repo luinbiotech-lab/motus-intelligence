@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {collect,isOurs,presenceOf,summarize} from './naver-presence.mjs';
+import {collect,isOurNaverPost,isOurs,presenceOf,summarize} from './naver-presence.mjs';
 const URL_A='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html';
 test('our exact post and any of our posts are found by rank, m. and ?m=1 variants included',()=>{
  const items=[{link:'https://news.example.com/a',title:'<b>코스피</b>'},{link:'https://m.motusnova.blogspot.com/2026/12/other.html'},{link:URL_A+'?m=1'}];
@@ -12,16 +12,27 @@ test('collect queries each feed title, keeps the key out of the output and summa
  const calls=[];
  const fetch=async(u,o)=>{calls.push([u,o]);
   if(u.includes('/feeds/posts/default'))return {ok:true,json:async()=>({feed:{entry:[{title:{$t:'글 하나'},link:[{rel:'alternate',href:URL_A}]},{title:{$t:'글 둘'},link:[{rel:'alternate',href:'https://motusnova.blogspot.com/2026/12/b.html'}]}]}})};
+  if(u.includes('/search/v1/blog?'))return u.includes(encodeURIComponent('글 둘'))?{ok:true,json:async()=>({items:[{link:'https://blog.naver.com/x/1',bloggerlink:'blog.naver.com/x'},{link:'https://blog.naver.com/divine_calling/223',bloggerlink:'blog.naver.com/divine_calling'}]})}:{ok:true,json:async()=>({items:[]})};
   if(u.includes(encodeURIComponent('글 하나')))return {ok:true,json:async()=>({total:5,items:[{link:URL_A}]})};
   return {ok:false,status:429,json:async()=>({})};
  };
  const r=await collect({id:'ID_X',secret:'SECRET_Y',fetch,now:new Date('2026-12-24T00:00:00Z')});
- assert.equal(r.state,'MEASURED');assert.deepEqual(r.summary,{posts:2,measured:1,exactFound:1,siteFound:1});
- assert.deepEqual(r.errors,['HTTP_429']);assert.equal(r.daum.state,'BLOCKED');
- assert.equal(calls[1][1].headers['X-NCP-APIGW-API-KEY'],'SECRET_Y');
+ assert.equal(r.state,'MEASURED');assert.deepEqual(r.summary,{posts:2,measured:1,exactFound:1,siteFound:1,blogMeasured:2,naverBlogFound:1});
+ assert.deepEqual(r.errors,['webkr:HTTP_429']);assert.equal(r.posts[1].naverBlogRank,2);assert.equal(r.posts[0].naverBlogRank,null);assert.equal(r.daum.state,'BLOCKED');
+ assert.equal(calls.find(c=>c[0].includes('webkr'))[1].headers['X-NCP-APIGW-API-KEY'],'SECRET_Y');
  assert.equal(JSON.stringify(r).includes('SECRET_Y'),false);
 });
 test('no key means NOT_CONFIGURED without any request',async()=>{
  let n=0;const r=await collect({fetch:async()=>{n++}});assert.equal(r.state,'NOT_CONFIGURED');assert.equal(n,0);
- assert.deepEqual(summarize([{error:'x'}]),{posts:1,measured:0,exactFound:0,siteFound:0});
+ assert.deepEqual(summarize([{error:'x'}]),{posts:1,measured:0,exactFound:0,siteFound:0,blogMeasured:0,naverBlogFound:0});
+});
+test('webkr 401 (not subscribed) still measures the blog search and reports PARTIAL',async()=>{
+ const fetch=async u=>u.includes('/feeds/')?{ok:true,json:async()=>({feed:{entry:[{title:{$t:'t'},link:[{rel:'alternate',href:URL_A}]}]}})}:u.includes('webkr')?{ok:false,status:401}:{ok:true,json:async()=>({items:[{link:URL_A}]})};
+ const r=await collect({id:'i',secret:'s',fetch});
+ assert.equal(r.state,'PARTIAL');assert.deepEqual(r.errors,['webkr:HTTP_401']);assert.equal(r.posts[0].blogSiteRank,1);
+});
+test('only the divine_calling blog itself counts as our Naver blog',()=>{
+ assert.equal(isOurNaverPost({link:'https://blog.naver.com/divine_calling/2236'}),true);
+ assert.equal(isOurNaverPost({bloggerlink:'blog.naver.com/divine_calling'}),true);
+ assert.equal(isOurNaverPost({link:'https://blog.naver.com/divine_calling2/1',bloggerlink:'blog.naver.com/divine_calling2'}),false);
 });
