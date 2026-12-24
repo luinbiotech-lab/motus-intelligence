@@ -73,3 +73,12 @@ test('printedKoreaCauseQuote: the 12/22 lead quote (dateline and bare session da
   assert.equal(printedKoreaCauseQuote(sections,'2026-12-22',-0.5),null);
   assert.equal(printedKoreaCauseQuote(sections,'2026-12-22',null),null);
 });
+
+test('re-review 059698f: a printed quote that eases, concedes or moves the cause abroad gives no cause', () => {
+  for(const [printed,headline] of [
+    ['관세 우려 완화에도 외국인 매도에 코스피가 1% 넘게 하락했다','코스피, 1%대 하락 마감…관세 우려'],
+    ['관세 우려가 해소됐지만 외국인 매도에 코스피가 1% 넘게 하락했다','코스피, 1%대 하락 마감…관세 우려(종합)'],
+    ['관세 협상 타결 기대에도 외국인 매도에 코스피가 1% 넘게 하락했다','코스피, 1%대 하락 마감…관세 부담'],
+    ['日 금리 인상 우려에 코스피가 2% 넘게 하락했다','코스피, 2%대 하락 마감…금리 인상 우려'],
+  ] as Array<[string,string]>)assert.equal(koreaTitleCause([printed,headline],-1.4,printed),null,printed);
+});

@@ -132,7 +132,8 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     // same-session cause line naming the topic before the index (re-review 2a5912b).
     const printed=input.sessionDate?printedKoreaCauseQuote(composition.sections,input.sessionDate,input.kospiChangePct):null;
     const key=(text:string)=>text.replace(/[\s“”"'.]/g,'');
-    const report=printed?(wire?.reports??[]).find(item=>item.sentence&&key(item.sentence).includes(key(printed).slice(0,30))):undefined;
+    const day=Number((input.sessionDate??'').slice(8,10));
+    const report=printed?(wire?.reports??[]).find(item=>item.sentence&&key(item.sentence.replace(new RegExp(`(^|(?<!월)\\s)${day}일 `),'$1')).includes(key(printed).slice(0,30))):undefined;
     const cause=koreaTitleCause([printed??'',report?.title??''],input.kospiChangePct,printed);
     return {composition,title:head&&composition.titleFocus?koreaTitle(sessionDatePrefix(input.sessionDate),head,cause,composition.titleFocus):null,sources,driver};
   }catch{return empty}
@@ -176,6 +177,8 @@ export function koreaTitleCause(lines:string[],change:number|null,printedQuote:s
   const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
   const move=down?'하락|급락|약세':'상승|급등|강세';
   const index=printedQuote.search(/코스피(?! ?200)(?!\d)/);if(index<=0)return null;
+  // Re-review 059698f: the printed quote itself must not ease, concede or move the cause abroad ('관세 우려 완화에도…').
+  if(KOREA_CAUSE_REJECT.test(printedQuote))return null;
   const clause=printedQuote.slice(0,index).replace(/\s+/g,'');
   const pct=String.raw`(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?`;
   for(const raw of lines){
