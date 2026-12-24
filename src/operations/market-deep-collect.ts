@@ -323,7 +323,10 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     // Review a34438b (B1): only the cause clause counts — the text up to the end of the topic+noun or the event, before the
     // link word, any stock group and the index. A group word ('기술주', 'AI주') or '미 증시' never makes a cause American.
     const cause=a?`${a[1]} ${a[2]}`:(b![1]??b![2]!),clauseEnd=text.indexOf(cause,m.index!)+cause.length;
-    if(clauseEnd<cause.length||!TITLE_US_ANCHOR.test(text.slice(0,clauseEnd)))continue;
+    // Follow-up to #322: the anchor is read from the start of the clause holding the cause, not the line start, so a US
+    // word in an earlier clause ('엔비디아 실적 이후, 중국 부양책 실망에 …') cannot make a later foreign cause American.
+    const clauseStart=Math.max(...[',','.',';',':','·','…','|'].map(mark=>text.lastIndexOf(mark,m.index!)))+1;
+    if(clauseEnd<cause.length||!TITLE_US_ANCHOR.test(text.slice(clauseStart,clauseEnd)))continue;
     // Review a34438b (N1): a topic that carries its own sign takes only nouns of that sign.
     if(a&&(down?US_UP_TOPIC:US_DOWN_TOPIC).test(a[1]!))continue;
     const move=tail.exec(rest.trim());if(!move)continue;
