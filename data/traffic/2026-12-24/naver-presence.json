@@ -1,140 +1,182 @@
 {
- "state": "FAILED",
- "at": "2026-12-24T03:00:32.835Z",
- "engine": "naver-webkr",
+ "state": "PARTIAL",
+ "at": "2026-12-24T03:15:21.909Z",
+ "engine": "naver-webkr+blog",
  "daum": {
   "state": "BLOCKED",
   "reason": "NO_SEARCH_KEY"
  },
  "errors": [
-  "HTTP_401"
+  "webkr:HTTP_401"
  ],
  "posts": [
   {
    "title": "12월 23일 뉴욕증시 마감, 3대 지수 상승…AMD 3.4% 하락",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
    "published": "2026-12-24T08:42:22.879+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 23일 코스피 마감, 0.97% 올라 5,223.44…삼성전자 1.1% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
    "published": "2026-12-23T17:15:14.797+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
    "published": "2026-12-23T12:34:00.462+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": 10,
+   "blogSiteRank": null
   },
   {
    "title": "12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락",
    "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
    "published": "2026-12-23T08:42:15.799+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 22일 코스피 마감, 2.21% 급락 5,173.41…외국인 1조1천억 순매도",
    "url": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
    "published": "2026-12-22T17:12:39.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
    "url": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
    "published": "2026-12-22T12:34:24.072+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
    "published": "2026-12-22T08:42:15.603+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
    "published": "2026-12-21T17:11:53.331+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화",
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
    "published": "2026-12-21T14:41:17.864+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": 1,
+   "blogSiteRank": null
   },
   {
    "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
    "published": "2026-12-20T17:43:17.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 18일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.9% 상승…테슬라 4.6% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
    "published": "2026-12-19T09:55:28.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 18일 코스피 마감, 0.06% 내려 5,150.48…삼성전자 0.5% 하락",
    "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
    "published": "2026-12-18T17:12:33.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
    "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
    "published": "2026-12-18T12:34:10.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
    "published": "2026-12-18T08:43:17.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
    "published": "2026-12-17T17:15:16.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
    "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
    "published": "2026-12-17T12:34:04.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 16일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.5% 상승…AMD 9.3% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
    "published": "2026-12-17T08:42:41.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "메타가 공개한 신규 AI 제품·기능, 구글 움직임까지 읽기",
    "url": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
    "published": "2026-12-16T17:34:09.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 16일 코스피 마감, 0.59% 올라 5,039.69…삼성전자 1.3% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
    "published": "2026-12-16T17:12:26.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   },
   {
    "title": "12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
    "published": "2026-12-16T08:42:23.000+09:00",
-   "error": "HTTP_401"
+   "error": "HTTP_401",
+   "naverBlogRank": null,
+   "blogSiteRank": null
   }
  ],
  "summary": {
   "posts": 20,
   "measured": 0,
   "exactFound": 0,
-  "siteFound": 0
+  "siteFound": 0,
+  "blogMeasured": 20,
+  "naverBlogFound": 2
  }
 }

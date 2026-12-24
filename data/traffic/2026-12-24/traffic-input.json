@@ -1,28 +1,28 @@
 {
   "date": "2026-12-24",
   "articlesDay": "2026-12-23",
-  "collectedAt": "2026-12-24T02:54:05.998Z",
+  "collectedAt": "2026-12-24T03:08:54.398Z",
   "pageviews": {
     "state": "PASS",
-    "capturedAt": "2026-12-24T02:54:07.312Z",
-    "allTime": 2590,
-    "sevenDays": 192,
-    "thirtyDays": 1227,
+    "capturedAt": "2026-12-24T03:08:54.882Z",
+    "allTime": 2597,
+    "sevenDays": 199,
+    "thirtyDays": 1234,
     "anchor": {
-      "capturedAt": "2026-12-24T02:54:07.312Z",
-      "allTime": 2590
+      "capturedAt": "2026-12-24T03:08:54.882Z",
+      "allTime": 2597
     },
     "previous": {
       "capturedAt": "2026-12-23T04:41:36.747Z",
       "allTime": 2568
     },
     "sincePrevious": {
-      "views": 22,
-      "hours": 22.2
+      "views": 29,
+      "hours": 22.5
     },
     "latestSincePrevious": {
-      "views": 22,
-      "hours": 22.2
+      "views": 29,
+      "hours": 22.5
     }
   },
   "articles": {
@@ -92,9 +92,9 @@
     "sitemapFreshness": {
       "state": "FRESH",
       "lastDownloaded": "2026-12-23T10:31:53.518Z",
-      "hours": 16.5,
+      "hours": 16.7,
       "maxHours": 48,
-      "checkedAt": "2026-12-24T03:00:10.484Z"
+      "checkedAt": "2026-12-24T03:15:00.761Z"
     },
     "inspected": 57,
     "indexed": 2,
@@ -151,6 +151,9 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-13T08:00:13Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "http://motusnova.blogspot.com/feeds/posts/default"
         ]
@@ -216,6 +219,9 @@
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
         "lastCrawlTime": "2026-11-05T14:36:45Z",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -314,7 +320,11 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-23T13:13:06Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html"
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ]
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
@@ -327,11 +337,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-23T13:40:06Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
@@ -361,11 +367,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-23T13:43:29Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
@@ -378,11 +380,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-23T14:36:55Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
@@ -429,6 +427,10 @@
         "lastCrawlTime": "2026-12-20T16:48:48Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/feeds/posts/default"
         ]
@@ -445,10 +447,6 @@
         "lastCrawlTime": "2026-12-20T15:56:21Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-ai.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/12-ai.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "http://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -538,10 +536,6 @@
         "lastCrawlTime": "2026-12-17T14:39:02Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "http://motusnova.blogspot.com/feeds/posts/default"
         ]
@@ -574,10 +568,6 @@
         "lastCrawlTime": "2026-12-17T14:47:12Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default",
           "http://motusnova.blogspot.com/feeds/posts/default"
@@ -611,6 +601,10 @@
         "lastCrawlTime": "2026-12-17T14:40:45Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/31-ai.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://www.blogger.com/feeds/3015267553244608361/posts/default"
         ]
@@ -689,10 +683,6 @@
         "lastCrawlTime": "2026-12-15T15:10:12Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html"
         ]
@@ -728,10 +718,6 @@
         "lastCrawlTime": "2026-12-14T13:36:03Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html"
         ]
@@ -800,10 +786,6 @@
         "lastCrawlTime": "2026-12-11T06:40:41Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html"
         ]
@@ -836,11 +818,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-11T05:59:16Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
@@ -871,11 +849,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-11T07:26:09Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
@@ -889,6 +863,9 @@
         "lastCrawlTime": "2026-12-11T08:06:56Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/57-ai.html",
         "userCanonical": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+        "sitemap": [
+          "https://motusnova.blogspot.com/sitemap.xml"
+        ],
         "referringUrls": [
           "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
           "http://motusnova.blogspot.com/feeds/posts/default"
@@ -905,11 +882,7 @@
         "pageFetchState": "SUCCESSFUL",
         "lastCrawlTime": "2026-12-11T08:02:49Z",
         "googleCanonical": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
-        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "userCanonical": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
@@ -1066,11 +1039,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-12-04T10:45:01Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-12-04T10:45:01Z"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/32-ai.html",
@@ -1096,11 +1065,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-12-03T12:16:21Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-12-03T12:16:21Z"
       },
       {
         "url": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
@@ -1111,11 +1076,7 @@
         "robotsTxtState": "ALLOWED",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "pageFetchState": "REDIRECT_ERROR",
-        "lastCrawlTime": "2026-12-03T12:19:04Z",
-        "sitemap": [
-          "https://motusnova.blogspot.com/atom.xml?redirect=false&start-index=1&max-results=500",
-          "https://motusnova.blogspot.com/sitemap.xml"
-        ]
+        "lastCrawlTime": "2026-12-03T12:19:04Z"
       }
     ],
     "fixedSample": {
@@ -2105,21 +2066,21 @@
             },
             {
               "rank": 9,
-              "title": "엔비디아 주가 하락 이유 총정리…역대급 실적에도 반토막 난 배경",
-              "link": "https://blog.naver.com/shj02234/224527261631",
-              "blogger": "머니데스크",
-              "bloggerLink": "https://blog.naver.com/shj02234",
-              "postdate": "20261224",
-              "description": "#오늘의경기장 #엔비디아 #엔비디아주가 #엔비디아주가하락 #엔비디아주가전망 #엔비디아실적 #NVDA #젠슨황 #AI반도체 #AI칩 #GPU #맞춤형칩 #구글TPU #트레이니엄 #아마존 #구글 #반도체 #반도체주 #미국주식... "
-            },
-            {
-              "rank": 10,
               "title": "[12월 3주차 경제·증시 주간브리핑] AI 반등, 진짜 시작인가? 마이클 ....",
               "link": "https://blog.naver.com/blue_jjj/224524334659",
               "blogger": "소중한 일상",
               "bloggerLink": "https://blog.naver.com/blue_jjj",
               "postdate": "20261220",
               "description": "대표적인 증시 하락론자로 알려진 마이클 버리가 엔비디아 하락 베팅을 정리하고 상승 옵션을 매수했고, 빌 애크먼은 최근 주식시장의 가격이 상당히 저렴하다는 의견을 내놓았습니다. 여기에 AI 반도체와... "
+            },
+            {
+              "rank": 10,
+              "title": "엔비디아 주가 하락 이유 총정리…역대급 실적에도 반토막 난 배경",
+              "link": "https://blog.naver.com/shj02234/224527261631",
+              "blogger": "머니데스크",
+              "bloggerLink": "https://blog.naver.com/shj02234",
+              "postdate": "20261224",
+              "description": "#오늘의경기장 #엔비디아 #엔비디아주가 #엔비디아주가하락 #엔비디아주가전망 #엔비디아실적 #NVDA #젠슨황 #AI반도체 #AI칩 #GPU #맞춤형칩 #구글TPU #트레이니엄 #아마존 #구글 #반도체 #반도체주 #미국주식... "
             }
           ]
         }
@@ -2461,23 +2422,6 @@
             },
             {
               "rank": 4,
-              "title": "오늘의 HeadlineNews (12/24, 목) : 뉴욕증시 상승…'끈적한' 물가에도 반....",
-              "link": "https://blog.naver.com/activerain/224528782785",
-              "blogger": "자유, 세상 속으로, 재테크",
-              "bloggerLink": "https://blog.naver.com/activerain",
-              "postdate": "20261224",
-              "description": "미국의 근원 물가상승률이 3년 만에 최고 수준인 3.4%를 기록했지만, 뉴욕증시는 반도체주를 중심으로 하루 만에 반등했습니다. 미국에서는 반도체 수출규제를 둘러싼 의회와 대통령의 온도 차가... ",
-              "features": {
-                "textLength": 2694,
-                "imageCount": 6,
-                "chartCount": 0,
-                "headingCount": 6,
-                "tableCount": 0,
-                "linkCount": 7
-              }
-            },
-            {
-              "rank": 5,
               "title": "12/21 뉴욕증시 마감 | S&amp;P +0.66% 4연속, 반도체만 삐졌니",
               "link": "https://blog.naver.com/moneywargogo/224526063736",
               "blogger": "물린자의 밤",
@@ -2494,6 +2438,23 @@
               }
             },
             {
+              "rank": 5,
+              "title": "2026년 12월 22일｜뉴욕증시 4거래일 연속 상승! AI 반등과 산타랠리 기....",
+              "link": "https://blog.naver.com/economyy365/224526024844",
+              "blogger": "매일 만나는 경제 인사이트",
+              "bloggerLink": "https://blog.naver.com/economyy365",
+              "postdate": "20261222",
+              "description": "최근 조정을 받았던 미국 기술주가 다시 살아나면서 뉴욕증시가 4거래일 연속 상승했습니다. 특히 인공지능(AI) 관련 기업을 중심으로 매수세가 유입되면서 연말 증시에 대한 투자자들의 기대감도 커지고... ",
+              "features": {
+                "textLength": 2803,
+                "imageCount": 1,
+                "chartCount": 0,
+                "headingCount": 2,
+                "tableCount": 2,
+                "linkCount": 1
+              }
+            },
+            {
               "rank": 6,
               "title": "[뉴욕 증시와 계좌 현황] 알파벳 강세, 반도체 장비주는 3%대 하락",
               "link": "https://blog.naver.com/investmentking23/224525968367",
@@ -2504,12 +2465,12 @@
             },
             {
               "rank": 7,
-              "title": "2026년 12월 22일｜뉴욕증시 4거래일 연속 상승! AI 반등과 산타랠리 기....",
-              "link": "https://blog.naver.com/economyy365/224526024844",
-              "blogger": "매일 만나는 경제 인사이트",
-              "bloggerLink": "https://blog.naver.com/economyy365",
-              "postdate": "20261222",
-              "description": "최근 조정을 받았던 미국 기술주가 다시 살아나면서 뉴욕증시가 4거래일 연속 상승했습니다. 특히 인공지능(AI) 관련 기업을 중심으로 매수세가 유입되면서 연말 증시에 대한 투자자들의 기대감도 커지고... "
+              "title": "오늘의 HeadlineNews (12/24, 목) : 뉴욕증시 상승…'끈적한' 물가에도 반....",
+              "link": "https://blog.naver.com/activerain/224528782785",
+              "blogger": "자유, 세상 속으로, 재테크",
+              "bloggerLink": "https://blog.naver.com/activerain",
+              "postdate": "20261224",
+              "description": "미국의 근원 물가상승률이 3년 만에 최고 수준인 3.4%를 기록했지만, 뉴욕증시는 반도체주를 중심으로 하루 만에 반등했습니다. 미국에서는 반도체 수출규제를 둘러싼 의회와 대통령의 온도 차가... "
             },
             {
               "rank": 8,
