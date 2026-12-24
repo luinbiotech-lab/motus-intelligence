@@ -53,3 +53,12 @@ test('a post that already links keeps its own block; only the card is added and 
   assert.equal((out.content.match(/data-section="related-posts"/g)??[]).length,1);
   assert.equal(stripBackfill(out.content),linked);
 });
+
+// #196 (12/24): the backfill gave 33 press posts, which already end with their own related list, a second block (~10.7 links each).
+test('a press post with its own related list (data-section="related") gets no second link block', ()=>{
+  const press=original.trim().replace(/<\/article>$/,'<div data-section="related" style="border-top:2px solid #1a1a1a"><h3>관련 기사</h3><a href="https://motusnova.blogspot.com/2026/12/a.html">a</a></div></article>');
+  assert.deepEqual(eligibility(press),{eligible:true,needsLinks:false,needsImage:true});
+  const out=backfillContent(press,{post,all,image});
+  assert.equal(out.related,0);
+  assert.ok(!out.content.includes('data-section="related-posts"'));
+});
