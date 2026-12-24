@@ -122,12 +122,14 @@ function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:str
 const RATING:Record<string,string>={buy:'매수','strong buy':'강력 매수',outperform:'시장수익률 상회',hold:'중립',neutral:'중립',marketperform:'중립',sell:'매도',underperform:'시장수익률 하회','trading buy':'단기 매수'};
 // Same as INDEX_SUBJECT in operations/market-deep-sections.ts (an index sentence is not a stock's reason, MOT-061).
 const INDEX_SUBJECT=/^(?:(?:이날|오늘|\d{1,2}일)\s+)?(?:(?:국내\s+)?(?:유가증권시장|코스닥시장)에서\s+)?(?:코스피|코스닥(?!시장에서)|지수|증시|국내 증시|유가증권시장(?!에서))/;
-function reportSentence(section:ArticleDeepSection|undefined,company:string):string {
+function reportSentence(section:ArticleDeepSection|undefined,company:string,sessionDate?:string|null):string {
   const report=section?.paragraphs.find(p=>p.report&&(p.report.company??'')===company)?.report;if(!report||!report.date)return '';
   const rating=report.rating?(RATING[report.rating.trim().toLowerCase()]??report.rating.trim()):'',target=report.target?num(report.target):NaN;
   const what=[rating?`투자의견 '${rating}'`:'',Number.isFinite(target)&&target>0?`목표주가 ${wonPrice(target)}`:''].filter(Boolean);
   if(!what.length)return '';
-  return ` ${josa(report.broker,'은','는')} 지난 ${Number(report.date.slice(8,10))}일 낸 ${company} 보고서에서 ${what.length===2?`${josa(what[0]!,'과','와')} ${what[1]}`:what[0]}${josa(what.length===2?what[1]!:what[0]!,'을','를').slice(-1)} 제시했다.`;
+  // 12/24 daily M5: '지난 23일 낸' in the 12/23 article read oddly; a report from the session day itself is '이날 낸'.
+  const when=sessionDate&&report.date.slice(0,10)===sessionDate.slice(0,10)?'이날':`지난 ${Number(report.date.slice(8,10))}일`;
+  return ` ${josa(report.broker,'은','는')} ${when} 낸 ${company} 보고서에서 ${what.length===2?`${josa(what[0]!,'과','와')} ${what[1]}`:what[0]}${josa(what.length===2?what[1]!:what[0]!,'을','를').slice(-1)} 제시했다.`;
 }
 function streak(view:KoreaMarketDailyViewModel):{days:number;up:boolean}|null {const match=(view.narrative?.analysis??[]).join(' ').match(/코스피는 (\d+)거래일 연속 (상승|하락)/);return match?{days:Number(match[1]),up:match[2]==='상승'}:null}
 // Review 3bb60d4: a facts line is used only when its close is the printed close (same session, same source).
@@ -330,7 +332,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     }
     for(const [items,verb] of groups)if(items.length){const text=list(items);tail.push(`${text}${verb.startsWith('@')?josa(text,'은','는').slice(-1)+verb.slice(1):verb}.`)}
     if(body!==rows){const text=list(otherRows);tail.push(`${josa(text,'은','는')} 정규장 종가가 아니다.`)}
-    const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name);if(report)break}
+    const companies=new Set(rows.map(row=>row.name));let report='';for(const name of companies){report=reportSentence(section,name,view.sessionDate??view.issueDate);if(report)break}
     if(tail.length||report)stockParagraphs.push((tail.join(' ')+report).trim());
     // MOT-061: the collected sentence naming a listed stock (korea-stocks-comment), only for stocks in this paragraph.
     // Review dbe9553: a sentence already quoted in this article (the cause line, an earlier stock) is not quoted again

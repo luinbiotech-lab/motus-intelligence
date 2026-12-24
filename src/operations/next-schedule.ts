@@ -72,7 +72,9 @@ const SUFFIX=/ (발표|공개)$/;
 export function scheduleClosing(items:NextScheduleItem[]|undefined):string|null {
   const [a,b]=items??[];if(!a)return null;
   if(!b)return `${kstWhen(a.at)}에는 ${josa(a.label,'이','가')} 예정돼 있다.`;
-  // '미국 소매판매와 미국 PPI 발표가': two releases at one time say '발표' once.
+  // '미국 소매판매와 PPI 발표가': two releases at one time say '발표' once.
   const first=a.label.match(SUFFIX)?.[1]===b.label.match(SUFFIX)?.[1]?a.label.replace(SUFFIX,''):a.label;
-  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(first,'과','와')} ${josa(b.label,'이','가')} 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstDay(a.at)===kstDay(b.at)?kstClock(b.at):kstWhen(b.at)}에는 ${josa(b.label,'이','가')} 예정돼 있다.`;
+  // 12/24 daily M5: '미국 PCE 물가와 미국 GDP 발표' → '미국 PCE 물가와 GDP 발표': one country at one time is said once.
+  const country=a.label.split(' ')[0]!,second=b.label.startsWith(`${country} `)&&b.label.split(' ').length>1&&a.label.split(' ').length>1?b.label.slice(country.length+1):b.label;
+  return a.at===b.at?`${kstWhen(a.at)}에는 ${josa(first,'과','와')} ${josa(second,'이','가')} 예정돼 있다.`:`${kstWhen(a.at)}에는 ${a.label}, ${kstDay(a.at)===kstDay(b.at)?kstClock(b.at):kstWhen(b.at)}에는 ${josa(b.label,'이','가')} 예정돼 있다.`;
 }
