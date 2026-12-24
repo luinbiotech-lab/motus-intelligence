@@ -498,17 +498,17 @@ function usRate(view:USMarketDailyViewModel):{level:string;prev:string|null;bp:n
 }
 /** Attributed broker/press quotes, complete sentences only, in wire form ('A는 …에서 "…"라고 진단했다'). */
 function usQuotes(view:USMarketDailyViewModel):string[] {
-  const out:string[]=[];
+  const out:string[]=[],noteOf=new Map<string,string|null>();
   for(const section of (view.deepSections??[]).filter(item=>/causes|broker/.test(item.key)))for(const p of section.paragraphs){
     // A broker 'summary' (요약: …) has no verbatim provenance, so it is never turned into a direct quote (Luin DISAGREE 2026-12-01).
     if(/요약:/.test(p.text))continue;
     const direct=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (\d+)월 (\d+)일 (아침 )?(?:리포트|보고서) 「(.+?)」에서 “([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚)했다\.$/);
-    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;out.push(`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' '));continue}
+    if(direct){const body=direct[6]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body))continue;const line=`${josa(direct[1]!,'은','는')} ${Number(direct[3])}일 ${direct[4]??''}보고서에서 "${body}"${quotative(body)} ${direct[7]}했다.`.replace(/  +/g,' ');out.push(line);if(!noteOf.has(line))noteOf.set(line,usNoteDate(view,p as never)??`${usSessionDate(view).slice(0,4)}-${direct[2]!.padStart(2,'0')}-${direct[3]!.padStart(2,'0')}`);continue}
     // Clark M6 (12/8): the reasons the top posts led with (Tesla-SpaceX deal off, Nvidia internal control) came only in this
     // undated form ('KB증권은 「…」에서 “…”라고 진단했다', 'SK증권은 “…”라고 경계했다') and were all dropped.
     const titled=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (?:「(.+?)」(?: 보고서)?에서 )?“([^”]{8,})”(?:이라고|라고|고) (진단|분석|전망|평가|설명|짚|경계)했다\.$/);
     if(titled&&/증권|투자|리서치|자산/.test(titled[1]!)){const body=titled[3]!.replace(/\.$/,'');if(/\.\.|…/.test(body)||truncatedClause(body)||out.some(line=>line.includes(body)))continue;
-      out.push(`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`);}
+      const line=`${josa(titled[1]!,'은','는')} ${titled[2]?'보고서에서 ':''}"${body}"${quotative(body)} ${titled[4]}했다.`;out.push(line);if(!noteOf.has(line))noteOf.set(line,usNoteDate(view,p as never));}
   }
   // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
   // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
@@ -522,10 +522,33 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   // '中 반도체 수출통제법 … 하원도 만장일치 통과'), so the US article lost a third of its length. Up to two more complete,
   // attributed lines are carried when they are about the US session: no other market, no forecast, no recap of an earlier day,
   // and no currency line (a dollar-index line is printed only beside the measured DXY close, usFxParagraph).
-  const extra=ranked.slice(2).filter(line=>{const body=line.match(/"([^"]+)"/)?.[1]??'';return body.length>=12&&!US_EXTRA_REJECT.test(body)&&!/^(?:달러인덱스|달러 ?인덱스|달러화|DXY|원·?달러|엔화|유로화)/.test(body)}).slice(0,2);
+  // Review cdc86de: an extra must also come from a note dated the KST morning after the session (an undated line is refused).
+  const morning=usMorning(view);
+  const extra=ranked.slice(2).filter(line=>noteOf.get(line)===morning&&usExtraQuoteOk(view,line)).slice(0,2);
   return [...ranked.slice(0,2),...extra];
 }
-const US_EXTRA_REJECT=/코스피|코스닥|국내|한국 ?증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|중국 증시|전망|예상|오늘 ?밤|금일|가능성|할 것|전일|전날|어제|지난주|지난달|시간외|\?$/;
+// Review DISAGREE cdc86de (B1): the first filter let a Korean airline line ('대한항공·진에어 등 항공주 52주 신고가', 12/15)
+// and a PDF-spaced valuation line ('S&P 500 의 12MF PER 은 10 월 6 일 …', 11/25) through. An extra is now fail-closed: it
+// must name a US index, a US stock in the day's data or a US-marked subject, and anything about another market, the won,
+// a forecast or schedule, an earlier day, a list item, a follow-on sentence or broken PDF spacing is refused.
+const US_EXTRA_REJECT=new RegExp([
+  '코스피|코스닥|KOSPI|KOSDAQ|국내|한국|韓|대한항공|진에어|아시아나|삼성|하이닉스|현대|LG|네이버|카카오|셀트리온|포스코|외국인|기관 순|개인 순',
+  '원화|환율|원·?달러|원/달러|달러화|달러인덱스|달러 ?인덱스|DXY|엔화|유로화|위안',
+  '홍콩|항셍|일본|닛케이|중국 ?증시|상해|상하이|선전|대만|가권|유럽|DAX|유로스톡스|인도|베트남',
+  '전망|예상|다음 ?주|내일|예정|것으로|관측|유력|오늘 ?밤|금일|가능성|할 것|여부|주목|관심',
+  '전일|전날|어제|지난주|지난달|지난 ?\\d+일|이번 ?주|시간외',
+].join('|'));
+const US_EXTRA_LEAD=/^(?:이에|이는|또한|한편|\d+\)|[①-⑳]|[-•·▶■□※])/;
+// PDF text keeps the gaps around digits and particles ('10 월 6 일', 'S&P 500 의', 'PER 은').
+const US_EXTRA_PDF=/\d [월일]|\s(?:의|은|는|이|가|을|를|에|로|와|과)\s/;
+// 'US' alone is not enough: '최근 미국 디젤 가격은 …'(12/4) is about fuel, not US equities.
+const US_EXTRA_SUBJECT=/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 ?(?:증시|주식|시장|기술주|반도체주|대형주|성장주)|美 ?증시|다우(?!케미|듀폰)|나스닥|NASDAQ|S&P ?500|필라델피아|필리 지수|SOX|러셀|빅테크|매그니피센트|M7|엔비디아|애플|마이크로소프트|알파벳|구글|아마존|메타|테슬라|브로드컴|AMD|마이크론|인텔|퀄컴|오라클|팔란티어|TSMC/;
+export function usExtraQuoteOk(view:USMarketDailyViewModel,line:string):boolean {
+  const body=line.match(/"([^"]+)"/)?.[1]??'',verb=line.match(/(\S+?)했다\.$/)?.[1]??'';
+  if(body.length<12||/전망/.test(verb)||US_EXTRA_LEAD.test(body)||US_EXTRA_REJECT.test(body)||US_EXTRA_PDF.test(body)||/\?$/.test(body))return false;
+  const names=usMovers(view).flatMap(item=>[item.name,item.ticker]).filter(name=>name.length>=2);
+  return US_EXTRA_SUBJECT.test(body)||names.some(name=>body.includes(name));
+}
 // MO-79 (12/13 유입 분석): the 12/11 session (Saturday KST) had no broker close note, so the article printed no reason at all
 // while us-causes held three wire close lines ('뉴시스는 “미국 증시는 11일(현지시각) 유가하락과 함께 … 반등했다”고 전했다').
 // Only when no broker quote is left, one complete wire line about the US market of this session is carried, verbatim and
@@ -737,7 +760,7 @@ export function usNasdaqPeak(view:USMarketDailyViewModel,nas:{close:number}|unde
   const m=fact?.match(/^나스닥 종합지수는 ([\d,]+\.\d{2})(?:으로|로) 마감해 .*최근 (\d+)거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);
   const sp=fromPeak(view);
   if(!nas||!m||m[1]!==fmt2(nas.close)||!sp||Number(m[2])!==sp.days||Number(m[6])<3)return null;
-  return `나스닥지수는 같은 기간 종가 고점(${Number(m[4])}월 ${Number(m[5])}일 ${m[3]})보다 ${m[6]}% 낮다.`;
+  return `나스닥지수는 같은 기간 종가 고점(${Number(m[4])}월 ${Number(m[5])}일 ${m[3]})보다 ${Number(m[6])}% 낮다.`;
 }
 /** A deep paragraph's note date: the report date, or the '(12월 18일)' at the end of its source label (year of the session). */
 function usNoteDate(view:USMarketDailyViewModel,p:{source?:{label?:string}|null;report?:{date?:string|null}|null}):string|null {
@@ -756,10 +779,10 @@ export function usFxParagraph(view:USMarketDailyViewModel):string|null {
     const metric=view.supportingMetrics.find(item=>pattern.test(item.label));const m=String(metric?.change??'').trim().match(/^([+\-−])?(\d+(?:\.\d+)?)%$/);
     if(!metric||!m||!/^\d[\d,]*(?:\.\d+)?$/.test(metric.value.trim()))return null;
     const change=Number(m[2])*(m[1]==='-'||m[1]==='−'?-1:1),publisher=view.sources.find(item=>source.test(item.label))?.publisher??'';
-    return {value:metric.value.trim(),change,provider:PROVIDER[publisher]??null};
+    return {value:fmt2(Number(metric.value.trim().replace(/,/g,''))),change,provider:PROVIDER[publisher]??null};
   };
   const dxy=read(/^DXY\b/,/\bDXY\b/),vix=read(/^VIX\b/,/\bVIX\b/);
-  const clause=(name:string,item:NonNullable<typeof dxy>,first:boolean)=>`${josa(name,'은','는')} ${ro(item.value)} ${first?'전 거래일보다 ':''}${item.change===0?'보합이었':`${usPct(item.change)}% ${item.change>0?'올랐':'내렸'}`}`;
+  const clause=(name:string,item:NonNullable<typeof dxy>,first:boolean)=>`${josa(name,'은','는')} ${ro(item.value)} ${item.change===0?'전 거래일과 같았':`${first?'전 거래일보다 ':''}${usPct(item.change)}% ${item.change>0?'올랐':'내렸'}`}`;
   const parts:Array<{provider:string|null;text:string}>=[];
   if(dxy)parts.push({provider:dxy.provider,text:clause('달러인덱스(DXY)',dxy,true)});
   if(vix)parts.push({provider:vix.provider,text:clause('변동성지수(VIX)',vix,!parts.length)});
@@ -794,6 +817,8 @@ function usFxQuote(view:USMarketDailyViewModel):string|null {
  * bullet the collector cut mid-sentence ('방산 업종은 미국의 무기 부족 사태와 더불어 최근', 12/22) or another country's row
  * ('중 - 중국 신규 대출', 12/11) ends the list.
  */
+// Review cdc86de (6): the '미국:' row also carries other bodies' releases ('국제 에너지 기구(IEA) 월간 보고서'); they end the list.
+const US_SCHEDULE_FOREIGN=/IEA|OPEC|국제|기구|ECB|BOJ|BOE|PBOC|유럽|유로|영국|독일|프랑스|일본|중국|캐나다|호주|한국|국내|한은/;
 export function usScheduleLine(view:USMarketDailyViewModel):string|null {
   const morning=usMorning(view);
   for(const p of (view.deepSections??[]).filter(item=>item.key==='us-risks').flatMap(item=>item.paragraphs)){
@@ -802,7 +827,7 @@ export function usScheduleLine(view:USMarketDailyViewModel):string|null {
     const items:string[]=[];
     for(const raw of m[2]!.split(/,\s*/)){
       const item=raw.trim();
-      if(item.length<2||item.length>40||!/^[가-힣A-Za-z0-9()·&.%\s]+$/.test(item)||/^(?:중|일|유|영|독|한|국내)\s/.test(item)||truncatedClause(item)||/(?:최근|미국|등|및|와|과)$/.test(item))break;
+      if(item.length<2||item.length>40||!/^[가-힣A-Za-z0-9()·&.%\s]+$/.test(item)||/^(?:중|일|유|영|독|한|국내)\s/.test(item)||US_SCHEDULE_FOREIGN.test(item)||truncatedClause(item)||/(?:최근|미국|등|및|와|과)$/.test(item))break;
       items.push(item);if(items.length>=4)break;
     }
     if(!items.length)continue;
@@ -966,8 +991,9 @@ export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRen
   }
   if(text.sectorHead&&text.sectorParagraphs.length)parts.push(`<section data-section="us-sectors">${H2(text.sectorHead)}${text.sectorParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   // MOT-102: the dollar index/VIX closes and the broker's US calendar follow the 10-year yield in the same section.
-  const rateBlock=[text.rateParagraph,text.fxParagraph,text.scheduleParagraph].filter((item):item is string=>Boolean(item));
-  if(rateBlock.length)parts.push(`<section data-section="us-rates">${text.rateParagraph&&text.rateHead?H2(text.rateHead):''}${rateBlock.map(p=>P(esc(p))).join('')}</section>`);
+  // Review cdc86de (6): they are printed only under the rates heading, never in a headless section.
+  const rateBlock=text.rateParagraph&&text.rateHead?[text.rateParagraph,text.fxParagraph,text.scheduleParagraph].filter((item):item is string=>Boolean(item)):[];
+  if(rateBlock.length)parts.push(`<section data-section="us-rates">${H2(text.rateHead!)}${rateBlock.map(p=>P(esc(p))).join('')}</section>`);
   const rows=idx.map(item=>({name:item.short==='나스닥'?'나스닥 종합':item.short==='다우'?'다우존스':item.short,level:fmt2(item.close),change:`${item.change>=0?'▲':'▼'}${usPct(item.change)}%`,up:item.change>=0 as boolean|null}));
   if(rate)rows.push({name:'미국 10년물 국채금리',level:`${rate.level}%`,change:rate.bp===0?'보합':`${rate.down?'▼':'▲'}${rate.bp}bp`,up:rate.bp===0?null:!rate.down});
   for(const metric of view.supportingMetrics.filter(item=>!/10년물|10Y/.test(item.label)))rows.push({name:US_METRIC[metric.label.trim()]??metric.label,level:metric.value,change:metric.change??'-',up:metric.direction==='UP'?true:metric.direction==='DOWN'?false:null});
