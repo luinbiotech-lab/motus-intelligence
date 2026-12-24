@@ -14,7 +14,7 @@ test('availability notice is not headlined as a release (12/11 AWS What\'s New c
   assert.match(s!.headline, /이용 확대/);
   const event=synthesizeEvidenceBoundAIEvent({topicId:'aws',publisher:'Amazon AWS',sourceId:'aws-whats-new',title,link:'https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/',publishedAt:'2026-12-07T00:00:00Z',evidence,basis:'OFFICIAL_PAGE'});
   assert.ok(event && !/공개$/.test(event.headline), event?.headline);
-  assert.equal(aiHeadline(event!),'아마존웹서비스(AWS)의 Claude Sonnet 5.5 이용 확대, 실제 도입으로 이어질까');
+  assert.equal(aiHeadline(event!),'아마존웹서비스(AWS)의 앤트로픽 Claude Sonnet 5.5 이용 확대, 실제 도입으로 이어질까');
 });
 
 test('a real release sentence still reads 공개/발표', () => {
