@@ -1,22 +1,15 @@
 {
- "at": "2026-12-24T04:57:16.939Z",
+ "at": "2026-12-24T06:59:50.369Z",
  "measurementId": "G-YNMG66LK3L",
  "tag": {
   "home": {
    "url": "https://motusnova.blogspot.com/",
-   "status": 200,
-   "loader": true,
-   "config": true,
-   "present": true
+   "status": 429,
+   "loader": false,
+   "config": false,
+   "present": false
   },
-  "postPage": {
-   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
-   "status": 200,
-   "loader": true,
-   "config": true,
-   "present": true
-  },
-  "state": "PASS"
+  "state": "NOT_TESTED"
  },
  "api": {
   "state": "BLOCKED",
