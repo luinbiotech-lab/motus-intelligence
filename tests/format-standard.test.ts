@@ -22,6 +22,8 @@ export const ARTICLE_FORMATS=[
 ] as const;
 /** Workflows that hold Blogger credentials but never create an article (connection check, pages, fixes, reading). */
 export const NON_ARTICLE_WORKFLOWS=['motus-blogger-connection.yml','motus-blogger-privacy-page.yml','motus-existing-korea-close-title-correction.yml','motus-traffic-daily.yml',
+  // motus-link-fix.yml은 기존 글 61건의 원시 출처 링크만 고친다(새 글 없음, 본문·이미지 바이트 유지).
+  'motus-link-fix.yml',
   // ai-briefing.yml은 MOTUS가 아닌 별도 블로그 'LUIN AI 브리핑'(5013668238073353776, 코드에 고정·접근 검증)에만 쓰므로 MOTUS 기사 형식 기준 밖. liv-ledger.yml은 읽기 전용(조회수).
   'ai-briefing.yml','liv-ledger.yml'];
 

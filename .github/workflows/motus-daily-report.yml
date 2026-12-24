@@ -99,6 +99,8 @@ jobs:
               mkdir -p data
               for d in $DATES; do if git cat-file -e "origin/ops-data:data/operations/$d" 2>/dev/null; then git archive origin/ops-data "data/operations/$d" | tar -xf -; fi; done
               if git cat-file -e origin/ops-data:data/daily-report 2>/dev/null; then git archive origin/ops-data data/daily-report | tar -xf -; fi
+              # Read-only: the backfill revert refuses link-fixed posts (data/link-fix is never uploaded by this workflow).
+              if git cat-file -e origin/ops-data:data/link-fix 2>/dev/null; then git archive origin/ops-data data/link-fix | tar -xf -; fi
               exit 0
             fi
             sleep $((attempt * 5))
