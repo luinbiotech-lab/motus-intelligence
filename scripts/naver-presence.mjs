@@ -61,7 +61,8 @@ export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalT
 if(import.meta.url===`file://${process.argv[1]}`){
  const [dir]=process.argv.slice(2);
  try{const id=process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret=process.env.NAVER_SEARCH_CLIENT_SECRET?.trim();
- const webId=process.env.NAVER_WEBKR_CLIENT_ID?.trim()||id,webSecret=process.env.NAVER_WEBKR_CLIENT_SECRET?.trim()||secret;
+ const wid=process.env.NAVER_WEBKR_CLIENT_ID?.trim(),wsecret=process.env.NAVER_WEBKR_CLIENT_SECRET?.trim(),pair=Boolean(wid&&wsecret);
+ const webId=pair?wid:id,webSecret=pair?wsecret:secret;
  const r=await collect({id,secret,webId,webSecret});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
   const s=r.summary;console.log(`naver-presence: ${r.state} web exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} naver-blog ${s?.naverBlogFound??'-'}/${s?.blogMeasured??'-'} errors ${r.errors?.join(',')||'-'}`);
  }catch(e){console.log(`::warning title=Naver presence failed::${e.code??e.name??'ERROR'}`);}
