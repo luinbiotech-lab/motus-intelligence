@@ -93,6 +93,9 @@ jobs:
         env:
           NAVER_SEARCH_CLIENT_ID: ${{ secrets.NAVER_SEARCH_CLIENT_ID }}
           NAVER_SEARCH_CLIENT_SECRET: ${{ secrets.NAVER_SEARCH_CLIENT_SECRET }}
+          # Optional: a separate API Hub Application for 웹문서 (empty = the search key above).
+          NAVER_WEBKR_CLIENT_ID: ${{ secrets.NAVER_WEBKR_CLIENT_ID }}
+          NAVER_WEBKR_CLIENT_SECRET: ${{ secrets.NAVER_WEBKR_CLIENT_SECRET }}
         run: node scripts/naver-presence.mjs "data/traffic/$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:

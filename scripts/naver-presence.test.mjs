@@ -36,3 +36,9 @@ test('only the divine_calling blog itself counts as our Naver blog',()=>{
  assert.equal(isOurNaverPost({bloggerlink:'blog.naver.com/divine_calling'}),true);
  assert.equal(isOurNaverPost({link:'https://blog.naver.com/divine_calling2/1',bloggerlink:'blog.naver.com/divine_calling2'}),false);
 });
+test('a separate webkr key is used only for webkr',async()=>{
+ const seen={};const fetch=async(u,o)=>{if(u.includes('/feeds/'))return {ok:true,json:async()=>({feed:{entry:[{title:{$t:'t'},link:[{rel:'alternate',href:URL_A}]}]}})};
+  seen[u.includes('webkr')?'web':'blog']=o.headers['X-NCP-APIGW-API-KEY-ID'];return {ok:true,json:async()=>({items:[]})}};
+ await collect({id:'BLOG_ID',secret:'b',webId:'WEB_ID',webSecret:'w',fetch});
+ assert.deepEqual(seen,{web:'WEB_ID',blog:'BLOG_ID'});
+});
