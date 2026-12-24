@@ -73,5 +73,6 @@ test('ai: a sentence already quoted in the article is not repeated',()=>{
 test('restored articles are longer and still render',()=>{
   const hangul=(html:string)=>(html.split('data-section="related"')[0]!.replace(/<[^>]+>/g,' ').match(/[가-힣]/g)??[]).length;
   assert.ok(hangul(renderKoreaPressArticle(korea).html)>=530);
-  assert.ok(hangul(renderAIPressArticle(ai16).html)>=550);
+  // #196: 544 after 롯데이노베이트 (「보안 투자확대 수혜 및 데이터센터 성장성 가속화」, not an AI title) left the 'AI 관련' rating line.
+  assert.ok(hangul(renderAIPressArticle(ai16).html)>=540);
 });

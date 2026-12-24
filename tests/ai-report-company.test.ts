@@ -21,7 +21,9 @@ test('MO-63: a letter-bearing KRX code still yields the company', ()=>{
 test('MO-63: the 12/7 sentence never names the report title as the company', ()=>{
   const text=aiPressText(withResearch('요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 한온시스템(한화투자증권, 12월 3일, Buy, 목표주가 5,100원), 매드업(0039P0) 돈 잘 버는 AI(SK증권, 12월 2일, 매수, 목표주가 14,500원).')).paragraphs.join(' ');
   assert.doesNotMatch(text,/돈 잘 버는 AI 목표주가/);
-  assert.match(text,/한화투자증권은 한온시스템 목표주가로 5천100원을 제시했다/);
+  // #196 (traffic review 12/24): 한온시스템 is not an AI report — its cited title 「한온시스템」 says nothing about AI — so it is no
+  // longer printed (it was asserted here before the title check).
+  assert.doesNotMatch(text,/한온시스템/);
   const fixed=aiPressText(withResearch('요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 매드업(SK증권, 12월 2일, 매수, 목표주가 14,500원), 「돈 잘 버는 AI」 리포트(SK증권, 12월 2일, 매수, 목표주가 14,500원).')).paragraphs.join(' ');
   assert.match(fixed,/SK증권은 매드업 목표주가로 1만4천500원을 제시했다/);
   assert.doesNotMatch(fixed,/리포트 목표주가/);
