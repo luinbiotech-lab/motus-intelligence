@@ -22,9 +22,9 @@ import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate}
 import {loadNextSchedule} from './next-schedule.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
-import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pagePublishedDateDetail,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
+import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
 import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
-import {readFile,readdir} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {findPublishedTitle} from '../production/publication-operation.js';
 
@@ -74,6 +74,20 @@ const AI_CORROBORATION={veraRubinGoogleCloud:'https://cloud.google.com/blog/topi
 const NAVER={kospi:'https://m.stock.naver.com/api/index/KOSPI/basic',kosdaq:'https://m.stock.naver.com/api/index/KOSDAQ/basic',kospiHistory:'https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1',kosdaqHistory:'https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1',fx:'https://api.stock.naver.com/marketindex/exchange/FX_USDKRW',flow:'https://m.stock.naver.com/api/index/KOSPI/trend',kosdaqFlow:'https://m.stock.naver.com/api/index/KOSDAQ/trend',sector:'https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100',sectorClock:'https://m.stock.naver.com/api/index/KOSPI/basic',movers:'https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20'} as const;
 
 type Point=MarketSeriesPoint;
+/**
+ * Diagnostics (Clark M10 12/24, #196): a truncated copy of the first rejected OpenAI page, written only when the run sets
+ * MOTUS_AI_PAGE_SNAPSHOT_DIR (the production workflow points it at data/diagnostics/, uploaded with the gate artifact and
+ * never persisted to ops-data). Public page HTML only: the head of the page plus a window around the chosen date. Best effort.
+ */
+async function snapshotRejectedPage(pageId:string,url:string,html:string,offset:number,storeDate:string):Promise<void>{
+  const dir=process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR;if(!dir)return;
+  try{
+    const head=html.slice(0,14000),window=offset>=14000?`\n<!-- MOTUS snapshot: window around chosen date offset ${offset} -->\n`+html.slice(Math.max(14000,offset-3000),offset+3000):'';
+    const target=join(dir,storeDate);await mkdir(target,{recursive:true});
+    await writeFile(join(target,`ai-page-date-mismatch-${pageId.replace(/[^a-z0-9-]+/gi,'-')}.html`),`<!-- MOTUS snapshot of ${url} (${html.length} chars, truncated) -->\n${head}${window}`,'utf8');
+  }catch(error){console.error('AI_PAGE_SNAPSHOT_FAILED '+message(error))}
+}
+
 export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
  constructor(private readonly fetcher:typeof fetch=fetch,private readonly environment:NodeJS.ProcessEnv=process.env,private readonly koreaOfficial:KoreaOfficialSourceAdapter=new KrxBokOfficialSourceAdapter(fetcher,environment),private readonly twelveProvider:MarketTimeSeriesProvider=new TwelveDataTimeSeriesProvider(environment,fetcher),private readonly koreaSecondary:KoreaOfficialSourceAdapter=new YahooKoreaSecondarySourceAdapter(fetcher),private readonly operationsRoot:string=join(process.cwd(),'data','operations')){}
  pdfText?:PdfTextReader;
@@ -155,13 +169,20 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    const events:Array<NonNullable<ReturnType<typeof synthesizeKoreanAIEvent>>&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:boolean;richness:number}>=[];
    // Diagnostics (MOT-033): why each fetched candidate did or did not become an event; logged, never gated on.
    const candidateLog:Array<Record<string,unknown>>=[];
+   // Diagnostics (Clark M10 12/24, #196): the page-date choice and the first date candidates of every fetched page; logged, never gated on.
+   const pageDateLog:Array<Record<string,unknown>>=[];let snapshotTaken=false;
    for(const [index,{source,item}] of order.entries()){
     if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>event.publisher)).size>=2)break;
     const pageId='ai:page:'+(index+1);let title=item.title,publishedAt=item.publishedAt,evidence='',basis:AIEvidenceBasis|null=null,fallbackReason:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT'='PAGE_BLOCKED';
     try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
      if(!publishedAt&&pageDate)publishedAt=pageDate;
-     if(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,result:'DATE_MISMATCH'});continue}
+     const mismatch=Boolean(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)),dateDiagnostics=pageDateDiagnostics(html),feedDate=publishedAt&&Number.isFinite(Date.parse(publishedAt))?new Date(Date.parse(publishedAt)).toISOString():null;
+     const dateRecord={page:pageId,publisher:source.publisher,url:item.link,result:mismatch?'DATE_MISMATCH':pageDate?'PAGE_DATE_AGREES':'NO_PAGE_DATE',feedDate,pageDate,pageDateSource:dateDiagnostics.chosen?.source??null,pageDateOffset:dateDiagnostics.chosen?.offset??null,pageDateOffsetBasis:dateDiagnostics.chosen?.offsetBasis??null,htmlChars:html.length,dateCandidates:dateDiagnostics.candidates};
+     pageDateLog.push(dateRecord);
+     if(mismatch){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push(dateRecord);
+      if(!snapshotTaken&&source.id==='openai'){snapshotTaken=true;await snapshotRejectedPage(pageId,item.link,html,dateDiagnostics.chosen?.offset??-1,kstDate(at))}
+      continue}
      // A timestamped page field is the publisher's own statement of when the article went out; feed dates can
      // reflect a later edit, so they only stand in when the page has no structured timestamp.
      const fromPage=Boolean(pageDateDetail&&(pageDateDetail.structured||!item.publishedAt));if(fromPage)publishedAt=pageDate!;
@@ -186,6 +207,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
+   console.error('AI_PAGE_DATES '+JSON.stringify(pageDateLog));
    const synthesized=selectAIEvents(events,Date.parse(at));if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
    const corroboratingSources:NewsletterSourceLink[]=[];if(synthesized.some(item=>/베라 루빈/.test(item.topic))){try{const html=await this.text(AI_CORROBORATION.veraRubinGoogleCloud,'AI_INTELLIGENCE','ai:corroboration:google-cloud-vera-rubin',at,audit),plain=clean(html),lower=plain.toLowerCase();if(/vera\s+rubin/.test(lower)&&/a5x/.test(lower)){corroboratingSources.push(source('구글 클라우드 A5X·Vera Rubin 공식 발표',AI_CORROBORATION.veraRubinGoogleCloud,'Google Cloud'))}else throw new Error('AI_CORROBORATION_CONTENT_MISMATCH')}catch{}}
    const topics:VerifiedSearchTopic[]=synthesized.map(item=>({topicId:item.topicId,label:item.company,aliases:[item.publisher,item.topic],category:'AI_INTELLIGENCE',claimRefs:[item.link],sourceRefs:[item.link,...corroboratingSources.map(source=>source.url)],verificationStatus:'VERIFIED'})),searchContext=await collectPreRenderSearch(topics,at,this.environment),decision=buildAIEditorialDecision(synthesized,searchContext),observedDate=new Date(at).toISOString().slice(0,10),sources=dedupe([...decision.ordered.map(item=>source(item.company+' 공식 발표',item.link,item.publisher)),...corroboratingSources]);
