@@ -22,7 +22,7 @@ import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate}
 import {loadNextSchedule} from './next-schedule.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
-import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
+import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
 import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -79,14 +79,17 @@ type Point=MarketSeriesPoint;
  * MOTUS_AI_PAGE_SNAPSHOT_DIR (the production workflow points it at data/diagnostics/, uploaded with the gate artifact and
  * never persisted to ops-data). Public page HTML only: the head of the page plus a window around the chosen date. Best effort.
  */
-async function snapshotRejectedPage(pageId:string,url:string,html:string,offset:number,storeDate:string):Promise<void>{
-  const dir=process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR;if(!dir)return;
+async function snapshotRejectedPage(dir:string|undefined,pageId:string,url:string,html:string,offset:number,storeDate:string):Promise<void>{
+  if(!dir)return;
   try{
     const head=html.slice(0,14000),window=offset>=14000?`\n<!-- MOTUS snapshot: window around chosen date offset ${offset} -->\n`+html.slice(Math.max(14000,offset-3000),offset+3000):'';
     const target=join(dir,storeDate);await mkdir(target,{recursive:true});
     await writeFile(join(target,`ai-page-date-mismatch-${pageId.replace(/[^a-z0-9-]+/gi,'-')}.html`),`<!-- MOTUS snapshot of ${url} (${html.length} chars, truncated) -->\n${head}${window}`,'utf8');
   }catch(error){console.error('AI_PAGE_SNAPSHOT_FAILED '+message(error))}
 }
+
+/** Diagnostics must never change a run: a throw inside pageDateDiagnostics is logged and treated as no diagnostics. */
+function safePageDateDiagnostics(html:string):PageDateDiagnostics{try{return pageDateDiagnostics(html)}catch(error){console.error('AI_PAGE_DATES_DIAGNOSTICS_FAILED '+message(error));return {chosen:null,candidates:[]}}}
 
 export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
  constructor(private readonly fetcher:typeof fetch=fetch,private readonly environment:NodeJS.ProcessEnv=process.env,private readonly koreaOfficial:KoreaOfficialSourceAdapter=new KrxBokOfficialSourceAdapter(fetcher,environment),private readonly twelveProvider:MarketTimeSeriesProvider=new TwelveDataTimeSeriesProvider(environment,fetcher),private readonly koreaSecondary:KoreaOfficialSourceAdapter=new YahooKoreaSecondarySourceAdapter(fetcher),private readonly operationsRoot:string=join(process.cwd(),'data','operations')){}
@@ -177,11 +180,11 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
      if(!publishedAt&&pageDate)publishedAt=pageDate;
-     const mismatch=Boolean(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)),dateDiagnostics=pageDateDiagnostics(html),feedDate=publishedAt&&Number.isFinite(Date.parse(publishedAt))?new Date(Date.parse(publishedAt)).toISOString():null;
+     const mismatch=Boolean(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)),dateDiagnostics=safePageDateDiagnostics(html),feedDate=publishedAt&&Number.isFinite(Date.parse(publishedAt))?new Date(Date.parse(publishedAt)).toISOString():null;
      const dateRecord={page:pageId,publisher:source.publisher,url:item.link,result:mismatch?'DATE_MISMATCH':pageDate?'PAGE_DATE_AGREES':'NO_PAGE_DATE',feedDate,pageDate,pageDateSource:dateDiagnostics.chosen?.source??null,pageDateOffset:dateDiagnostics.chosen?.offset??null,pageDateOffsetBasis:dateDiagnostics.chosen?.offsetBasis??null,htmlChars:html.length,dateCandidates:dateDiagnostics.candidates};
      pageDateLog.push(dateRecord);
      if(mismatch){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push(dateRecord);
-      if(!snapshotTaken&&source.id==='openai'){snapshotTaken=true;await snapshotRejectedPage(pageId,item.link,html,dateDiagnostics.chosen?.offset??-1,kstDate(at))}
+      if(!snapshotTaken&&source.id==='openai'){snapshotTaken=true;await snapshotRejectedPage(this.environment.MOTUS_AI_PAGE_SNAPSHOT_DIR,pageId,item.link,html,dateDiagnostics.chosen?.offset??-1,kstDate(at))}
       continue}
      // A timestamped page field is the publisher's own statement of when the article went out; feed dates can
      // reflect a later edit, so they only stand in when the page has no structured timestamp.
