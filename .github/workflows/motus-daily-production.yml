@@ -73,6 +73,8 @@ jobs:
       MOTUS_LIVE_PUBLISH_ENABLED: 'false'
       MOTUS_PRODUCTION_RUN: 'true'
       MOTUS_COMMERCE_ENABLED: 'false'
+      # M10 12/24 (#196): first rejected OpenAI page (truncated public HTML) for the gate artifact only; not persisted.
+      MOTUS_AI_PAGE_SNAPSHOT_DIR: data/diagnostics/ai-pages
       TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
       KRX_AUTH_KEY: ${{ secrets.KRX_AUTH_KEY }}
       BOK_ECOS_API_KEY: ${{ secrets.BOK_ECOS_API_KEY }}
@@ -315,6 +317,7 @@ jobs:
             data/reports/daily/${{ env.RUN_DATE }}/
             data/operations/${{ env.RUN_DATE }}/weekly-monthly-feed-auto.json
             data/operations/${{ env.RUN_DATE }}/daily-status.md
+            data/diagnostics/
             !data/**/.publish-lock
           if-no-files-found: warn
           retention-days: 90

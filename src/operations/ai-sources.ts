@@ -103,6 +103,49 @@ export function pagePublishedDateDetail(html:string):{iso:string;structured:bool
   return null;
 }
 
+export type PageDateSource='meta'|'jsonld'|'time'|'text';
+export interface PageDateCandidate {source:PageDateSource;raw:string;iso:string|null;offset:number;inLink:boolean;block:'aside'|'footer'|'related'|null}
+export interface PageDateDiagnostics {chosen:{source:PageDateSource;raw:string;iso:string;offset:number;offsetBasis:'html'|'decoded'}|null;candidates:PageDateCandidate[]}
+
+const DATE_SCAN_LIMIT=60000;
+const PRINTED_DATE_SOURCE='\\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.? (\\d{1,2}), (20\\d{2})\\b';
+const isOpen=(scope:string,open:RegExp,close:RegExp)=>{let lastOpen=-1,lastClose=-1;for(const match of scope.matchAll(open))lastOpen=match.index!;for(const match of scope.matchAll(close))lastClose=match.index!;return lastOpen>lastClose};
+
+/**
+ * Diagnostics only (Clark M10 12/24, motus-intelligence#196): which date pagePublishedDateDetail chose, from which field
+ * and at what offset, and the first five date-like strings in the scanned head of the page with whether each sits in a
+ * link or an aside/footer/related block. It never changes the chosen date; it exists so a real run records the page
+ * structure behind an AI_PUBLICATION_DATE_MISMATCH. `block:'related'` is a heuristic: a class/id naming related,
+ * recommended or "more" content opened within the 3,000 characters before the date.
+ */
+export function pageDateDiagnostics(html:string):PageDateDiagnostics {
+  const head=html.slice(0,DATE_SCAN_LIMIT),found:Array<{source:PageDateSource;raw:string;offset:number}>=[];
+  const collect=(source:PageDateSource,pattern:RegExp,group=1)=>{for(const match of head.matchAll(pattern))found.push({source,raw:match[group]??match[0],offset:match.index!})};
+  collect('meta',/<meta\b[^>]*(?:property|name|itemprop)=["'](?:article:published_time|og:article:published_time|datePublished|publish[-_]?date|date)["'][^>]*content=["']([^"']+)["']/gi);
+  collect('meta',/<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["'](?:article:published_time|datePublished)["']/gi);
+  collect('jsonld',/\\?"datePublished\\?"\s*:\s*\\?"([^"\\]+)/gi);
+  collect('time',/<time\b[^>]*datetime=["']([^"']+)["']/gi);
+  collect('text',new RegExp(PRINTED_DATE_SOURCE,'g'),0);
+  const unique=new Map<string,typeof found[number]>();for(const item of found)if(!unique.has(item.source+':'+item.offset))unique.set(item.source+':'+item.offset,item);
+  const candidates=[...unique.values()].sort((a,b)=>a.offset-b.offset).slice(0,5).map(item=>{
+    const before=head.slice(0,item.offset),near=before.slice(-3000);
+    const parsed=item.source==='text'?Date.parse(item.raw.replace(/\.? (\d{1,2}), /,' $1, ')+' 12:00:00 UTC'):Date.parse(item.raw);
+    return {...item,iso:Number.isFinite(parsed)?new Date(parsed).toISOString():null,inLink:isOpen(before,/<a\b[^>]*href=/gi,/<\/a>/gi),
+      block:isOpen(before,/<aside\b/gi,/<\/aside>/gi)?'aside' as const:isOpen(before,/<footer\b/gi,/<\/footer>/gi)?'footer' as const:/(?:class|id)=["'][^"']*(?:related|recommend|more-stories|more-news|read-more)/i.test(near)?'related' as const:null};
+  });
+  const detail=pagePublishedDateDetail(html);if(!detail)return {chosen:null,candidates};
+  // Same order as pagePublishedDateDetail: the first pattern that yields a parseable date wins.
+  const order:Array<[PageDateSource,RegExp]>=[
+    ['meta',/<meta\b[^>]*(?:property|name|itemprop)=["'](?:article:published_time|og:article:published_time|datePublished|publish[-_]?date|date)["'][^>]*content=["']([^"']+)["']/i],
+    ['meta',/<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["'](?:article:published_time|datePublished)["']/i],
+    ['jsonld',/"datePublished"\s*:\s*"([^"]+)"/i],
+    ['time',/<time\b[^>]*datetime=["']([^"']+)["']/i],
+  ];
+  for(const [source,pattern] of order){const match=html.match(pattern),raw=match?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {chosen:{source,raw,iso:detail.iso,offset:match!.index!,offsetBasis:'html'},candidates}}
+  const decoded=decodeText(head),text=decoded.match(new RegExp(PRINTED_DATE_SOURCE)),raw=text?.[0]??'',offset=raw?head.indexOf(raw):-1;
+  return {chosen:{source:'text',raw,iso:detail.iso,offset:offset>=0?offset:text?.index??-1,offsetBasis:offset>=0?'html':'decoded'},candidates};
+}
+
 export function pageTitle(html:string):string {
   return decodeText(html.match(/<meta\b[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["']/i)?.[1]??html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]??'').replace(/\s*[|\\-–—]\s*(?:Anthropic|OpenAI|NVIDIA.*|Microsoft.*|AWS.*|Meta)\s*$/i,'').trim();
 }
