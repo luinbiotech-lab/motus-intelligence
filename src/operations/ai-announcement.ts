@@ -154,18 +154,29 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     // kept ('… Amazon Bedrock에서') unless it is a day or month ('on Monday') or the sentence is a regional rollout, where the place
     // matters and ai-correction adds it. 'in …' never counts as a platform.
     for(const match of sentence.matchAll(new RegExp(`(?<![\\w.+-])(?<!\\b(?:from|by) (?:[A-Z\\d][\\w.+-]* ){0,3})(${NAME_SRC})(?: from ${NAME_SRC})? (?:is|are) now (generally )?available(?: (?:on|through|via) (${NAME_SRC}))?`,'g'))){
+      // 2026-12-24: "Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock" kept only the name next
+      // to the verb; a name joined by 'and' right before it shares the same availability (kept in the sentence's order).
+      const joined=sentence.slice(0,match.index).match(new RegExp(`(?<![\\w.+-])(${NAME_SRC}),? and $`))?.[1],partner=joined?item(joined):null;
       const found=item(match[1]!);if(!found)continue;
       const raw=match[3]?.replace(/\.+$/,''),platform=raw&&!DAY_OR_MONTH.test(raw)&&!isRegionalRollout(sentence)&&!/\bRegions?\b/.test(sentence)?raw:null;
       const fact=`${josa(found.name,'은','는')} ${platform?`${platform}에서 `:''}이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`;
       // One availability fact per item; a later one replaces an earlier one only when it says more (정식, a platform).
-      const at=found.facts.findIndex(existing=>AVAILABLE_FACT.test(existing)),score=(text:string)=>(/정식으로/.test(text)?1:0)+(/에서 이제/.test(text)?1:0);
-      if(at<0)found.facts.push(fact);else if(score(fact)>score(found.facts[at]!))found.facts[at]=fact;else continue;
-      hit=true;
+      const score=(text:string)=>(/정식으로/.test(text)?1:0)+(/에서 이제/.test(text)?1:0);
+      for(const target of partner&&partner!==found?[partner,found]:[found]){
+        const own=fact.replace(new RegExp(`^${found.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}[은는] `),`${josa(target.name,'은','는')} `);
+        const at=target.facts.findIndex(existing=>AVAILABLE_FACT.test(existing));
+        if(at<0)target.facts.push(own);else if(score(own)>score(target.facts[at]!))target.facts[at]=own;else continue;
+        hit=true;
+      }
     }
     if(hit&&!used.includes(sentence))used.push(sentence);
   }
   const named=[...items.values()].filter(entry=>entry.facts.length||what.some(text=>text.includes(entry.name)));
   if(!what.length&&!named.length)return null;
+  // #196 (MOT-102 follow-up): where the data stays and how a regional rollout is served. Read only after an item was found, and
+  // printed after the item facts, so the availability headline and item checks are unchanged.
+  const located=locationFacts(all);
+  for(const {sentence} of located)if(!used.includes(sentence))used.push(sentence);
   const timed=named.find(entry=>entry.when);
   // 2026-12-11: "Claude Sonnet 5.5 … is now available in Japan" (AWS What's New) was headlined "AWS, Claude Sonnet 5.5 공개", as if AWS
   // had released the model. When the only thing said about the named items is that they are now available, it is wider availability.
@@ -174,19 +185,33 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   // the Gemini app") stays a release (review be2e86e: GPT-6, Gemini 5, Nova 3).
   const regional=isRegionalRollout(`${input.title} ${all.slice(0,3).join(' ')}`);
   const onlyAvailable=regional&&!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
-  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
+  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${shareLead(named.slice(0,3).map(entry=>entry.name)).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
   const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
   const facts:string[]=[];
   if(what.length)facts.push(`이번 발표에서 ${what.map((text,i,list)=>i<list.length-1?text:josa(text,'을','를')).join(', ')} 내놓았다.`);
   if(purpose)facts.push(`${josa(purpose,'을','를')} 돕는 기능이다.`);
   for(const entry of named)facts.push(...entry.facts);
+  // 2026-12-24 AI 글: "Claude Fable 5.2는 이제 이용할 수 있다. Claude Mythos 5.2는 이제 이용할 수 있다." — consecutive availability
+  // facts with the same predicate are one sentence ("Claude Fable 5.2와 Mythos 5.2는 이제 이용할 수 있다.").
+  const merged=mergeAvailability(facts);facts.length=0;facts.push(...merged,...located.map(entry=>entry.fact));
   const openItems=named.filter(entry=>entry.open).map(entry=>entry.name),watchParts=[openItems.length?`${openItems.join('·')}의 실제 공개 범위`:'',timed?`${timed.name}의 출시 일정`:''].filter(Boolean);
   return {what,items:named,purpose,headline,facts,watch:watchParts.length?`${josa(watchParts.map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' '),'을','를')} 확인할 필요가 있다.`:null,sources:used};
 }
 
+/** 'Claude Fable 5.2', 'Claude Mythos 5.2' → 'Claude Fable 5.2', 'Mythos 5.2': a family word shared by every name is written once (12/24). */
+export function shareLead(names:string[]):string[] {
+  const first=names[0]?.split(' ')[0];
+  if(names.length<2||!first||!names.every(name=>name.startsWith(`${first} `)&&name.split(' ').length>2))return names;
+  // 'Llama 4 Scout', 'Llama 4 Maverick' would leave '4 Maverick' (a bare number as a name): keep the full names (review 7a62604).
+  if(names.slice(1).some(name=>/^\d/.test(name.slice(first.length+1))))return names;
+  return names.map((name,i)=>i===0?name:name.slice(first.length+1));
+}
 /** Announcement wording in the title or the opening sentences: the post is a release, not a rollout notice (#210). */
 export function hasAnnounceVerb(title:string,sentences:string[]):boolean {
-  return /^(?:introducing|announcing|meet|launching)\b/i.test(title.trim())||sentences.some(sentence=>/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
+  // 2026-12-24: "We're excited to announce that Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock
+  // with EU cross-Region inference" announces availability, not a release: AWS was headlined as releasing Anthropic's model.
+  const availabilityOnly=(sentence:string)=>/\bannounc\w* (?:that\b.*\b(?:is|are) now (?:generally )?available\b|the (?:general )?availability of\b)/i.test(sentence)&&!/\b(?:unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*)\b/i.test(sentence);
+  return /^(?:introducing|announcing|meet|launching)\b/i.test(title.trim())||sentences.some(sentence=>!availabilityOnly(sentence)&&/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
 }
 /** A rollout to more places (a region, GovCloud, cross-Region), as opposed to a first-party general availability (#210). */
 export function isRegionalRollout(text:string):boolean {return /\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(text)}
@@ -195,4 +220,77 @@ const ROLLOUT_PLACES:Record<string,string>={Japan:'일본',Korea:'한국',India:
 export function rolloutPlace(text:string):string|null {
   const match=text.match(new RegExp(`\\b(?:available|expand\\w*) (?:in|to) (${Object.keys(ROLLOUT_PLACES).join('|')})\\b`,'i'));
   return match?Object.entries(ROLLOUT_PLACES).find(([name])=>name.toLowerCase()===match[1]!.toLowerCase())?.[1]??null:null;
+}
+
+/** Consecutive '<name>은/는 <same predicate>' availability facts joined into one: 'A와 B는 AWS에서 이제 이용할 수 있다.' (12/24). */
+export function mergeAvailability(facts:string[]):string[] {
+  const out:string[]=[];
+  // A subject already joined by 와/과 ('Claude Fable 5.2와 Mythos 5.2') is a merged sentence: left alone, so the merge is idempotent.
+  const parse=(fact:string)=>{const m=fact.match(/^(.+?)[은는] ((?:[^ ]+(?: [^ ]+){0,3}에서 )?이제 (?:정식으로 )?이용할 수 있다\.)$/);return m&&!/[와과] /.test(m[1]!)?{name:m[1]!,rest:m[2]!}:null};
+  for(let i=0;i<facts.length;){
+    const head=parse(facts[i]!);
+    if(!head){out.push(facts[i]!);i++;continue}
+    const names=[head.name];let j=i+1;
+    for(;j<facts.length;j++){const next=parse(facts[j]!);if(!next||next.rest!==head.rest)break;names.push(next.name)}
+    if(names.length===1){out.push(facts[i]!);i++;continue}
+    const shared=shareLead(names);
+    const subject=shared.map((name,k)=>k<shared.length-1?josa(name,'과','와'):name).join(' ');
+    out.push(`${josa(subject,'은','는')} ${head.rest}`);i=j;
+  }
+  return out;
+}
+
+/*
+ * #196 (MOT-102 follow-up): two recurring sentences of cloud availability notices were dropped, so the article said only
+ * "X는 이제 이용할 수 있다." (12/24: nothing said the models run in Europe). Real AWS What's New sentences (12/7, 12/24):
+ *   'Customers with European data residency requirements can now use these models at scale while keeping inference within Europe.'
+ *   'Customers in the Asia Pacific (Tokyo) and Asia Pacific (Osaka) Regions can route requests across Regions in Japan to keep data
+ *    processing in Japan while getting higher throughput.'
+ *   '… are now available on Amazon Bedrock with Europe (EU) geographic cross-Region inference.'
+ *   'Claude Sonnet 5.5 is now available in Japan through cross-Region inference on Amazon Bedrock.'
+ * Each is restated, never interpreted: the place and the platform are words of the sentence, and a sentence with a negation, a
+ * hedge, a condition or a future/plan word is not read at all (fail closed). One fact per kind per notice.
+ */
+const LOCATION_GUARD=/\b(?:not|no|never|cannot|can't|won't|will|would|may|might|could|should|plans?|planned|planning|expect\w*|intend\w*|soon|upcoming|coming|later|preview|if|unless|only|except)\b|n't\b/i;
+// 'EU' is one name everywhere in these facts (review of 8ff749d): 유럽연합(EU); AWS's 'Europe (EU)' geography is 유럽(EU).
+const EU_KO='유럽연합(EU)';
+const RESIDENT_ADJ:Record<string,string>={European:'유럽',EU:EU_KO,Japanese:'일본',Korean:'한국',Indian:'인도',Canadian:'캐나다',Australian:'호주',Brazilian:'브라질',German:'독일',French:'프랑스',British:'영국',UK:'영국',Swiss:'스위스'};
+const REGION_AREA:Record<string,string>={'Asia Pacific':'아시아·태평양',Europe:'유럽'};
+const REGION_CITY:Record<string,string>={Tokyo:'도쿄',Osaka:'오사카',Seoul:'서울',Singapore:'싱가포르',Sydney:'시드니',Mumbai:'뭄바이',Frankfurt:'프랑크푸르트',Ireland:'아일랜드',London:'런던',Paris:'파리',Stockholm:'스톡홀름',Milan:'밀라노',Spain:'스페인',Zurich:'취리히'};
+const LOCATION_PLACES:Record<string,string>={...ROLLOUT_PLACES,'the EU':EU_KO};
+const CRIS_PLACES:Record<string,string>={...LOCATION_PLACES,'Europe (EU)':'유럽(EU)',EU:EU_KO,US:'미국'};
+const alt=(keys:string[])=>keys.sort((a,b)=>b.length-a.length).map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+/** 'Asia Pacific (Tokyo) and Asia Pacific (Osaka)' → '아시아·태평양(도쿄·오사카)'; null when any part is not in the lists. */
+function regionList(text:string):string|null {
+  const parts=text.split(/,\s*(?:and\s+)?|\s+and\s+/).map(part=>part.trim().match(/^(.+?) \((.+)\)$/));
+  if(!parts.length||parts.some(part=>!part||!REGION_AREA[part[1]!]||!REGION_CITY[part[2]!]))return null;
+  const areas=[...new Set(parts.map(part=>REGION_AREA[part![1]!]!))];
+  return areas.length===1?`${areas[0]}(${parts.map(part=>REGION_CITY[part![2]!]).join('·')})`:parts.map(part=>`${REGION_AREA[part![1]!]}(${REGION_CITY[part![2]!]})`).join('·');
+}
+/** Data-locality and cross-Region inference facts, each with the English sentence it restates. */
+export function locationFacts(sentences:string[]):Array<{fact:string;sentence:string}> {
+  const out:Array<{fact:string;sentence:string;kind:'residency'|'cris'}>=[],places=alt(Object.keys(LOCATION_PLACES));
+  const residency=new RegExp(`^Customers(?: with (${alt(Object.keys(RESIDENT_ADJ))}) data residency requirements| in the (.+?) Regions?)? can (?:now )?[a-z][^.]*? (?:while keeping|to keep|and keep|keeping) (inference|data processing|their data|data) (?:within|in) (${places})(?=,| while| and|\\.?$)`);
+  const cris=new RegExp(`\\b(?:is|are) now (?:generally )?available (?:on (${NAME_SRC}) with (${alt(Object.keys(CRIS_PLACES))}) (?:geographic )?cross-Region inference|in (${alt(Object.keys(CRIS_PLACES))}) through (?:geographic )?cross-Region inference on (${NAME_SRC}))(?=[.,]|$)`);
+  for(const sentence of sentences){
+    // Boilerplate that repeats the title ('Discover more about what's new at AWS with …') is not the notice's own statement.
+    if(LOCATION_GUARD.test(sentence)||/^Discover more\b/.test(sentence))continue;
+    const r=out.some(entry=>entry.kind==='residency')?null:sentence.match(residency);
+    if(r){
+      const place=LOCATION_PLACES[Object.keys(LOCATION_PLACES).find(key=>key.toLowerCase()===r[4]!.toLowerCase())!]!;
+      // A named region that is not in the lists is not widened to every customer (review of 8ff749d): the sentence is skipped.
+      const regions=r[2]?regionList(r[2]):null;if(r[2]&&!regions)continue;
+      const who=r[1]?`${RESIDENT_ADJ[r[1]]} 데이터 보관 요건이 있는 고객은`:regions?`${regions} 리전의 고객은`:'고객은';
+      // inference / data processing are processed there; data kept there is stored there (보관), not processed.
+      const fact=r[3]==='inference'?`추론을 ${place} 안에서 처리할 수 있다.`:r[3]==='data processing'?`데이터를 ${place} 안에서 처리할 수 있다.`:`데이터를 ${place} 안에 보관할 수 있다.`;
+      out.push({fact:`${who} ${fact}`,sentence,kind:'residency'});continue;
+    }
+    const c=out.some(entry=>entry.kind==='cris')?null:sentence.match(cris);
+    if(c){
+      const platform=(c[1]??c[4])!.replace(/\.+$/,''),place=CRIS_PLACES[(c[2]??c[3])!]!;
+      if(DAY_OR_MONTH.test(platform))continue;
+      out.push({fact:`제공 방식은 ${platform}의 ${place} 교차 리전 추론(cross-Region inference)이다.`,sentence,kind:'cris'});
+    }
+  }
+  return out.map(({fact,sentence})=>({fact,sentence}));
 }

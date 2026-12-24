@@ -31,3 +31,19 @@ test('bing backlog: a failed submit masks the key and records nothing as sent', 
   const r=await run({key:'SECRET',ledger:{},fetch:fake(2,10,calls,false)});
   assert.equal(r.state,'FAILED');assert.deepEqual(r.submitted,[]);assert.ok(!r.detail!.includes('SECRET'));assert.equal(r.pending,2);
 });
+test('bing backlog: re-sends a sent post whose sitemap lastmod is newer than its last send, new posts first', async () => {
+  const {run}=await load() as unknown as {run:(a:object)=>Promise<{state:string;submitted:string[];changed:number;resubmitted:number}>};
+  const lm=(i:number)=>i===0?'2026-12-24T09:00:00Z':i===1?'2026-12-20T00:00:00Z':'2026-12-24T09:00:00Z';
+  const xml=`<urlset>${[0,1,2,3].map(i=>`<url><loc>${S}2026/12/p${i}.html</loc><lastmod>${lm(i)}</lastmod></url>`).join('')}</urlset>`;
+  const calls:{url:string;body?:string|undefined}[]=[];
+  const f=(async(url:string,init?:{body?:string})=>{calls.push({url:String(url),body:init?.body});
+    if(String(url).endsWith('sitemap.xml'))return new Response(index);
+    if(String(url).includes('sitemap.xml?page='))return new Response(xml);
+    if(String(url).includes('GetUrlSubmissionQuota'))return new Response(JSON.stringify({d:{DailyQuota:3}}));
+    return new Response('{"d":null}');}) as unknown as typeof fetch;
+  // p0 sent before the cutoff (legacy) and changed after → re-send; p1 sent, unchanged → skip; p2 sent after its lastmod → skip; p3 new.
+  const ledger={submitted:[`${S}2026/12/p0.html`,`${S}2026/12/p1.html`,`${S}2026/12/p2.html`],sentAt:{[`${S}2026/12/p2.html`]:'2026-12-24T10:00:00Z'}};
+  const r=await run({key:'K',ledger,fetch:f});
+  assert.equal(r.state,'SUBMITTED');assert.deepEqual(r.submitted,[`${S}2026/12/p3.html`,`${S}2026/12/p0.html`]);
+  assert.equal(r.changed,1);assert.equal(r.resubmitted,1);
+});

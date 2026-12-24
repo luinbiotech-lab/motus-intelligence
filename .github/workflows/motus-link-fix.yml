@@ -1,0 +1,147 @@
+name: MOTUS Link Fix (old posts)
+
+# #196 follow-up, owner approval 2026-12-24 ("61편 링크 수정해"): the raw data-endpoint source links of the 61 old
+# editorial-article-4q posts (config/link-fix.json) are fixed in place; body, length and images stay byte for byte.
+# Dispatch only (no schedule): the operator times each run around production and the republish runs.
+# One run = at most one PATCH: execute the post planned by an earlier run (its backup is already on ops-data),
+# then back up and plan the next one. The CLI enforces 10 LINKFIXED per KST day, 30+ minutes between them, and stops
+# the day on any HOLD or FAILED. Records: data/link-fix/ on ops-data.
+# Records live in data/link-fix/ (not data/daily-report/, which motus-daily-report.yml re-uploads; review B1).
+# A FAILED post is never retried or restored automatically: compare the live post with data/link-fix/<postId>/
+# original.json and proposed.html on ops-data, then revert (revert_post_id) or restore by an owner-approved manual step.
+on:
+  workflow_dispatch:
+    inputs:
+      revert_post_id:
+        description: Restore the backed-up original body of one link-fixed post (numeric post id); empty = normal run
+        required: false
+        type: string
+      force_revert:
+        description: With revert_post_id, restore original.json even if the live body changed after the link fix (those later changes are lost)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: motus-link-fix
+  cancel-in-progress: false
+
+jobs:
+  link-fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Hydrate the link-fix ledger from ops-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if git fetch origin ops-data:refs/remotes/origin/ops-data; then
+              mkdir -p data/link-fix
+              if git cat-file -e origin/ops-data:data/link-fix 2>/dev/null; then git archive origin/ops-data data/link-fix | tar -xf -; fi
+              # The CLI refuses to run without this marker: an unhydrated ledger would forget the limits.
+              git rev-parse origin/ops-data > data/.ops-data-hydrated
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo '::error title=ops-data unavailable::link fix not attempted'; exit 1
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run build
+      - name: Mark the upload root
+        if: always()
+        run: mkdir -p data && echo link-fix > data/.link-fix-bundle
+      - name: Link fix (one post at most)
+        shell: bash
+        env:
+          REVERT: ${{ inputs.revert_post_id }}
+          FORCE: ${{ inputs.force_revert }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          set -uo pipefail
+          flags=()
+          if [[ -n "$REVERT" ]]; then
+            [[ "$REVERT" =~ ^[0-9]+$ ]] || { echo '::error::numeric post id required'; exit 1; }
+            flags=(--revert "$REVERT"); [[ "$FORCE" == "true" ]] && flags+=(--force)
+          fi
+          code=0; out=$(node dist/src/motus-link-fix-cli.js "${flags[@]}") || code=$?
+          echo "$out"
+          { echo "### MOTUS link fix"; echo '```'; echo "$out" | tail -1 | cut -c1-2000; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - name: Upload link-fix record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motus-link-fix-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/link-fix/
+            data/.link-fix-bundle
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Upload ops-data merge tool
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motus-link-fix-tool-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/src/ops-data-merge-cli.js
+            dist/src/production/ops-data-merge.js
+            dist/src/production/run-record.js
+          if-no-files-found: error
+          retention-days: 7
+
+  persist-link-fix:
+    if: ${{ !cancelled() && needs.link-fix.result != 'skipped' }}
+    needs: link-fix
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: ops-data, fetch-depth: 0, path: ops-data}
+      - uses: actions/download-artifact@v4
+        with:
+          name: motus-link-fix-${{ github.run_id }}-${{ github.run_attempt }}
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: motus-link-fix-tool-${{ github.run_id }}-${{ github.run_attempt }}
+          path: persist-tool
+      - name: Merge the link-fix record into ops-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f bundle/.link-fix-bundle
+          [[ -d bundle/link-fix ]] || { echo 'no link-fix record'; exit 0; }
+          echo '{"type":"module"}' > persist-tool/package.json
+          git -C ops-data config user.name 'motus-operations-bot'
+          git -C ops-data config user.email 'actions@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git -C ops-data fetch origin ops-data
+            git -C ops-data reset --hard origin/ops-data
+            mkdir -p ops-data/data
+            node persist-tool/ops-data-merge-cli.js bundle ops-data/data
+            if grep -RIlE -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|BLOGGER_(CLIENT_SECRET|REFRESH_TOKEN)=' ops-data/data/link-fix; then
+              echo '::error title=Secret scan failed::link-fix record contains credential material'; exit 1
+            fi
+            git -C ops-data add data
+            if git -C ops-data diff --cached --quiet; then echo 'ops-data already up to date'; exit 0; fi
+            git -C ops-data commit -q -m "ops: persist link fix ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}"
+            if git -C ops-data push origin HEAD:ops-data; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo '::error title=ops-data persistence failed::link-fix record was not persisted'; exit 1

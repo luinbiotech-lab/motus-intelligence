@@ -45,7 +45,7 @@ const plain=(text:string)=>politeEndings(text).length===0;
 export function buildNaverSummary(date:string,parts:NaverSummaryPart[]):NaverSummary{
   const order=['korea','us','ai'] as const,list=order.map(key=>parts.find(part=>part.category===key)).filter((part):part is NaverSummaryPart=>Boolean(part&&part.url&&part.keyPoints.length));
   if(!list.length)throw new Error('no published category with key points');
-  const day=sessionLabel(list,date),title=`${day} 증시 브리핑: ${list.slice(0,2).map(headline).map(text=>text.trim()).join(', ')}`.slice(0,80);
+  const day=sessionLabel(list,date),title=naverTitle(day,list.slice(0,2).map(headline).map(text=>text.trim()));
   // 2026-11-30 (MOT-058): the intro and tags name only the categories actually in the post; held categories are not promised.
   const has=(key:NaverSummaryPart['category'])=>list.some(part=>part.category===key),usDay=sessionOf(list.find(part=>part.category==='us'));
   const markets=has('korea')&&has('us')?'국내·미국 증시':has('korea')?'국내 증시':has('us')?'미국 증시':'',scope=[markets,has('ai')?'AI 관련':''].filter(Boolean).join('와 ')+' 흐름을';
@@ -98,3 +98,10 @@ export function selectEveningParts(units:PublishedCandidate[]):{anchor:Published
 }
 /** Phone copy text: title, tags and body in the order they are pasted into the Naver app. */
 export function phoneText(summary:NaverSummary):string{return ['[제목]',summary.title,'','[태그]',summary.tags.map(tag=>'#'+tag).join(' '),'','[대표 이미지] 링크를 열어 길게 눌러 저장',summary.imageUrl??'없음','','[본문]',summary.body,''].join('\n')}
+
+/** '<day> 증시 브리핑: A, B' within 80 characters; when both do not fit (MO-2 adds a cause to the Korea part), the first
+ * headline alone, so the second is never cut mid-word. */
+function naverTitle(day:string,parts:string[]):string {
+  const both=`${day} 증시 브리핑: ${parts.join(', ')}`;
+  return both.length<=80?both:`${day} 증시 브리핑: ${parts[0]??''}`.slice(0,80);
+}
