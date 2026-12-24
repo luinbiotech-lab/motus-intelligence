@@ -156,10 +156,10 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    for(const [index,{source,item}] of order.entries()){
     if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>event.publisher)).size>=2)break;
     const pageId='ai:page:'+(index+1);let title=item.title,publishedAt=item.publishedAt,evidence='',basis:AIEvidenceBasis|null=null,fallbackReason:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT'='PAGE_BLOCKED';
-    try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
+    try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html,item.publishedAt||undefined),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
      if(!publishedAt&&pageDate)publishedAt=pageDate;
-     if(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,result:'DATE_MISMATCH'});continue}
+     if(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,result:'DATE_MISMATCH',feedDate:publishedAt,pageDate});continue}
      // A timestamped page field is the publisher's own statement of when the article went out; feed dates can
      // reflect a later edit, so they only stand in when the page has no structured timestamp.
      const fromPage=Boolean(pageDateDetail&&(pageDateDetail.structured||!item.publishedAt));if(fromPage)publishedAt=pageDate!;

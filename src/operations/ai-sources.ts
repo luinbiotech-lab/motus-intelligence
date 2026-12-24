@@ -89,18 +89,32 @@ export function isNewsLike(title:string):boolean {return !NON_NEWS.test(title)}
 /** Publication date stated by the article page itself (meta, JSON-LD or <time>). */
 export function pagePublishedDate(html:string):string|null {return pagePublishedDateDetail(html)?.iso??null}
 
-/** Page publication date plus whether it came from a timestamped structured field (meta / JSON-LD / time) rather than a printed date-only line. */
-export function pagePublishedDateDetail(html:string):{iso:string;structured:boolean}|null {
-  const patterns=[
+const PRINTED_DATE=/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? (\d{1,2}), (20\d{2})\b/g;
+const printedDate=(match:RegExpMatchArray):{iso:string;structured:boolean}|null=>{const parsed=Date.parse(`${match[1]} ${match[2]}, ${match[3]} 12:00:00 UTC`);return Number.isFinite(parsed)?{iso:new Date(parsed).toISOString(),structured:false}:null};
+const timeDate=(raw:string|undefined):{iso:string;structured:boolean}|null=>raw&&Number.isFinite(Date.parse(raw))?{iso:new Date(Date.parse(raw)).toISOString(),structured:/T\d{2}:\d{2}/.test(raw)}:null;
+
+/**
+ * Page publication date plus whether it came from a timestamped structured field (meta / JSON-LD / time) rather than a printed date-only line.
+ *
+ * Meta and JSON-LD fields describe the article itself and decide alone. A `<time>` tag or a printed "Dec 21, 2026" line
+ * may instead belong to a related-article card: since 12/1 OpenAI article pages carry no published_time meta, print the
+ * article date as text and list related posts with their own dates, so the first weak date on the page was a related
+ * post's and every OpenAI page was rejected as AI_PUBLICATION_DATE_MISMATCH (Clark M10 12/24). Given the feed date, a weak
+ * date on the page that agrees with it is preferred; only a page with no agreeing date still reports its first weak date.
+ */
+export function pagePublishedDateDetail(html:string,feedDate?:string):{iso:string;structured:boolean}|null {
+  const strong=[
     /<meta\b[^>]*(?:property|name|itemprop)=["'](?:article:published_time|og:article:published_time|datePublished|publish[-_]?date|date)["'][^>]*content=["']([^"']+)["']/i,
     /<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["'](?:article:published_time|datePublished)["']/i,
     /"datePublished"\s*:\s*"([^"]+)"/i,
-    /<time\b[^>]*datetime=["']([^"']+)["']/i,
   ];
-  for(const pattern of patterns){const raw=html.match(pattern)?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {iso:new Date(Date.parse(raw)).toISOString(),structured:/T\d{2}:\d{2}/.test(raw)}}
-  const text=decodeText(html.slice(0,60000)).match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? (\d{1,2}), (20\d{2})\b/);
-  if(text){const parsed=Date.parse(`${text[1]} ${text[2]}, ${text[3]} 12:00:00 UTC`);if(Number.isFinite(parsed))return {iso:new Date(parsed).toISOString(),structured:false}}
-  return null;
+  for(const pattern of strong){const found=timeDate(html.match(pattern)?.[1]);if(found)return found}
+  const times=[...html.matchAll(/<time\b[^>]*datetime=["']([^"']+)["']/gi)].map(match=>timeDate(match[1])).filter((value):value is {iso:string;structured:boolean}=>Boolean(value));
+  const firstPrinted=[...decodeText(html.slice(0,60000)).matchAll(PRINTED_DATE)].map(printedDate).find(Boolean)??null;
+  const first=times[0]??firstPrinted;
+  if(!feedDate||!Number.isFinite(Date.parse(feedDate))||!first||datesAgree(first.iso,feedDate))return first;
+  const printed=[...decodeText(html.slice(0,600000)).matchAll(PRINTED_DATE)].map(printedDate).filter((value):value is {iso:string;structured:boolean}=>Boolean(value));
+  return [...times,...printed].find(value=>datesAgree(value.iso,feedDate))??first;
 }
 
 export function pageTitle(html:string):string {
