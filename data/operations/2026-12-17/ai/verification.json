@@ -14,15 +14,13 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:c3a15e22cde20a21c2daa0e133cc10f665cf9c7484cb869b87626992b4069ef9",
+  "articleFingerprint": "sha256:a831f3d47593e42b363b39a1448a20c76e568678a42c941e27ea7a49f196e335",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-17T10:17:32.848Z",
-  "expiresAt": "2026-12-17T11:47:32.848Z",
+  "verifiedAt": "2026-12-24T14:05:00.129Z",
+  "expiresAt": "2026-12-24T15:35:00.129Z",
   "sourceAuditIds": [
-    "ai:page:10",
     "ai:page:2",
     "ai:page:3",
-    "ai:page:4",
     "ai:page:5",
     "ai:page:6",
     "ai:page:8",
@@ -62,7 +60,7 @@
     "nvidia-newsroom",
     "openai"
   ],
-  "sourceAuditFingerprint": "sha256:a93e43141c6c67fad6c816b94cf8d5b35ea4250ca6f3a3ae91bee65f85e293ea",
+  "sourceAuditFingerprint": "sha256:a2a9e62eb499033a1f7822759b7db52e9aecaf7d75e8953e3330b505bbbacf31",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
