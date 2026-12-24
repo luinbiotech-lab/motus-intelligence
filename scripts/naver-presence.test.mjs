@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {collect,isOurNaverPost,isOurs,presenceOf,summarize} from './naver-presence.mjs';
+import {OTHER_BLOGS,collect,isOurNaverPost,isOurs,presenceOf,summarize} from './naver-presence.mjs';
 const URL_A='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html';
 test('our exact post and any of our posts are found by rank, m. and ?m=1 variants included',()=>{
  const items=[{link:'https://news.example.com/a',title:'<b>코스피</b>'},{link:'https://m.motusnova.blogspot.com/2026/12/other.html'},{link:URL_A+'?m=1'}];
@@ -41,4 +41,13 @@ test('a separate webkr key is used only for webkr',async()=>{
   seen[u.includes('webkr')?'web':'blog']=o.headers['X-NCP-APIGW-API-KEY-ID'];return {ok:true,json:async()=>({items:[]})}};
  await collect({id:'BLOG_ID',secret:'b',webId:'WEB_ID',webSecret:'w',fetch});
  assert.deepEqual(seen,{web:'WEB_ID',blog:'BLOG_ID'});
+});
+test('another blog is measured against its own host and feed',async()=>{
+ const SPEC='https://spec-insight.blogspot.com/2026/12/a.html';const urls=[];
+ const fetch=async u=>{urls.push(u);if(u.includes('/feeds/'))return {ok:true,json:async()=>({feed:{entry:[{title:{$t:'t'},link:[{rel:'alternate',href:SPEC}]}]}})};
+  return {ok:true,json:async()=>({items:[{link:URL_A},{link:SPEC}]})}};
+ const r=await collect({id:'i',secret:'s',fetch,blog:OTHER_BLOGS.spec,limit:10});
+ assert.match(urls[0],/^https:\/\/spec-insight\.blogspot\.com\/feeds\/.*max-results=10/);
+ assert.equal(r.posts[0].exactRank,2);assert.equal(r.posts[0].siteRank,2);assert.equal(r.posts[0].blogSiteRank,2);
+ assert.equal(isOurs(URL_A,'spec-insight.blogspot.com'),false);
 });

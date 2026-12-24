@@ -13,12 +13,14 @@ const BLOG_API='https://naverapihub.apigw.ntruss.com/search/v1/blog';
 export const NAVER_BLOG='blog.naver.com/divine_calling';
 export const isOurNaverPost=item=>[item?.link,item?.bloggerlink].some(value=>new RegExp(`(^|//|\\s)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|\\?|$)`).test(String(value??'')));
 const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
-export const isOurs=link=>{try{const url=new URL(String(link));return url.hostname===HOST||url.hostname===`m.${HOST}`}catch{return false}};
+export const isOurs=(link,host=HOST)=>{try{const url=new URL(String(link));return url.hostname===host||url.hostname===`m.${host}`}catch{return false}};
+// 2026-12-24: the same measurement for the owner's other two Blogger sites (Naver Search Advisor registration of all three).
+export const OTHER_BLOGS={spec:'https://spec-insight.blogspot.com',ai:'https://luin-ai-briefing.blogspot.com'};
 export const samePost=(link,url)=>{try{const a=new URL(String(link)),b=new URL(String(url));return a.pathname===b.pathname}catch{return false}};
 // One title's result (other sites' titles/links are not kept: the persist secret scan must never trip on them): where (1-based) our exact post and any of our posts first appear in the top results.
-export function presenceOf(items,url){
+export function presenceOf(items,url,host=HOST){
  const list=(Array.isArray(items)?items:[]).map((item,index)=>({rank:index+1,link:String(item.link??''),title:strip(item.title)}));
- const ours=list.filter(item=>isOurs(item.link));
+ const ours=list.filter(item=>isOurs(item.link,host));
  return {exactRank:ours.find(item=>samePost(item.link,url))?.rank??null,siteRank:ours[0]?.rank??null,siteLinks:ours.map(item=>item.link),top3Hosts:list.slice(0,3).map(item=>{try{return new URL(item.link).hostname}catch{return null}})};
 }
 export function summarize(posts){
@@ -28,10 +30,11 @@ export function summarize(posts){
   blogMeasured:blog.length,naverBlogFound:blog.filter(post=>post.naverBlogRank).length};
 }
 // webkr needs its own API Hub Application (one API per Application), so it may use its own key; blog search keeps the old one.
-export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
+export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalThis.fetch,now=new Date(),limit=20,blog=BLOG}){
+ const host=new URL(blog).hostname;
  const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr+blog',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
  if(!id||!secret)return {...out,state:'NOT_CONFIGURED'};
- const feed=await fetch(`${BLOG}/feeds/posts/default?alt=json&max-results=${limit}`,{signal:AbortSignal.timeout(20000)});
+ const feed=await fetch(`${blog}/feeds/posts/default?alt=json&max-results=${limit}`,{signal:AbortSignal.timeout(20000)});
  if(!feed.ok)return {...out,state:'FAILED',errors:[`FEED_${feed.status}`]};
  const entries=((await feed.json())?.feed?.entry??[]).map(entry=>({title:entry.title?.$t??'',url:entry.link?.find(link=>link.rel==='alternate')?.href??'',published:entry.published?.$t??''})).filter(entry=>entry.title&&entry.url);
  const posts=[];
@@ -39,7 +42,7 @@ export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalT
   try{
    const response=await fetch(`${API}?query=${encodeURIComponent(entry.title)}&display=10`,{headers:{'X-NCP-APIGW-API-KEY-ID':webId,'X-NCP-APIGW-API-KEY':webSecret},signal:AbortSignal.timeout(20000)});
    if(!response.ok)posts.push({...entry,error:`HTTP_${response.status}`});
-   else{const body=await response.json();posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url)})}
+   else{const body=await response.json();posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url,host)})}
   }catch(error){posts.push({...entry,error:String(error?.name??'ERROR')})}
   // 2026-12-24 first run: the API Hub application answers 401 for webkr (only blog search is subscribed), so the blog
   // search is recorded too: does our Naver blog summary (or the article itself) show in the top 10 for the title?
@@ -49,7 +52,7 @@ export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalT
    if(!response.ok)post.blogError=`HTTP_${response.status}`;
    else{const items=(await response.json())?.items??[];
     post.naverBlogRank=items.findIndex(item=>isOurNaverPost(item))+1||null;
-    post.blogSiteRank=items.findIndex(item=>isOurs(item.link))+1||null}
+    post.blogSiteRank=items.findIndex(item=>isOurs(item.link,host))+1||null}
   }catch(error){posts.at(-1).blogError=String(error?.name??'ERROR')}
  }
  out.posts=posts;out.summary=summarize(posts);
@@ -63,7 +66,9 @@ if(import.meta.url===`file://${process.argv[1]}`){
  try{const id=process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret=process.env.NAVER_SEARCH_CLIENT_SECRET?.trim();
  const wid=process.env.NAVER_WEBKR_CLIENT_ID?.trim(),wsecret=process.env.NAVER_WEBKR_CLIENT_SECRET?.trim(),pair=Boolean(wid&&wsecret);
  const webId=pair?wid:id,webSecret=pair?wsecret:secret;
- const r=await collect({id,secret,webId,webSecret});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
+ const r=await collect({id,secret,webId,webSecret});
+ r.others={};for(const [key,blog] of Object.entries(OTHER_BLOGS)){try{const o=await collect({id,secret,webId,webSecret,blog,limit:10});r.others[key]={blog,state:o.state,summary:o.summary,errors:o.errors,posts:o.posts}}catch(e){r.others[key]={blog,state:'FAILED',errors:[String(e?.name??'ERROR')]}}}mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
   const s=r.summary;console.log(`naver-presence: ${r.state} web exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} naver-blog ${s?.naverBlogFound??'-'}/${s?.blogMeasured??'-'} errors ${r.errors?.join(',')||'-'}`);
+  for(const [key,o] of Object.entries(r.others??{}))console.log(`naver-presence ${key}: ${o.state} web site ${o.summary?.siteFound??'-'}/${o.summary?.measured??'-'} errors ${o.errors?.join(',')||'-'}`);
  }catch(e){console.log(`::warning title=Naver presence failed::${e.code??e.name??'ERROR'}`);}
 }
