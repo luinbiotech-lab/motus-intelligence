@@ -1,20 +1,26 @@
 {
- "state": "PARTIAL",
- "at": "2026-12-24T04:50:06.087Z",
+ "state": "MEASURED",
+ "at": "2026-12-24T05:03:45.703Z",
  "engine": "naver-webkr+blog",
  "daum": {
   "state": "BLOCKED",
   "reason": "NO_SEARCH_KEY"
  },
- "errors": [
-  "webkr:HTTP_401"
- ],
+ "errors": [],
  "posts": [
   {
    "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
    "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
    "published": "2026-12-24T13:03:24.547+09:00",
-   "error": "HTTP_401",
+   "total": 48,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "it.chosun.com",
+    "www.fortunekorea.co.kr",
+    "www.epnc.co.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -22,7 +28,15 @@
    "title": "12월 23일 뉴욕증시 마감, 3대 지수 상승…AMD 3.4% 하락",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
    "published": "2026-12-24T08:42:22.879+09:00",
-   "error": "HTTP_401",
+   "total": 2436,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.edaily.co.kr",
+    "finance.daum.net",
+    "stock.naver.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -30,7 +44,15 @@
    "title": "12월 23일 코스피 마감, 0.97% 올라 5,223.44…삼성전자 1.1% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
    "published": "2026-12-23T17:15:14.797+09:00",
-   "error": "HTTP_401",
+   "total": 20,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yroun.com",
+    "jupick.com",
+    "www.youtube.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -38,7 +60,15 @@
    "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
    "published": "2026-12-23T12:34:00.462+09:00",
-   "error": "HTTP_401",
+   "total": 5440,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.moneystorm.kr",
+    "www.news1.kr",
+    "www.greened.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -46,7 +76,15 @@
    "title": "12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락",
    "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
    "published": "2026-12-23T08:42:15.799+09:00",
-   "error": "HTTP_401",
+   "total": 36,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stock.naver.com",
+    "telemetr.io",
+    "www.edaily.co.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -54,7 +92,15 @@
    "title": "12월 22일 코스피 마감, 2.21% 급락 5,173.41…외국인 1조1천억 순매도",
    "url": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
    "published": "2026-12-22T17:12:39.000+09:00",
-   "error": "HTTP_401",
+   "total": 10,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.enewko.com",
+    "contents.premium.naver.com",
+    "contents.premium.naver.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -62,7 +108,15 @@
    "title": "오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
    "url": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
    "published": "2026-12-22T12:34:24.072+09:00",
-   "error": "HTTP_401",
+   "total": 110,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "jiinsi.com",
+    "www.unite.ai",
+    "home.imeritz.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -70,7 +124,15 @@
    "title": "12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
    "published": "2026-12-22T08:42:15.603+09:00",
-   "error": "HTTP_401",
+   "total": 63,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "sociology.dongguk.edu",
+    "www.dizzotv.com",
+    "contents.premium.naver.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -78,7 +140,15 @@
    "title": "12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
    "published": "2026-12-21T17:11:53.331+09:00",
-   "error": "HTTP_401",
+   "total": 28,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.trendwidget.app",
+    "www.seohakant.com",
+    "contents.premium.naver.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -86,7 +156,15 @@
    "title": "메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화",
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
    "published": "2026-12-21T14:41:17.864+09:00",
-   "error": "HTTP_401",
+   "total": 10813,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.thelec.kr",
+    "it.donga.com",
+    "it.donga.com"
+   ],
    "naverBlogRank": 1,
    "blogSiteRank": null
   },
@@ -94,7 +172,15 @@
    "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
    "published": "2026-12-20T17:43:17.000+09:00",
-   "error": "HTTP_401",
+   "total": 3331,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yna.co.kr",
+    "bbn.kiwoom.com",
+    "www.hanaw.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -102,7 +188,15 @@
    "title": "12월 18일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.9% 상승…테슬라 4.6% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
    "published": "2026-12-19T09:55:28.000+09:00",
-   "error": "HTTP_401",
+   "total": 289,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stockping.co.kr",
+    "namu.wiki",
+    "www.edaily.co.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -110,7 +204,15 @@
    "title": "12월 18일 코스피 마감, 0.06% 내려 5,150.48…삼성전자 0.5% 하락",
    "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
    "published": "2026-12-18T17:12:33.000+09:00",
-   "error": "HTTP_401",
+   "total": 50,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yna.co.kr",
+    "www.fntoday.co.kr",
+    "www.goodnews1.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -118,7 +220,15 @@
    "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
    "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
    "published": "2026-12-18T12:34:10.000+09:00",
-   "error": "HTTP_401",
+   "total": 3548,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.hankyung.com",
+    "biz.sbs.co.kr",
+    "www.asiatime.co.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -126,7 +236,15 @@
    "title": "12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
    "published": "2026-12-18T08:43:17.000+09:00",
-   "error": "HTTP_401",
+   "total": 505,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stockping.co.kr",
+    "on.edaily.co.kr",
+    "www.radioseoul1650.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -134,7 +252,15 @@
    "title": "12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
    "published": "2026-12-17T17:15:16.000+09:00",
-   "error": "HTTP_401",
+   "total": 15,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "contents.premium.naver.com",
+    "www.ant.wiki",
+    "newsepoch.co.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -142,7 +268,15 @@
    "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
    "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
    "published": "2026-12-17T12:34:04.000+09:00",
-   "error": "HTTP_401",
+   "total": 15912,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "archivlab.com",
+    "fandomfunnel.com",
+    "www.insurance-ai-lab.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -150,7 +284,15 @@
    "title": "12월 16일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.5% 상승…AMD 9.3% 급등",
    "url": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
    "published": "2026-12-17T08:42:41.000+09:00",
-   "error": "HTTP_401",
+   "total": 2298,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stockping.co.kr",
+    "t.me",
+    "t.me"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -158,7 +300,15 @@
    "title": "메타가 공개한 신규 AI 제품·기능, 구글 움직임까지 읽기",
    "url": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
    "published": "2026-12-16T17:34:09.000+09:00",
-   "error": "HTTP_401",
+   "total": 15572,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.kca.kr",
+    "www.aitimes.com",
+    "www.kongju.ac.kr"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   },
@@ -166,14 +316,22 @@
    "title": "12월 16일 코스피 마감, 0.59% 올라 5,039.69…삼성전자 1.3% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
    "published": "2026-12-16T17:12:26.000+09:00",
-   "error": "HTTP_401",
+   "total": 16,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "contents.premium.naver.com",
+    "nanoduck.tistory.com",
+    "www.kimprostory.com"
+   ],
    "naverBlogRank": null,
    "blogSiteRank": null
   }
  ],
  "summary": {
   "posts": 20,
-  "measured": 0,
+  "measured": 20,
   "exactFound": 0,
   "siteFound": 0,
   "blogMeasured": 20,
