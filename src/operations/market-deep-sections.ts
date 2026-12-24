@@ -330,7 +330,8 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
 }
 
 // A medical or surgical robot is not AI demand (2026-11-03: a kidney-stone surgical robot report reached the AI article).
-const AI_WORDS=/AI|인공지능|반도체|HBM|데이터센터|GPU|엔비디아|LLM|클라우드|전력기기|인터커넥트|휴머노이드|파운드리|메모리|서버|MLCC|FC ?BGA/;
+// #196: 'AI' counts only as its own Latin word ('AI 데이터센터', 'AI가'), never inside one ('MAINTAIN', 'RETAIL', 'CHAIN').
+const AI_WORDS=/(?<![A-Za-z])(?:AI|AIDC|GenAI)(?![A-Za-z])|인공지능|반도체|HBM|데이터센터|GPU|엔비디아|LLM|클라우드|전력기기|인터커넥트|휴머노이드|파운드리|메모리|서버|MLCC|FC ?BGA/;
 
 /** Ratings without a published summary, as one paragraph: who, which company, which rating and target, when. */
 function ratingList(reports:BrokerReport[]):DeepParagraph[]{
@@ -340,8 +341,21 @@ function ratingList(reports:BrokerReport[]):DeepParagraph[]{
   return [{text:`요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: ${items.join(', ')}.`,source:reportSource(reports[0]!)}];
 }
 
+/**
+ * #196 (traffic review 12/24: 한온시스템·GS건설 printed as 'AI 관련' reports): a rating with no summary has only its title as AI
+ * evidence, so the title's own subject must be AI. The company's name before its code does not count, and only the first clause
+ * does: 'GS건설(006360) 본업은 정상화 구간, AI DC로 커지는 성장 기대감' is about the core business; 'ESS/데이터센터 사업 다변화'
+ * (한온시스템) is a data-center business line, not AI. Kept: '아모텍(052710) AI 숫자는 탄탄 그 이상', '매드업(0039P0) 돈 잘 버는 AI'.
+ */
+const RATING_AI=/(?<![A-Za-z])(?:AI|AIDC|GenAI)(?![A-Za-z])|인공지능|HBM|GPU|엔비디아|LLM/;
+// A leading results tag is not the subject: '3Q26 Review : 나도 AI, 자회사도 AI' (11/13) is about '나도 AI' (review of 8ff749d).
+// Only at the very start of the subject: '삼성전자 4Q Preview: HBM3E 공급 확대' keeps 'Preview' in its first clause.
+const RESULTS_TAG=/^(?:\d?Q\d{0,4}|\dH\d{0,4}|FY\d{2,4})?\s*(?:\(P\)\s*)?(?:Review|Preview|리뷰|프리뷰)\s*[:：]\s*/i;
+export function aiRatingTitle(title:string):boolean {
+  const subject=title.replace(/^[^()]+?\((?:\d{6}|\d{5}[A-Z]|\d{4}[A-Z]\d)\)\s*/,'').replace(RESULTS_TAG,'');
+  return RATING_AI.test(subject.split(/[,，;:]|\s[-–—]\s/)[0]!);
+}
 /** AI article: AI bellwether moves on the latest U.S. session and broker research that names AI demand. */
-const AI_STRICT=/AI|인공지능|HBM|GPU|데이터센터|엔비디아|LLM/;
 const AI_ISSUE=/AI|인공지능|빅테크|알파벳|구글|마이크로소프트|\bMS\b|아마존|AWS|애저|Azure|메타(?!버스)|엔비디아|오라클|데이터센터|클라우드|설비투자|CapEx|반도체|HBM|GPU/;
 
 /**
@@ -399,7 +413,7 @@ export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;st
   const industry=(input.bundle?.industry??[]).filter(item=>AI_WORDS.test(item.title)&&!/daily|데일리|weekly|위클리/i.test(item.title)&&item.summary.length).slice(0,3);
   // PR #198: a rating with no summary says nothing about AI by itself, so it is listed only when the report's own title is
   // about AI (한온시스템 was listed as an 'AI 관련' report because a broad word such as 반도체·서버 matched).
-  const ratingOnly=companies.filter(report=>!report.summary.length&&AI_STRICT.test(report.title));
+  const ratingOnly=companies.filter(report=>!report.summary.length&&aiRatingTitle(report.title));
   if(digests.length||companies.some(report=>report.summary.length)||ratingOnly.length||industry.length){
     sections.push({key:'ai-broker-research',role:'broker',title:'증권가가 본 AI 산업',intro:'국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.',paragraphs:[
       ...digests.map(({item,brief})=>digestParagraph(item,brief)),

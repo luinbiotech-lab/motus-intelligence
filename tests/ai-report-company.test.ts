@@ -9,7 +9,8 @@ import type {AIIntelligenceDailyViewModel} from '../src/intelligence/daily-maste
 // 「돈 잘 버는 AI」 is the report title. The letter-bearing KRX code left the company null and the title stood in.
 const base=JSON.parse(readFileSync(new URL('../../tests/fixtures/ai-view-20261208.json',import.meta.url),'utf8')) as AIIntelligenceDailyViewModel;
 // PR #198: a rating line is printed only when its broker is cited, so the brokers named here are given sources.
-const cited=[{label:'한화투자증권 「한온시스템」',url:'https://example.com/hanwha',publisher:'한화투자증권'},{label:'SK증권 「돈 잘 버는 AI」',url:'https://example.com/sk',publisher:'SK증권'}];
+// #196 (review of 8ff749d): the cited title must also name the company, so the SK증권 label carries the real report title.
+const cited=[{label:'한화투자증권 「한온시스템」',url:'https://example.com/hanwha',publisher:'한화투자증권'},{label:'SK증권 「매드업(0039P0) 돈 잘 버는 AI」',url:'https://example.com/sk',publisher:'SK증권'}];
 const withResearch=(text:string)=>({...base,sources:[...base.sources,...cited],deepSections:[...(base.deepSections??[]).filter(item=>item.key!=='ai-broker-research'),{key:'ai-broker-research',title:'증권가',paragraphs:[{text}]}]}) as unknown as AIIntelligenceDailyViewModel;
 
 test('MO-63: a letter-bearing KRX code still yields the company', ()=>{
@@ -21,7 +22,9 @@ test('MO-63: a letter-bearing KRX code still yields the company', ()=>{
 test('MO-63: the 12/7 sentence never names the report title as the company', ()=>{
   const text=aiPressText(withResearch('요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 한온시스템(한화투자증권, 12월 3일, Buy, 목표주가 5,100원), 매드업(0039P0) 돈 잘 버는 AI(SK증권, 12월 2일, 매수, 목표주가 14,500원).')).paragraphs.join(' ');
   assert.doesNotMatch(text,/돈 잘 버는 AI 목표주가/);
-  assert.match(text,/한화투자증권은 한온시스템 목표주가로 5천100원을 제시했다/);
+  // #196 (traffic review 12/24): 한온시스템 is not an AI report — its cited title 「한온시스템」 says nothing about AI — so it is no
+  // longer printed (it was asserted here before the title check).
+  assert.doesNotMatch(text,/한온시스템/);
   const fixed=aiPressText(withResearch('요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: 매드업(SK증권, 12월 2일, 매수, 목표주가 14,500원), 「돈 잘 버는 AI」 리포트(SK증권, 12월 2일, 매수, 목표주가 14,500원).')).paragraphs.join(' ');
   assert.match(fixed,/SK증권은 매드업 목표주가로 1만4천500원을 제시했다/);
   assert.doesNotMatch(fixed,/리포트 목표주가/);
