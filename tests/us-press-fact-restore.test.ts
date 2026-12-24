@@ -33,13 +33,18 @@ const inject=(text:string,view:USMarketDailyViewModel=d18,label=MORNING)=>{const
   // The existing extras are removed so the injected line is the only candidate past the first two.
   return withSection(view,'us-causes',[...causes.paragraphs.filter(p=>!/칩 유출 의혹|달러인덱스|무역휴전/.test(p.text)),{text,source:label}])};
 test('an extra quote about the US session from the morning note is printed, with our own verb (control)', () => {
-  // 12/17 session: 마이크론 +7.24%, 나스닥 +4.14%.
-  assert.ok(all(inject('KB증권은 “마이크론 실적 발표 후 메모리주 강세, 나스닥 상승 견인”이라고 경계했다.')).includes('KB증권은 "마이크론 실적 발표 후 메모리주 강세, 나스닥 상승 견인"이라고 진단했다.'));
+  // 12/17 session: 마이크론 +7.24%, 나스닥 +4.14%, SOX +8.65%.
+  assert.ok(all(inject('KB증권은 “마이크론 7% 넘게 급등, 나스닥 상승 견인”이라고 경계했다.')).includes('KB증권은 "마이크론 7% 넘게 급등, 나스닥 상승 견인"이라고 진단했다.'));
+  assert.equal(usExtraQuote(d18,'KB증권은 "반도체주 강세 속 나스닥 상승"이라고 진단했다.'),'KB증권은 "반도체주 강세 속 나스닥 상승"이라고 진단했다.');
+  // 12/21 session (d22): the streak is checked against the closes, the 10-year move (+4bp) against the yield.
+  assert.ok(usExtraQuote(d22,'KB증권은 "3대 지수 4거래일 연속 상승하며 산타랠리 기대 증가"라고 진단했다.'));
+  assert.ok(usExtraQuote(d22,'KB증권은 "10년물 국채금리 상승에도 나스닥 상승"이라고 진단했다.'));
+  assert.ok(usExtraQuote(d22,'KB증권은 "필수소비재 2% 넘게 하락, 나스닥 강보합"이라고 진단했다.'));
   // 12/22 session (all down, AMD -5.80%): a line ending on a fall with no easing is 경계했다.
   assert.equal(usExtraQuote(d23,'KB증권은 "반도체 수출 규제 부담에 AMD 약세"라고 진단했다.'),'KB증권은 "반도체 수출 규제 부담에 AMD 약세"라고 경계했다.');
   assert.equal(usExtraQuote(d23,'KB증권은 "반도체 우려 완화에도 AMD 약세"라고 경계했다.'),'KB증권은 "반도체 우려 완화에도 AMD 약세"라고 진단했다.');
   // The same line from an older note is not an extra.
-  assert.doesNotMatch(all(inject('KB증권은 “마이크론 실적 발표 후 메모리주 강세, 나스닥 상승 견인”이라고 경계했다.',d18,{label:'KB증권 (12월 16일)'})),/마이크론 실적 발표 후/);
+  assert.doesNotMatch(all(inject('KB증권은 “마이크론 7% 넘게 급등, 나스닥 상승 견인”이라고 경계했다.',d18,{label:'KB증권 (12월 16일)'})),/마이크론 7% 넘게/);
 });
 test('re-review 5e8f590: every probe and the real 12/15 and 11/25 lines are refused', () => {
   const real=[
@@ -70,7 +75,23 @@ test('re-review 5e8f590: every probe and the real 12/15 and 11/25 lines are refu
   // of the first two slots through usCauseLine; filtering those base slots is the separate N2 follow-up.)
   for(const text of real)assert.ok(!all(inject(text)).includes(text.match(/“([^”]+)”/)![1]!.slice(0,14)),text);
   // '…라고 전망했다' is never an extra, even about a measured US stock.
-  assert.doesNotMatch(all(inject('KB증권은 “마이크론 실적 발표 후 메모리주 강세, 나스닥 상승 견인”이라고 전망했다.')),/마이크론 실적 발표 후/);
+  assert.doesNotMatch(all(inject('KB증권은 “마이크론 7% 넘게 급등, 나스닥 상승 견인”이라고 전망했다.')),/마이크론 7% 넘게/);
+});
+
+test('round 3 (bc21d6f): a claim belongs only to the subject right before it, and every claim must check', () => {
+  // 12/21 session (d22): 나스닥 +0.52%, 필수소비재 -2.11%, SOX -0.67%, 10-year +4bp, 3대 지수 4 sessions up, 포드 +5.40%;
+  // 엔비디아 is not in the day's data.
+  const probes=[
+    // B1: a claim attributed across other words, or to a subject not measured
+    '나스닥 상승 속 필수소비재 강세','3대 지수 상승 속 반도체주 강세','엔비디아 급등에 한미반도체 동반 강세','나스닥 상승에 브라질 증시도 강세','캐나다 증시도 강세 속 나스닥 상승',
+    // B1: rates checked against the measured 10-year move (+4bp is not 급등)
+    '국채금리 급등에 나스닥 하락','10년물 국채금리 급등','금리 하락에 나스닥 상승',
+    // B2: unsigned sizes and negations
+    '나스닥 9% 급등','포드 1% 상승','나스닥 상승 반납','반등 실패한 나스닥','나스닥 하락세 멈춰','필수소비재 낙폭 만회','나스닥 약세 탈출',
+    // N1: levels, milestones and streaks
+    '나스닥 25,000선 회복','다우 50,000선 돌파','Vistra 신고가 경신','3대 지수 7거래일 연속 상승',
+  ];
+  for(const body of probes)assert.equal(usExtraQuote(d22,`KB증권은 "${body}"라고 진단했다.`),null,body);
 });
 
 test('a broker line already quoted is not quoted again in the rates paragraph (12/23 KB)', () => {

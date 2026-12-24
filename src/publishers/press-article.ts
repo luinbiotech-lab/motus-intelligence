@@ -540,9 +540,10 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
  * - Provenance: a note dated the KST morning after the session (checked in usQuotes).
  * - Subject: the quote names a measured US index (3대 지수/뉴욕증시, 다우, S&P 500, 나스닥, 러셀, SOX), a stock in the day's
  *   movers, or a US megacap.
- * - Every direction claim (a direction word or a signed %) belongs to the nearest measured subject before it in the same
- *   clause and must match that subject's measured sign (a signed % also within 0.6%p). A claim with no measured owner, or
- *   about a megacap that is not in the day's data, drops the quote.
+ * - Every direction claim (a direction word, a streak or a signed %) belongs to the measured subject right before it, with
+ *   only a particle and the move's size in between, and must match that subject's sign (a size, signed or not, within
+ *   0.6%p; a streak against the closes; a rate move against the 10-year yield). Any claim without such an owner, a
+ *   negation ('반납', '실패') or a level/milestone claim ('25,000선', '돌파', '신고가') drops the quote.
  * - Refused outright: other markets and Korean names, currencies, forecasts and schedules, any day other than the session
  *   day and recap words, list markers and follow-on openings, and broken PDF spacing ('3 조 달러', 'S&P 500 의').
  * - The verb is ours, not the collector's: '경계했다' only when the quote ends on a fall or burden word and has no easing or
@@ -564,52 +565,83 @@ const US_MEGACAPS=['엔비디아','애플','마이크로소프트','알파벳','
 const US_MEGACAP_RE=new RegExp(US_MEGACAPS.map(usWord).join('|'),'g');
 const US_INDEX_SUBJECTS:Array<[string,RegExp]>=[
   ['trio',/3대 (?:대표)?지수|뉴욕 ?증시|미 증시|미국 ?(?:증시|주식시장|시장)|美 ?증시/g],
-  ['dow-jones',/다우(?!케미|듀폰)|\bDow\b/g],['sp500',/S&P ?500/g],['nasdaq',/나스닥|NASDAQ|Nasdaq/g],['russell-2000',/러셀/g],
-  ['sox',/SOX|필라델피아 반도체|필리 ?지수/g],
+  ['dow-jones',/다우(?!케미|듀폰)|\bDow\b/g],['sp500',/S&P ?500/g],['nasdaq',/나스닥|NASDAQ|Nasdaq/g],['russell-2000',/러셀(?: ?2000)?/g],
+  // Round 3 B1: '반도체주 강세' is a SOX claim; '한미반도체' is not '반도체' (word-bounded).
+  ['sox',new RegExp(`SOX|필라델피아 반도체지수|필라델피아 반도체|필리 ?지수|${usWord('반도체(?:주|업종)?')}`,'g')],
+  ['rate',/(?:미국 )?(?:10년물 )?국채 ?금리|10년물(?: 국채)?(?: 금리)?|국채 ?10년물?/g],
 ];
-const US_CLAIM=/[+\-−]\d+(?:\.\d+)?%|혼조|강보합|약보합|상승|급등|강세|반등|오름|올라|올랐|오른|상회|회복|신고가|최고|뛰었|치솟|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|최저|미끄러|부진/g;
-const US_CLAIM_DOWN=/^(?:-|−)|약보합|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|최저|미끄러|부진/;
+// A claim token: a streak, a signed %, or a direction word. '혼조' is checked against the day as a whole.
+const US_CLAIM=/\d+거래일 연속\s*(?:상승|하락)|[+\-−]\d+(?:\.\d+)?%|혼조|강보합|약보합|상승|급등|강세|반등|오름|올라|올랐|오른|상회|뛰었|치솟|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|미끄러|부진/g;
+const US_CLAIM_DOWN=/^(?:-|−)|약보합|하락|급락|약세|반락|내림|내려|내렸|내린|떨어|밀려|밀렸|하회|낙폭|미끄러|부진|연속\s*하락$/;
+// Between an owner and its claim only glue may stand: a particle, '약', and the move's own size ('엔비디아 약 6% 하락').
+const US_CLAIM_GLUE=/^(?:은|는|이|가|도)?\s*(?:약\s*)?(?:(\d+(?:\.\d+)?)%(?:대)?\s*(?:넘게|가까이|안팎|내외)?\s*)?$/;
+// Round 3 B2/N1: negations and level or milestone claims are not checked against anything, so they are refused.
+const US_EXTRA_UNCHECKED=/실패|반납|만회|꺾|벗어|끊|탈출|멈|\d[,\d]*선|돌파|회복|신고가|최고|최저/;
 const escRe=(text:string)=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-/** The extra quote, re-voiced with our verb, or null when it cannot be checked against the session's measured data. */
+/** Consecutive closes in one direction ending on the session, or null when the run reaches the start of the series. */
+function usStreak(view:USMarketDailyViewModel,key:string):{days:number;up:boolean}|null {
+  const c=view.marketHistory.series.find(item=>item.key===key)?.closes??[];if(c.length<3)return null;
+  const sign=Math.sign(c.at(-1)!-c.at(-2)!);if(!sign)return null;
+  let days=0;for(let i=c.length-1;i>0;i--){if(Math.sign(c[i]!-c[i-1]!)===sign)days++;else break}
+  return days>=c.length-1?null:{days,up:sign>0};
+}
+/**
+ * The extra quote, re-voiced with our verb, or null when any claim in it cannot be checked against the session's data.
+ * Round 3 (bc21d6f): a claim belongs only to the subject right before it (glue only in between), every claim needs one,
+ * sizes are checked whether signed or not, sectors and '반도체' are checked against the sector bars and SOX, a rate claim
+ * against the measured 10-year yield, and a streak against the closes.
+ */
 export function usExtraQuote(view:USMarketDailyViewModel,line:string):string|null {
   const body=line.match(/"([^"]+)"/)?.[1]??'',verb=line.match(/(\S+?)했다\.$/)?.[1]??'';
-  if(body.length<12||/전망/.test(verb)||US_EXTRA_LEAD.test(body)||US_EXTRA_REJECT.test(body)||US_EXTRA_PDF.test(body)||/\?$/.test(body))return null;
+  if(body.length<12||/전망/.test(verb)||US_EXTRA_LEAD.test(body)||US_EXTRA_REJECT.test(body)||US_EXTRA_PDF.test(body)||US_EXTRA_UNCHECKED.test(body)||/\?$/.test(body))return null;
   const day=Number(usSessionDate(view).slice(8,10));
   if([...body.matchAll(/(\d+)일/g)].some(m=>Number(m[1])!==day))return null;
-  const movers=usMovers(view),idx=usIndexes(view),sox=usSox(view),main=idx.filter(item=>item.key!=='russell-2000');
+  const movers=usMovers(view),idx=usIndexes(view),sox=usSox(view),main=idx.filter(item=>item.key!=='russell-2000'),rate=usRate(view),sectors=usSectors(view);
   // Korean company names in a '·' list must be US names we know (US megacaps or the day's movers): '대한항공·진에어' is not.
-  const known=new Set([...US_MEGACAPS,...movers.map(item=>item.name),'다우','나스닥','러셀']);
+  const known=new Set([...US_MEGACAPS,...movers.map(item=>item.name),'다우','나스닥','러셀',...sectors.map(item=>item.label)]);
   for(const m of body.matchAll(/([가-힣]{2,})·|·([가-힣]{2,})/g)){const name=(m[1]??m[2])!;if(![...known].some(k=>name===k||name.startsWith(k)))return null}
-  type Subject={at:number;end:number;measured:number|null|'trio';key:string};
-  const subjects:Subject[]=[];
+  // measured: one value per index/stock/sector (the trio has three); rate is in basis points; null means not measured.
+  type Subject={at:number;end:number;values:number[]|null;key:string};
+  const raw:Subject[]=[];
   for(const [key,re] of US_INDEX_SUBJECTS)for(const m of body.matchAll(re)){
-    const measured=key==='trio'?'trio':key==='sox'?sox?.change??null:idx.find(item=>item.key===key)?.change??null;
-    subjects.push({at:m.index!,end:m.index!+m[0].length,measured,key});
+    const values=key==='trio'?(main.length===3?main.map(i=>i.change):null):key==='sox'?(sox?[sox.change]:null):key==='rate'?(rate&&!/(?:기준|정책)/.test(body)?[rate.down?-rate.bp:rate.bp]:null):(()=>{const v=idx.find(item=>item.key===key);return v?[v.change]:null})();
+    raw.push({at:m.index!,end:m.index!+m[0].length,values,key});
   }
   for(const item of movers)for(const name of [item.name,item.ticker].filter(n=>n.length>=2))
-    for(const m of body.matchAll(new RegExp(usWord(escRe(name)),'g')))subjects.push({at:m.index!,end:m.index!+m[0].length,measured:item.change,key:item.ticker});
-  for(const m of body.matchAll(US_MEGACAP_RE))if(!subjects.some(s=>s.at<=m.index!&&m.index!<s.end))subjects.push({at:m.index!,end:m.index!+m[0].length,measured:null,key:m[0]});
+    for(const m of body.matchAll(new RegExp(usWord(escRe(name)),'g')))raw.push({at:m.index!,end:m.index!+m[0].length,values:[item.change],key:item.ticker});
+  for(const item of sectors)for(const m of body.matchAll(new RegExp(usWord(`${escRe(item.label)}(?:주|업종)?`),'g')))raw.push({at:m.index!,end:m.index!+m[0].length,values:[item.value],key:`sector:${item.label}`});
+  for(const m of body.matchAll(US_MEGACAP_RE))raw.push({at:m.index!,end:m.index!+m[0].length,values:null,key:m[0]});
+  // Overlapping matches ('필라델피아 반도체지수' and '반도체', 'AMD' twice) keep the longest.
+  const subjects=raw.sort((a,b)=>a.at-b.at||(b.end-b.at)-(a.end-a.at)).filter((s,k,list)=>!list.slice(0,k).some(o=>o.at<=s.at&&s.at<o.end));
   if(!subjects.length)return null;
-  subjects.sort((a,b)=>a.at-b.at);
-  // Clauses: a comma, semicolon, a spaced '&' ('S&P' is not one) or a sentence stop ('+11.8%' keeps its decimal point).
-  const bounds=[0,...[...body.matchAll(/[,;]|\s&\s|\.(?=\s|$)/g)].map(m=>m.index!+m[0].length),body.length+1];
-  const clauseOf=(at:number)=>bounds.findIndex((b,i)=>at>=b&&at<bounds[i+1]!);
+  let claims=0,rateChecked=false;
   for(const claim of body.matchAll(US_CLAIM)){
-    const at=claim.index!,c=clauseOf(at);
-    const before=subjects.filter(s=>s.end<=at&&clauseOf(s.at)===c);
-    const owner=before.at(-1);if(!owner)return null;
-    // '엔비디아·AMD 급락': subjects joined by '·'/'와'/'과' share the claim.
-    const owners=[owner];for(let k=before.length-2;k>=0;k--){const gap=body.slice(before[k]!.end,owners[0]!.at);if(/^\s*(?:·|와|과|및)\s*$/.test(gap))owners.unshift(before[k]!);else break}
-    const word=claim[0]!;
+    const at=claim.index!,word=claim[0]!;claims++;
+    if(word==='혼조'){if(main.length!==3||!main.some(i=>i.change>0)||!main.some(i=>i.change<0))return null;continue}
+    const owner=subjects.filter(s=>s.end<=at).at(-1);if(!owner)return null;
+    const glue=body.slice(owner.end,at).match(US_CLAIM_GLUE);if(!glue)return null;
+    // '엔비디아·AMD 급락': subjects joined by '·'/'와'/'과'/'및' share the claim.
+    const owners=[owner];
+    for(let k=subjects.indexOf(owner)-1;k>=0;k--){if(/^\s*(?:·|와|과|및)\s*$/.test(body.slice(subjects[k]!.end,owners[0]!.at)))owners.unshift(subjects[k]!);else break}
+    const down=US_CLAIM_DOWN.test(word),signed=word.match(/^[+\-−](\d+(?:\.\d+)?)%$/),size=signed?Number(signed[1]):glue[1]?Number(glue[1]):null;
+    const streak=word.match(/^(\d+)거래일 연속/);
     for(const s of owners){
-      if(word==='혼조'){if(s.measured!=='trio')continue;if(main.length!==3||!main.some(i=>i.change>0)||!main.some(i=>i.change<0))return null;continue}
-      const down=US_CLAIM_DOWN.test(word);
-      const signs=s.measured==='trio'?(main.length===3?main.map(i=>i.change):[]):s.measured===null?[]:[s.measured];
-      if(!signs.length||signs.some(v=>v===0||(v<0)!==down))return null;
-      const pct=word.match(/^[+\-−](\d+(?:\.\d+)?)%$/);
-      if(pct&&(signs.length!==1||Math.abs(Number(pct[1])-Math.abs(signs[0]!))>0.6))return null;
+      if(!s.values||!s.values.length)return null;
+      if(s.key==='rate'){
+        // A rate claim: direction of the measured 10-year move; '급등'/'급락' only for 10bp or more; no size is read.
+        if(size!==null||streak||s.values.some(v=>v===0||(v<0)!==down)||(/급/.test(word)&&Math.abs(s.values[0]!)<10))return null;
+        rateChecked=true;continue;
+      }
+      if(s.values.some(v=>v===0||(v<0)!==down))return null;
+      if(size!==null&&s.values.some(v=>Math.abs(size-Math.abs(v))>0.6))return null;
+      if(streak){
+        const keys=s.key==='trio'?['dow-jones','sp500','nasdaq']:['dow-jones','sp500','nasdaq','russell-2000'].includes(s.key)?[s.key]:[];
+        if(!keys.length||keys.some(key=>{const r=usStreak(view,key);return !r||r.days!==Number(streak[1])||r.up===down}))return null;
+      }
     }
   }
+  // Round 3 B1: a rate or Treasury line with a direction word is printed only when that direction was checked.
+  if(/금리|국채/.test(body)&&claims&&!rateChecked)return null;
   const caution=/(?:하락|급락|약세|부담|우려|경계|둔화|매도|낙폭|하회|반락|위축|악화|부진)$/.test(body)&&!/완화|반등|급등|강세|상승/.test(body);
   return line.replace(/\S+?했다\.$/,caution?'경계했다.':'진단했다.');
 }
