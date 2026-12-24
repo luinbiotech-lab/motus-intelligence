@@ -1,19 +1,17 @@
 {
-  "collectedAt": "2026-12-24T03:42:23.830Z",
-  "signalDate": null,
-  "provider": null,
-  "freshness": "NO_SEARCH_SIGNAL",
-  "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
-  "warnings": [
-    "NAVER_DATALAB:NAVER_DATALAB_HTTP_400:500"
-  ],
+  "collectedAt": "2026-12-24T07:51:43.948Z",
+  "signalDate": "2026-12-23",
+  "provider": "NAVER_DATALAB",
+  "freshness": "PREVIOUS_DAY_NAVER_SIGNAL",
+  "fallbackReason": null,
+  "warnings": [],
   "orderedTopicIds": [
     "us:index:nasdaq",
-    "us:index:sp500",
     "us:index:dow-jones",
+    "us:index:sp500",
     "us:10y"
   ],
-  "selectedSecondaryTopicId": null,
+  "selectedSecondaryTopicId": "us:index:dow-jones",
   "factsChanged": false,
   "gateOverride": false
 }
