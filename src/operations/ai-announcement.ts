@@ -187,6 +187,9 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   if(what.length)facts.push(`이번 발표에서 ${what.map((text,i,list)=>i<list.length-1?text:josa(text,'을','를')).join(', ')} 내놓았다.`);
   if(purpose)facts.push(`${josa(purpose,'을','를')} 돕는 기능이다.`);
   for(const entry of named)facts.push(...entry.facts);
+  // 2026-12-24 AI 글: "Claude Fable 5.2는 이제 이용할 수 있다. Claude Mythos 5.2는 이제 이용할 수 있다." — consecutive availability
+  // facts with the same predicate are one sentence ("Claude Fable 5.2와 Mythos 5.2는 이제 이용할 수 있다.").
+  const merged=mergeAvailability(facts);facts.length=0;facts.push(...merged);
   const openItems=named.filter(entry=>entry.open).map(entry=>entry.name),watchParts=[openItems.length?`${openItems.join('·')}의 실제 공개 범위`:'',timed?`${timed.name}의 출시 일정`:''].filter(Boolean);
   return {what,items:named,purpose,headline,facts,watch:watchParts.length?`${josa(watchParts.map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' '),'을','를')} 확인할 필요가 있다.`:null,sources:used};
 }
@@ -211,4 +214,21 @@ const ROLLOUT_PLACES:Record<string,string>={Japan:'일본',Korea:'한국',India:
 export function rolloutPlace(text:string):string|null {
   const match=text.match(new RegExp(`\\b(?:available|expand\\w*) (?:in|to) (${Object.keys(ROLLOUT_PLACES).join('|')})\\b`,'i'));
   return match?Object.entries(ROLLOUT_PLACES).find(([name])=>name.toLowerCase()===match[1]!.toLowerCase())?.[1]??null:null;
+}
+
+/** Consecutive '<name>은/는 <same predicate>' availability facts joined into one: 'A와 B는 AWS에서 이제 이용할 수 있다.' (12/24). */
+export function mergeAvailability(facts:string[]):string[] {
+  const out:string[]=[];
+  const parse=(fact:string)=>{const m=fact.match(/^(.+?)[은는] ((?:[^ ]+(?: [^ ]+){0,3}에서 )?이제 (?:정식으로 )?이용할 수 있다\.)$/);return m?{name:m[1]!,rest:m[2]!}:null};
+  for(let i=0;i<facts.length;){
+    const head=parse(facts[i]!);
+    if(!head){out.push(facts[i]!);i++;continue}
+    const names=[head.name];let j=i+1;
+    for(;j<facts.length;j++){const next=parse(facts[j]!);if(!next||next.rest!==head.rest)break;names.push(next.name)}
+    if(names.length===1){out.push(facts[i]!);i++;continue}
+    const shared=shareLead(names);
+    const subject=shared.map((name,k)=>k<shared.length-1?josa(name,'과','와'):name).join(' ');
+    out.push(`${josa(subject,'은','는')} ${head.rest}`);i=j;
+  }
+  return out;
 }
