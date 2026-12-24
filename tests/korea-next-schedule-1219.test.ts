@@ -41,7 +41,10 @@ test('two releases: different times are both dated; a schedule row from an insti
   assert.deepEqual(picked.map(item=>item.label),['영국 실업률 발표','미국 PPI 발표']);
   assert.equal(scheduleClosing(picked),'12월 15일(화) 오후 4시에는 영국 실업률 발표, 오후 10시 30분에는 미국 PPI 발표가 예정돼 있다.');
   const same=[{at:'2026-12-16T13:30:00.000Z',label:'미국 소매판매'},{at:'2026-12-16T13:30:00.000Z',label:'미국 PPI 발표'}];
-  assert.equal(scheduleClosing(same),'12월 16일(수) 오후 10시 30분에는 미국 소매판매와 미국 PPI 발표가 예정돼 있다.');
+  assert.equal(scheduleClosing(same),'12월 16일(수) 오후 10시 30분에는 미국 소매판매와 PPI 발표가 예정돼 있다.');
+  // 12/24 daily M5: the 12/23 article read '미국 PCE 물가와 미국 GDP 발표'.
+  assert.equal(scheduleClosing([{at:'2026-12-23T13:30:00.000Z',label:'미국 PCE 물가'},{at:'2026-12-23T13:30:00.000Z',label:'미국 GDP 발표'}]),'12월 23일(수) 오후 10시 30분에는 미국 PCE 물가와 GDP 발표가 예정돼 있다.');
+  assert.equal(scheduleClosing([{at:'2026-12-23T13:30:00.000Z',label:'미국 PCE 물가'},{at:'2026-12-23T13:30:00.000Z',label:'캐나다 GDP 발표'}]),'12월 23일(수) 오후 10시 30분에는 미국 PCE 물가와 캐나다 GDP 발표가 예정돼 있다.');
   assert.equal(kstWhen('2026-12-17T19:00:00.000Z'),'12월 18일(금) 오전 4시');
 });
 test('nothing in the window, no weekly evidence or a broken file means no closing (no filler)', () => {

@@ -199,3 +199,11 @@ test('MOT-099: the Korea press post carries the day\'s hero card as an image, an
   assert.doesNotMatch(foreign.html,/data-section="hero"/,'an image outside ops-data is never embedded');
   assert.doesNotMatch(renderKoreaPressArticle(view()).html,/data-section="hero"/,'no card rendered → no empty figure');
 });
+
+test('a broker report from the session day reads 이날, not 지난 N일 (12/24 daily M5, 12/23 article)',()=>{
+  const v=view();const session=(v.sessionDate??v.issueDate)!;
+  for(const section of v.deepSections??[])for(const p of section.paragraphs??[])if(p.report)p.report={...p.report,date:session};
+  const text=koreaPressText(v).stockParagraphs.join(' ');
+  assert.match(text,/iM증권은 이날 낸 현대차 보고서에서/);
+  assert.doesNotMatch(text,/지난 \d+일 낸/);
+});
