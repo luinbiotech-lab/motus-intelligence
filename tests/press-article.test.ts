@@ -56,7 +56,7 @@ test('the 11/30 close reads as a wire report: lead, index, flows, one complete q
   assert.match(t.stockParagraphs.join(' '),/관측 시각을 확인하지 못한 넥스트레이드 포함 시세 기준으로 삼성전기가 11\.57%, SK하이닉스가 11\.53% 올랐다\./);
   assert.doesNotMatch(t.stockParagraphs.join(' '),/\d+만[\d천]*원(?:에|으로|로)? ?마감|190,500|19만500원|123만8천원/);
   assert.match(t.stockParagraphs.join(' '),/iM증권은 지난 27일 낸 현대차 보고서에서 투자의견 '매수'와 목표주가 60만원을 제시했다\./);
-  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원 내렸다.');
+  assert.equal(t.fxParagraph,'원·달러 환율은 1,328.3원으로 전 거래일보다 9.2원(0.69%) 내렸다. 외국인 순매수 속에 원화도 강세를 보였다.');
   assert.deepEqual(t.keyPoints,['지수: KOSPI 5,221.17, KOSDAQ 736.55.','수급: 개인 -27,481억원, 외국인 +29,124억원, 기관 -10,205억원.','검색 1위 삼성전자 +6.37%(넥스트레이드 포함 시세, 관측 시각 미확인).']);
 });
 
@@ -198,4 +198,12 @@ test('MOT-099: the Korea press post carries the day\'s hero card as an image, an
   const foreign=renderKoreaPressArticle(view({heroImage:{...heroImage,url:'https://example.com/x.png'}} as Partial<KoreaMarketDailyViewModel>));
   assert.doesNotMatch(foreign.html,/data-section="hero"/,'an image outside ops-data is never embedded');
   assert.doesNotMatch(renderKoreaPressArticle(view()).html,/data-section="hero"/,'no card rendered → no empty figure');
+});
+
+test('a broker report from the session day reads 이날, not 지난 N일 (12/24 daily M5, 12/23 article)',()=>{
+  const v=view();const session=(v.sessionDate??v.issueDate)!;
+  for(const section of v.deepSections??[])for(const p of section.paragraphs??[])if(p.report)p.report={...p.report,date:session};
+  const text=koreaPressText(v).stockParagraphs.join(' ');
+  assert.match(text,/iM증권은 이날 낸 현대차 보고서에서/);
+  assert.doesNotMatch(text,/지난 \d+일 낸/);
 });

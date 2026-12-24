@@ -15,7 +15,7 @@ const ai16=load<AIIntelligenceDailyViewModel>('ai-view-20261216.json');
 
 test('korea: the intraday range follows the close when the lead did not tell the swing',()=>{
   const text=koreaPressText(korea).paragraphs.join(' ');
-  assert.ok(text.includes('5,290.34로 마감했다. 장중에는 5,156.03에서 5,305.79 사이를 오갔다.'),text);
+  assert.ok(text.includes('장중에는 5,156.03에서 5,305.79 사이를 오갔고, 장중 내내 전 거래일 종가를 웃돌았다.'),text);
 });
 
 test('korea: a second outlet quote is added once, after the first',()=>{
