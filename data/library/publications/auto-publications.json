@@ -724,5 +724,11 @@
     "publicationId": "motus-live-2026-12-23:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
     "publishedAt": "2026-12-24T08:42:22+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-24:ai|https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+    "publicationId": "motus-live-2026-12-24:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+    "publishedAt": "2026-12-24T13:03:24+09:00"
   }
 ]

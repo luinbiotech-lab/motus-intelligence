@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "f58a4bbca2c9d864",
+  "bundleHash": "543a12c8784c5c63",
   "operationDate": "2026-12-24",
   "sessionDate": null,
   "facts": [
@@ -13,116 +13,123 @@
     {
       "id": "F2",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 24일(한국 시간) 공식 What’s New 공지에 「Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference」 제목의 발표를 게시했다. Claude Mythos 5.2는 이제 이용할 수 있다.",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 24일(한국 시간) 공식 What’s New 공지에 「Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference」 제목의 발표를 게시했다. Claude Fable 5.2는 이제 이용할 수 있다. Claude Mythos 5.2는 이제 이용할 수 있다.",
       "publisher": "아마존웹서비스(AWS)",
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/"
     },
     {
       "id": "F3",
       "kind": "official",
-      "text": "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS」 제목의 발표를 게시했다. Claude Opus 5.6은 AWS에서 이제 이용할 수 있다.",
+      "text": "오픈AI는 2026년 12월 23일(한국 시간) 공식 블로그에 「Animating worlds」 제목의 발표를 게시했다. 원문 본문은 AI 연구 성과 공개에 관한 내용을 다룬다. 원문에서 언급된 제품·플랫폼은 OpenAI Voyager이다.",
+      "publisher": "오픈AI",
+      "sourceUrl": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "id": "F4",
+      "kind": "official",
+      "text": "아마존웹서비스(AWS)는 2026년 12월 22일(한국 시간) 공식 What’s New 공지에 「Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS」 제목의 발표를 게시했다. Claude Sonnet 5.6은 AWS에서 이제 이용할 수 있다. Claude Opus 5.6은 AWS에서 이제 이용할 수 있다.",
       "publisher": "아마존웹서비스(AWS)",
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
     },
     {
-      "id": "F4",
+      "id": "F5",
       "kind": "price",
       "text": "10개 종목 가운데 7개가 오르고 3개가 내렸다. 엔비디아(NVDA)가 +4.36%로 가장 많이 올랐고, 메타(META)는 -0.25%로 가장 많이 내렸다."
     },
     {
-      "id": "F5",
+      "id": "F6",
       "kind": "price",
       "text": "엔비디아 NVDA: 직전 정규장 등락 +4.36%"
     },
     {
-      "id": "F6",
+      "id": "F7",
       "kind": "price",
       "text": "브로드컴 AVGO: 직전 정규장 등락 +2.75%"
     },
     {
-      "id": "F7",
+      "id": "F8",
       "kind": "price",
       "text": "AMD AMD: 직전 정규장 등락 +2.52%"
     },
     {
-      "id": "F8",
+      "id": "F9",
       "kind": "price",
       "text": "팔란티어 PLTR: 직전 정규장 등락 +1.01%"
     },
     {
-      "id": "F9",
+      "id": "F10",
       "kind": "price",
       "text": "TSMC TSM: 직전 정규장 등락 +0.80%"
     },
     {
-      "id": "F10",
+      "id": "F11",
       "kind": "price",
       "text": "마이크로소프트 MSFT: 직전 정규장 등락 +0.28%"
     },
     {
-      "id": "F11",
+      "id": "F12",
       "kind": "price",
       "text": "아마존 AMZN: 직전 정규장 등락 +0.15%"
     },
     {
-      "id": "F12",
+      "id": "F13",
       "kind": "price",
       "text": "알파벳 GOOGL: 직전 정규장 등락 -0.17%"
     },
     {
-      "id": "F13",
+      "id": "F14",
       "kind": "price",
       "text": "오라클 ORCL: 직전 정규장 등락 -0.20%"
     },
     {
-      "id": "F14",
+      "id": "F15",
       "kind": "price",
       "text": "메타 META: 직전 정규장 등락 -0.25%"
     },
     {
-      "id": "F15",
+      "id": "F16",
       "kind": "broker",
       "text": "유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.24)」에서 “11월 근원 PCE가 3년래 최고치로 확인되며 연준 금리 인상 베팅이 강화됐지만, 앤트로픽이 10% 넘게 급등하며 AI 성장주로 매수세가 되돌아온 하루였습니다”라고 진단했다.",
       "publisher": "유안타증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/18/20261224_market_293259000.pdf"
     },
     {
-      "id": "F16",
+      "id": "F17",
       "kind": "broker",
       "text": "신한투자증권은 「Daily Market Digest (12월 24일)」 보고서에서 “미국 시장은 PCE 충격 제한과 美中 무역 휴전 연장 속 반도체 중심 매수세 유입. S&P500 +0.8%, NASDAQ +1.1%, Dow +0.7%”라고 진단했다.",
       "publisher": "신한투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/21/20261224_market_37880000.pdf"
     },
     {
-      "id": "F17",
+      "id": "F18",
       "kind": "broker",
       "text": "iM증권은 「[Market Time] 미-중 무역 휴전 연장, 대중국 수출 통제 경계감은 지속」 보고서에서 “미 증시 장 마감 직전 미국과 중국이 무역 휴전을 6개월 연장해 2027년 7월 10일까지 유지하기로 발표한 점도 국내 반도체 투자심리에 긍정적입니다”라고 진단했다.",
       "publisher": "iM증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/61/20261224_market_727698000.pdf"
     },
     {
-      "id": "F18",
+      "id": "F19",
       "kind": "broker",
       "text": "SK증권은 「SK증권 아침에 슥_2026.12.24」 보고서에서 “트럼프의 반도체 수출 규제 반대에 상승 마감”이라고 진단했다.",
       "publisher": "SK증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261224_market_301660000.pdf"
     },
     {
-      "id": "F19",
+      "id": "F20",
       "kind": "broker",
       "text": "유진투자증권은 「미중 휴전 연장에 반도체 반등, 다우 5만 탈환」에서 “뉴욕증시 3대 지수는 반도체주 반등 & 미중 무역휴전 연장에 동반 강세(다우 +0.7%, S&P500 +0.8%, 나스닥 +1.1%). 필라델피아 반도체지수는 +1.7%. 다우는 지난 9일 이후 처음으로 종가 기준 5만선 상회, 나스닥도 2만 5,000선 회복”, “미 10년물 국채금리는 5.01%로 사흘째 5% 상회(2년물 4.87%, 30년물 5.41%). 국제유가는 트럼프 대통령이 이란에 대한 즉각적 군사행동 계획이 없다고 밝히면서 급락(WTI 연결물 -3.6%, $81.29)”라고 밝혔다.",
       "publisher": "유진투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261224_market_268290000.pdf"
     },
     {
-      "id": "F20",
+      "id": "F21",
       "kind": "broker",
       "text": "유진투자증권은 「체코 원전 EU 승인 & 기관 매수에 코스피 +1.0% 상승」에서 “국내 양대 증시는 전일 반도체 급락 이후 반발 매수 & 원전·희토류 순환매에도 외국인 매도 재개로 혼조. 코스피는 장 초반 외국인·기관 동반 매수에 5,312선(+2.7%)까지 올랐으나 오후 외국인 매도 전환에 상승폭 축소. 코스닥은 외국인·기관 동반 매도에 하락 전환 (코스피 +1.0%·코스닥 -0.5%)”, “2)원전 & 희토류 강세. EU 집행위의 체코 두코바니 5·6호기 국가보조금 최종 승인(건설비 전액 저금리 대출 등)에 원전주 급등, 현대건설(+8.6%)·두산에너빌리티(+7.7%)·한국전력(+3.4%) 상승. 中 외교부·상무부의 대응 예고에 희토류 수출 제한 경계 확산, 유니온머티리얼(上)·현대비앤지스틸(+18.0%) 등 희토류·희귀금속주 급등”, “3)코스닥 반도체 소부장 약세 & 외국인·기관 동반 매도. 美 수출통제 법안 부담 지속 속 심텍(-3.8%)·주성엔지니어링(-2.2%)·리노공업(-0.4%) 등 반도체 소부장 약세”라고 밝혔다.",
       "publisher": "유진투자증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/63/20261224_market_268290000.pdf"
     },
     {
-      "id": "F21",
+      "id": "F22",
       "kind": "broker",
       "text": "SK텔레콤: 대신증권 김회재 연구원, 2026-12-23 리포트 「SK텔레콤(017670) AIDC를 위한 실탄은 충분」, 투자의견 Buy.",
       "publisher": "대신증권",

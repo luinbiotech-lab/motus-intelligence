@@ -1,23 +1,79 @@
 {
-  "state": "HOLD",
   "gate": {
-    "state": "HOLD",
-    "reasons": [
-      "verification is not VERIFIED",
-      "unresolved verification conflict",
-      "provenance validation failed",
-      "title is not natural Korean-first editorial copy"
-    ],
-    "approval": null,
-    "checkedAt": "2026-12-24T03:34:15.438Z"
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-24T04:03:19.395Z"
   },
-  "reasonCodes": [
-    "verification is not VERIFIED",
-    "unresolved verification conflict",
-    "provenance validation failed",
-    "title is not natural Korean-first editorial copy"
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-24:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+    "registeredAt": "2026-12-24T13:03:24+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-24:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-24:ai|https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-24:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-24:ai:sha256:d55f6cb3e99692db23f8528cd078dc91c2be1813b1a7c339910472e2cab98786",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-24T04:03:19.395Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-24T04:03:19.395Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-24T04:03:19.395Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-24T04:03:19.395Z",
+      "event": "PUBLIC_PAGE_RATE_LIMITED",
+      "detail": "HTTP 429; Blogger API published readback and content verification passed"
+    },
+    {
+      "at": "2026-12-24T13:03:24+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed; title is not natural Korean-first editorial copy",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "6730315152880105041",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+  "publishedAt": "2026-12-24T13:03:24+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }
