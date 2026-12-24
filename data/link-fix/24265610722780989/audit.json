@@ -1,0 +1,128 @@
+{
+  "postId": "24265610722780989",
+  "url": "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html",
+  "plannedAt": "2026-12-24T12:14:29.697Z",
+  "attemptId": "51582712318/1",
+  "originalSha256": "sha256:db82a8aa33b355c0e02938da866bcd9f4c7efbd94d6cbc40ab519c846a986cc7",
+  "proposedSha256": "sha256:14d015e98178634b11fe8464f0100a1636f5053f27dd6b357011027c003e3b23",
+  "rawBefore": 14,
+  "rawAfter": 0,
+  "mapped": 2,
+  "plain": 12,
+  "hangul": 1849,
+  "images": 1,
+  "edits": [
+    {
+      "kind": "plain-li",
+      "start": 25289,
+      "from": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버금융 KOSPI 전일 마감</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버금융 KOSPI 전일 마감</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 25585,
+      "from": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버금융 KOSDAQ 전일 마감</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버금융 KOSDAQ 전일 마감</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 25883,
+      "from": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://api.stock.naver.com/marketindex/exchange/FX_USDKRW\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버금융 USD/KRW 현재가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버금융 USD/KRW 현재가</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 26167,
+      "from": "https://m.stock.naver.com/api/index/KOSPI/trend",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/index/KOSPI/trend\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버금융 투자자 수급</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버금융 투자자 수급</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 26435,
+      "from": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&amp;pageSize=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버금융 상승종목</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버금융 상승종목</li>"
+    },
+    {
+      "kind": "href",
+      "start": 26756,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1796083200&period2=1796515200&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EKS11/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1796083200&amp;period2=1796515200&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EKS11/history/"
+    },
+    {
+      "kind": "href",
+      "start": 27099,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796083200&period2=1796515200&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EKQ11/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1796083200&amp;period2=1796515200&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EKQ11/history/"
+    },
+    {
+      "kind": "plain-li",
+      "start": 27743,
+      "from": "https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stocks/searchTop/all?page=1&amp;pageSize=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 검색 상위 종목</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 검색 상위 종목</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 28042,
+      "from": "https://m.stock.naver.com/api/stock/005930/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/005930/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 삼성전자 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 삼성전자 일별 시세</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 28340,
+      "from": "https://m.stock.naver.com/api/stock/000660/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/000660/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 SK하이닉스 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 SK하이닉스 일별 시세</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 28640,
+      "from": "https://m.stock.naver.com/api/stock/034020/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/034020/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 두산에너빌리티 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 두산에너빌리티 일별 시세</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 28941,
+      "from": "https://m.stock.naver.com/api/stock/009150/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/009150/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 삼성전기 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 삼성전기 일별 시세</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 29239,
+      "from": "https://m.stock.naver.com/api/stock/064400/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/064400/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 LG씨엔에스 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 LG씨엔에스 일별 시세</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 29539,
+      "from": "https://m.stock.naver.com/api/stock/005380/price?pageSize=5&page=1",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://m.stock.naver.com/api/stock/005380/price?pageSize=5&amp;page=1\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">네이버페이 증권 현대차 일별 시세</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">네이버페이 증권 현대차 일별 시세</li>"
+    }
+  ]
+}
