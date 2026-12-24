@@ -20,6 +20,7 @@ import {publicationIdentity,readPublishLedger,type PublishLedgerEntry} from './p
 import type {InternalSourceAuditEntry} from './operations/internal-live-daily.js';
 import type {KoreaCrossVerificationArtifact} from './operations/korea-official.js';
 import {correctAIView,type AICorrectionResult} from './operations/ai-correction.js';
+import {linkFixProtection} from './operations/link-fix-run.js';
 
 const args=process.argv.slice(2),value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'',name=value('--category')??'',ref=value('--ops-ref')??'origin/ops-data';
@@ -31,6 +32,8 @@ const stop=async(reason:string):Promise<never>=>{const result={mode:'RERENDER_PU
 const ledger=await readPublishLedger(root),identity=publicationIdentity(date,category);
 const last=[...ledger].reverse().find(entry=>(entry.publicationIdentity??entry.identity)===identity&&(entry.event==='PUBLISHED'||entry.event==='REPUBLISHED')&&entry.publicPostUrl) as (PublishLedgerEntry&{fingerprint?:string})|undefined;
 if(!last)await stop('no published post recorded for this operation date and category');
+// Link fix (#196, 2026-12-24): a re-render would replace the allowlisted old post's body in a new layout.
+const linkFixed=linkFixProtection([last!.postId]);if(linkFixed)await stop('link-fix: '+linkFixed);
 const unitPath=join(root,'published-unit.json');
 if(!existsSync(unitPath))await stop('published-unit.json missing');
 const published=JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit;

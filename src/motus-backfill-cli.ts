@@ -13,6 +13,7 @@ import {join,resolve} from 'node:path';
 import {GoogleBloggerApiAdapter,type BloggerPublishingConfig} from './services/blogger.js';
 import {heroCardHtml,heroFileName,renderHeroPng,validHeroPng,type HeroCategory} from './publishers/hero-card.js';
 import {RELATED_FEED_URL} from './publishers/related-posts.js';
+import {linkFixProtection} from './operations/link-fix-run.js';
 import {BACKFILL_IMAGE_BASE,BACKFILL_ROOT,backfillContent,backfillOrder,eligibility,parseFeedWithIds,sha256,stripBackfill,type BackfillPlanItem} from './operations/backfill-links.js';
 
 const args=process.argv.slice(2),value=(flag:string)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:undefined};
@@ -77,6 +78,8 @@ if(mode==='execute'){
 
 if(mode==='revert'){
   const postId=value('--revert')??'';if(!/^\d+$/.test(postId))throw new Error('--revert <numeric postId>');
+  // Link fix (#196, 2026-12-24): the backup predates the link fix, so restoring it would bring the raw links back.
+  const linkFixed=linkFixProtection([postId]);if(linkFixed)throw new Error('backfill revert refused: '+linkFixed);
   const backup=JSON.parse(await readFile(join(root,postId,'original.json'),'utf8')) as {url:string;content:string;sha256:string};
   if(sha256(backup.content)!==backup.sha256)throw new Error('backup hash mismatch');
   if(!enabled){console.log('SIMULATED revert',postId,backup.url);process.exit(0)}

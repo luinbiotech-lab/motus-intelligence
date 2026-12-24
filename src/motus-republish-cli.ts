@@ -13,12 +13,17 @@ import {evaluateAutoPublishGate} from './production/auto-publish.js';
 import {candidateFromVerification,type ProductionVerificationArtifact} from './production/verification-artifact.js';
 import {GoogleBloggerApiAdapter,isPublicBloggerPostUrl,type BloggerPublishingConfig} from './services/blogger.js';
 import {appendPublishLedger,persistedPublicationDecision,publicationIdentity,readPublishLedger} from './production/publication-operation.js';
+import {linkFixProtection} from './operations/link-fix-run.js';
 
 const args=process.argv.slice(2);const value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'',name=value('--category')??'';
 if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['ai','us','korea'].includes(name))throw new Error('--date YYYY-MM-DD and --category ai|us|korea required');
 const root=join(process.cwd(),'data','operations',date,name),execute=args.includes('--execute');
 const done=async(result:Record<string,unknown>):Promise<never>=>{await writeFile(join(root,'republish.json'),JSON.stringify(result,null,2),'utf8');console.log(JSON.stringify(result));process.exit(execute&&result.state!=='REPUBLISHED'&&result.state!=='SIMULATED'?1:0)};
+// Link fix (#196, 2026-12-24): the allowlisted old posts keep their published body; only their links were fixed.
+const categoryOf={ai:'AI_INTELLIGENCE',us:'US_MARKET',korea:'KOREA_MARKET'}[name];
+const protectedReason=linkFixProtection((await readPublishLedger(root)).filter(entry=>entry.category===categoryOf&&entry.operationDate===date&&(entry.event==='PUBLISHED'||entry.event==='REPUBLISHED')).map(entry=>entry.postId));
+if(protectedReason)await done({state:'HOLD',reason:'link-fix: '+protectedReason,patchCallCount:0});
 const unitPath=join(root,'live-unit.json'),verificationPath=join(root,'verification.json'),auditPath=join(root,'live-source-audit.json'),crossPath=join(root,'cross-verification.json');
 if(!existsSync(unitPath)||!existsSync(verificationPath)||!existsSync(auditPath))await done({state:'HOLD',reason:'rebuilt unit, verification or source audit missing',patchCallCount:0});
 const unit=JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit&{readiness?:string};
@@ -36,6 +41,7 @@ if(gate.state!=='AUTO_PUBLISH_READY')await done({state:'HOLD',reason:'gate: '+ga
 const ledger=await readPublishLedger(root),published=persistedPublicationDecision(ledger,date,unit.category);
 if(published.state!=='SKIP'||!published.postId||!published.publicPostUrl)await done({state:'HOLD',reason:'no published post recorded for this operation date and category',patchCallCount:0});
 const postId=String(published.postId),url=String(published.publicPostUrl),identity=publicationIdentity(date,unit.category);
+const lateProtection=linkFixProtection([postId]);if(lateProtection)await done({state:'HOLD',reason:'link-fix: '+lateProtection,patchCallCount:0});
 // The rebuilt article must cover the same market session as the published one.
 const publishedEntry=ledger.find(item=>(item.publicationIdentity??item.identity)===identity&&item.event==='PUBLISHED') as {sessionDate?:string}|undefined;
 if(publishedEntry?.sessionDate&&publishedEntry.sessionDate!==unit.observedDate)await done({state:'HOLD',reason:`rebuilt session ${unit.observedDate} differs from published session ${publishedEntry.sessionDate}`,patchCallCount:0});
