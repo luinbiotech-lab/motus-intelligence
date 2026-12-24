@@ -1,18 +1,18 @@
 {
   "state": "PASS",
-  "capturedAt": "2026-12-18T09:57:14Z",
+  "capturedAt": "2026-12-24T13:15:19Z",
   "counts": [
     {
       "timeRange": "ALL_TIME",
-      "count": "2404"
+      "count": "2645"
     },
     {
       "timeRange": "THIRTY_DAYS",
-      "count": "1322"
+      "count": "1282"
     },
     {
       "timeRange": "SEVEN_DAYS",
-      "count": "201"
+      "count": "247"
     }
   ]
 }
