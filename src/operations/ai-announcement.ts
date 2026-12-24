@@ -198,6 +198,8 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
 export function shareLead(names:string[]):string[] {
   const first=names[0]?.split(' ')[0];
   if(names.length<2||!first||!names.every(name=>name.startsWith(`${first} `)&&name.split(' ').length>2))return names;
+  // 'Llama 4 Scout', 'Llama 4 Maverick' would leave '4 Maverick' (a bare number as a name): keep the full names (review 7a62604).
+  if(names.slice(1).some(name=>/^\d/.test(name.slice(first.length+1))))return names;
   return names.map((name,i)=>i===0?name:name.slice(first.length+1));
 }
 /** Announcement wording in the title or the opening sentences: the post is a release, not a rollout notice (#210). */
