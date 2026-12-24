@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {collect,isOurs,presenceOf,summarize} from './naver-presence.mjs';
+import {collect,isOurNaverPost,isOurs,presenceOf,summarize} from './naver-presence.mjs';
 const URL_A='https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html';
 test('our exact post and any of our posts are found by rank, m. and ?m=1 variants included',()=>{
  const items=[{link:'https://news.example.com/a',title:'<b>코스피</b>'},{link:'https://m.motusnova.blogspot.com/2026/12/other.html'},{link:URL_A+'?m=1'}];
@@ -30,4 +30,9 @@ test('webkr 401 (not subscribed) still measures the blog search and reports PART
  const fetch=async u=>u.includes('/feeds/')?{ok:true,json:async()=>({feed:{entry:[{title:{$t:'t'},link:[{rel:'alternate',href:URL_A}]}]}})}:u.includes('webkr')?{ok:false,status:401}:{ok:true,json:async()=>({items:[{link:URL_A}]})};
  const r=await collect({id:'i',secret:'s',fetch});
  assert.equal(r.state,'PARTIAL');assert.deepEqual(r.errors,['webkr:HTTP_401']);assert.equal(r.posts[0].blogSiteRank,1);
+});
+test('only the divine_calling blog itself counts as our Naver blog',()=>{
+ assert.equal(isOurNaverPost({link:'https://blog.naver.com/divine_calling/2236'}),true);
+ assert.equal(isOurNaverPost({bloggerlink:'blog.naver.com/divine_calling'}),true);
+ assert.equal(isOurNaverPost({link:'https://blog.naver.com/divine_calling2/1',bloggerlink:'blog.naver.com/divine_calling2'}),false);
 });

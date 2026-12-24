@@ -11,7 +11,7 @@ const API='https://naverapihub.apigw.ntruss.com/search/v1/webkr';
 const BLOG_API='https://naverapihub.apigw.ntruss.com/search/v1/blog';
 // Our Naver blog (daily summaries are posted there by hand, with a link back to the article).
 export const NAVER_BLOG='blog.naver.com/divine_calling';
-export const isOurNaverPost=item=>`${item?.link??''} ${item?.bloggerlink??''}`.includes(NAVER_BLOG);
+export const isOurNaverPost=item=>[item?.link,item?.bloggerlink].some(value=>new RegExp(`(^|//|\\s)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|\\?|$)`).test(String(value??'')));
 const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
 export const isOurs=link=>{try{const url=new URL(String(link));return url.hostname===HOST||url.hostname===`m.${HOST}`}catch{return false}};
 export const samePost=(link,url)=>{try{const a=new URL(String(link)),b=new URL(String(url));return a.pathname===b.pathname}catch{return false}};
@@ -28,7 +28,7 @@ export function summarize(posts){
   blogMeasured:blog.length,naverBlogFound:blog.filter(post=>post.naverBlogRank).length};
 }
 export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
- const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
+ const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr+blog',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
  if(!id||!secret)return {...out,state:'NOT_CONFIGURED'};
  const feed=await fetch(`${BLOG}/feeds/posts/default?alt=json&max-results=${limit}`,{signal:AbortSignal.timeout(20000)});
  if(!feed.ok)return {...out,state:'FAILED',errors:[`FEED_${feed.status}`]};
