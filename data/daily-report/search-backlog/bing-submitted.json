@@ -137,7 +137,9 @@
   "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
   "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
   "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
-  "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html"
+  "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+  "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+  "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html"
  ],
  "runs": [
   {
@@ -238,6 +240,35 @@
    "pending": 0,
    "quota": 100,
    "submitted": 1
+  },
+  {
+   "state": "SUBMITTED",
+   "status": 200,
+   "at": "2026-12-24T20:41:36.536Z",
+   "posts": 140,
+   "pending": 0,
+   "changed": 14,
+   "resubmitted": 14,
+   "quota": 97,
+   "submitted": 16
   }
- ]
+ ],
+ "sentAt": {
+  "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/gemini-ai.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/ai_01316040356.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/32-ai.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-2-3-32.html": "2026-12-24T20:41:36.536Z"
+ }
 }
