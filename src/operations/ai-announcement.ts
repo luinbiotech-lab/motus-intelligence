@@ -154,13 +154,20 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
     // kept ('… Amazon Bedrock에서') unless it is a day or month ('on Monday') or the sentence is a regional rollout, where the place
     // matters and ai-correction adds it. 'in …' never counts as a platform.
     for(const match of sentence.matchAll(new RegExp(`(?<![\\w.+-])(?<!\\b(?:from|by) (?:[A-Z\\d][\\w.+-]* ){0,3})(${NAME_SRC})(?: from ${NAME_SRC})? (?:is|are) now (generally )?available(?: (?:on|through|via) (${NAME_SRC}))?`,'g'))){
+      // 2026-12-24: "Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock" kept only the name next
+      // to the verb; a name joined by 'and' right before it shares the same availability (kept in the sentence's order).
+      const joined=sentence.slice(0,match.index).match(new RegExp(`(?<![\\w.+-])(${NAME_SRC}),? and $`))?.[1],partner=joined?item(joined):null;
       const found=item(match[1]!);if(!found)continue;
       const raw=match[3]?.replace(/\.+$/,''),platform=raw&&!DAY_OR_MONTH.test(raw)&&!isRegionalRollout(sentence)&&!/\bRegions?\b/.test(sentence)?raw:null;
       const fact=`${josa(found.name,'은','는')} ${platform?`${platform}에서 `:''}이제 ${match[2]?'정식으로 ':''}이용할 수 있다.`;
       // One availability fact per item; a later one replaces an earlier one only when it says more (정식, a platform).
-      const at=found.facts.findIndex(existing=>AVAILABLE_FACT.test(existing)),score=(text:string)=>(/정식으로/.test(text)?1:0)+(/에서 이제/.test(text)?1:0);
-      if(at<0)found.facts.push(fact);else if(score(fact)>score(found.facts[at]!))found.facts[at]=fact;else continue;
-      hit=true;
+      const score=(text:string)=>(/정식으로/.test(text)?1:0)+(/에서 이제/.test(text)?1:0);
+      for(const target of partner&&partner!==found?[partner,found]:[found]){
+        const own=fact.replace(new RegExp(`^${found.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}[은는] `),`${josa(target.name,'은','는')} `);
+        const at=target.facts.findIndex(existing=>AVAILABLE_FACT.test(existing));
+        if(at<0)target.facts.push(own);else if(score(own)>score(target.facts[at]!))target.facts[at]=own;else continue;
+        hit=true;
+      }
     }
     if(hit&&!used.includes(sentence))used.push(sentence);
   }
@@ -174,7 +181,7 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   // the Gemini app") stays a release (review be2e86e: GPT-6, Gemini 5, Nova 3).
   const regional=isRegionalRollout(`${input.title} ${all.slice(0,3).join(' ')}`);
   const onlyAvailable=regional&&!what.length&&!announcedVerb&&named.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
-  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${named.slice(0,3).map(entry=>entry.name).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
+  const lead=what.length?`${what.slice(0,2).map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' ')} ${purpose?'공개':'발표'}`:`${shareLead(named.slice(0,3).map(entry=>entry.name)).join('·')} ${onlyAvailable?'이용 확대':'공개'}`;
   const headline=`${lead}${purpose?`…${purpose} 지원`:timed?`…${timed.name} ${timed.when} 예정`:''}`;
   const facts:string[]=[];
   if(what.length)facts.push(`이번 발표에서 ${what.map((text,i,list)=>i<list.length-1?text:josa(text,'을','를')).join(', ')} 내놓았다.`);
@@ -184,9 +191,18 @@ export function summarizeAnnouncement(input:{title:string;evidence:string;descri
   return {what,items:named,purpose,headline,facts,watch:watchParts.length?`${josa(watchParts.map((text,i,list)=>i<list.length-1?josa(text,'과','와'):text).join(' '),'을','를')} 확인할 필요가 있다.`:null,sources:used};
 }
 
+/** 'Claude Fable 5.2', 'Claude Mythos 5.2' → 'Claude Fable 5.2', 'Mythos 5.2': a family word shared by every name is written once (12/24). */
+export function shareLead(names:string[]):string[] {
+  const first=names[0]?.split(' ')[0];
+  if(names.length<2||!first||!names.every(name=>name.startsWith(`${first} `)&&name.split(' ').length>2))return names;
+  return names.map((name,i)=>i===0?name:name.slice(first.length+1));
+}
 /** Announcement wording in the title or the opening sentences: the post is a release, not a rollout notice (#210). */
 export function hasAnnounceVerb(title:string,sentences:string[]):boolean {
-  return /^(?:introducing|announcing|meet|launching)\b/i.test(title.trim())||sentences.some(sentence=>/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
+  // 2026-12-24: "We're excited to announce that Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock
+  // with EU cross-Region inference" announces availability, not a release: AWS was headlined as releasing Anthropic's model.
+  const availabilityOnly=(sentence:string)=>/\bannounc\w* (?:that\b.*\b(?:is|are) now (?:generally )?available\b|the (?:general )?availability of\b)/i.test(sentence)&&!/\b(?:unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*)\b/i.test(sentence);
+  return /^(?:introducing|announcing|meet|launching)\b/i.test(title.trim())||sentences.some(sentence=>!availabilityOnly(sentence)&&/\b(?:announc\w*|unveil\w*|introduc\w*|launch\w*|debut\w*|releas\w*|rolling out|rolls out)\b/i.test(sentence));
 }
 /** A rollout to more places (a region, GovCloud, cross-Region), as opposed to a first-party general availability (#210). */
 export function isRegionalRollout(text:string):boolean {return /\bcross-Region\b|\bGovCloud\b|\b(?:additional|more|new) (?:AWS )?Regions?\b|\bRegions? in\b|\b(?:available|expand\w*) (?:in|to) (?:Japan|Korea|India|Europe|the EU|Canada|Australia|Brazil|Singapore|Indonesia|Taiwan|Mexico|the UK|Germany|France|Spain|Italy|the Middle East|Asia Pacific)\b/i.test(text)}

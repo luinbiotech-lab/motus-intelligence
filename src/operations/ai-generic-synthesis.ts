@@ -80,7 +80,7 @@ const PLACES:Array<[RegExp,string]>=[
   [/\bSoutheast Asia\b/,'동남아시아'],[/\bEurope(?:an Union)?\b|\bEU\b/,'유럽'],[/\bMiddle East\b/,'중동'],[/\bAfrica\b/,'아프리카'],[/\bLatin America\b/,'중남미'],
 ];
 
-const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
+const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku|Fable|Mythos)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|OpenAI Voyager|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
 
 const COUNT_NOUNS:Array<[RegExp,string,string]>=[
   [/GPUs?/i,'GPU','개'],[/chips?/i,'칩','개'],[/countries/i,'국가','개국'],[/languages/i,'언어','개'],[/customers/i,'고객','곳'],[/users/i,'이용자','명'],[/developers/i,'개발자','명'],
@@ -290,7 +290,7 @@ const RESEARCH_TASKS:Array<[RegExp,string]>=[
   [/\bprotein[- ]design\w*/i,'단백질 설계'],[/\bprotein[- ]structures?\b|\bprotein[- ]folding\b/i,'단백질 구조 예측'],
   [/\bdrug[- ]discovery\b/i,'신약 개발'],[/\bweather[- ]forecast\w*/i,'날씨 예측'],[/\bmaterials?[- ]discovery\b/i,'신소재 발견'],
   [/\bchip[- ]design\w*/i,'칩 설계'],[/\bgenom(?:e|es|ic|ics)\b/i,'유전체'],[/\bfusion energy\b|\bnuclear fusion\b/i,'핵융합'],
-  [/\bmath(?:s|ematics|ematical)?\b/i,'수학'],[/\bcod(?:e|ing)[- ]generation\b/i,'코드 생성'],
+  [/\bmath(?:s|ematics|ematical)?\b/i,'수학'],[/\banimat(?:e|es|ed|ing|ion|ions)\b/i,'애니메이션 제작'],[/\bcod(?:e|ing)[- ]generation\b/i,'코드 생성'],
 ];
 /**
  * MO-53: the phrase an official title puts in quotes ('…Into ‘One Computer’' → 'One Computer'), 3–40 characters (a bare 'AI' is not a subject).
@@ -453,7 +453,13 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
     const launch=TYPE_KO.launch,lead=announced.items[0]?.name??product;
     // Figures are kept unless an announcement sentence exists: then they are usually background ($600 billion invested).
     const notes=facts.slice(2).filter(text=>!announced.what.length||!/^원문은 .+ 등의 수치를 명시했다\.$/.test(text));
-    return {topicId:input.topicId,publisher:input.publisher,company,topic:announced.headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${announced.headline}`,
+    // 2026-12-24: a cloud notice that another company's model is now available ('AWS, Claude Mythos 5.2 공개') read as if the cloud
+    // made the model. An availability headline names the model's maker before it: 'AWS, 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대'.
+    // The same notice without a region ('Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS') is the cloud offering it: '… 제공'.
+    const owner=lead?productOwner(lead):null,thirdParty=Boolean(owner&&owner!==company&&!company.startsWith(owner)),availabilityOnly=!announced.what.length&&announced.items.length>0&&announced.items.every(entry=>entry.facts.length>0&&entry.facts.every(fact=>/ 이제 (?:정식으로 )?이용할 수 있다\.$/.test(fact)));
+    const offered=thirdParty&&availabilityOnly?announced.headline.replace(/ 공개$/,' 제공'):announced.headline;
+    const maker=/ (?:이용 확대|제공)$/.test(offered)&&thirdParty?owner:null,headline=maker&&!offered.startsWith(maker)?`${maker} ${offered}`:offered;
+    return {topicId:input.topicId,publisher:input.publisher,company,topic:headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${headline}`,
       facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead,rolloutPlace(input.title)):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
   }

@@ -32,7 +32,7 @@ test('generic words, companies, places and catalogued names are not read as an a
   assert.equal(titleAvailableProduct('Introducing Muse, now available in India'),null,'not at the start before is/are');
   // A catalogued product keeps the existing path (#210): the caller only uses this when nothing is catalogued.
   const event=make('Amazon AWS','aws-whats-new','Claude Sonnet 5.5 Is Now Available in Japan','https://aws.amazon.com/about-aws/whats-new/2026/12/claude-japan/','Claude Sonnet 5.5 is now available in the Asia Pacific (Tokyo) Region on Amazon Bedrock.');
-  assert.ok(event); assert.equal(event!.topic,'Claude Sonnet 5.5 이용 확대','same as before this change');
+  assert.ok(event); assert.equal(event!.topic,'앤트로픽 Claude Sonnet 5.5 이용 확대','12/24: the model maker is named before a cloud availability');
 });
 
 test('"with <catalogued>" keeps the catalogued name when nothing capitalised closes the title, or the word is generic',()=>{
