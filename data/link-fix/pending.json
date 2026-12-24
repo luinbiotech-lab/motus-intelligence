@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-24T10:53:24.179Z",
+  "updatedAt": "2026-12-24T11:34:45.919Z",
   "item": {
-    "postId": "8788868156030216733",
-    "url": "https://motusnova.blogspot.com/2026/12/ai_01316040356.html",
-    "title": "엔비디아가 공개한 미국 AI 컴퓨팅 인프라 확충, 구글 움직임까지 읽기",
+    "postId": "7077432604205218236",
+    "url": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
+    "title": "12월 3일 뉴욕증시 마감, 3대 지수 혼조…AMD 7.1% 급등",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:d09d4b8c4dbf886a1826ac8576b3a51b0dc02370aa32929ccb05ef34c80bdf89",
-    "proposedSha256": "sha256:b5680031fab9e24fe05bfd657ecd3a1512d8b3f52541858b171b01a59d410877",
-    "plannedAt": "2026-12-24T10:53:24.178Z",
-    "plannedAttemptId": "51569713282/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 1842,
+    "originalSha256": "sha256:15b1cbcce22cab492f6b98f8d5bbef284b6bdb93ed7a413d76c3a94c5b6cff7d",
+    "proposedSha256": "sha256:fd0d7ff22e6a58bb5ca78eb3f178db379357a9856bb328408d288b76da244e3e",
+    "plannedAt": "2026-12-24T11:34:45.918Z",
+    "plannedAttemptId": "51576440228/1",
+    "rawBefore": 12,
+    "mapped": 7,
+    "plain": 5,
+    "hangul": 2246,
     "images": 1
   }
 }
