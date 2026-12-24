@@ -323,7 +323,11 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     // Review a34438b (B1): only the cause clause counts — the text up to the end of the topic+noun or the event, before the
     // link word, any stock group and the index. A group word ('기술주', 'AI주') or '미 증시' never makes a cause American.
     const cause=a?`${a[1]} ${a[2]}`:(b![1]??b![2]!),clauseEnd=text.indexOf(cause,m.index!)+cause.length;
-    if(clauseEnd<cause.length||!TITLE_US_ANCHOR.test(text.slice(0,clauseEnd)))continue;
+    // Follow-up to #322: the anchor is read from the start of the clause holding the cause, not the line start, so a US
+    // word in an earlier clause ('엔비디아 실적 이후, 중국 부양책 실망에 …') cannot make a later foreign cause American.
+    // Review fa2cd49: a '.' between digits ('3.1%') is not a boundary, and a short subject-only clause right before the comma
+    // ('美, 금리 인상 우려에', '연준 매파 발언, …') still owns the cause; a circumstance clause ('엔비디아 급락 속, …') does not.
+    if(clauseEnd<cause.length||!TITLE_US_ANCHOR.test(text.slice(usClauseStart(text,m.index!),clauseEnd)))continue;
     // Review a34438b (N1): a topic that carries its own sign takes only nouns of that sign.
     if(a&&(down?US_UP_TOPIC:US_DOWN_TOPIC).test(a[1]!))continue;
     const move=tail.exec(rest.trim());if(!move)continue;
@@ -332,6 +336,18 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     return a?`${usCauseLabel(a[1]!)} ${a[2]}`:usCauseLabel(b![1]??b![2]!);
   }
   return null;
+}
+const CLAUSE_MARK=/[,;:·…|]|\.(?!\d)/g;
+const lastClauseMark=(text:string,before:number)=>{let last=-1;for(const match of text.slice(0,before+1).matchAll(CLAUSE_MARK))last=match.index!;return last};
+/** Start of the clause holding position `at`; a preceding subject-only clause of at most four words is folded in. */
+function usClauseStart(text:string,at:number):number{
+  const mark=lastClauseMark(text,at);if(mark<0)return 0;
+  const previous=lastClauseMark(text,mark-1),subject=text.slice(previous+1,mark).trim();
+  // Review 49ceb64: fold only when the cause begins right after the mark; '…, 노르웨이 중앙은행 결정에 금리 인상 우려에' has its own
+  // (foreign) subject between the comma and the cause.
+  const adjacent=text.slice(mark+1,Math.max(mark+1,at)).trim()==='';
+  const subjectOnly=adjacent&&subject.length>0&&subject.split(/\s+/).length<=4&&!/(?:속|이후|후|뒤|가운데|와중|중|에도|지만|며|면서|고|다)$/.test(subject)&&TITLE_US_ANCHOR.test(subject);
+  return subjectOnly?previous+1:mark+1;
 }
 // Actors and US-only releases. '관세' is a topic, not an actor (review a34438b): a Vietnamese or EU tariff is not American.
 const TITLE_US_ANCHOR=/미국|美|(?<![가-힣])미 (?!증시)|연준|Fed|FOMC|파월|트럼프|월가|AI|빅테크|기술주|반도체주|엔비디아|애플|마이크로소프트|테슬라|아마존|메타|알파벳|구글|미 국채|美 국채|CPI|PCE|ISM|고용지표|비농업|셧다운|부채한도/;

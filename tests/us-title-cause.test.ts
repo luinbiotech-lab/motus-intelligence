@@ -132,3 +132,34 @@ test('re-review 01a5d97: the cause clause must name something American', () => {
   const D=[-3.1,-2.9,-3.03];
   for(const line of ['헝다에 대한 부채 우려에 3대 지수 하락','헝다 파산에 부채 우려에 3대 지수 하락','노르웨이 중앙은행 결정에 금리 인상 우려에 3대 지수 하락','뉴질랜드 금리 결정으로 금리 인상 우려가 확산되며 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
 });
+
+test('#322 follow-up: the US anchor is read from the clause that holds the cause, not from an earlier clause', () => {
+  for(const line of [
+    '엔비디아 급락 속, 자금난 우려에 3대 지수 3% 내외 하락',
+    '트럼프 발언 속. 자금난 우려에 3대 지수 3% 내외 하락',
+  ])assert.equal(usTitleCause([line],DOWN),null,line);
+  assert.equal(usTitleCause(['엔비디아 급락 속, AI 기업들에 대한 자금난 우려가 재부각되며 3대 지수 3% 내외 하락'],DOWN),'자금난 우려');
+  assert.equal(usTitleCause([KB],DOWN),'자금난 우려','no punctuation: the whole line is one clause');
+});
+
+test('review fa2cd49: a US subject before the comma still owns the cause; a decimal point is not a clause boundary', () => {
+  for(const [line,cause] of [
+    ['美, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['미국, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['미 연준, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['연준 매파 발언, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['AI 기업들, 자금난 우려에 3대 지수 3% 내외 하락','자금난 우려'],
+    ['엔비디아 3.1% 급락에 자금난 우려에 3대 지수 3% 내외 하락','자금난 우려'],
+  ] as const)assert.equal(usTitleCause([line],DOWN),cause,line);
+  assert.equal(usTitleCause(['엔비디아 급락 속, 자금난 우려에 3대 지수 3% 내외 하락'],DOWN),null,'circumstance clause is not a subject');
+});
+
+test('review 49ceb64: a US clause before the comma does not adopt a cause that has its own subject after the comma', () => {
+  for(const line of [
+    '엔비디아 실적 발표, 노르웨이 중앙은행 결정에 금리 인상 우려에 3대 지수 3% 내외 하락',
+    '엔비디아 실적 발표, 헝다 사태에 부채 우려에 3대 지수 3% 내외 하락',
+    '트럼프 관세 발언, 뉴질랜드 금리 결정으로 금리 인상 우려가 확산되며 3대 지수 하락',
+  ])assert.equal(usTitleCause([line],DOWN),null,line);
+  // Deliberate: a bare US event right before the comma owns the cause that follows it directly.
+  assert.equal(usTitleCause(['엔비디아 급락, 자금난 우려에 3대 지수 3% 내외 하락'],DOWN),'자금난 우려');
+});
