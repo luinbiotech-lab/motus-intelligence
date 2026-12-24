@@ -1,15 +1,22 @@
 {
- "at": "2026-12-24T02:45:19.969Z",
+ "at": "2026-12-24T02:54:05.421Z",
  "measurementId": "G-YNMG66LK3L",
  "tag": {
   "home": {
    "url": "https://motusnova.blogspot.com/",
-   "status": 429,
-   "loader": false,
-   "config": false,
-   "present": false
+   "status": 200,
+   "loader": true,
+   "config": true,
+   "present": true
   },
-  "state": "NOT_TESTED"
+  "postPage": {
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+   "status": 200,
+   "loader": true,
+   "config": true,
+   "present": true
+  },
+  "state": "PASS"
  },
  "api": {
   "state": "BLOCKED",
