@@ -343,7 +343,10 @@ const lastClauseMark=(text:string,before:number)=>{let last=-1;for(const match o
 function usClauseStart(text:string,at:number):number{
   const mark=lastClauseMark(text,at);if(mark<0)return 0;
   const previous=lastClauseMark(text,mark-1),subject=text.slice(previous+1,mark).trim();
-  const subjectOnly=subject.length>0&&subject.split(/\s+/).length<=4&&!/(?:속|이후|후|뒤|가운데|와중|중|에도|지만|며|면서|고|다)$/.test(subject)&&TITLE_US_ANCHOR.test(subject);
+  // Review 49ceb64: fold only when the cause begins right after the mark; '…, 노르웨이 중앙은행 결정에 금리 인상 우려에' has its own
+  // (foreign) subject between the comma and the cause.
+  const adjacent=text.slice(mark+1,Math.max(mark+1,at)).trim()==='';
+  const subjectOnly=adjacent&&subject.length>0&&subject.split(/\s+/).length<=4&&!/(?:속|이후|후|뒤|가운데|와중|중|에도|지만|며|면서|고|다)$/.test(subject)&&TITLE_US_ANCHOR.test(subject);
   return subjectOnly?previous+1:mark+1;
 }
 // Actors and US-only releases. '관세' is a topic, not an actor (review a34438b): a Vietnamese or EU tariff is not American.
