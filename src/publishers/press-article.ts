@@ -20,6 +20,7 @@ import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {assertNoAiTone} from '../quality/ai-tone.js';
 import {UNKNOWN_BASIS,basisLabel,basisSources,sharedBasis} from '../reports/stock-basis.js';
 import {validateMarketHistory} from './motus.js';
+import {readerSourceUrl} from './source-links.js';
 
 const INK='#1a1a1a',MUTED='#777',RULE='#e3e3e3',UP='#d22',DOWN='#1a5fd1';
 export const PRESS_LAYOUT='press-article-1';
@@ -447,9 +448,16 @@ export function readerSourceLabel(label:string):string {
   if(label==='네이버금융 USD/KRW 현재가')return '네이버페이 증권 원·달러 환율';
   return label.replace(/^네이버금융 /,'네이버페이 증권 ').replace(/ 공개 시장기사 \(/,' 시황 기사 (').replace(/^Yahoo Finance (?=\S)/,'야후 파이낸스 ').replace(/^FRED /,'미국 세인트루이스 연은(FRED) ').replace(/^U\.S\. Treasury U\.S\. 10Y Treasury Yield.*$/,'미국 재무부 10년물 국채금리');
 }
+// #196 (indexing, 12/24): raw data endpoints (JSON/CSV/XML) are linked as their human page or printed as plain text.
+function sourceItem(item:NewsletterSourceLink):string {
+  const href=readerSourceUrl(item.url);
+  return href?`<li style="margin:4px 0"><a href="${attr(href)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`:`<li data-source-plain="1" style="margin:4px 0">${esc(item.label)}</li>`;
+}
 function note(values:NewsletterSourceLink[],basis:string):string {
-  const unique=[...new Map(values.map(item=>[item.url,{...item,label:readerSourceLabel(item.label)}])).values()];
-  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(item=>`<li style="margin:4px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
+  const byUrl=[...new Map(values.map(item=>[item.url,{...item,label:readerSourceLabel(item.label)}])).values()];
+  // Two raw endpoints for the same series (e.g. two chart periods) become one reader page: the entry is listed once.
+  const unique=[...new Map(byUrl.map(item=>[`${readerSourceUrl(item.url)??''}|${item.label}`,item])).values()];
+  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(sourceItem).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
 }
 
 function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크',dateNote=''):string {

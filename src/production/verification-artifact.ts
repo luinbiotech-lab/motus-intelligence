@@ -6,6 +6,8 @@ import type {InternalSourceAuditEntry} from '../operations/internal-live-daily.j
 import type {KoreaCrossVerificationArtifact} from '../operations/korea-official.js';
 import {validateLiveDailyPayload,type LiveDailyPayload} from '../operations/live-daily.js';
 import {evaluateEditorialQuality,publisherConcentrationWarning} from './editorial-quality.js';
+import {readerSourceUrl} from '../publishers/source-links.js';
+import {readerSourceLabel} from '../publishers/press-article.js';
 
 export type LiveSourceMode='internal'|'http'|'snapshot';
 export interface ProductionVerificationArtifact {
@@ -24,7 +26,8 @@ export function buildProductionVerification(payload:LiveDailyPayload,sourceMode:
  const unit=payload.unit,reasons=validateLiveDailyPayload(unit.category,payload,freshnessAt),urls=unit.viewModel.sources.map(source=>source.url),passed=new Set(audit.filter(item=>item.status==='PASS').map(item=>canonical(item.url))),html=unit.render.html;
  const coreSources=coreEvidenceSources(unit.viewModel.sources),sourceDomains=new Set(coreSources.map(source=>providerDomain(source.url))),sourceDiversityPass=sourceDomains.size>=2;
  const provenancePass=sourceMode!=='snapshot'&&urls.length>0&&urls.every(url=>passed.has(canonical(url)))&&sourceDiversityPass;
- const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&urls.every(url=>renderedLinks.has(canonical(url)));
+ const plainSources=new Set([...html.matchAll(/<li\b[^>]*data-source-plain="1"[^>]*>([^<]*)<\/li>/gi)].map(match=>decodeText(match[1]!)));
+ const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&unit.viewModel.sources.every(source=>sourceShown(source,renderedLinks,plainSources));
  const mobilePass=/max-width\s*:\s*100%/i.test(html)&&/(overflow-x\s*:\s*hidden|word-break\s*:\s*keep-all)/i.test(html);
  const quality=evaluateEditorialQuality(unit.title,html),editorialQualityPass=quality.pass;
  const concentration=unit.category==='AI_INTELLIGENCE'?publisherConcentrationWarning(coreSources.map(item=>item.publisher).filter((value):value is string=>Boolean(value)),(unit.viewModel as AIIntelligenceDailyViewModel).issues.length===1):null,editorialWarnings=[...quality.notes,...(concentration?[concentration]:[])];
@@ -39,3 +42,13 @@ function providerDomain(value:string){try{const parts=new URL(value).hostname.to
 function canonical(value:string){try{const url=new URL(value);url.hash='';if(url.pathname.length>1)url.pathname=url.pathname.replace(/\/+$/,'');return url.toString()}catch{return value}}
 function decode(value:string){return value.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"')}
 function fingerprint(value:unknown){return 'sha256:'+createHash('sha256').update(JSON.stringify(value)).digest('hex')}
+const decodeText=(value:string)=>value.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+/**
+ * #196 (12/24): a source passes when the article links it, links its reader page (readerSourceUrl), or, for a raw data
+ * endpoint with no reader page, prints its attribution as a plain-text entry of the source list.
+ */
+function sourceShown(source:{url:string;label:string},links:Set<string>,plain:Set<string>):boolean{
+  if(links.has(canonical(source.url)))return true;
+  const reader=readerSourceUrl(source.url);
+  return reader===null?plain.has(readerSourceLabel(source.label))||plain.has(source.label):links.has(canonical(reader));
+}
