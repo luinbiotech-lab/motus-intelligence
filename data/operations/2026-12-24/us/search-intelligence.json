@@ -1,14 +1,16 @@
 {
-  "collectedAt": "2026-12-23T23:41:57.231Z",
+  "collectedAt": "2026-12-24T01:57:52.658Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
   "fallbackReason": "NO_MATCHING_VERIFIED_TOPIC",
-  "warnings": [],
+  "warnings": [
+    "NAVER_DATALAB:NAVER_DATALAB_HTTP_400:500"
+  ],
   "orderedTopicIds": [
-    "us:index:dow-jones",
-    "us:index:sp500",
     "us:index:nasdaq",
+    "us:index:sp500",
+    "us:index:dow-jones",
     "us:10y"
   ],
   "selectedSecondaryTopicId": null,
