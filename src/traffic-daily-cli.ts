@@ -146,7 +146,16 @@ try{
   // MO-9: a sitemap Google has not downloaded for 48 hours is flagged here and in the daily status.
   const freshness=sitemapFreshness(sitemaps,new Date().toISOString());
   if(freshness.state==='STALE')console.log(`::warning title=Sitemap not downloaded for ${freshness.hours}h::last download ${freshness.lastDownloaded} (limit ${freshness.maxHours}h)`);
-  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
+  // 2026-12-24 #315 (16:14 KST) removed raw API links from the renderer. Track daily how many sampled URLs Google has crawled since
+  // then and what it decided. 'recrawled' means crawled after FIX_AT, not crawled with the fix: old posts keep old content until
+  // republished, so the 12/31 check must look at posts published or updated after the first post-merge run.
+  const FIX_AT='2026-12-24T07:14:00Z';
+  const since=inspections.filter(item=>typeof item.lastCrawlTime==='string'&&Date.parse(item.lastCrawlTime)>=Date.parse(FIX_AT));
+  const recrawlSinceFix={fixAt:FIX_AT,inspected:inspections.length,recrawled:since.length,
+    byCoverage:since.reduce<Record<string,number>>((acc,item)=>{const k=String(item.coverageState??'UNKNOWN');acc[k]=(acc[k]??0)+1;return acc},{}),
+    urls:since.map(item=>({url:item.url,lastCrawlTime:item.lastCrawlTime,coverageState:item.coverageState}))};
+  console.log(`recrawl since fix ${FIX_AT}: ${since.length}/${inspections.length}`);
+  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
 }catch(error){result.indexStatus={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 4) Naver DataLab interest (relative, last 14 days) for each article's keywords.
