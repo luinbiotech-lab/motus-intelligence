@@ -7,8 +7,9 @@ import {readFileSync,existsSync,writeFileSync,mkdirSync} from 'node:fs';
 import {SITE} from './search-notify.mjs';
 export const LEDGER='data/daily-report/search-backlog/bing-submitted.json';
 const API='https://ssl.bing.com/webmaster/api.svc/json/';
-// 2026-12-24 (MOTUS #315 re-rendered every post: raw API links 219→0): a post already sent is sent again when its sitemap
-// <lastmod> is newer than when we last sent it, so Bing recrawls fixed posts. sentAt[url] records each send; posts sent
+// 2026-12-24: a post already sent is sent again when its sitemap <lastmod> is newer than when we last sent it, so Bing
+// recrawls posts that a later job actually updated on Blogger (backfill, repair, republish). #315 changed the renderer only;
+// live posts were not republished (no lastmod after 04:03Z on 12/24). sentAt[url] records each send; posts sent
 // before this change have no sentAt and count as sent at LEGACY_SENT_AT. New posts still go first.
 export const LEGACY_SENT_AT='2026-12-24T07:30:00Z';
 export function sitemapEntries(xml){
@@ -51,7 +52,7 @@ export async function run({key,ledger,cap=50,fetch=globalThis.fetch,now=new Date
  const batch=todo.slice(0,n);
  const r=await fetch(`${API}SubmitUrlBatch?apikey=${encodeURIComponent(key)}`,{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},
   body:JSON.stringify({siteUrl:SITE,urlList:batch}),signal:AbortSignal.timeout(20000)});
- const detail=r.ok?undefined:(await r.text().catch(()=>'')).slice(0,200).replace(key,'***');
+ const detail=r.ok?undefined:(await r.text().catch(()=>'')).slice(0,200).split(key).join('***').split(encodeURIComponent(key)).join('***');
  return {state:r.ok?'SUBMITTED':'FAILED',status:r.status,at:now.toISOString(),posts:posts.length,pending:todo.length-(r.ok?n:0),changed:changed.length,
   resubmitted:r.ok?batch.filter(u=>done.has(u)).length:0,quota:q,submitted:r.ok?batch:[],...(detail?{detail}:{})};
 }

@@ -146,8 +146,9 @@ try{
   // MO-9: a sitemap Google has not downloaded for 48 hours is flagged here and in the daily status.
   const freshness=sitemapFreshness(sitemaps,new Date().toISOString());
   if(freshness.state==='STALE')console.log(`::warning title=Sitemap not downloaded for ${freshness.hours}h::last download ${freshness.lastDownloaded} (limit ${freshness.maxHours}h)`);
-  // 2026-12-24 #315 (16:14 KST) re-rendered every post without raw API links. Track daily how many sampled URLs Google has crawled
-  // since then and what it decided, so the 12/31 check compares recrawled posts only.
+  // 2026-12-24 #315 (16:14 KST) removed raw API links from the renderer. Track daily how many sampled URLs Google has crawled since
+  // then and what it decided. 'recrawled' means crawled after FIX_AT, not crawled with the fix: old posts keep old content until
+  // republished, so the 12/31 check must look at posts published or updated after the first post-merge run.
   const FIX_AT='2026-12-24T07:14:00Z';
   const since=inspections.filter(item=>typeof item.lastCrawlTime==='string'&&Date.parse(item.lastCrawlTime)>=Date.parse(FIX_AT));
   const recrawlSinceFix={fixAt:FIX_AT,inspected:inspections.length,recrawled:since.length,
