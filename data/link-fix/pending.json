@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-24T13:34:26.304Z",
+  "updatedAt": "2026-12-24T14:14:25.003Z",
   "item": {
-    "postId": "453464787009066269",
-    "url": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
-    "title": "12월 2일 뉴욕증시 마감, 3대 지수 혼조…엔비디아 3.2% 하락",
+    "postId": "939802094135453665",
+    "url": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
+    "title": "12월 2일 코스피 마감, 1.22% 올라 5,348.86…검색 1위 삼성전자 0.8% 상승",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:9ee810bb695d03fe7a64d3046f341df20ebc641427e1d4e47fa82fb24b443d1b",
-    "proposedSha256": "sha256:ef780220982dadacaed52c47347084d8974f2cf0f6e61e18a0ca98c5a3f326fd",
-    "plannedAt": "2026-12-24T13:34:26.302Z",
-    "plannedAttemptId": "51595735307/1",
-    "rawBefore": 12,
-    "mapped": 7,
-    "plain": 5,
-    "hangul": 1710,
+    "originalSha256": "sha256:52338713dae79e3e1a55229cd2b217f654cdfc5e64ecd27c26096bddf595ef84",
+    "proposedSha256": "sha256:ccdc4e4c6db5e76627cb807d98f547ab023dcfcd363143ed42e807bec5ce5ad1",
+    "plannedAt": "2026-12-24T14:14:25.001Z",
+    "plannedAttemptId": "51602325762/1",
+    "rawBefore": 14,
+    "mapped": 2,
+    "plain": 12,
+    "hangul": 1920,
     "images": 1
   }
 }
