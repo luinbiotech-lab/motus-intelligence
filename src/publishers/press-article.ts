@@ -512,10 +512,20 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
   }
   // Clark M5/M6 12/11: a line that names the index move ('…우려가 재부각되며 3대 지수 3% 내외 하락') explains the session;
   // a list of what fell ('엔비디아·AMD 급락') does not. Index-explaining quotes go first so they survive the cut.
-  const unique=[...new Set(out)],cause=(line:string)=>usCauseLine(view,line);
+  // MOT-102 (12/24 length review): the dollar-index line that usFxParagraph prints beside the measured DXY close is not
+  // printed here a second time.
+  const fx=usFxQuote(view)?.match(/"([^"]+)"/)?.[1];
+  const unique=[...new Set(out)].filter(line=>!fx||line.match(/"([^"]+)"/)?.[1]!==fx),cause=(line:string)=>usCauseLine(view,line);
   if(!unique.length){const wire=usWireQuote(view);return wire?[wire]:[]}
-  return [...unique.filter(cause),...unique.filter(line=>!cause(line))].slice(0,2);
+  const ranked=[...unique.filter(cause),...unique.filter(line=>!cause(line))];
+  // MOT-102: the press layout kept two quotes and dropped the rest (12/18 KB '칩 유출 의혹 … 엔비디아 +11.8%', 12/22 신한
+  // '中 반도체 수출통제법 … 하원도 만장일치 통과'), so the US article lost a third of its length. Up to two more complete,
+  // attributed lines are carried when they are about the US session: no other market, no forecast, no recap of an earlier day,
+  // and no currency line (a dollar-index line is printed only beside the measured DXY close, usFxParagraph).
+  const extra=ranked.slice(2).filter(line=>{const body=line.match(/"([^"]+)"/)?.[1]??'';return body.length>=12&&!US_EXTRA_REJECT.test(body)&&!/^(?:달러인덱스|달러 ?인덱스|달러화|DXY|원·?달러|엔화|유로화)/.test(body)}).slice(0,2);
+  return [...ranked.slice(0,2),...extra];
 }
+const US_EXTRA_REJECT=/코스피|코스닥|국내|한국 ?증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|중국 증시|전망|예상|오늘 ?밤|금일|가능성|할 것|전일|전날|어제|지난주|지난달|시간외|\?$/;
 // MO-79 (12/13 유입 분석): the 12/11 session (Saturday KST) had no broker close note, so the article printed no reason at all
 // while us-causes held three wire close lines ('뉴시스는 “미국 증시는 11일(현지시각) 유가하락과 함께 … 반등했다”고 전했다').
 // Only when no broker quote is left, one complete wire line about the US market of this session is carried, verbatim and
@@ -698,7 +708,110 @@ export function pressRateFact(text:string):string {
   return text.replace(/(\d+거래일 전\([^)]*\))과 비교하면 ([+\-−])(\d+)bp이다/,(_,when,sign,bp)=>`${when}보다는 ${bp}bp ${sign==='+'?'높다':'낮다'}`).replace(/(\d+거래일 전\([^)]*\))과 비교하면 0bp이다/,'$1과 같은 수준이다')
     .replace(/최근 (\d+)거래일 범위 ([\d.]+)%~([\d.]+)%에서 /,'최근 $1거래일 범위($2~$3%)의 ').replace(/(\d+)거래일 연속 (상승|하락)이다/,(_,days,dir)=>`${dayWord(Number(days))} 연속 ${dir}이다`);
 }
-export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraphs:string[];sectorHead:string|null;sectorParagraphs:string[];rateHead:string|null;rateParagraph:string|null;keyPoints:string[]} {
+/* MOT-102 (12/24 length review): after the press layout (12/7) the US close fell from 1,700~2,300 to 1,050~1,330 Korean
+ * characters. The helpers below put back facts the collector already holds and the old layout printed: the five-session
+ * moves, the dollar index and VIX closes with their provider, and the broker's US calendar for the coming session.
+ * Each one prints nothing when its data does not belong to the article's session. */
+const US_WEEK_NAME:Record<string,[RegExp,string]>={'dow-jones':[/^다우존스 산업평균지수/,'다우지수'],sp500:[/^S&P 500(?!지수)/,'S&P 500지수'],nasdaq:[/^나스닥 종합지수/,'나스닥지수']};
+/** '최근 5거래일 기준으로는 S&P 500지수가 7.04%, 나스닥지수가 8.32% 올랐고 다우지수는 0.36% 내렸다.' from the composer's fact lines, whose close must equal the index close printed above. */
+export function usWeekSentence(view:USMarketDailyViewModel,order:Array<{key:string;close:number}>):string|null {
+  const rows:Array<{name:string;week:number}>=[];
+  for(const item of order){
+    const [pattern,name]=US_WEEK_NAME[item.key]??[];if(!pattern||!name)continue;
+    const fact=(view.narrative?.facts??[]).find(line=>pattern.test(line));
+    const m=fact?.match(/^\S+(?: \S+)*?(?:은|는) ([\d,]+\.\d{2})(?:으로|로) 마감해 전 거래일보다 [\d.]+% (?:상승|하락)했다\. 최근 5거래일 기준으로는 ([\d.]+)% (상승|하락)/);
+    if(!m||m[1]!==fmt2(item.close))continue;
+    const week=Number(m[2])*(m[3]==='하락'?-1:1);if(!Number.isFinite(week)||week===0)continue;
+    rows.push({name,week});
+  }
+  if(rows.length<2)return null;
+  const up=rows.filter(row=>row.week>0),down=rows.filter(row=>row.week<0);
+  const list=(items:typeof rows,marker:'가'|'는')=>items.map(row=>`${marker==='가'?josa(row.name,'이','가'):josa(row.name,'은','는')} ${usPct(row.week)}%`).join(', ');
+  if(!down.length)return `최근 5거래일 기준으로는 ${list(up,'가')} 올랐다.`;
+  if(!up.length)return `최근 5거래일 기준으로는 ${list(down,'가')} 내렸다.`;
+  return `최근 5거래일 기준으로는 ${list(up,'가')} 올랐고 ${list(down,'는')} 내렸다.`;
+}
+/** '나스닥지수는 같은 기간 종가 고점(10월 6일 27,599.79)보다 9.31% 낮다.' Only when the fact's close is the printed close and the gap is 3% or more. */
+export function usNasdaqPeak(view:USMarketDailyViewModel,nas:{close:number}|undefined):string|null {
+  const fact=(view.narrative?.facts??[]).find(line=>line.startsWith('나스닥 종합지수'));
+  const m=fact?.match(/^나스닥 종합지수는 ([\d,]+\.\d{2})(?:으로|로) 마감해 .*최근 (\d+)거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);
+  const sp=fromPeak(view);
+  if(!nas||!m||m[1]!==fmt2(nas.close)||!sp||Number(m[2])!==sp.days||Number(m[6])<3)return null;
+  return `나스닥지수는 같은 기간 종가 고점(${Number(m[4])}월 ${Number(m[5])}일 ${m[3]})보다 ${m[6]}% 낮다.`;
+}
+/** A deep paragraph's note date: the report date, or the '(12월 18일)' at the end of its source label (year of the session). */
+function usNoteDate(view:USMarketDailyViewModel,p:{source?:{label?:string}|null;report?:{date?:string|null}|null}):string|null {
+  if(p.report?.date)return p.report.date;
+  const m=p.source?.label?.match(/\((\d{1,2})월 (\d{1,2})일\)$/);
+  return m?`${usSessionDate(view).slice(0,4)}-${m[1]!.padStart(2,'0')}-${m[2]!.padStart(2,'0')}`:null;
+}
+const usMorning=(view:USMarketDailyViewModel)=>new Date(Date.parse(`${usSessionDate(view)}T12:00:00Z`)+86_400_000).toISOString().slice(0,10);
+/**
+ * '야후 파이낸스에 따르면 달러인덱스(DXY)는 106.03으로 전 거래일보다 0.55% 내렸고, 변동성지수(VIX)는 20.38로 14.26% 내렸다.'
+ * The collector adds DXY and VIX only when their date is the session's (internal-live-daily). A broker's dollar-index line
+ * ('달러인덱스, … 하락') follows only when it is dated the morning after the session and moves the way DXY closed.
+ */
+export function usFxParagraph(view:USMarketDailyViewModel):string|null {
+  const read=(pattern:RegExp,source:RegExp)=>{
+    const metric=view.supportingMetrics.find(item=>pattern.test(item.label));const m=String(metric?.change??'').trim().match(/^([+\-−])?(\d+(?:\.\d+)?)%$/);
+    if(!metric||!m||!/^\d[\d,]*(?:\.\d+)?$/.test(metric.value.trim()))return null;
+    const change=Number(m[2])*(m[1]==='-'||m[1]==='−'?-1:1),publisher=view.sources.find(item=>source.test(item.label))?.publisher??'';
+    return {value:metric.value.trim(),change,provider:PROVIDER[publisher]??null};
+  };
+  const dxy=read(/^DXY\b/,/\bDXY\b/),vix=read(/^VIX\b/,/\bVIX\b/);
+  const clause=(name:string,item:NonNullable<typeof dxy>,first:boolean)=>`${josa(name,'은','는')} ${ro(item.value)} ${first?'전 거래일보다 ':''}${item.change===0?'보합이었':`${usPct(item.change)}% ${item.change>0?'올랐':'내렸'}`}`;
+  const parts:Array<{provider:string|null;text:string}>=[];
+  if(dxy)parts.push({provider:dxy.provider,text:clause('달러인덱스(DXY)',dxy,true)});
+  if(vix)parts.push({provider:vix.provider,text:clause('변동성지수(VIX)',vix,!parts.length)});
+  if(!parts.length)return null;
+  // One provider for both reads as one sentence; different (or unknown) providers each keep their own.
+  const same=parts.length===2&&parts[0]!.provider&&parts[0]!.provider===parts[1]!.provider;
+  const sentences=same?[`${parts[0]!.provider}에 따르면 ${parts[0]!.text}고, ${parts[1]!.text}다.`]:parts.map(part=>`${part.provider?`${part.provider}에 따르면 `:''}${part.text}다.`);
+  const quote=usFxQuote(view);
+  return [sentences.join(' '),...(quote?[quote]:[])].join(' ');
+}
+/** The broker's dollar-index line, dated the morning after the session, whose closing word matches the DXY close. */
+function usFxQuote(view:USMarketDailyViewModel):string|null {
+  const metric=view.supportingMetrics.find(item=>/^DXY\b/.test(item.label)),m=String(metric?.change??'').trim().match(/^([+\-−])?(\d+(?:\.\d+)?)%$/);
+  const change=m?Number(m[2])*(m[1]==='-'||m[1]==='−'?-1:1):0;if(!change)return null;
+  const morning=usMorning(view);
+  for(const section of (view.deepSections??[]).filter(item=>/causes|broker/.test(item.key)))for(const p of section.paragraphs){
+    if(/요약:/.test(p.text)||usNoteDate(view,p as never)!==morning)continue;
+    const q=p.text.match(/^(\S+(?: \S+)?)(?:은|는) (?:[^“]*?에서 )?“([^”]{8,})”(?:이라고|라고|고) (진단|분석|설명|짚|평가)했다\.$/);
+    if(!q||!/증권|투자|리서치|자산/.test(q[1]!))continue;
+    const body=q[2]!.replace(/\.$/,'').trim();
+    if(!/^(?:달러인덱스|달러 ?인덱스|DXY)/.test(body)||/\.\.|…|전망|예상|가능성|할 것|전일|전날|어제|지난주/.test(body)||truncatedClause(body))continue;
+    const words=[...body.matchAll(new RegExp(`${WIRE_UP.source}|${WIRE_DOWN.source}`,'g'))].map(w=>w[0]);
+    // The closing word decides, as for the wire lines ('…증시 반등에 따른 위험자산 선호 심리 회복으로 하락' is down).
+    if(/실패|반납|만회|꺾|벗어|끊|탈출|멈/.test(body)||!words.length||WIRE_UP.test(words.at(-1)!)!==(change>0)||!/(?:상승|하락|강세|약세|반등|반락)$/.test(body))continue;
+    return `${josa(q[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} ${q[3]}했다.`;
+  }
+  return null;
+}
+/**
+ * '예정 일정(SK증권 집계): 미국: 신규 실업수당청구건수' → 'SK증권은 24일 보고서에서 미국 주요 일정으로 신규 실업수당청구건수를 제시했다.'
+ * Only a note dated the KST morning after the session, only its US items, and only items that read as an event name: a
+ * bullet the collector cut mid-sentence ('방산 업종은 미국의 무기 부족 사태와 더불어 최근', 12/22) or another country's row
+ * ('중 - 중국 신규 대출', 12/11) ends the list.
+ */
+export function usScheduleLine(view:USMarketDailyViewModel):string|null {
+  const morning=usMorning(view);
+  for(const p of (view.deepSections??[]).filter(item=>item.key==='us-risks').flatMap(item=>item.paragraphs)){
+    const m=p.text.match(/^예정 일정\((\S+?) 집계\): 미국: (.+)$/);
+    if(!m||!/증권|투자|리서치|자산/.test(m[1]!)||usNoteDate(view,p as never)!==morning)continue;
+    const items:string[]=[];
+    for(const raw of m[2]!.split(/,\s*/)){
+      const item=raw.trim();
+      if(item.length<2||item.length>40||!/^[가-힣A-Za-z0-9()·&.%\s]+$/.test(item)||/^(?:중|일|유|영|독|한|국내)\s/.test(item)||truncatedClause(item)||/(?:최근|미국|등|및|와|과)$/.test(item))break;
+      items.push(item);if(items.length>=4)break;
+    }
+    if(!items.length)continue;
+    const list=items.join(', ');
+    return `${josa(m[1]!,'은','는')} ${Number(morning.slice(8,10))}일 보고서에서 미국 주요 일정으로 ${josa(list,'을','를')} 제시했다.`;
+  }
+  return null;
+}
+export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraphs:string[];sectorHead:string|null;sectorParagraphs:string[];rateHead:string|null;rateParagraph:string|null;fxParagraph:string|null;scheduleParagraph:string|null;keyPoints:string[]} {
   const idx=usIndexes(view),movers=usMovers(view),sectors=usSectors(view).slice().sort((a,b)=>b.value-a.value),rate=usRate(view),staleRate=Boolean(rate?.asOf&&rate.asOf!==mdOf(view.issueDate)),quotes=usQuotes(view),streakS=sinceStreak(view),peak=fromPeak(view);
   const day=Number(usSessionDate(view).slice(8,10)),main=idx.filter(item=>item.key!=='russell-2000');
   const ups=main.filter(item=>item.change>0).length,downs=main.filter(item=>item.change<0).length,trio=main.length===3?'3대 지수':'주요 지수';
@@ -731,6 +844,9 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     if(sp&&streakS&&streakS.days>=2&&streakS.up===(sp.change>=0))extra.push(`S&P 500지수는 ${dayWord(streakS.days)} 연속 ${streakS.up?'올랐':'내렸'}고`);
     if(peak&&peak.gap>=3)extra.push(`${extra.length?'':'S&P 500지수는 '}최근 ${peak.days}거래일 종가 고점(${peak.month}월 ${peak.day}일 ${peak.level})보다 ${peak.gap}% 낮은 수준이다.`);
     else if(extra.length)extra[extra.length-1]=extra[extra.length-1]!.replace(/고$/,'다.');
+    // MOT-102: the Nasdaq's distance from its own high was in the composer's facts and printed before 12/7.
+    const nasPeak=peak&&peak.gap>=3?usNasdaqPeak(view,nas):null;if(nasPeak)extra.push(nasPeak);
+    const week=usWeekSentence(view,order);if(week)extra.push(week);
     const russell=idx.find(item=>item.key==='russell-2000');
     if(russell)extra.push(`${josa(russell.full,'은','는')} ${usPct(russell.change)}% ${usUpDown(russell.change,'올랐다')}.`);
     const sox=usSox(view);
@@ -758,9 +874,13 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       const first=losers.length&&(!gainers.length||Math.abs(losers[0]!.change)>=gainers[0]!.change)?losers:gainers,second=first===losers?gainers:losers;
       if(first.length)lines.push(`시가총액 상위 종목 가운데 ${first.map((item,i)=>i===0?`${said(item)}에 마감했다.`:'').join('')}${first.length>1?` ${first.slice(1).map(item=>`${item.name}(${usPct(item.change)}%)`).map((v,i,l)=>i<l.length-1?josa(v,'과','와'):v).join(' ')}도 ${first[0]!.change<0?'내렸다':'올랐다'}.`:''}`);
       if(second.length)lines.push(`반면 ${second.map(item=>`${said(item)}`).join(', ')}${second.length>1?'로 거래를 마쳤다.':'에 거래를 마쳤다.'}`.replace(/, ([^,]+)로 거래를/,', $1로 거래를'));
+      // MOT-102: a stock the brokers' notes or the wire named ('리포트·기사 언급 종목', 12/4 세일즈포스 -4.93%) was printed
+      // before 12/7 and then dropped when it was neither a large cap nor a 5% mover. Its close is carried, at most two.
+      const mentioned=movers.filter(item=>/리포트·기사 언급/.test(item.tags)&&!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)<5).slice(0,2);
+      if(mentioned.length)lines.push(`보고서·기사에 언급된 종목 가운데 ${mentioned.map((item,i)=>`${said(item)}${i<mentioned.length-1?'에,':'에 마감했다.'}`).join(' ')}`);
       if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${item.change>=0?'급등했다':'급락했다'}`).join('. ')}.`);
       // Clark M6 (12/8): a mover's attributed reason is printed with it (a complete quote only, max 2).
-      const shown=[...first,...second,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
+      const shown=[...first,...second,...mentioned,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
       for(const item of shown.slice(0,2))lines.push(item.note.replace(/“([^”]+)”/g,'"$1"'));
       if(lines.length)sectorParagraphs.push(lines.join(' '));
     }
@@ -772,13 +892,16 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     const comment=(view.deepSections??[]).find(item=>item.key==='us-rates-comment')?.paragraphs.map(p=>p.text)??[];
     // The composer's own sentences are kept; labelled or forecast-styled lines from older runs are dropped (2026-11-22 owner).
     const fact=comment[0]?pressRateFact(comment[0]):`미국 10년물 국채금리는 ${rate.level}%로 ${rate.bp}bp ${rate.down?'내렸다':'올랐다'}.`;
+    // MOT-102: a broker line already quoted above (12/23 KB '중동지역 무력 충돌로 …') is not quoted a second time here.
+    const printed=[...paragraphs,...sectorParagraphs].flatMap(text=>[...text.matchAll(/["“]([^"”]+)["”]/g)].map(m=>m[1]!.trim()));
     const rest=comment.slice(1).map(text=>text.replace(/^금리 관련 증권가 시각:\s*/,'')).filter(text=>!/MOTUS|해석|전망 아님|관전 포인트|확인 지점|확인 대상|확인점|원인 미확인/.test(text))
+      .filter(text=>!(text.match(/“([^”]+)”/g)??[]).some(q=>printed.includes(q.slice(1,-1).trim())))
       // Luin DISAGREE 2026-12-02: a quote cut off mid-sentence ('…11.1bp 상승한') is dropped, not printed.
       .filter(text=>!(text.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
     rateParagraph=[fact,...rest].join(' ');
   }
   const keyPoints=[idx.length?`지수: ${idx.map(item=>`${item.short} ${item.change>0?'+':item.change<0?'-':''}${usPct(item.change)}%`).join(', ')}.`:'',rate?`미국 10년물 국채금리 ${rate.level}%(${rate.bp===0?'보합':`${rate.down?'-':'+'}${rate.bp}bp`}${staleRate?`, ${rate.asOf} 고시분`:''}).`:'',strongest&&weakest?`업종: ${strongest.label} 강세, ${weakest.label} 약세.`:''].filter(Boolean);
-  return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,keyPoints};
+  return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,fxParagraph:usFxParagraph(view),scheduleParagraph:usScheduleLine(view),keyPoints};
 }
 
 function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:string,format:(value:number)=>string=pct2):string {
@@ -801,7 +924,11 @@ export function usSectorSentence(sectors:Array<{label:string;value:number}>,upCo
   const tail=runners.length?` ${runners.map(item=>`${item.label}(${usPct(item.value)}%)`).join('·')}도 올랐다.`:'';
   const lead=`${josa(s.label,'이','가')} ${usPct(s.value)}% 올라 가장 강했${runners.length?'고':'다.'}`;
   const first=runners.length?`${lead}${tail.replace(/^ /,' ')}`:lead;
-  const last=upCount===n?` ${josa(w.label,'은','는')} ${usPct(w.value)}% 올라 상승 폭이 가장 작았다.`:` 반면 ${josa(w.label,'은','는')} ${w.value<0?`${usPct(w.value)}% 내렸다`:'보합에 머물렀다'}.`;
+  // MOT-102: on a mixed day only the weakest sector was named; the other falling sectors (12/21: 부동산 -0.81%, 유틸리티 -0.30%,
+  // 소재 -0.22%) were collected and printed before 12/7. Up to three more are listed, largest fall first.
+  const fallers=sectors.filter(item=>item.value<0&&item!==w).reverse().slice(0,3);
+  const fell=fallers.length?`고 ${fallers.map(item=>`${item.label}(${usPct(item.value)}%)`).join('·')}도 내렸다`:'다';
+  const last=upCount===n?` ${josa(w.label,'은','는')} ${usPct(w.value)}% 올라 상승 폭이 가장 작았다.`:` 반면 ${josa(w.label,'은','는')} ${w.value<0?`${usPct(w.value)}% 내렸${fell}`:'보합에 머물렀다'}.`;
   return `S&P 500 업종 ETF ${upCount===n?`${n}종이 모두 올랐다`:`${n}종 가운데 ${upCount}종이 올랐다`}. ${first}${last}`;
 }
 /** Mixed session lead: ' 반도체주가 강세를 보인 가운데 나스닥지수는 1.09% 올랐고, 다우지수는 0.31% 내렸다.' Facts only, no cause. */
@@ -838,7 +965,9 @@ export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRen
     parts.push(figure('us-sectors-figure',graphic,`S&P 500 업종을 추종하는 SPDR 업종 ETF ${sectors.length}종의 ${dateLabel}(현지시간) 등락률. 자료: 야후 파이낸스`));
   }
   if(text.sectorHead&&text.sectorParagraphs.length)parts.push(`<section data-section="us-sectors">${H2(text.sectorHead)}${text.sectorParagraphs.map(p=>P(esc(p))).join('')}</section>`);
-  if(text.rateParagraph)parts.push(`<section data-section="us-rates">${text.rateHead?H2(text.rateHead):''}${P(esc(text.rateParagraph))}</section>`);
+  // MOT-102: the dollar index/VIX closes and the broker's US calendar follow the 10-year yield in the same section.
+  const rateBlock=[text.rateParagraph,text.fxParagraph,text.scheduleParagraph].filter((item):item is string=>Boolean(item));
+  if(rateBlock.length)parts.push(`<section data-section="us-rates">${text.rateParagraph&&text.rateHead?H2(text.rateHead):''}${rateBlock.map(p=>P(esc(p))).join('')}</section>`);
   const rows=idx.map(item=>({name:item.short==='나스닥'?'나스닥 종합':item.short==='다우'?'다우존스':item.short,level:fmt2(item.close),change:`${item.change>=0?'▲':'▼'}${usPct(item.change)}%`,up:item.change>=0 as boolean|null}));
   if(rate)rows.push({name:'미국 10년물 국채금리',level:`${rate.level}%`,change:rate.bp===0?'보합':`${rate.down?'▼':'▲'}${rate.bp}bp`,up:rate.bp===0?null:!rate.down});
   for(const metric of view.supportingMetrics.filter(item=>!/10년물|10Y/.test(item.label)))rows.push({name:US_METRIC[metric.label.trim()]??metric.label,level:metric.value,change:metric.change??'-',up:metric.direction==='UP'?true:metric.direction==='DOWN'?false:null});
