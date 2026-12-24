@@ -49,10 +49,10 @@ test('M10 12/24: a stale page stays DATE_MISMATCH; every fetched page logs feed/
     if(url.includes('openai.com/index/gpt-ada-physics'))return new Response(freshPage);
     if(url.includes('openai.com/index/old-redated'))return new Response(stalePage);
     return new Response('<rss></rss>');}) as typeof fetch;
-  const original=console.error,previous=process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR,lines:string[]=[];let result;
-  try{process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR=dir;console.error=(...args:unknown[])=>{lines.push(args.map(String).join(' '))};
-    result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
-  }finally{console.error=original;if(previous===undefined)delete process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR;else process.env.MOTUS_AI_PAGE_SNAPSHOT_DIR=previous}
+  const original=console.error,lines:string[]=[];let result;
+  try{console.error=(...args:unknown[])=>{lines.push(args.map(String).join(' '))};
+    result=await new RepositoryInternalDailyBuilder(fetcher,{MOTUS_AI_PAGE_SNAPSHOT_DIR:dir},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
+  }finally{console.error=original}
   try{
     const parse=(prefix:string)=>{const line=lines.find(value=>value.startsWith(prefix));assert.ok(line,prefix);return JSON.parse(line!.slice(prefix.length)) as Array<Record<string,any>>};
     const candidates=parse('AI_CANDIDATES '),dates=parse('AI_PAGE_DATES ');
@@ -78,4 +78,20 @@ test('the production workflow uploads page snapshots with the gate artifact, not
   assert.match(gate,/data\/diagnostics\//);
   const persistence=workflow.slice(workflow.indexOf('name: motus-persistence-'));
   assert.doesNotMatch(persistence.slice(0,persistence.indexOf('retention-days')),/data\/diagnostics/);
+});
+
+test('diagnostic date strings are capped at 100 characters in the log record', () => {
+  const long='2026-12-20T10:00:00Z'+'x'.repeat(400);
+  const html=`<html><head><meta property="article:published_time" content="2026-12-20T10:00:00Z"></head><body><time datetime="${long}">x</time></body></html>`;
+  const diagnostics=pageDateDiagnostics(html);
+  for(const candidate of diagnostics.candidates)assert.ok(candidate.raw.length<=101,`raw ${candidate.raw.length}`);
+  assert.ok(diagnostics.chosen&&diagnostics.chosen.raw.length<=101);
+  assert.equal(diagnostics.chosen?.iso,'2026-12-20T10:00:00.000Z');
+});
+
+test('snapshot directory comes from the builder environment, not process.env', () => {
+  const source=readFileSync(join(process.cwd(),'src','operations','internal-live-daily.ts'),'utf8');
+  assert.doesNotMatch(source,/process\.env\.MOTUS_AI_PAGE_SNAPSHOT_DIR/);
+  assert.match(source,/this\.environment\.MOTUS_AI_PAGE_SNAPSHOT_DIR/);
+  assert.match(source,/safePageDateDiagnostics\(html\)/);
 });

@@ -108,6 +108,9 @@ export interface PageDateCandidate {source:PageDateSource;raw:string;iso:string|
 export interface PageDateDiagnostics {chosen:{source:PageDateSource;raw:string;iso:string;offset:number;offsetBasis:'html'|'decoded'}|null;candidates:PageDateCandidate[]}
 
 const DATE_SCAN_LIMIT=60000;
+/** Log size cap for a diagnostic date string (a malformed attribute could otherwise dump a long run of markup). */
+const RAW_LOG_LIMIT=100;
+const capRaw=(raw:string)=>raw.length>RAW_LOG_LIMIT?raw.slice(0,RAW_LOG_LIMIT)+'…':raw;
 const PRINTED_DATE_SOURCE='\\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.? (\\d{1,2}), (20\\d{2})\\b';
 const isOpen=(scope:string,open:RegExp,close:RegExp)=>{let lastOpen=-1,lastClose=-1;for(const match of scope.matchAll(open))lastOpen=match.index!;for(const match of scope.matchAll(close))lastClose=match.index!;return lastOpen>lastClose};
 
@@ -130,7 +133,7 @@ export function pageDateDiagnostics(html:string):PageDateDiagnostics {
   const candidates=[...unique.values()].sort((a,b)=>a.offset-b.offset).slice(0,5).map(item=>{
     const before=head.slice(0,item.offset),near=before.slice(-3000);
     const parsed=item.source==='text'?Date.parse(item.raw.replace(/\.? (\d{1,2}), /,' $1, ')+' 12:00:00 UTC'):Date.parse(item.raw);
-    return {...item,iso:Number.isFinite(parsed)?new Date(parsed).toISOString():null,inLink:isOpen(before,/<a\b[^>]*href=/gi,/<\/a>/gi),
+    return {...item,raw:capRaw(item.raw),iso:Number.isFinite(parsed)?new Date(parsed).toISOString():null,inLink:isOpen(before,/<a\b[^>]*href=/gi,/<\/a>/gi),
       block:isOpen(before,/<aside\b/gi,/<\/aside>/gi)?'aside' as const:isOpen(before,/<footer\b/gi,/<\/footer>/gi)?'footer' as const:/(?:class|id)=["'][^"']*(?:related|recommend|more-stories|more-news|read-more)/i.test(near)?'related' as const:null};
   });
   const detail=pagePublishedDateDetail(html);if(!detail)return {chosen:null,candidates};
@@ -141,9 +144,9 @@ export function pageDateDiagnostics(html:string):PageDateDiagnostics {
     ['jsonld',/"datePublished"\s*:\s*"([^"]+)"/i],
     ['time',/<time\b[^>]*datetime=["']([^"']+)["']/i],
   ];
-  for(const [source,pattern] of order){const match=html.match(pattern),raw=match?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {chosen:{source,raw,iso:detail.iso,offset:match!.index!,offsetBasis:'html'},candidates}}
+  for(const [source,pattern] of order){const match=html.match(pattern),raw=match?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {chosen:{source,raw:capRaw(raw),iso:detail.iso,offset:match!.index!,offsetBasis:'html'},candidates}}
   const decoded=decodeText(head),text=decoded.match(new RegExp(PRINTED_DATE_SOURCE)),raw=text?.[0]??'',offset=raw?head.indexOf(raw):-1;
-  return {chosen:{source:'text',raw,iso:detail.iso,offset:offset>=0?offset:text?.index??-1,offsetBasis:offset>=0?'html':'decoded'},candidates};
+  return {chosen:{source:'text',raw:capRaw(raw),iso:detail.iso,offset:offset>=0?offset:text?.index??-1,offsetBasis:offset>=0?'html':'decoded'},candidates};
 }
 
 export function pageTitle(html:string):string {
