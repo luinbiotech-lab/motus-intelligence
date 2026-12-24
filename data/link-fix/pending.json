@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-24T08:39:30.645Z",
+  "updatedAt": "2026-12-24T10:10:52.851Z",
   "item": {
-    "postId": "2973517992862169319",
-    "url": "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html",
-    "title": "12월 4일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.4% 하락…오라클 9.4% 급락",
+    "postId": "2597965097281237715",
+    "url": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+    "title": "12월 4일 코스피 마감, 5.01% 급락해 5,241.55…검색 1위 삼성전자 5.8% 급락",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:2ee6bffb35d51e5ff26c75cd1941a771f9da6ac9b68b764a04e9660a134664ae",
-    "proposedSha256": "sha256:0231144465145975211ce5ccd3cbf0501c1c08a24287f1cdb62a469045e0e683",
-    "plannedAt": "2026-12-24T08:39:30.642Z",
-    "plannedAttemptId": "51547478963/1",
-    "rawBefore": 11,
-    "mapped": 7,
-    "plain": 4,
-    "hangul": 1962,
+    "originalSha256": "sha256:e66ef9c58ab4aec9d29beb8140bfee641d2c0a99299189d6706ab25071ffa70e",
+    "proposedSha256": "sha256:eb8a3cd6cdf4c8c694be6585561600cf22d19b42fd41467106c6d9598e9003e6",
+    "plannedAt": "2026-12-24T10:10:52.850Z",
+    "plannedAttemptId": "51562760094/1",
+    "rawBefore": 14,
+    "mapped": 2,
+    "plain": 12,
+    "hangul": 1896,
     "images": 1
   }
 }
