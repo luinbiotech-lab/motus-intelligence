@@ -85,18 +85,24 @@ jobs:
     if: github.event_name == 'schedule' && contains(fromJSON('["17 21 * * 0-4","25 23 * * 0-4","25 1 * * 1-5","40 2 * * 1-5","40 4 * * 1-5","40 9 * * 1-5","30 3 * * 1-5","47 21 * * 0-4"]'), github.event.schedule)
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    # When the run arrived and how long it slept, so runs.jsonl reports the GitHub delay and the planned wait separately.
+    outputs:
+      arrived_at: ${{ steps.wait.outputs.arrived_at }}
+      waited_seconds: ${{ steps.wait.outputs.waited_seconds }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/schedule-window-wait.mjs
           sparse-checkout-cone-mode: false
       - name: Wait for the category's publication window (Korea 16:40 KST after the close, AI 12:30 KST)
+        id: wait
         continue-on-error: true
         timeout-minutes: 355
         shell: bash
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
+          echo "arrived_at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
           case "$SCHEDULE" in
             "17 21 * * 0-4"|"25 23 * * 0-4"|"25 1 * * 1-5"|"40 2 * * 1-5"|"40 4 * * 1-5"|"40 9 * * 1-5") WAIT_CATEGORY=korea ;;
             "30 3 * * 1-5"|"47 21 * * 0-4") WAIT_CATEGORY=ai ;;
@@ -104,6 +110,7 @@ jobs:
           esac
           WAIT="$(node scripts/schedule-window-wait.mjs --category "$WAIT_CATEGORY" --cron "$SCHEDULE")" || WAIT=0
           [[ "$WAIT" =~ ^[0-9]+$ ]] || WAIT=0
+          echo "waited_seconds=$WAIT" >> "$GITHUB_OUTPUT"
           if (( WAIT > 0 )); then
             echo "::notice title=Publication window::$WAIT_CATEGORY schedule started $(TZ=Asia/Seoul date +%H:%M) KST; waiting ${WAIT}s"
             sleep "$WAIT"
@@ -123,6 +130,9 @@ jobs:
       MOTUS_COMMERCE_ENABLED: 'false'
       # M10 12/24 (#196): first rejected OpenAI page (truncated public HTML) for the gate artifact only; not persisted.
       MOTUS_AI_PAGE_SNAPSHOT_DIR: data/diagnostics/ai-pages
+      # Empty on dispatch runs (the wait job is skipped); the run record then falls back to RUN_STARTED_AT.
+      RUN_ARRIVED_AT: ${{ needs.schedule-window-wait.outputs.arrived_at }}
+      RUN_WAITED_SECONDS: ${{ needs.schedule-window-wait.outputs.waited_seconds }}
       TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
       KRX_AUTH_KEY: ${{ secrets.KRX_AUTH_KEY }}
       BOK_ECOS_API_KEY: ${{ secrets.BOK_ECOS_API_KEY }}

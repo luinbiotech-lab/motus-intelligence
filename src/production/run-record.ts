@@ -5,6 +5,10 @@ import {join} from 'node:path';
 export interface RunRecord {
   runId:string;attempt:string;event:string;schedule:string|null;category:string;operationDate:string;
   scheduledKst:string|null;startedAt:string;delayMinutes:number|null;state:string;reason:string;publicPostUrl:string|null;
+  /** MOT-104 (#325 review): when the schedule run arrived, before any planned window wait; delayMinutes is measured from it. */
+  arrivedAt?:string;
+  /** Planned wait for the publication window (schedule-window-wait), in minutes; absent when the run did not wait. */
+  waitMinutes?:number;
 }
 
 /** UTC cron "M H * * dow" → the KST clock time it targets, e.g. '17 21 * * 0-4' → '06:17'. */
@@ -19,6 +23,11 @@ export function delayMinutes(scheduledKst:string|null,startedAt:string):number|n
   if(!scheduledKst)return null;const instant=Date.parse(startedAt);if(!Number.isFinite(instant))return null;
   const kst=new Date(instant+9*3600000),started=kst.getUTCHours()*60+kst.getUTCMinutes(),[h,m]=scheduledKst.split(':').map(Number) as [number,number],target=h*60+m;
   return (started-target+1440)%1440;
+}
+
+/** Planned wait from RUN_WAITED_SECONDS: whole minutes, or 0 when missing or not a non-negative integer. */
+export function waitMinutesFrom(seconds:string|undefined):number {
+  const value=(seconds??'').trim();if(!/^\d+$/.test(value))return 0;return Math.round(Number(value)/60);
 }
 
 export async function appendRunRecord(categoryRoot:string,record:RunRecord):Promise<void> {
@@ -71,7 +80,7 @@ export async function buildDailyStatus(operationsRoot:string,date:string,generat
 export function publishingRunCell(runs:RunRecord[],publishedInLedger:boolean):string {
   const publisher=runs.find(run=>run.state==='PUBLISHED');
   if(publisher){
-    if(publisher.event==='schedule'&&publisher.scheduledKst&&typeof publisher.delayMinutes==='number')return `예약 ${publisher.scheduledKst} · ${publisher.delayMinutes}분 지연`;
+    if(publisher.event==='schedule'&&publisher.scheduledKst&&typeof publisher.delayMinutes==='number')return `예약 ${publisher.scheduledKst} · ${publisher.delayMinutes}분 지연${publisher.waitMinutes?` · 발행 창 대기 ${publisher.waitMinutes}분`:''}`;
     const clock=kstClock(publisher.startedAt);return clock?`수동 ${clock} 시작`:'수동';
   }
   if(publishedInLedger)return '발행 실행 기록 없음';
