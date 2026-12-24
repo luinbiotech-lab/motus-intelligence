@@ -3,6 +3,7 @@ import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
 import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
+import {printedKoreaCauseQuote} from '../publishers/press-article.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
 interface AuditSink {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED'|'SUPERSEDED'|'NOT_USED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string}
@@ -124,7 +125,17 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     const flowFocus=koreaFlowFocus(input.kospiChangePct,input.flows??[]);
     if(flowFocus)composition.titleFocus=flowFocus;
     const head=koreaTitleHead(input.kospiChangePct,input.kospiClose,composition.titleFocus);
-    return {composition,title:head&&composition.titleFocus?`${sessionDatePrefix(input.sessionDate)}${head}…${composition.titleFocus}`:null,sources,driver:sessionDriver(bundle?.briefs??[],'KOREA',wire?.reports??[])};
+    const driver=sessionDriver(bundle?.briefs??[],'KOREA',wire?.reports??[]);
+    // MO-2 (#97 12/23): the 12/22 title said only '외국인 1조1천억 순매도' while the quoted wire ('美반도체 수출통제법 불똥
+    // 우려') gave the reason; top 'kospi close' posts #3·#4 put it in the title and #2·#5 asked why. The cause is taken only
+    // from the wire quote the article prints first (and that report's own headline), and only when that quote is a
+    // same-session cause line naming the topic before the index (re-review 2a5912b).
+    const printed=input.sessionDate?printedKoreaCauseQuote(composition.sections,input.sessionDate,input.kospiChangePct):null;
+    const key=(text:string)=>text.replace(/[\s“”"'.]/g,'');
+    const day=Number((input.sessionDate??'').slice(8,10));
+    const report=printed?(wire?.reports??[]).find(item=>item.sentence&&key(item.sentence.replace(new RegExp(`(^|(?<!월)\\s)${day}일 `),'$1')).includes(key(printed).slice(0,30))):undefined;
+    const cause=koreaTitleCause([printed??'',report?.title??''],input.kospiChangePct,printed);
+    return {composition,title:head&&composition.titleFocus?koreaTitle(sessionDatePrefix(input.sessionDate),head,cause,composition.titleFocus):null,sources,driver};
   }catch{return empty}
 }
 
@@ -141,6 +152,55 @@ export async function collectAIDeep(input:{operationDate:string;candidateUSSessi
     recordListed(input.audit,sources,'AI_INTELLIGENCE',input.at);
     return {composition,title:composition.titleFocus?`${composition.titleFocus}…${composition.titleTail??'증권가가 짚은 AI 투자 쟁점'}`:null,sources};
   }catch{return empty}
+}
+// Known Korea-session topics only (same rule as usTitleCause: a free noun phrase could be another market's or a past cause).
+// Longest first, so '반도체 수출통제' wins over '수출통제'.
+const KOREA_CAUSE_TOPICS:Array<[string,string]>=[
+  ['반도체 ?수출 ?통제','반도체 수출통제'],['반도체 ?수출 ?규제','반도체 수출규제'],['수출 ?통제','수출통제'],['수출 ?규제','수출규제'],
+  ['관세','관세'],['금리 ?인상','금리 인상'],['금리 ?인하','금리 인하'],['긴축','긴축'],['AI ?버블','AI 버블'],['실적','실적'],['유가','유가'],['지정학','지정학'],
+];
+// Re-review 2a5912b: a negated, conceded, eased, dismissed, past, questioned or other-country cause, another market or a
+// stock moving instead of the index — any of these anywhere in the line drops it.
+const KOREA_CAUSE_REJECT=/전망|예상|가능성|\?|되나|커지나|나요|오늘밤|내일|다음 ?주|이번 ?주|주간|지난|작년|이후|아닌|아니|지만|으나|했으나|는데|에도|불구|완화|해소|진정|후퇴|둔화|불식|딛고|극복|덜|줄었|줄어|줄며|제한적|과도|지나치|지나쳐|일축|기우|뉴욕|미 ?증시|미국 ?증시|나스닥|다우|S&P|닛케이|항셍|상하이|일본|日|중국|中|대만|유럽|홍콩|코스닥|국고채|채권|선물|반등|오름세|내림세|출발|반납|급등락/i;
+const KOREA_CAUSE_LINK=String.raw`(?:법안?|안)?(?: ?(?:불똥|여파|충격|통과|강화|확산|재부각|부각))?`;
+// Only the start, a clause break or a US subject may come right before the topic ('美반도체 수출통제법', '…관세 우려').
+const KOREA_CAUSE_BEFORE=String.raw`(?:^|[…,·] ?)(?:美 ?|미국의? )?`;
+/**
+ * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Only on a 1%+ KOSPI day. The line must have one of
+ * two anchored shapes: '<cause>에 코스피(가) N% 하락(했다|마감)' or the wire headline '코스피, N%대 하락 마감…<cause>'.
+ * The noun fits the day (negative on a fall, positive on a rise) and the move word is the day's direction. The topic must
+ * also be in the cause clause of `printedQuote` — the wire quote the article prints first (printedKoreaCauseQuote) — so the
+ * title never says what the article does not.
+ */
+export function koreaTitleCause(lines:string[],change:number|null,printedQuote:string|null):string|null {
+  if(change===null||Math.abs(change)<1||!printedQuote)return null;
+  const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
+  const move=down?'하락|급락|약세':'상승|급등|강세';
+  const index=printedQuote.search(/코스피(?! ?200)(?!\d)/);if(index<=0)return null;
+  // Re-review 059698f: the printed quote itself must not ease, concede or move the cause abroad ('관세 우려 완화에도…').
+  if(KOREA_CAUSE_REJECT.test(printedQuote))return null;
+  const clause=printedQuote.slice(0,index).replace(/\s+/g,'');
+  const pct=String.raw`(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?`;
+  for(const raw of lines){
+    const text=raw.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+    if(!text||KOREA_CAUSE_REJECT.test(text))continue;
+    for(const [topic,label] of KOREA_CAUSE_TOPICS){
+      if(!clause.includes(label.replace(/\s+/g,'')))continue;
+      const head=String.raw`${KOREA_CAUSE_BEFORE}(?:${topic})${KOREA_CAUSE_LINK} (${noun})`;
+      const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?:${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
+      const b=new RegExp(String.raw`^코스피,? ${pct}(?:${move})(?: 마감)?(?=…)${head}$`,'i');
+      const m=text.match(a)??text.match(b);
+      if(m)return `${label} ${m[1]}`;
+    }
+  }
+  return null;
+}
+/** The Korea title with the cause after '코스피 마감, ' ('…반도체 수출통제 우려에 2.21% 급락 5,173.41…'); without it past 65 characters. */
+export function koreaTitle(prefix:string,head:string,cause:string|null,focus:string):string {
+  const plain=`${prefix}${head}…${focus}`;
+  if(!cause||!head.startsWith('코스피 마감, '))return plain;
+  const withCause=`${prefix}코스피 마감, ${cause}에 ${head.slice('코스피 마감, '.length)}…${focus}`;
+  return withCause.length<=65?withCause:plain;
 }
 /** '코스피 마감, 3.59% 급락 5,648.79' (null without a change). When the stock focus repeats the same word
  * ('…삼성전자 4.8% 하락'), the index takes the verb form ('1.24% 내려') so the headline does not say '하락…하락'. */

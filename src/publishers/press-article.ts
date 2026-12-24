@@ -115,6 +115,17 @@ function sameDayBody(body:string,day:number):string {
   // Review 8892afa: '11월 22일' is another day, so only a bare session day is dropped (not one after a month).
   return body.replace(new RegExp(`(^|(?<!월)\\s)${day}일 `),'$1');
 }
+/**
+ * The wire quote the Korea article prints first when it is a same-session cause line, or null. The Korea title takes its
+ * cause only from this quote (MO-2 re-review 2a5912b: a topic seen only in an unprinted paragraph must not reach the title).
+ */
+export function printedKoreaCauseQuote(deepSections:ArticleDeepSection[],sessionDate:string,change:number|null):string|null {
+  if(change===null)return null;
+  const view={deepSections,sessionDate,issueDate:sessionDate} as unknown as KoreaMarketDailyViewModel;
+  const lead=quote(view,change);if(!lead)return null;
+  const same=sameDayBody(lead.body,Number(sessionDate.slice(8,10)));
+  return koreaCauseLine(same,change)?same:null;
+}
 function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
   const all=quotes(view),day=Number((view.sessionDate??view.issueDate).slice(8,10));
   return (change!==null?all.find(item=>leadCause(sameDayBody(item.body,day),change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
