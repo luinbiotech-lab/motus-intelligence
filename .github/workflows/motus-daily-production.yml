@@ -65,7 +65,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # MOT-104 (12/24): GitHub started the 10:25 KST Korea schedule between 15:46 and 16:38 KST on every trading day from
+  # 12/17 to 12/24 (run 51536534079: 16:30 KST): after the 15:30 close, before the 16:40 KST evening window, so it
+  # skipped (KOREA_MORNING_EDITION_RETIRED) and only the 17:10 dispatch from outside the repository published. A Korea
+  # schedule that starts on a weekday between the close and the window waits here for the window; the gate job then
+  # runs unchanged (fresh ops-data, same gates, evening edition). Same Korea queue, so a 17:10 dispatch waits behind it
+  # and skips as already published. Any failure here means no wait: the gate job still runs (!cancelled()).
+  korea-evening-wait:
+    if: github.event_name == 'schedule' && contains(fromJSON('["17 21 * * 0-4","25 23 * * 0-4","25 1 * * 1-5","40 2 * * 1-5","40 4 * * 1-5","40 9 * * 1-5"]'), github.event.schedule)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/korea-evening-wait.mjs
+          sparse-checkout-cone-mode: false
+      - name: Wait for the 16:40 KST evening window when started after the 15:30 close
+        continue-on-error: true
+        timeout-minutes: 75
+        shell: bash
+        run: |
+          WAIT="$(node scripts/korea-evening-wait.mjs)" || WAIT=0
+          [[ "$WAIT" =~ ^[0-9]+$ ]] || WAIT=0
+          if (( WAIT > 0 )); then
+            echo "::notice title=Korea evening window::started $(TZ=Asia/Seoul date +%H:%M) KST after the close; waiting ${WAIT}s for 16:40 KST"
+            sleep "$WAIT"
+          else
+            echo 'no wait (outside 15:30-16:40 KST on a weekday)'
+          fi
+
   verified-production-gate:
+    needs: korea-evening-wait
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
