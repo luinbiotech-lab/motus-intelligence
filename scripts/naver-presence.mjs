@@ -27,7 +27,8 @@ export function summarize(posts){
  return {posts:posts.length,measured:measured.length,exactFound:measured.filter(post=>post.exactRank).length,siteFound:measured.filter(post=>post.siteRank).length,
   blogMeasured:blog.length,naverBlogFound:blog.filter(post=>post.naverBlogRank).length};
 }
-export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
+// webkr needs its own API Hub Application (one API per Application), so it may use its own key; blog search keeps the old one.
+export async function collect({id,secret,webId=id,webSecret=secret,fetch=globalThis.fetch,now=new Date(),limit=20}){
  const out={state:'MEASURED',at:now.toISOString(),engine:'naver-webkr+blog',daum:{state:'BLOCKED',reason:'NO_SEARCH_KEY'},errors:[]};
  if(!id||!secret)return {...out,state:'NOT_CONFIGURED'};
  const feed=await fetch(`${BLOG}/feeds/posts/default?alt=json&max-results=${limit}`,{signal:AbortSignal.timeout(20000)});
@@ -36,7 +37,7 @@ export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),l
  const posts=[];
  for(const entry of entries){
   try{
-   const response=await fetch(`${API}?query=${encodeURIComponent(entry.title)}&display=10`,{headers:{'X-NCP-APIGW-API-KEY-ID':id,'X-NCP-APIGW-API-KEY':secret},signal:AbortSignal.timeout(20000)});
+   const response=await fetch(`${API}?query=${encodeURIComponent(entry.title)}&display=10`,{headers:{'X-NCP-APIGW-API-KEY-ID':webId,'X-NCP-APIGW-API-KEY':webSecret},signal:AbortSignal.timeout(20000)});
    if(!response.ok)posts.push({...entry,error:`HTTP_${response.status}`});
    else{const body=await response.json();posts.push({...entry,total:Number(body.total)||0,...presenceOf(body.items,entry.url)})}
   }catch(error){posts.push({...entry,error:String(error?.name??'ERROR')})}
@@ -59,7 +60,9 @@ export async function collect({id,secret,fetch=globalThis.fetch,now=new Date(),l
 }
 if(import.meta.url===`file://${process.argv[1]}`){
  const [dir]=process.argv.slice(2);
- try{const r=await collect({id:process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret:process.env.NAVER_SEARCH_CLIENT_SECRET?.trim()});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
+ try{const id=process.env.NAVER_SEARCH_CLIENT_ID?.trim(),secret=process.env.NAVER_SEARCH_CLIENT_SECRET?.trim();
+ const webId=process.env.NAVER_WEBKR_CLIENT_ID?.trim()||id,webSecret=process.env.NAVER_WEBKR_CLIENT_SECRET?.trim()||secret;
+ const r=await collect({id,secret,webId,webSecret});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
   const s=r.summary;console.log(`naver-presence: ${r.state} web exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} naver-blog ${s?.naverBlogFound??'-'}/${s?.blogMeasured??'-'} errors ${r.errors?.join(',')||'-'}`);
  }catch(e){console.log(`::warning title=Naver presence failed::${e.code??e.name??'ERROR'}`);}
 }
