@@ -53,8 +53,16 @@ test('negated, hedged, conditional, future and preview sentences are not restate
 
 test('an unknown place or region is never guessed', () => {
   assert.deepEqual(locationFacts(['Customers can now use these models while keeping inference within Narnia.']),[]);
-  // An unlisted city drops the region qualifier, not the fact: the place itself is in the sentence.
-  assert.deepEqual(locationFacts(['Customers in the Asia Pacific (Atlantis) Region can route requests to keep data processing in Japan.']).map(entry=>entry.fact),['고객은 데이터를 일본 안에서 처리할 수 있다.']);
+  // A named region that is not listed is never widened to every customer (review of 8ff749d): the sentence is skipped.
+  assert.deepEqual(locationFacts(['Customers in the US East (Ohio) Region can route requests to keep data processing in Japan.']),[]);
+  assert.deepEqual(locationFacts(['Customers in the Asia Pacific (Atlantis) Region can route requests to keep data processing in Japan.']),[]);
+  // Without a region the sentence speaks of customers in general.
+  assert.deepEqual(locationFacts(['Customers can now route requests to keep data processing in Japan.']).map(entry=>entry.fact),['고객은 데이터를 일본 안에서 처리할 수 있다.']);
   // A residency sentence alone is not an announcement.
   assert.equal(summarizeAnnouncement({title:'Data residency',evidence:'Customers with European data residency requirements can now use these models at scale while keeping inference within Europe.'}),null);
+});
+
+test('data kept in a place is stored (보관), not processed; EU is one name in both kinds of fact', () => {
+  assert.deepEqual(locationFacts(['Customers with EU data residency requirements can use these models while keeping data within the EU.']).map(entry=>entry.fact),['유럽연합(EU) 데이터 보관 요건이 있는 고객은 데이터를 유럽연합(EU) 안에 보관할 수 있다.']);
+  assert.deepEqual(locationFacts(['Claude Sonnet 5.6 is now available on Amazon Bedrock with EU cross-Region inference.']).map(entry=>entry.fact),['제공 방식은 Amazon Bedrock의 유럽연합(EU) 교차 리전 추론(cross-Region inference)이다.']);
 });

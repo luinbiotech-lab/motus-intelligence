@@ -35,7 +35,9 @@ test('PR #198: re-rendered from the same facts, the 12/8 article gives the broke
   assert.match(body,/KB증권은 "씨티그룹, [^"]*엔비디아 목표주가를 240달러에서 190달러로 하향"이라고 경계했다\./);
   // Only reports whose broker is cited: 한화투자증권 (한온시스템) had no source.
   assert.doesNotMatch(html,/한화투자증권|한온시스템/);
-  assert.match(body,/키움증권은 NHN 목표주가로 7만4천원을 제시했다\./);
+  // #196 (review of 8ff749d): the only cited 키움증권 title, 「AI 브레이크다운」, does not name NHN, so it cannot vouch that the NHN
+  // rating is an AI report; the line is no longer printed.
+  assert.doesNotMatch(body,/NHN 목표주가/);
   // No keyword-rule type label, no empty catalogue line, no forward line on a broker-led day.
   assert.doesNotMatch(html,/AI 투자 확대|다룬 내용이다|원문에는|앞으로는/);
   // The chart alt text names all ten stocks, decliners included.

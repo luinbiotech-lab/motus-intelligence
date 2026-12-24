@@ -39,7 +39,7 @@ test('a quote is capped at two whole sentences and never cut inside one', () => 
   // Decimals and figures are not sentence ends.
   assert.equal(quoteSentences('미 국채금리 급등 마감. 10년물 5.08%(+12.6bp), 2년물 4.85%(+9.5bp)').length,2);
   assert.equal(capQuote('오라클(+9.8%)은 시장 예상을 웃돈 분기 실적에 강세, 클라우드 매출 전년비 +80%. 애빌린 데이터센터 완공'),'오라클(+9.8%)은 시장 예상을 웃돈 분기 실적에 강세, 클라우드 매출 전년비 +80%. 애빌린 데이터센터 완공');
-  const wire=wireQuote('신한투자증권은 「Daily」 보고서에서 “하나. 둘째 문장이다. 셋째 문장이다”라고 진단했다.');
+  const wire=wireQuote('신한투자증권은 「Daily」 보고서에서 “AI 반도체 수요가 견조하다. 둘째 문장도 길게 이어진다. 셋째 문장이다”라고 진단했다.');
   assert.ok(wire&&!wire.includes('셋째'),wire??'');
 });
 
@@ -50,4 +50,52 @@ test('12/17: a broker already quoted in the market section gets only its remaini
   assert.equal((aiResearchParagraphs(v,[])[0]!.match(/"/g)??[]).length,4,'two sentences when the broker is not quoted elsewhere');
   const list=aiResearchParagraphs(v,['SK증권은 보고서에서 "미중 반도체 협력 기대, 메모리 수요 확인에 상승 마감"이라고 진단했다.']);
   assert.deepEqual(list,['SK증권은 「AI 에이전트, 플랫폼 위의 플랫폼」 보고서에서 "AI 에이전트 시장 경쟁이 본격화되고 있다"고 분석했다.']);
+});
+
+// Review of 8ff749d (DISAGREE): abbreviations, contrast cuts, the market-issue budget, unknown regions, results tags.
+test('Latin abbreviations and decimals are not sentence ends', () => {
+  assert.equal(capQuote('수요가 강하다. 미국 U.S. 경제가 강하다. 셋째다.'),'수요가 강하다. 미국 U.S. 경제가 강하다');
+  for(const text of ['Apple Inc. 실적이 예상을 웃돌았다','AI vs. 비AI 종목 양극화'])assert.equal(quoteSentences(text).length,1,text);
+  // Real 11/26 KB quote (ops-data 2026-11-26/ai ai-issue): printed whole.
+  const kb=wireQuote('경계 요인도 제시됐다. KB증권은 “미 증시도 AI vs. 비AI 종목 양극화 흐름 보이는 가운데 주요 교역국에 신규 관세부과를 추진한 점도 부담”이라고 짚었다.');
+  assert.equal(kb,'KB증권은 "미 증시도 AI vs. 비AI 종목 양극화 흐름 보이는 가운데 주요 교역국에 신규 관세부과를 추진한 점도 부담"이라고 짚었다.');
+});
+
+test('a cut that would leave out a following 다만/하지만/그러나 sentence drops the whole quote', () => {
+  assert.equal(capQuote('AI 수요는 견조하다. 실적도 개선됐다. 다만 밸류에이션 부담이 크다.'),null);
+  assert.equal(capQuote('AI 수요는 견조하다. 하지만 재고가 늘었다.',1),null);
+  assert.equal(capQuote('AI 수요는 견조하다. 다만 밸류에이션 부담이 크다.'),'AI 수요는 견조하다. 다만 밸류에이션 부담이 크다.','nothing cut, nothing dropped');
+  assert.equal(wireQuote('KB증권은 「X」 보고서에서 “AI 수요는 견조하다. 실적도 개선됐다. 그러나 재고가 늘었다”라고 진단했다.'),null);
+});
+
+test('the per-broker budget covers the market-issue quotes in print order', () => {
+  const budget=new Map<string,number>();
+  assert.ok(wireQuote('KB증권은 「A」 보고서에서 “엔비디아 급락. AI 투자 우려 부각”이라고 진단했다.',budget));
+  assert.equal(wireQuote('KB증권은 「B」 보고서에서 “반도체 중심 하락 마감”이라고 진단했다.',budget),null,'KB증권 already has two sentences');
+  assert.ok(wireQuote('SK증권은 「C」 보고서에서 “반도체 중심 하락 마감”이라고 진단했다.',budget),'other brokers keep their own budget');
+  // Real 12/8 KB증권 quotes (ops-data 2026-12-08/ai ai-issue): quoted twice, one sentence each, so the Citi downgrade stays.
+  const v={title:'x',issues:[],whatToWatch:[],industryConnections:[],sources:[],deepSections:[{key:'ai-issue',placement:'early',role:'broker',title:'x',paragraphs:[
+    {text:'KB증권은 12월 8일 아침 리포트 「12/8 KB 리서치 모닝코멘트」에서 “엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세. 12월 FOMC 25bp 인상이 유력한 점도 부담”이라고 진단했다.'},
+    {text:'KB증권은 “씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향”이라고 경계했다.'}]}]} as unknown as AIIntelligenceDailyViewModel;
+  assert.deepEqual(aiPressText(v).paragraphs,['KB증권은 8일 아침 보고서에서 "엔비디아 불안 지속과 테슬라-스페이스X 합병 불발 소식에 약세"라고 진단했다.','KB증권은 "씨티그룹, 기업 지배구조, 회계, 수출통제 불확실성에 엔비디아 목표주가를 240달러에서 190달러로 하향"이라고 경계했다.']);
+  const three={...v,deepSections:[{...v.deepSections![0]!,paragraphs:[...v.deepSections![0]!.paragraphs,{text:'KB증권은 「C」 보고서에서 “메모리 가격 하락 우려가 반도체 전반으로 번졌다”라고 진단했다.'}]}]} as AIIntelligenceDailyViewModel;
+  assert.equal(aiPressText(three).paragraphs.length,2,'a third quote from the same broker is over budget');
+});
+
+test('results tags do not hide the subject; AIDC and GenAI count; the current HBM-after-Preview case stays out', () => {
+  assert.equal(aiRatingTitle('3Q26 Review : 나도 AI, 자회사도 AI'),true); // real 11/13 title (ops-data source label)
+  assert.equal(aiRatingTitle('LG전자 AIDC 냉각 수혜'),true);
+  assert.equal(aiRatingTitle('GenAI 수익화 본격화'),true);
+  assert.equal(aiRatingTitle('삼성전자 4Q Preview: HBM3E 공급 확대'),false);
+});
+
+test('a broker’s AI title vouches only for the company it names', () => {
+  const list='요약문 없이 투자의견만 공개된 AI 관련 리포트도 있었다: LG전자(iM증권, 12월 14일, Buy, 목표주가 250,000원), 롯데이노베이트(iM증권, 12월 14일, Buy, 목표주가 25,500원).';
+  const v={title:'x',issues:[],whatToWatch:[],industryConnections:[],sources:[{label:'iM증권 「LG전자(066570) 경쟁사가 제시한 AI DC 냉각솔루션의 가격표」 (2026-12-14)',publisher:'iM증권',url:'https://example.com/a'}],deepSections:[{key:'ai-broker-research',placement:'late',role:'broker',title:'x',paragraphs:[{text:list}]}]} as unknown as AIIntelligenceDailyViewModel;
+  assert.equal(reportsLine(v),'AI 관련 종목 보고서도 나왔다. iM증권은 LG전자 목표주가로 25만원을 제시했다.');
+});
+
+test('a cut that leaves only a heading fragment drops the quote (real 12/3 KB증권)', () => {
+  assert.equal(capQuote('엔비디아 -3%. 젠슨 황 CEO가 엔비디아 칩 일부를 중국으로 우회 반출했다고 인정, 상원 청문회 경계감 고조',1),null);
+  assert.equal(capQuote('엔비디아 -3%. 젠슨 황 CEO가 엔비디아 칩 일부를 중국으로 우회 반출했다고 인정, 상원 청문회 경계감 고조'),'엔비디아 -3%. 젠슨 황 CEO가 엔비디아 칩 일부를 중국으로 우회 반출했다고 인정, 상원 청문회 경계감 고조','uncut quotes are kept whole');
 });

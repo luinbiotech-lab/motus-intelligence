@@ -873,23 +873,39 @@ function aiStocks(view:AIIntelligenceDailyViewModel):{rows:AiStock[];session:str
 const QUOTE_VERB='진단했다|분석했다|전망했다|평가했다|설명했다|짚었다|경계했다|밝혔다';
 /**
  * #196 (traffic review 12/24: quoted broker text was up to 51% of the AI body): a broker is quoted for at most two whole
- * sentences. A quote is only ever shortened at a sentence end ('. ' followed by more text), never inside a sentence; a decimal
- * ('5.08%') or an abbreviation without a following space is not a sentence end.
+ * sentences in the article. A quote is only ever shortened at a sentence end, never inside a sentence.
+ * Review of 8ff749d: a sentence ends only where a Hangul syllable, '%', ')' or ']' is followed by . ! or ? and a space, so
+ * 'U.S. ', 'Inc. ', 'vs. ' ('AI vs. 비AI', KB 11/26) and decimals ('5.08%') never split a quote.
  */
 export const BROKER_QUOTE_SENTENCES=2;
-export function quoteSentences(text:string):string[] {return text.split(/(?<=[^\d\s.][.!?])\s+(?=\S)/).map(part=>part.trim()).filter(Boolean)}
-export function capQuote(text:string,max=BROKER_QUOTE_SENTENCES):string {
+const CONTRAST_START=/^(?:다만|하지만|그러나|그렇지만)/;
+// A cut that leaves only a heading-like fragment ('엔비디아 -3%', KB 12/3) has lost the point: the quote is dropped instead.
+const MIN_CUT_CHARS=20;
+export function quoteSentences(text:string):string[] {return text.split(/(?<=[가-힣%)\]][.!?])\s+(?=\S)/).map(part=>part.trim()).filter(Boolean)}
+/** The first max whole sentences; null when nothing fits or the first sentence left out starts with a contrast ('다만 …'): a
+ * one-sided cut is not printed, and neither is a cut shorter than MIN_CUT_CHARS. */
+export function capQuote(text:string,max=BROKER_QUOTE_SENTENCES):string|null {
+  if(max<=0)return null;
   const parts=quoteSentences(text);
-  return parts.length<=max?text:parts.slice(0,max).join(' ').replace(/\.$/,'');
+  if(parts.length<=max)return text;
+  if(CONTRAST_START.test(parts[max]!))return null;
+  const kept=parts.slice(0,max).join(' ').replace(/\.$/,'');
+  return kept.length<MIN_CUT_CHARS?null:kept;
 }
-export function wireQuote(text:string):string|null {
-  const ok=(raw:string)=>{const body=raw.replace(/\.$/,'');return /\.\.|…/.test(body)||body.length>160?null:capQuote(body)};
+/** A market-issue quote; with a budget, the broker's sentences already printed count against BROKER_QUOTE_SENTENCES. */
+export function wireQuote(text:string,budget?:Map<string,number>,perQuote=BROKER_QUOTE_SENTENCES):string|null {
+  const ok=(raw:string,broker:string)=>{
+    const body=raw.replace(/\.$/,'');if(/\.\.|…/.test(body)||body.length>160)return null;
+    const capped=capQuote(body,Math.min(perQuote,BROKER_QUOTE_SENTENCES-(budget?.get(broker)??0)));
+    if(capped&&budget)budget.set(broker,(budget.get(broker)??0)+quoteSentences(capped).length);
+    return capped;
+  };
   const m=text.match(new RegExp(`^(\\S+?)(?:은|는) (\\d+)월 (\\d+)일 (아침 )?(?:리포트|보고서) 「.+?」에서 “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
-  if(m){const body=ok(m[5]!);return body?`${josa(m[1]!,'은','는')} ${Number(m[3])}일 ${m[4]??''}보고서에서 "${body}"${quotative(body)} ${m[6]}.`.replace(/  +/g,' '):null}
+  if(m){const body=ok(m[5]!,m[1]!);return body?`${josa(m[1]!,'은','는')} ${Number(m[3])}일 ${m[4]??''}보고서에서 "${body}"${quotative(body)} ${m[6]}.`.replace(/  +/g,' '):null}
   const t=text.match(new RegExp(`^(\\S+?)(?:은|는) (?:\\d+월 \\d+일 )?「.+?」(?: (?:아침 )?(?:리포트|보고서))?에서 “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
-  if(t){const body=ok(t[2]!);return body?`${josa(t[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} ${t[3]}.`:null}
+  if(t){const body=ok(t[2]!,t[1]!);return body?`${josa(t[1]!,'은','는')} 보고서에서 "${body}"${quotative(body)} ${t[3]}.`:null}
   const n=text.match(new RegExp(`^(?:경계 요인도 제시됐다\\. )?(\\S+?)(?:은|는) “([^”]{8,})”(?:이라고|라고|고) (${QUOTE_VERB})\\.$`));
-  if(n){const body=ok(n[2]!);return body?`${josa(n[1]!,'은','는')} "${body}"${quotative(body)} ${n[3]}.`:null}
+  if(n){const body=ok(n[2]!,n[1]!);return body?`${josa(n[1]!,'은','는')} "${body}"${quotative(body)} ${n[3]}.`:null}
   return null;
 }
 const COMPANY_PARTICLE=(name:string)=>josa(name,'은','는');
@@ -955,12 +971,11 @@ function aiReports(view:AIIntelligenceDailyViewModel):string|null {
   const cited=view.sources.map(source=>`${source.publisher??''} ${source.label}`).join('\n');
   // #196: a list stored before the title check (한온시스템 「한온시스템(018880) ESS/데이터센터 사업 다변화 기대감 반영」, 12/7) is
   // checked again against the cited report title that names the company; a title that is not about AI drops the line.
-  // A Naver title without the company ('ESS/데이터센터 사업 다변화 기대감 반영', 12/3) is matched by broker: the broker's cited
-  // report titles other than its morning briefs must include an AI title. Without any cited title the line is not printed.
+  // The AI title must name the company (review of 8ff749d): a broker's other AI report does not vouch for it. A Naver title
+  // without the company ('ESS/데이터센터 사업 다변화 기대감 반영', 12/3) therefore prints nothing.
   const aiReportTitles=(broker:string,company:string)=>{
-    const titles=view.sources.filter(source=>(source.publisher??source.label).startsWith(broker)).map(source=>source.label.match(/「(.+)」/)?.[1]??'').filter(title=>title&&!/daily|데일리|모닝|아침|시황|digest|snapshot|market time|weekly|위클리|주간/i.test(title));
-    const named=titles.filter(title=>title.startsWith(`${company}(`));
-    return named.length?named.every(aiRatingTitle):titles.some(aiRatingTitle);
+    const named=view.sources.filter(source=>(source.publisher??source.label).startsWith(broker)).map(source=>source.label.match(/「(.+)」/)?.[1]??'').filter(title=>title.includes(company));
+    return named.length>0&&named.every(aiRatingTitle);
   };
   const found=[...text.matchAll(/(?<=[:,]\s)([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))})).filter(item=>!/[「」]|리포트$/.test(item.company)&&!/[가-힣]\s|\s[가-힣]/.test(item.company)&&cited.includes(item.broker)&&aiReportTitles(item.broker,item.company)).slice(0,4);
   const byBroker=new Map<string,typeof found>();for(const item of found)byBroker.set(item.broker,[...(byBroker.get(item.broker)??[]),item]);
@@ -995,7 +1010,7 @@ export function aiResearchParagraphs(view:AIIntelligenceDailyViewModel,printed:s
     // Whole sentences only, at most BROKER_QUOTE_SENTENCES per broker in the article (#196).
     let left=BROKER_QUOTE_SENTENCES-(budget.get(m[1]!)??0);
     const kept:string[]=[];
-    for(const seg of segs){if(left<=0)break;const parts=quoteSentences(seg),take=parts.slice(0,left);kept.push(take.length===parts.length?seg:take.join(' ').replace(/[.\s]+$/,''));left-=take.length}
+    for(const seg of segs){if(left<=0)break;const capped=capQuote(seg,left);if(!capped)continue;kept.push(capped===seg?seg:capped.replace(/[.\s]+$/,''));left-=quoteSentences(capped).length}
     segs.splice(0,segs.length,...kept);
     if(!segs.length)continue;
     budget.set(m[1]!,BROKER_QUOTE_SENTENCES-left);
@@ -1008,7 +1023,17 @@ export function aiResearchParagraphs(view:AIIntelligenceDailyViewModel,printed:s
 }
 export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];paragraphs:string[];newsHead:string|null;newsParagraphs:string[];keyPoints:string[];researchParagraphs:string[]} {
   const {rows,session}=aiStocks(view),sorted=rows.slice().sort((a,b)=>b.change-a.change);
-  const quotes=(view.deepSections??[]).filter(item=>item.key==='ai-issue').flatMap(item=>item.paragraphs.map(p=>wireQuote(p.text))).filter((text):text is string=>Boolean(text));
+  // Quotes that name the title's stock come first, so the cause the title promises is never cut by the limit (review of PR #198).
+  const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
+  // #196: the two-sentence budget per broker runs in print order across the market-issue quotes too (review of 8ff749d).
+  const issueTexts=(view.deepSections??[]).filter(item=>item.key==='ai-issue').flatMap(item=>item.paragraphs.map(p=>p.text)).map(text=>({text,quote:wireQuote(text)})).filter(item=>item.quote);
+  const issueOrdered=titleStock?[...issueTexts.filter(item=>item.quote!.includes(titleStock)),...issueTexts.filter(item=>!item.quote!.includes(titleStock))]:issueTexts;
+  // A broker quoted twice gets one sentence per quote, so its second point (12/8 KB증권: the Citi downgrade behind the title's
+  // Nvidia drop) is not crowded out by the first quote's second sentence.
+  const brokerOf=(quote:string)=>quote.match(/^(\S+?)(?:은|는) /)?.[1]??'',quoteCount=new Map<string,number>();
+  for(const item of issueOrdered)quoteCount.set(brokerOf(item.quote!),(quoteCount.get(brokerOf(item.quote!))??0)+1);
+  const quoteBudget=new Map<string,number>();
+  const quotes=issueOrdered.map(item=>wireQuote(item.text,quoteBudget,(quoteCount.get(brokerOf(item.quote!))??1)>1?1:BROKER_QUOTE_SENTENCES)).filter((text):text is string=>Boolean(text));
   // With the day's market issue explained by brokers, announcements are reported as facts only (2026-10-30 rule).
   const issueLed=(view.deepSections??[]).some(item=>item.key==='ai-issue');
   const watchFor=(issue:AIIntelligenceDailyViewModel['issues'][number])=>{const company=issue.headline.split(/,|…/)[0]!.trim();return view.whatToWatch.find(item=>company&&item.headline.includes(company))?.watchFor??null};
@@ -1026,16 +1051,15 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
     dek.push(`AI 대표 종목 ${sorted.length}개 중 ${mostlyDown?`${down}개 하락`:`${up}개 상승`}…${leaders.map(row=>`${row.name} ${pct2(row.change)}%`).join('·')} ${mostlyDown?'약세':'강세'}`);
     paragraphs.push(`${day}미국 증시에서 AI 대표 종목 ${sorted.length}개 가운데 ${mostlyDown?`${down}개가 내렸다`:up===sorted.length?'모두 올랐다':`${up}개가 올랐다`}. ${leaders.map((row,i)=>`${josa(row.name,i===0?'이':'이','가')} ${pct2(row.change)}%`).join(', ')} ${mostlyDown?'내렸고':'올랐고'}${mostlyDown&&strong.change>0?` ${josa(strong.name,'은','는')} ${pct2(strong.change)}% 올랐다.`:!mostlyDown&&sorted.at(-1)!.change<0?` ${josa(sorted.at(-1)!.name,'은','는')} ${pct2(sorted.at(-1)!.change)}% 내렸다.`:' 나머지 종목도 같은 방향으로 움직였다.'}`.replace(/올랐고 나머지/,'올랐고, 나머지').replace(/내렸고 나머지/,'내렸고, 나머지'));
   }
-  // Quotes that name the title's stock come first, so the cause the title promises is never cut by the limit (review of PR #198).
-  const titleStock=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
-  paragraphs.push(...(titleStock?[...quotes.filter(text=>text.includes(titleStock)),...quotes.filter(text=>!text.includes(titleStock))]:quotes).slice(0,4));
+  paragraphs.push(...quotes.slice(0,4));
   const reports=aiReports(view);if(reports)paragraphs.push(reports);
   // One name per company: two announcements from the same company printed '엔비디아·엔비디아 발표' (12/9, MO-70).
   const companies=[...new Set(view.issues.map(issue=>issue.headline.split(/,|…/)[0]!.trim()).filter(Boolean))];
   // The second dek line carries the brokers' reason for the title's mover when one is quoted (PR #198: the title promised a
   // cause the article never gave). A keyword-rule type label ('엔비디아, AI 투자 확대') is never shown as a dek line.
   const focus=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
-  const reason=focus?quotes.map(text=>text.match(/^(\S+?)(?:은|는) (?:\d+일 (?:아침 )?)?(?:보고서에서 )?"([^"]+)"/)).filter((m):m is RegExpMatchArray=>Boolean(m&&m[2]!.includes(focus)&&m[2]!.length<=40)).sort((a,b)=>a[2]!.length-b[2]!.length)[0]:undefined;
+  // The dek reason is read from each quote before the per-broker budget, as before #196 (a budget-shortened quote is not a dek).
+  const reason=focus?issueTexts.map(item=>item.quote!).map(text=>text.match(/^(\S+?)(?:은|는) (?:\d+일 (?:아침 )?)?(?:보고서에서 )?"([^"]+)"/)).filter((m):m is RegExpMatchArray=>Boolean(m&&m[2]!.includes(focus)&&m[2]!.length<=40)).sort((a,b)=>a[2]!.length-b[2]!.length)[0]:undefined;
   if(reason)dek.push(`${reason[1]} "${reason[2]}"`);
   else if(view.issues[0]&&!TYPE_LABEL.test(view.issues[0].headline))dek.push(view.issues[0].headline.slice(0,40));
   const newsHead=news.length?`${companies.slice(0,3).join('·')} 발표`:null;

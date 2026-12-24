@@ -251,10 +251,13 @@ export function mergeAvailability(facts:string[]):string[] {
  * hedge, a condition or a future/plan word is not read at all (fail closed). One fact per kind per notice.
  */
 const LOCATION_GUARD=/\b(?:not|no|never|cannot|can't|won't|will|would|may|might|could|should|plans?|planned|planning|expect\w*|intend\w*|soon|upcoming|coming|later|preview|if|unless|only|except)\b|n't\b/i;
-const RESIDENT_ADJ:Record<string,string>={European:'유럽',EU:'유럽연합',Japanese:'일본',Korean:'한국',Indian:'인도',Canadian:'캐나다',Australian:'호주',Brazilian:'브라질',German:'독일',French:'프랑스',British:'영국',UK:'영국',Swiss:'스위스'};
+// 'EU' is one name everywhere in these facts (review of 8ff749d): 유럽연합(EU); AWS's 'Europe (EU)' geography is 유럽(EU).
+const EU_KO='유럽연합(EU)';
+const RESIDENT_ADJ:Record<string,string>={European:'유럽',EU:EU_KO,Japanese:'일본',Korean:'한국',Indian:'인도',Canadian:'캐나다',Australian:'호주',Brazilian:'브라질',German:'독일',French:'프랑스',British:'영국',UK:'영국',Swiss:'스위스'};
 const REGION_AREA:Record<string,string>={'Asia Pacific':'아시아·태평양',Europe:'유럽'};
 const REGION_CITY:Record<string,string>={Tokyo:'도쿄',Osaka:'오사카',Seoul:'서울',Singapore:'싱가포르',Sydney:'시드니',Mumbai:'뭄바이',Frankfurt:'프랑크푸르트',Ireland:'아일랜드',London:'런던',Paris:'파리',Stockholm:'스톡홀름',Milan:'밀라노',Spain:'스페인',Zurich:'취리히'};
-const CRIS_PLACES:Record<string,string>={...ROLLOUT_PLACES,'Europe (EU)':'유럽(EU)',EU:'EU',US:'미국'};
+const LOCATION_PLACES:Record<string,string>={...ROLLOUT_PLACES,'the EU':EU_KO};
+const CRIS_PLACES:Record<string,string>={...LOCATION_PLACES,'Europe (EU)':'유럽(EU)',EU:EU_KO,US:'미국'};
 const alt=(keys:string[])=>keys.sort((a,b)=>b.length-a.length).map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
 /** 'Asia Pacific (Tokyo) and Asia Pacific (Osaka)' → '아시아·태평양(도쿄·오사카)'; null when any part is not in the lists. */
 function regionList(text:string):string|null {
@@ -265,25 +268,28 @@ function regionList(text:string):string|null {
 }
 /** Data-locality and cross-Region inference facts, each with the English sentence it restates. */
 export function locationFacts(sentences:string[]):Array<{fact:string;sentence:string}> {
-  const out:Array<{fact:string;sentence:string}>=[],places=alt(Object.keys(ROLLOUT_PLACES));
+  const out:Array<{fact:string;sentence:string;kind:'residency'|'cris'}>=[],places=alt(Object.keys(LOCATION_PLACES));
   const residency=new RegExp(`^Customers(?: with (${alt(Object.keys(RESIDENT_ADJ))}) data residency requirements| in the (.+?) Regions?)? can (?:now )?[a-z][^.]*? (?:while keeping|to keep|and keep|keeping) (inference|data processing|their data|data) (?:within|in) (${places})(?=,| while| and|\\.?$)`);
   const cris=new RegExp(`\\b(?:is|are) now (?:generally )?available (?:on (${NAME_SRC}) with (${alt(Object.keys(CRIS_PLACES))}) (?:geographic )?cross-Region inference|in (${alt(Object.keys(CRIS_PLACES))}) through (?:geographic )?cross-Region inference on (${NAME_SRC}))(?=[.,]|$)`);
   for(const sentence of sentences){
     // Boilerplate that repeats the title ('Discover more about what's new at AWS with …') is not the notice's own statement.
     if(LOCATION_GUARD.test(sentence)||/^Discover more\b/.test(sentence))continue;
-    const r=out.some(entry=>entry.fact.includes(' 안에서 '))?null:sentence.match(residency);
+    const r=out.some(entry=>entry.kind==='residency')?null:sentence.match(residency);
     if(r){
-      const place=ROLLOUT_PLACES[Object.keys(ROLLOUT_PLACES).find(key=>key.toLowerCase()===r[4]!.toLowerCase())!]!;
-      const regions=r[2]?regionList(r[2]):null,who=r[1]?`${RESIDENT_ADJ[r[1]]} 데이터 보관 요건이 있는 고객은`:regions?`${regions} 리전의 고객은`:'고객은';
-      const what=r[3]==='inference'?'추론을':'데이터를';
-      out.push({fact:`${who} ${what} ${place} 안에서 처리할 수 있다.`,sentence});continue;
+      const place=LOCATION_PLACES[Object.keys(LOCATION_PLACES).find(key=>key.toLowerCase()===r[4]!.toLowerCase())!]!;
+      // A named region that is not in the lists is not widened to every customer (review of 8ff749d): the sentence is skipped.
+      const regions=r[2]?regionList(r[2]):null;if(r[2]&&!regions)continue;
+      const who=r[1]?`${RESIDENT_ADJ[r[1]]} 데이터 보관 요건이 있는 고객은`:regions?`${regions} 리전의 고객은`:'고객은';
+      // inference / data processing are processed there; data kept there is stored there (보관), not processed.
+      const fact=r[3]==='inference'?`추론을 ${place} 안에서 처리할 수 있다.`:r[3]==='data processing'?`데이터를 ${place} 안에서 처리할 수 있다.`:`데이터를 ${place} 안에 보관할 수 있다.`;
+      out.push({fact:`${who} ${fact}`,sentence,kind:'residency'});continue;
     }
-    const c=out.some(entry=>entry.fact.startsWith('제공 방식은 '))?null:sentence.match(cris);
+    const c=out.some(entry=>entry.kind==='cris')?null:sentence.match(cris);
     if(c){
       const platform=(c[1]??c[4])!.replace(/\.+$/,''),place=CRIS_PLACES[(c[2]??c[3])!]!;
       if(DAY_OR_MONTH.test(platform))continue;
-      out.push({fact:`제공 방식은 ${platform}의 ${place} 교차 리전 추론(cross-Region inference)이다.`,sentence});
+      out.push({fact:`제공 방식은 ${platform}의 ${place} 교차 리전 추론(cross-Region inference)이다.`,sentence,kind:'cris'});
     }
   }
-  return out;
+  return out.map(({fact,sentence})=>({fact,sentence}));
 }
