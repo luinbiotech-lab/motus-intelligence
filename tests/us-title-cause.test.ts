@@ -72,7 +72,9 @@ test('review 1d67696: broken Korean, concessions, recaps, forecasts and other ma
     '관세 우려에 다우 운송지수 하락',
   ])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['금리 인하 기대감 약화에도 저가 매수에 3대 지수 상승'],U),null);
-  assert.equal(usTitleCause(['관세 우려에 3대 지수 하락'],D),'관세 우려');
+  // Review a34438b: '관세' is a topic, not an actor; the tariff needs a US subject.
+  assert.equal(usTitleCause(['관세 우려에 3대 지수 하락'],D),null);
+  assert.equal(usTitleCause(['미국 관세 우려에 3대 지수 하락'],D),'관세 우려');
 });
 
 test('re-review 64e84d0: adverbs, time words, forecasts after the move, foreign causes and recaps give no cause', () => {
@@ -88,7 +90,7 @@ test('re-review 64e84d0: adverbs, time words, forecasts after the move, foreign 
   // An adverb before the topic is not a US subject or a connective, so the line is dropped (fail safe, re-review 888c0d9).
   for(const line of ['이날 관세 우려에 3대 지수 하락','특히 관세 우려에 3대 지수 하락','여전히 관세 우려에 3대 지수 하락'])assert.equal(usTitleCause([line],D),null,line);
   assert.equal(usTitleCause(['과거 감세 기대감에 3대 지수 상승'],U),null);
-  assert.equal(usTitleCause(['관세 우려에 3대 지수 일제히 하락 마감했다.'],D),'관세 우려');
+  assert.equal(usTitleCause(['미국 관세 우려에 3대 지수 일제히 하락 마감했다.'],D),'관세 우려');
   assert.equal(usTitleCause(['빅테크 실적 우려에 뉴욕증시 2% 넘게 급락'],D),null);
   assert.equal(usTitleCause(['빅테크 실적에 실적 우려에 뉴욕증시 2% 넘게 급락'],D),'실적 우려');
 });

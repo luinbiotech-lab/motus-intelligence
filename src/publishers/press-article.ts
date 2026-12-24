@@ -909,6 +909,18 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
   return {dek:dek.slice(0,2),paragraphs,sectorHead,sectorParagraphs,rateHead,rateParagraph,fxParagraph:usFxParagraph(view),scheduleParagraph:usScheduleLine(view),keyPoints};
 }
 
+/**
+ * MOT-110: the quote bodies the US article actually prints (lead and broker quotes, sector-stock notes, rates and dollar
+ * paragraphs), in print order. The dollar paragraph is printed only under the rates heading (renderUSPressArticle). The US title takes its cause only from these (same rule as printedKoreaCauseQuote), so the
+ * title never says what the article does not.
+ */
+export function printedUSQuotes(view:USMarketDailyViewModel):string[] {
+  const text=usPressText(view);
+  // Same condition as renderUSPressArticle's rate block: the rate and dollar paragraphs are printed only under the rates heading.
+  const rates=text.rateParagraph&&text.rateHead?[text.rateParagraph,text.fxParagraph??'']:[];
+  return [...text.paragraphs,...text.sectorParagraphs,...rates].flatMap(paragraph=>[...paragraph.matchAll(/["“]([^"”]+)["”]/g)].map(m=>m[1]!.trim()));
+}
+
 function divergingSvg(rows:Array<{label:string;value:number}>,title:string,note:string,format:(value:number)=>string=pct2):string {
   const sorted=rows.slice().sort((a,b)=>b.value-a.value),W=360,mid=200,max=Math.max(0.01,...sorted.map(row=>Math.abs(row.value))),scale=120/max;
   const g=sorted.map((row,i)=>{const y=38+i*26,w=Math.max(1,Math.abs(row.value)*scale),x=row.value>=0?mid:mid-w;return `<text x="0" y="${y+12}">${esc(row.label)}</text><rect x="${x.toFixed(0)}" y="${y}" width="${w.toFixed(0)}" height="15" fill="${row.value>=0?'#d64545':'#3f6fd1'}"/><text x="${(row.value>=0?mid+w+4:mid-w-4).toFixed(0)}" y="${y+12}" text-anchor="${row.value>=0?'start':'end'}" fill="${row.value>=0?'#c62828':'#1a4fb5'}">${row.value>=0?'+':'-'}${format(row.value)}</text>`}).join('');
