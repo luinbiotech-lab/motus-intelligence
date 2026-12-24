@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {executeBlock,isLinkFixed,kstDay,linkFixProtection,loadLinkFixConfig,parseLinkFixConfig,readLinkFixLedgerSync,revertLinkFix,runLinkFix,sha256,type LinkFixAdapter,type LinkFixConfig,type LinkFixPostRead} from '../src/operations/link-fix-run.js';
+import {LINK_FIX_ROOT,executeBlock,isLinkFixed,kstDay,linkFixProtection,loadLinkFixConfig,parseLinkFixConfig,readLinkFixLedgerSync,revertLinkFix,runLinkFix,sha256,type LinkFixAdapter,type LinkFixConfig,type LinkFixPostRead} from '../src/operations/link-fix-run.js';
 import {rawLinkCount} from '../src/operations/link-fix.js';
 
 const A='target="_blank" rel="nofollow noopener noreferrer" style="color:#0759a6"';
@@ -14,10 +14,10 @@ const url=(n:number)=>`https://motusnova.blogspot.com/2026/11/post-${n}.html`;
 const config=(over:Partial<LinkFixConfig>={}):LinkFixConfig=>({enabled:true,perDay:10,minIntervalMinutes:30,posts:[1,2,3].map(n=>({postId:String(n),url:url(n)})),...over});
 
 class FakeBlog implements LinkFixAdapter {
-  posts=new Map<string,LinkFixPostRead>();reads:string[]=[];patches:string[]=[];mangle=false;
+  posts=new Map<string,LinkFixPostRead>();reads:string[]=[];patches:string[]=[];mangle=false;failRead=new Set<string>();dropLabels=false;
   constructor(ids:number[]){for(const n of ids)this.posts.set(String(n),{postId:String(n),title:`제목 ${n}`,content:body(n),status:'PUBLISHED',url:url(n),labels:['국내증시']})}
-  async readPost(id:string){this.reads.push(id);const post=this.posts.get(id);if(!post)throw new Error('404');return {...post}}
-  async patchPostContent(id:string,input:{title:string;content:string;labels:string[]}){this.patches.push(id);const post=this.posts.get(id)!;post.content=this.mangle?input.content.replace('본문','본 문'):input.content;post.title=input.title;return {...post}}
+  async readPost(id:string){this.reads.push(id);if(this.failRead.has(id))throw new Error('Blogger 503');const post=this.posts.get(id);if(!post)throw new Error('404');return {...post,labels:[...post.labels]}}
+  async patchPostContent(id:string,input:{title:string;content:string;labels:string[]}){this.patches.push(id);const post=this.posts.get(id)!;post.content=this.mangle?input.content.replace('본문','본 문'):input.content;post.title=input.title;post.labels=this.dropLabels?[]:[...input.labels];return {...post,labels:[...post.labels]}}
 }
 const T0=new Date('2026-12-26T04:00:00Z');// 13:00 KST Saturday
 const at=(minutes:number)=>new Date(T0.getTime()+minutes*60000);
@@ -142,7 +142,7 @@ test('KST day boundary', () => {
 
 const fixture=(ledger?:string)=>{const cwd=mkdtempSync(join(tmpdir(),'linkfix-guard-'));mkdirSync(join(cwd,'config'));
   writeFileSync(join(cwd,'config','link-fix.json'),JSON.stringify({enabled:true,posts:[{postId:'1679539622803046746',url:'https://motusnova.blogspot.com/2026/11/062-5683-1-09.html'}]}));
-  if(ledger){mkdirSync(join(cwd,'data','daily-report','link-fix'),{recursive:true});writeFileSync(join(cwd,'data','daily-report','link-fix','ledger.jsonl'),ledger)}
+  if(ledger){mkdirSync(join(cwd,'data','link-fix'),{recursive:true});writeFileSync(join(cwd,'data','link-fix','ledger.jsonl'),ledger)}
   return cwd};
 
 test('guard: allowlisted or link-fixed posts are protected from body replacement', () => {
@@ -191,4 +191,77 @@ test('workflow: dispatch only, own concurrency group, hydrated ledger, ops-data 
   assert.doesNotMatch(workflow,/push[^\n]*(--force|-f\b|\+HEAD:)/);
   const cli=readFileSync('src/motus-link-fix-cli.ts','utf8');
   assert.match(cli,/data','\.ops-data-hydrated/);
+});
+
+// Review B1 (56df8d0 DISAGREE): a pending.json rolled back by another persist must never patch a post again.
+test('B1: the link-fix root is outside data/daily-report and no other workflow uploads it', () => {
+  assert.equal(LINK_FIX_ROOT,'data/link-fix');
+  for(const file of readdirSync('.github/workflows').filter(name=>/\.ya?ml$/.test(name)&&name!=='motus-link-fix.yml')){
+    const text=readFileSync(join('.github/workflows',file),'utf8');
+    for(const block of text.split('upload-artifact').slice(1))assert.doesNotMatch(block.split(/retention-days/)[0]!,/data\/link-fix|^\s+data\/\s*$/m,`${file} must not upload data/link-fix`);
+  }
+  const report=readFileSync('.github/workflows/motus-daily-report.yml','utf8');
+  assert.match(report,/git archive origin\/ops-data data\/link-fix \| tar -xf -/,'daily-report hydrates the link-fix ledger (read-only) for the backfill revert guard');
+});
+
+test('B1 (reviewer sim): plan A -> fix A -> revert A -> stale pending.json -> A is HOLD, not patched again', async () => {
+  const {root,blog,go}=setup();
+  await go(0);const stale=readFileSync(join(root,'pending.json'),'utf8');
+  await go(40);assert.deepEqual(blog.patches,['1']);
+  await revertLinkFix({root,config:config(),adapter:blog,now:()=>at(41),attemptId:'rv'},'1');
+  assert.equal(blog.posts.get('1')!.content,body(1));
+  writeFileSync(join(root,'pending.json'),stale);// an overlapping persist rolls pending.json back
+  const result=await go(80);
+  assert.deepEqual(blog.patches,['1','1'],'only the revert patched again');
+  assert.equal(result.state,'STOPPED_FOR_DAY');
+  assert.match(String(readLinkFixLedgerSync(root).at(-1)!.reason),/already has REVERTED in the ledger/);
+  assert.equal(blog.posts.get('1')!.content,body(1),'the reverted post keeps its original body');
+});
+
+test('B1: a stale pending for a post already LINKFIXED is HOLD', async () => {
+  const {root,blog,go}=setup();
+  await go(0);const stale=readFileSync(join(root,'pending.json'),'utf8');
+  await go(40);writeFileSync(join(root,'pending.json'),stale);
+  const result=await go(80);assert.equal(result.state,'STOPPED_FOR_DAY');assert.equal(blog.patches.length,1);
+  assert.match(String(readLinkFixLedgerSync(root).at(-1)!.reason),/already has LINKFIXED/);
+});
+
+test('readback must keep the labels', async () => {
+  const {root,blog,go}=setup();
+  await go(0);blog.dropLabels=true;
+  const result=await go(40);assert.equal(result.state,'STOPPED_FOR_DAY');
+  assert.match(String(readLinkFixLedgerSync(root).at(-1)!.reason),/labels changed/);
+  assert.equal(readLinkFixLedgerSync(root).at(-1)!.event,'FAILED');
+});
+
+test('a failed revert readback is recorded as FAILED (and stops the day)', async () => {
+  const {root,blog,go}=setup();
+  await go(0);await go(40);blog.mangle=true;
+  await assert.rejects(revertLinkFix({root,config:config(),adapter:blog,now:()=>at(50),attemptId:'rv'},'1'),/revert failed: readback after revert differs/);
+  const last=readLinkFixLedgerSync(root).at(-1)!;assert.equal(last.event,'FAILED');assert.match(String(last.reason),/^revert: /);
+  blog.mangle=false;const next=await go(90);assert.equal(next.state,'STOPPED_FOR_DAY');
+});
+
+test('a Blogger read error in execute or plan is recorded as HOLD and stops the day', async () => {
+  const a=setup();a.blog.failRead.add('1');
+  const planned=await a.go(0);assert.equal(planned.state,'STOPPED_FOR_DAY');
+  assert.deepEqual(readLinkFixLedgerSync(a.root).map(entry=>[entry.event,entry.postId]),[['HOLD','1']]);
+  assert.match(String(readLinkFixLedgerSync(a.root)[0]!.reason),/live read failed: Blogger 503/);
+  const b=setup();await b.go(0);b.blog.failRead.add('1');
+  const executed=await b.go(40);assert.equal(executed.state,'STOPPED_FOR_DAY');assert.equal(b.blog.patches.length,0);
+  assert.match(String(readLinkFixLedgerSync(b.root).at(-1)!.reason),/live read failed/);
+});
+
+test('persist lost after a PATCH: the next run records LINKFIXED (recovered), it counts, and revert works', async () => {
+  const {root,blog,go}=setup([1,2,3],{perDay:1});
+  await go(0);
+  const snapshot=new Map(['ledger.jsonl','pending.json'].map(name=>[name,readFileSync(join(root,name),'utf8')]));
+  await go(40);assert.equal(blog.patches.length,1);
+  for(const [name,text] of snapshot)writeFileSync(join(root,name),text);// run 2's persist never reached ops-data
+  const recovered=await go(80);
+  assert.equal(recovered.state,'LINKFIXED');assert.equal(recovered.executed!.recovered,true);assert.equal(blog.patches.length,1,'no second PATCH');
+  const fixed=readLinkFixLedgerSync(root).filter(entry=>entry.event==='LINKFIXED');assert.equal(fixed.length,1);assert.equal(fixed[0]!.recovered,true);
+  const capped=await go(130);assert.equal(capped.state,'WAIT');assert.match(String(capped.executed!.reason),/daily limit reached \(1\/1/);
+  await revertLinkFix({root,config:config(),adapter:blog,now:()=>at(140),attemptId:'rv'},'1');
+  assert.equal(blog.posts.get('1')!.content,body(1));
 });

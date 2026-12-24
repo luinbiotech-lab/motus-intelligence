@@ -8,7 +8,13 @@
  *   2. plan the next allowlisted post: GET, back up (original.json + sha256), transform, write proposal + audit.
  * Limits are enforced here, not only by the dispatch timing: at most perDay LINKFIXED per KST day, at least
  * minIntervalMinutes since the last LINKFIXED, and any HOLD or FAILED stops the rest of that KST day.
- * Revert restores the backup only while the live body is still exactly the link-fixed body (or with force).
+ * Revert restores the backup only while the live body is still exactly the link-fixed body. With force it restores the
+ * backup even when the live body changed after the fix, which also discards those later changes (they stay in the
+ * live GET of the failed revert attempt only if the operator saved it; check the post first).
+ * A post that ends FAILED after a PATCH is never retried or restored automatically: compare the live post with
+ * <root>/<postId>/original.json (the exact pre-fix body) and proposed.html, and restore by hand-dispatched revert
+ * only once the ledger shows LINKFIXED, or by an owner-approved manual PATCH of original.json content.
+ * A post whose ledger already has LINKFIXED, REVERTED or FAILED is never executed again from a pending file.
  */
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync} from 'node:fs';
@@ -16,7 +22,9 @@ import {appendFile,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {hangulCount,imageSources,rawLinkCount,replaceRawSourceLinks} from './link-fix.js';
 
-export const LINK_FIX_ROOT='data/daily-report/link-fix';
+// Not under data/daily-report: motus-daily-report.yml hydrates and re-uploads that whole tree, and the ops-data merge
+// replaces non-array JSON/HTML, so an overlapping daily-report persist could roll pending/backup files back (review B1).
+export const LINK_FIX_ROOT='data/link-fix';
 export const LINK_FIX_CONFIG='config/link-fix.json';
 export interface LinkFixPost {postId:string;url:string;operationDate?:string;category?:string}
 export interface LinkFixConfig {enabled:boolean;perDay:number;minIntervalMinutes:number;posts:LinkFixPost[]}
@@ -32,6 +40,7 @@ export interface LinkFixDeps {root:string;config:LinkFixConfig;adapter:LinkFixAd
 
 export const sha256=(value:string)=>'sha256:'+createHash('sha256').update(value).digest('hex');
 export const kstDay=(at:string|Date)=>new Date(new Date(at).getTime()+9*3600e3).toISOString().slice(0,10);
+const message=(error:unknown)=>(error instanceof Error?error.message:String(error)).slice(0,200);
 const article=(html:string)=>html.match(/<article\b[^>]*>[\s\S]*<\/article>/i)?.[0]??null;
 
 export function parseLinkFixConfig(raw:unknown):LinkFixConfig{
@@ -92,7 +101,7 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
   const readPending=async():Promise<LinkFixPending|null>=>existsSync(pendingPath)?((JSON.parse(await readFile(pendingPath,'utf8')) as {item?:LinkFixPending|null}).item??null):null;
   const writePending=(item:LinkFixPending|null)=>writeFile(pendingPath,JSON.stringify({updatedAt:now().toISOString(),item},null,2)+'\n','utf8');
   const allowed=new Map(config.posts.map(post=>[post.postId,post]));
-  const remaining=()=>config.posts.filter(post=>!ledger.some(entry=>entry.postId===post.postId&&['LINKFIXED','HOLD','FAILED'].includes(entry.event))&&!ledger.some(entry=>entry.postId===post.postId&&entry.event==='SKIPPED'&&entry.terminal===true)).length;
+  const remaining=()=>config.posts.filter(post=>!ledger.some(entry=>entry.postId===post.postId&&['LINKFIXED','HOLD','FAILED','REVERTED'].includes(entry.event))&&!ledger.some(entry=>entry.postId===post.postId&&entry.event==='SKIPPED'&&entry.terminal===true)).length;
   const result:LinkFixRunResult={state:'NOOP',remaining:remaining(),patchCallCount:0};
   if(!config.enabled){result.state='DISABLED';return result}
 
@@ -100,11 +109,13 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
   let pending=await readPending();
   if(pending){
     const block=executeBlock(ledger,config,now());
-    if(block){result.state='WAIT';result.executed={postId:pending.postId,reason:block};return result}
+    if(block){result.state=block.startsWith('stopped for')?'STOPPED_FOR_DAY':'WAIT';result.executed={postId:pending.postId,reason:block};return result}
     const item:LinkFixPending=pending;
     const fail=async(event:'HOLD'|'FAILED'|'SKIPPED',reason:string,extra:Record<string,unknown>={})=>{await record({event,postId:item.postId,url:item.url,reason,...extra});await writePending(null);pending=null;result.executed={postId:item.postId,event,reason}};
     const originalPath=join(root,item.postId,'original.json'),proposedPath=join(root,item.postId,'proposed.html');
-    if(!allowed.has(item.postId)||allowed.get(item.postId)!.url!==item.url)await fail('HOLD','pending post is not on the allowlist (or its URL differs)');
+    const prior=[...ledger].reverse().find(entry=>entry.postId===item.postId&&(entry.event==='LINKFIXED'||entry.event==='REVERTED'||entry.event==='FAILED'));
+    if(prior)await fail('HOLD',`pending post already has ${prior.event} in the ledger (stale pending file)`);
+    else if(!allowed.has(item.postId)||allowed.get(item.postId)!.url!==item.url)await fail('HOLD','pending post is not on the allowlist (or its URL differs)');
     else if(item.plannedAttemptId===attemptId)await fail('HOLD','pending post was planned by this run; its backup is not yet persisted');
     else if(!existsSync(originalPath)||!existsSync(proposedPath))await fail('HOLD','backup or proposal missing on ops-data');
     else{
@@ -113,8 +124,15 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
       if(sha256(backup.content)!==backup.sha256||backup.sha256!==item.originalSha256)await fail('HOLD','persisted backup hash mismatch');
       else if(sha256(proposed)!==item.proposedSha256)await fail('HOLD','persisted proposal hash mismatch');
       else{
-        const before=await adapter.readPost(item.postId);
-        if(before.status!=='PUBLISHED'||before.url!==item.url)await fail('HOLD','live status or permalink differs from the allowlist');
+        let before:LinkFixPostRead|null=null;
+        try{before=await adapter.readPost(item.postId)}catch(error){await fail('HOLD','live read failed: '+message(error))}
+        if(!before){/* recorded above */}
+        else if(before.status!=='PUBLISHED'||before.url!==item.url)await fail('HOLD','live status or permalink differs from the allowlist');
+        else if(sha256(before.content)===item.proposedSha256){
+          // A previous run patched it but its persist was lost: count it, so the daily limit and revert see it.
+          await record({event:'LINKFIXED',postId:item.postId,url:item.url,recovered:true,originalSha256:item.originalSha256,afterSha256:item.proposedSha256,rawBefore:item.rawBefore,rawAfter:0,mapped:item.mapped,plain:item.plain,hangul:item.hangul,images:item.images});
+          await writePending(null);pending=null;result.executed={postId:item.postId,event:'LINKFIXED',recovered:true,url:item.url};
+        }
         else if(sha256(before.content)!==item.originalSha256)await fail('SKIPPED','live body changed since the persisted backup; re-plan',{liveSha256:sha256(before.content)});
         else{
           const again=replaceRawSourceLinks(before.content);
@@ -130,6 +148,7 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
                 if(after.status!=='PUBLISHED')problems.push('status '+after.status);
                 if(after.url!==item.url)problems.push('permalink changed');
                 if(after.title!==before.title)problems.push('title changed');
+                if(JSON.stringify(after.labels)!==JSON.stringify(before.labels))problems.push('labels changed');
                 if(after.content!==proposed)problems.push('readback bytes differ from the proposal');
                 if(rawLinkCount(after.content)!==0)problems.push(`${rawLinkCount(after.content)} raw link(s) after patch`);
                 if(hangulCount(after.content)!==hangulCount(before.content))problems.push(`Hangul ${hangulCount(before.content)}->${hangulCount(after.content)}`);
@@ -139,7 +158,7 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
                   await record({event:'LINKFIXED',postId:item.postId,url:item.url,originalSha256:item.originalSha256,afterSha256:sha256(after.content),rawBefore:item.rawBefore,rawAfter:0,mapped:item.mapped,plain:item.plain,hangul:item.hangul,images:item.images});
                   await writePending(null);pending=null;result.executed={postId:item.postId,event:'LINKFIXED',url:item.url,rawBefore:item.rawBefore,mapped:item.mapped,plain:item.plain};
                 }
-              }catch(error){await fail('FAILED','patch: '+(error instanceof Error?error.message:String(error)).slice(0,200))}
+              }catch(error){await fail('FAILED','patch or readback: '+message(error))}
             }
           }
         }
@@ -152,11 +171,12 @@ export async function runLinkFix(deps:LinkFixDeps):Promise<LinkFixRunResult>{
 
   // 2. Plan the next post (at most 5 reads; clean posts are skipped for good).
   if(!pending){
-    const done=new Set(ledger.filter(entry=>['LINKFIXED','HOLD','FAILED'].includes(entry.event)||(entry.event==='SKIPPED'&&entry.terminal===true)).map(entry=>entry.postId));
+    const done=new Set(ledger.filter(entry=>['LINKFIXED','HOLD','FAILED','REVERTED'].includes(entry.event)||(entry.event==='SKIPPED'&&entry.terminal===true)).map(entry=>entry.postId));
     let reads=0;
     for(const post of config.posts){
       if(done.has(post.postId))continue;if(reads>=5)break;reads++;
-      const live=await adapter.readPost(post.postId);
+      let live:LinkFixPostRead;
+      try{live=await adapter.readPost(post.postId)}catch(error){await record({event:'HOLD',postId:post.postId,url:post.url,reason:'live read failed: '+message(error)});break}
       if(live.status!=='PUBLISHED'||live.url!==post.url){await record({event:'HOLD',postId:post.postId,url:post.url,reason:'live status or permalink differs from the allowlist'});break}
       const fixed=replaceRawSourceLinks(live.content);
       if(!fixed.ok){await record({event:'HOLD',postId:post.postId,url:post.url,reason:'transform refused: '+fixed.reason});break}
@@ -192,8 +212,11 @@ export async function revertLinkFix(deps:LinkFixDeps,postId:string,force=false):
   if(before.url!==backup.url)throw new Error('permalink differs from the backup');
   const drifted=sha256(before.content)!==fixed.afterSha256;
   if(drifted&&!force)throw new Error('live body changed after the link fix; refusing to overwrite (use force to restore the backup anyway)');
-  const after=await adapter.patchPostContent(postId,{title:before.title,content:backup.content,labels:before.labels});
-  if(after.content!==backup.content)throw new Error('readback after revert differs from the backup');
+  const failed=async(reason:string):Promise<never>=>{await appendFile(join(root,'ledger.jsonl'),JSON.stringify({at:now().toISOString(),attemptId,event:'FAILED',postId,url:backup.url,reason:'revert: '+reason,forced:drifted})+'\n','utf8');throw new Error('revert failed: '+reason)};
+  let after:LinkFixPostRead;
+  try{after=await adapter.patchPostContent(postId,{title:before.title,content:backup.content,labels:before.labels})}catch(error){return failed('patch or readback: '+message(error))}
+  if(after.status!=='PUBLISHED'||after.url!==backup.url||after.title!==before.title||JSON.stringify(after.labels)!==JSON.stringify(before.labels))return failed('readback status, permalink, title or labels differ');
+  if(after.content!==backup.content)return failed('readback after revert differs from the backup');
   const entry={at:now().toISOString(),attemptId,event:'REVERTED' as const,postId,url:backup.url,forced:drifted};
   await appendFile(join(root,'ledger.jsonl'),JSON.stringify(entry)+'\n','utf8');
   return entry;

@@ -1,5 +1,5 @@
 /**
- * Link-only fix for already published posts (#196 follow-up, 2026-12-24). PROTOTYPE: not wired to any CLI or workflow.
+ * Link-only fix for already published posts (#196 follow-up, 2026-12-24). Run by src/operations/link-fix-run.ts.
  *
  * #315 stopped new articles from linking raw data endpoints (Yahoo chart/spark/trending JSON, Naver stock API,
  * FRED CSV, Treasury XML). The 61 posts published before the press layout (editorial-article-4q, 11/05–12/07)
@@ -10,8 +10,12 @@
  *    (<li data-source-plain="1" …>label</li>);
  *  - a raw anchor with no reader page anywhere else becomes <span data-source-plain="1">label</span>.
  * It refuses (ok:false) when the body is not one <article>, anchors are unbalanced or nested, an href is not a
- * plain double-quoted attribute, a raw anchor holds markup, a raw endpoint appears outside an href, or any of the
- * post-checks (visible text, Hangul count, images, raw links left) fails. Running it on its own output changes nothing.
+ * plain double-quoted attribute, a raw anchor holds markup, a KNOWN raw endpoint (Yahoo query1/2, Naver stock API,
+ * FRED fredgraph.csv, Treasury xml/csv) appears outside an <a> tag (text, HTML comments, attributes of other tags),
+ * or any of the post-checks (visible text, Hangul count, images, raw links left) fails.
+ * Not checked outside hrefs: other attributes of <a> tags themselves (e.g. data-* on an anchor) and generic
+ * .json/.csv/.xml URLs, which readerSourceUrl treats as raw only when they are linked. Neither occurs in the 61 posts.
+ * Running it on its own output changes nothing.
  */
 import {readerSourceUrl} from '../publishers/source-links.js';
 
@@ -43,7 +47,8 @@ export function replaceRawSourceLinks(html:string):LinkFixResult{
   if(opens!==closes)return {ok:false,reason:`unbalanced anchors (${opens} open, ${closes} close)`};
   const anchors=[...body.matchAll(ANCHOR)];
   if(anchors.length!==opens)return {ok:false,reason:'nested or unparsable anchors'};
-  // A raw endpoint outside an href (text, src, data-*) would survive the fix; refuse instead of half-fixing.
+  // A known raw endpoint outside any <a> tag (text, comments, other tags' attributes such as img src or data-*) would
+  // survive the fix; refuse instead of half-fixing. Attributes of <a> tags are removed with the tag before this test.
   if(RAW_HOST.test(body.replace(/<a\b[^>]*>/gi,'')))return {ok:false,reason:'raw endpoint outside an anchor href'};
   const edits:LinkFixEdit[]=[];let rawBefore=0;
   for(const match of anchors){
