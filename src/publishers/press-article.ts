@@ -11,10 +11,11 @@
 import type {KoreaMarketDailyViewModel,USMarketDailyViewModel,AIIntelligenceDailyViewModel,ArticleDeepSection,DailyMasterRenderResult,StockQuoteRecord} from '../intelligence/daily-masters.js';
 import type {NewsletterSourceLink} from '../intelligence/newsletter.js';
 import {AI_EVENT_TEMPLATES,josa} from '../operations/ai-generic-synthesis.js';
+import {mergeAvailability} from '../operations/ai-announcement.js';
 import {scheduleClosing} from '../operations/next-schedule.js';
 import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
-import {aiRatingTitle} from '../operations/market-deep-sections.js';
+import {RESULTS_TAG,aiRatingTitle} from '../operations/market-deep-sections.js';
 import {WIRE_DATELINE} from '../operations/market-wire.js';
 import {relatedCategoryHubs} from './related-posts.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
@@ -879,7 +880,7 @@ const QUOTE_VERB='진단했다|분석했다|전망했다|평가했다|설명했�
  * 'U.S. ', 'Inc. ', 'vs. ' ('AI vs. 비AI', KB 11/26) and decimals ('5.08%') never split a quote.
  */
 export const BROKER_QUOTE_SENTENCES=2;
-const CONTRAST_START=/^(?:다만|하지만|그러나|그렇지만)/;
+const CONTRAST_START=/^(?:다만|하지만|그러나|그렇지만|반면|한편|반대로)/;
 // A cut that leaves only a heading-like fragment ('엔비디아 -3%', KB 12/3) has lost the point: the quote is dropped instead.
 const MIN_CUT_CHARS=20;
 export function quoteSentences(text:string):string[] {return text.split(/(?<=[가-힣%)\]][.!?])\s+(?=\S)/).map(part=>part.trim()).filter(Boolean)}
@@ -934,7 +935,14 @@ function announcement(issue:AIIntelligenceDailyViewModel['issues'][number],withR
   const first=issue.whatHappened[0]??'';
   const m=first.match(/^(.+?)(?:은|는) (\d{4})년 (\d+)월 (\d+)일(?:\(한국 시간\))? (.+?)에 「(.+?)」 제목의 (?:발표|글|공지)를 게시했다\.?$/);
   const factSource=m?[...issue.whatHappened.slice(1),issue.coreContent??'']:[...issue.whatHappened,issue.coreContent??''];
-  const raw=[...new Set(factSource.flatMap(splitSentences).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)))];
+  // #196 follow-up: stored facts from before the merge ('Claude Fable 5.2는 이제 이용할 수 있다. Claude Mythos 5.2는 …', 12/24)
+  // print as one sentence on every render, live or rerender; an already merged sentence is left as it is.
+  // A stored 'OpenAI는 이제 이용할 수 있다.' under 「GPT-6.2 Cyber from OpenAI is now available …」 (12/23) read the maker after
+  // 'from|by' as the product; the live reader was fixed that day, and the stored sentence is not printed (nor merged into
+  // 'OpenAI와 GPT-6.2 Cyber는 …').
+  const englishTitle=m?.[6]??'';
+  const makerOnly=(text:string)=>{const subject=text.match(/^(.+?)[은는] (?:[^ ]+(?: [^ ]+){0,3}에서 )?이제 (?:정식으로 )?이용할 수 있다\.$/)?.[1];return Boolean(subject&&new RegExp(`\\b(?:from|by) ${subject.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`).test(englishTitle))};
+  const raw=mergeAvailability([...new Set(factSource.flatMap(splitSentences).filter(text=>text.length>=15&&!TEMPLATE_LINE.test(text)&&!makerOnly(text)))]);
   // The synthesis's catalogue lines (product, named party, figures) become one sentence instead of three '원문에는' lines.
   const figures=raw.map(text=>text.match(/^원문은 (.+?) 등의 수치를 명시했다\.$/)?.[1]).find(Boolean);
   // PR #198 review (2026-12-08 AI): '원문에는 Cosmos가 언급됐다' tells the reader nothing and reads machine-made. Only stated
@@ -969,11 +977,25 @@ function aiReports(view:AIIntelligenceDailyViewModel):string|null {
   // checked again against the cited report title that names the company; a title that is not about AI drops the line.
   // The AI title must name the company (review of 8ff749d): a broker's other AI report does not vouch for it. A Naver title
   // without the company ('ESS/데이터센터 사업 다변화 기대감 반영', 12/3) therefore prints nothing.
-  const aiReportTitles=(broker:string,company:string)=>{
-    const named=view.sources.filter(source=>(source.publisher??source.label).startsWith(broker)).map(source=>source.label.match(/「(.+)」/)?.[1]??'').filter(title=>title.includes(company));
-    return named.length>0&&named.every(aiRatingTitle);
+  // #196 follow-up: the company must stand as its own name in the title ('LG' is not 'LG전자(066570)', 'SK' is not 'SK하이닉스'):
+  // after it comes the end, '(', a character that is neither a letter nor Hangul, or a particle closed by a space or mark
+  // ('SK로 집중되는 AI 현금흐름', 'NHN이 돋보이는 이유'); 'LG에너지솔루션' does not count as 'LG' + '에'.
+  const namesCompany=(title:string,company:string)=>new RegExp(`(?<![A-Za-z0-9가-힣])${company.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?:$|\\(|(?![A-Za-z0-9가-힣])|(?:으로|로|이|가|은|는|을|를|의|와|과|도|에)(?=$|[\\s,.·!?)\\]」]))`).test(title);
+  const BRIEF=/daily|데일리|모닝|아침|시황|digest|snapshot|market time|weekly|위클리|주간/i;
+  const brokerSources=(broker:string)=>view.sources.filter(source=>(source.publisher??source.label).startsWith(broker)).map(source=>({title:source.label.match(/「(.+)」/)?.[1]??'',date:source.label.match(/\((\d{4})-(\d{2})-(\d{2})\)\s*$/)}));
+  // Every listed rating (with or without a target), so a broker with two same-day ratings is known.
+  const listed=[...text.matchAll(/(?<=[:,]\s)([^:,()]+?)\(([^,()]+), (\d+)월 (\d+)일/g)].map(m=>({broker:m[2]!.trim(),day:`${Number(m[3])}-${Number(m[4])}`}));
+  const aiReportTitles=(broker:string,company:string,day:string)=>{
+    const sources=brokerSources(broker),named=sources.filter(source=>namesCompany(source.title,company));
+    if(named.length)return named.every(source=>aiRatingTitle(source.title));
+    // A title without the company vouches only when it is the broker's one non-brief report cited for the rating's day, the
+    // broker has no other rating that day, and the title is a results note that opens with its tag, so no other company can be
+    // its subject ('3Q26 Review : 나도 AI, 자회사도 AI', 한화투자증권 on LG, 11/13). 'LG에너지솔루션 AI …' does not vouch for LG.
+    const sameDay=sources.filter(source=>source.title&&!BRIEF.test(source.title)&&source.date&&`${Number(source.date[2])}-${Number(source.date[3])}`===day);
+    const only=sameDay.length===1?sameDay[0]!.title:null;
+    return Boolean(only&&listed.filter(item=>item.broker===broker&&item.day===day).length===1&&RESULTS_TAG.test(only)&&!new RegExp(`${company.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}[A-Za-z0-9가-힣]`).test(only)&&aiRatingTitle(only));
   };
-  const found=[...text.matchAll(/(?<=[:,]\s)([^:,()]+?)\(([^,()]+), \d+월 \d+일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),target:wonPrice(num(m[4]!))})).filter(item=>!/[「」]|리포트$/.test(item.company)&&!/[가-힣]\s|\s[가-힣]/.test(item.company)&&cited.includes(item.broker)&&aiReportTitles(item.broker,item.company)).slice(0,4);
+  const found=[...text.matchAll(/(?<=[:,]\s)([^:,()]+?)\(([^,()]+), (\d+)월 (\d+)일, ([^,()]+), 목표주가 ([\d,]+)원\)/g)].map(m=>({company:m[1]!.trim(),broker:m[2]!.trim(),day:`${Number(m[3])}-${Number(m[4])}`,target:wonPrice(num(m[6]!))})).filter(item=>!/[「」]|리포트$/.test(item.company)&&!/[가-힣]\s|\s[가-힣]/.test(item.company)&&cited.includes(item.broker)&&aiReportTitles(item.broker,item.company,item.day)).slice(0,4);
   const byBroker=new Map<string,typeof found>();for(const item of found)byBroker.set(item.broker,[...(byBroker.get(item.broker)??[]),item]);
   // One sentence per broker: 'iM증권은 LG유플러스와 SK텔레콤 목표주가를 각각 1만9천500원, 11만2천원으로 제시했다.'
   const items=[...byBroker].map(([broker,list])=>list.length===1?`${josa(broker,'은','는')} ${list[0]!.company} 목표주가로 ${list[0]!.target}을 제시했다.`:`${josa(broker,'은','는')} ${list.slice(0,-1).map(item=>josa(item.company,'과','와')).join(' ')} ${list.at(-1)!.company} 목표주가를 각각 ${list.map(item=>item.target).join(', ')}으로 제시했다.`);

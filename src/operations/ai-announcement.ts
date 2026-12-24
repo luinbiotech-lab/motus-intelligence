@@ -225,7 +225,8 @@ export function rolloutPlace(text:string):string|null {
 /** Consecutive '<name>은/는 <same predicate>' availability facts joined into one: 'A와 B는 AWS에서 이제 이용할 수 있다.' (12/24). */
 export function mergeAvailability(facts:string[]):string[] {
   const out:string[]=[];
-  const parse=(fact:string)=>{const m=fact.match(/^(.+?)[은는] ((?:[^ ]+(?: [^ ]+){0,3}에서 )?이제 (?:정식으로 )?이용할 수 있다\.)$/);return m?{name:m[1]!,rest:m[2]!}:null};
+  // A subject already joined by 와/과 ('Claude Fable 5.2와 Mythos 5.2') is a merged sentence: left alone, so the merge is idempotent.
+  const parse=(fact:string)=>{const m=fact.match(/^(.+?)[은는] ((?:[^ ]+(?: [^ ]+){0,3}에서 )?이제 (?:정식으로 )?이용할 수 있다\.)$/);return m&&!/[와과] /.test(m[1]!)?{name:m[1]!,rest:m[2]!}:null};
   for(let i=0;i<facts.length;){
     const head=parse(facts[i]!);
     if(!head){out.push(facts[i]!);i++;continue}
