@@ -141,3 +141,15 @@ test('#322 follow-up: the US anchor is read from the clause that holds the cause
   assert.equal(usTitleCause(['엔비디아 급락 속, AI 기업들에 대한 자금난 우려가 재부각되며 3대 지수 3% 내외 하락'],DOWN),'자금난 우려');
   assert.equal(usTitleCause([KB],DOWN),'자금난 우려','no punctuation: the whole line is one clause');
 });
+
+test('review fa2cd49: a US subject before the comma still owns the cause; a decimal point is not a clause boundary', () => {
+  for(const [line,cause] of [
+    ['美, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['미국, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['미 연준, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['연준 매파 발언, 금리 인상 우려에 3대 지수 3% 내외 하락','금리 인상 우려'],
+    ['AI 기업들, 자금난 우려에 3대 지수 3% 내외 하락','자금난 우려'],
+    ['엔비디아 3.1% 급락에 자금난 우려에 3대 지수 3% 내외 하락','자금난 우려'],
+  ] as const)assert.equal(usTitleCause([line],DOWN),cause,line);
+  assert.equal(usTitleCause(['엔비디아 급락 속, 자금난 우려에 3대 지수 3% 내외 하락'],DOWN),null,'circumstance clause is not a subject');
+});
