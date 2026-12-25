@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-25T06:30:22.518Z",
+  "updatedAt": "2026-12-25T07:10:18.387Z",
   "item": {
-    "postId": "460320865943794662",
-    "url": "https://motusnova.blogspot.com/2026/12/38-ai.html",
-    "title": "브로드컴 3.8% 상승…증권가가 짚은 AI 투자 쟁점",
+    "postId": "5231923168124658086",
+    "url": "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html",
+    "title": "11월 30일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.4% 상승…알파벳 7.3% 급등",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:c971836d5e8e60f88bc2a14ccfdae697ba57f610ac6f5385df840f2560ebd9b7",
-    "proposedSha256": "sha256:606551928a7df43ed45d788232f3e18986f2dabfa1fbf2f65e2f9d0ac038e077",
-    "plannedAt": "2026-12-25T06:30:22.517Z",
-    "plannedAttemptId": "51739889324/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 1904,
+    "originalSha256": "sha256:dbbb01e026effae247cf1ec4701c6699772381da9c80ef9b1defdde9a90f3bbd",
+    "proposedSha256": "sha256:51ef1eb9ac460be579dd6742ec1a0fbe4bc5afa3e7e35ce26c0f24a5a62d5f58",
+    "plannedAt": "2026-12-25T07:10:18.384Z",
+    "plannedAttemptId": "51745104475/1",
+    "rawBefore": 12,
+    "mapped": 7,
+    "plain": 5,
+    "hangul": 2081,
     "images": 1
   }
 }
