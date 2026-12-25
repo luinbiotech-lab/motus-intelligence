@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-25T07:10:18.387Z",
+  "updatedAt": "2026-12-25T07:50:16.717Z",
   "item": {
-    "postId": "5231923168124658086",
-    "url": "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html",
-    "title": "11월 30일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.4% 상승…알파벳 7.3% 급등",
+    "postId": "3435326113903109129",
+    "url": "https://motusnova.blogspot.com/2026/11/11-30-621-522117-1-64.html",
+    "title": "11월 30일 코스피 마감, 6.21% 급등해 5,221.17…검색 1위 삼성전자 6.4% 급등",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:dbbb01e026effae247cf1ec4701c6699772381da9c80ef9b1defdde9a90f3bbd",
-    "proposedSha256": "sha256:51ef1eb9ac460be579dd6742ec1a0fbe4bc5afa3e7e35ce26c0f24a5a62d5f58",
-    "plannedAt": "2026-12-25T07:10:18.384Z",
-    "plannedAttemptId": "51745104475/1",
-    "rawBefore": 12,
-    "mapped": 7,
-    "plain": 5,
-    "hangul": 2081,
+    "originalSha256": "sha256:75a2fed3f8ba705c4c25bb934af8bf830ef14c14aebc98e471a9e263f6f6a672",
+    "proposedSha256": "sha256:762e0cf8c201019895485b01f211ec0adff2233434c97d8c24d2fe5a4c31410c",
+    "plannedAt": "2026-12-25T07:50:16.716Z",
+    "plannedAttemptId": "51750330887/1",
+    "rawBefore": 14,
+    "mapped": 2,
+    "plain": 12,
+    "hangul": 2111,
     "images": 1
   }
 }
