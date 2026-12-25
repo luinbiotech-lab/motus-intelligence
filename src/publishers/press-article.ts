@@ -24,6 +24,7 @@ import {assertNoAiTone} from '../quality/ai-tone.js';
 import {UNKNOWN_BASIS,basisLabel,basisSources,sharedBasis} from '../reports/stock-basis.js';
 import {validateMarketHistory} from './motus.js';
 import {readerSourceUrl} from './source-links.js';
+import {clipAtBoundary} from './text-clip.js';
 
 const INK='#1a1a1a',MUTED='#777',RULE='#e3e3e3',UP='#d22',DOWN='#1a5fd1';
 export const PRESS_LAYOUT='press-article-1';
@@ -1394,7 +1395,8 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   const focus=view.title.match(/^(?:\d+월 \d+일 )?([가-힣A-Za-z]+) \d/)?.[1]??null;
   const reason=focus?quotes.map(text=>text.match(/^(\S+?)(?:은|는) (?:\d+일 (?:아침 )?)?(?:보고서에서 )?"([^"]+)"/)).filter((m):m is RegExpMatchArray=>Boolean(m&&m[2]!.includes(focus)&&m[2]!.length<=40)).sort((a,b)=>a[2]!.length-b[2]!.length)[0]:undefined;
   if(reason)dek.push(`${reason[1]} "${reason[2]}"`);
-  else if(view.issues[0]&&!TYPE_LABEL.test(view.issues[0].headline))dek.push(view.issues[0].headline.slice(0,40));
+  // MO-112: shortened only at an item or word boundary; a headline with no usable boundary is left out, never cut mid-word.
+  else if(view.issues[0]&&!TYPE_LABEL.test(view.issues[0].headline)){const line=clipAtBoundary(view.issues[0].headline,40);if(line)dek.push(line)}
   const newsHead=news.length?`${companies.slice(0,3).join('·')} 발표`:null;
   // Without market data the first announcement leads the article.
   if(!paragraphs.length&&news.length)paragraphs.push(...news.shift()!);
