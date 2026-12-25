@@ -99,6 +99,11 @@ jobs:
           NAVER_WEBKR_CLIENT_ID: ${{ secrets.NAVER_WEBKR_CLIENT_ID }}
           NAVER_WEBKR_CLIENT_SECRET: ${{ secrets.NAVER_WEBKR_CLIENT_SECRET }}
         run: node scripts/naver-presence.mjs "data/traffic/$RUN_DATE"
+      - name: Index agent — classify causes, decide actions, check the effect against 12/24 (read-only)
+        # 2026-12-26: writes index-agent.json/.md next to the capture (scripts/index-agent.mjs). Never fails the run.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/index-agent.mjs data/traffic "$RUN_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
