@@ -81,7 +81,11 @@ export async function collectUSDeep(input:{sessionDate:string;operationDate:stri
     // the title here had prices only. A short cause noun from a broker/wire line that explains the index move goes first.
     // MOT-110: the cause is added by usCloseTitle once the view exists, from the quotes the article prints (not from every
     // collected line, which may never reach the page).
-    const usTitleParts=composition.titleFocus?{prefix:sessionDatePrefix(input.sessionDate),indexPhrase,focus:composition.titleFocus,changes:input.indexChanges,names:input.indexNames??[]}:null;
+    // MOT-113 (12/24 session): no stock moved 3%+, so there was no titleFocus and the article fell back to the search title
+    // ('다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시'), which drops the session date and '뉴욕증시 마감' (owner 11/05·11/07).
+    // The close title is now always built; without a stock focus it names the largest index move.
+    const focus=composition.titleFocus??usIndexFocus(input.indexChanges.map((value,index)=>({name:input.indexNames?.[index]??'',value})),indexPhrase);
+    const usTitleParts=focus!==null?{prefix:sessionDatePrefix(input.sessionDate),indexPhrase,focus,changes:input.indexChanges,names:input.indexNames??[]}:null;
     return {composition,title:usTitleParts?usTitle(usTitleParts.prefix,null,indexPhrase,usTitleParts.focus):null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[]),usTitleParts};
   }catch{return empty}
 }
@@ -234,6 +238,18 @@ export function koreaTitleHead(change:number|null,close:number,focus?:string|nul
  * move ("나스닥 5.52% 폭락"); ours said only "3대 지수 하락". When all three indices move the same way and the largest
  * moved 1% or more, that index and its move are named; otherwise the plain phrase stays.
  */
+/**
+ * MOT-113: the title tail when no stock moved enough to lead it. The largest index move is named unless the index phrase
+ * already names it; on a same-direction day the direction word is not repeated ('3대 지수 상승…다우 0.86%'). Null when the
+ * index names are missing (the old search-title fallback then stays).
+ */
+export function usIndexFocus(changes:Array<{name:string;value:number}>,indexPhrase:string):string|null {
+  if(!changes.length||changes.some(item=>!item.name))return null;
+  const top=[...changes].sort((a,b)=>Math.abs(b.value)-Math.abs(a.value))[0]!,size=Math.abs(top.value);
+  if(size<0.005||indexPhrase.includes(top.name))return '';
+  const pct=`${top.name} ${size.toFixed(2)}%`;
+  return indexPhrase==='3대 지수 혼조'?`${pct} ${moveWord(top.value)}`:pct;
+}
 export function usIndexPhrase(changes:Array<{name:string;value:number}>):string {
   const ups=changes.filter(item=>item.value>0.005).length,downs=changes.filter(item=>item.value<-0.005).length;
   if(!changes.length||(ups!==changes.length&&downs!==changes.length))return '3대 지수 혼조';
@@ -250,7 +266,7 @@ const TITLE_REJECT=/코스피|코스닥|KOSPI|KOSDAQ|국내증시|한국증시|�
 // A word that ends like a verb, adjective or particle is not a noun ('커진 우려', '들어 관세 우려', '지표로 불거진 우려').
 /** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
 export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
-  const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
+  const tail=focus?`…${focus}`:'',plain=`${date}뉴욕증시 마감, ${indexPhrase}${tail}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}${tail}`:plain;
   return withCause.length<=65?withCause:plain;
 }
 // Known US-session topics only (re-review 64e84d0): an adverb, a time word or 'this/other' never leads the phrase.
