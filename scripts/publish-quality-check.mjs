@@ -9,18 +9,19 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 export const LIMITS={maxLinks:10,maxSimilarity:0.30,compareWith:10};
 const BLOG='https://motusnova.blogspot.com';
+const cp=(n,raw)=>Number.isInteger(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):raw;
 export function plainText(html){
- return String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,' ').replace(/<[^>]+>/g,' ')
-  .replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+ return String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ')
+  .replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#(\d+);/g,(m,n)=>cp(Number(n),m)).replace(/&#x([0-9a-f]+);/gi,(m,n)=>cp(parseInt(n,16),m)).replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 }
 export const links=html=>[...String(html).replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/gi,' ').matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)].map(m=>m[1].trim()).filter(h=>h&&!h.startsWith('#')); // mailto:/javascript: count as links too
 export function shingles(text,n=8){const t=text.replace(/[\d.,%]+/g,'#');const s=new Set();for(let i=0;i+n<=t.length;i++)s.add(t.slice(i,i+n));return s}
 export function jaccard(a,b){if(!a.size||!b.size)return 0;let i=0;for(const x of a)if(b.has(x))i++;return i/(a.size+b.size-i)}
 export function check({html,others,limits=LIMITS,mode='report',selfUrl=null}){
  const linkList=links(html),own=shingles(plainText(html));
- // The post itself is never a comparison: by URL when given, and by identical text (re-checking a published post).
+ // The post itself is never a comparison: by URL when given; without a URL, identical text is taken as the post itself.
  const ownText=plainText(html);
- const sims=others.filter(o=>(!selfUrl||o.url!==selfUrl)&&plainText(o.html)!==ownText).map(o=>({url:o.url,title:o.title,similarity:Math.round(jaccard(own,shingles(plainText(o.html)))*1000)/1000})).sort((x,y)=>y.similarity-x.similarity);
+ const sims=others.filter(o=>selfUrl?o.url!==selfUrl:plainText(o.html)!==ownText).map(o=>({url:o.url,title:o.title,similarity:Math.round(jaccard(own,shingles(plainText(o.html)))*1000)/1000})).sort((x,y)=>y.similarity-x.similarity);
  const max=sims[0]?.similarity??null;
  const problems=[];if(linkList.length>limits.maxLinks)problems.push(`LINKS_${linkList.length}_OVER_${limits.maxLinks}`);
  if(max!==null&&max>limits.maxSimilarity)problems.push(`SIMILARITY_${max}_OVER_${limits.maxSimilarity}`);
@@ -35,7 +36,7 @@ export async function latestOfLabel(label,{fetch=globalThis.fetch,limit=LIMITS.c
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i>=0?args.splice(i,2)[1]:null},out=opt('--json'),selfUrl=opt('--self-url');
  const [file,label,mode='report']=args;
- if(!file||!label){console.log('usage: node scripts/publish-quality-check.mjs <article.html> <label> [report|enforce] [--json out.json]');process.exit(2)}
+ if(!file||!label){console.log('usage: node scripts/publish-quality-check.mjs <article.html> <label> [report|enforce] [--json out.json] [--self-url URL]');process.exit(2)}
  let others=[],feedError=null;try{others=await latestOfLabel(label);if(!others.length)feedError='FEED_EMPTY'}catch(e){feedError=e.code??e.name}
  // A feed problem leaves similarity NOT_TESTED (fail-open); the link limit still applies.
  const r={...check({html:readFileSync(file,'utf8'),others,mode,selfUrl}),label,...(feedError?{feedError}:{})};

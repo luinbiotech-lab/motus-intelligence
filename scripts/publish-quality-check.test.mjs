@@ -14,6 +14,7 @@ test('publish quality: link count, template similarity, report vs enforce', () =
   const self=check({html:fresh,others:[{url:'self',html:body(1)}],selfUrl:'self'});assert.equal(self.compared,0);assert.equal(self.state,'NOT_TESTED_SIMILARITY');
   assert.equal(check({html:fresh,others:[{url:'same',html:fresh}]}).state,'NOT_TESTED_SIMILARITY','identical text is the post itself');
   assert.equal(check({html:many,others:[]}).state,'WARN');assert.equal(check({html:many,others:[],mode:'enforce'}).state,'FAIL');
-  assert.equal(plainText('a &amp;lt; b &#8217; &#x27;'),"a &lt; b ’ '");
+  assert.equal(plainText('a &amp;lt; b &#8217; &#x27; &#99999999;'),"a &lt; b ’ ' &#99999999;");
+  const dup=check({html:fresh,others:[{url:'other',html:fresh}],selfUrl:'mine',mode:'enforce'});assert.equal(dup.state,'FAIL','an exact copy of another post fails when the own URL is known');
   assert.equal(links('<!-- <a href="x">c</a> --><a href="  #top">t</a><a href="mailto:a@b">m</a>').length,1);
 });
