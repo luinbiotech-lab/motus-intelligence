@@ -329,6 +329,11 @@ export function officeOpeningPlace(title:string):string|null {
   if(!match)return null;
   return findAll(title.slice(match.index+match[0].length),PLACES)[0]??findAll(title.slice(0,match.index),PLACES)[0]??null;
 }
+/** Analysis and watch text of an office opening ('캐나다 사무소 개설'), shared with the stored-article correction. */
+export function officeOpeningText(place:string):{interpretation:string;watch:string} {
+  return {interpretation:`MOTUS 분석: ${place} 사무소 개설은 기업·공공 고객 영업과 정책 대응을 직접 맡겠다는 신호다. 현지 고객 계약과 채용 규모가 확인될 때 의미가 커진다.`,
+    watch:`${place} 현지 고객 계약과 채용 규모, 현지 데이터 보관·규제 대응 계획이 공개되는지 확인할 필요가 있다.`};
+}
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
@@ -480,8 +485,7 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
     const others=[...places.filter(name=>name!==officePlace).slice(0,2),...orgs.slice(0,2)];
     const officeFacts=[facts[0]!,`발표 제목과 본문은 ${company}의 ${officePlace} 사무소 개설을 다룬다.${product?` 원문에서 언급된 제품·플랫폼은 ${product}이다.`:''}${others.length?` 원문에서 함께 언급된 국가·기업은 ${others.join(', ')}이다.`:''}`,...facts.slice(2)];
     return {topicId:input.topicId,publisher:input.publisher,company,topic:`${officePlace} 사무소 개설`,headline:`${company}, ${officePlace} 사무소 개설`,facts:officeFacts,
-      interpretation:`MOTUS 분석: ${officePlace} 사무소 개설은 기업·공공 고객 영업과 정책 대응을 직접 맡겠다는 신호다. 현지 고객 계약과 채용 규모가 확인될 때 의미가 커진다.`,
-      watch:`${officePlace} 현지 고객 계약과 채용 규모, 현지 데이터 보관·규제 대응 계획이 공개되는지 확인할 필요가 있다.`,
+      ...officeOpeningText(officePlace),
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
   }
   if(partnerBlocked&&!topic)return null;
