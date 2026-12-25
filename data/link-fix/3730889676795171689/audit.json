@@ -1,0 +1,24 @@
+{
+  "postId": "3730889676795171689",
+  "url": "https://motusnova.blogspot.com/2026/12/ai.html",
+  "plannedAt": "2026-12-25T04:30:16.405Z",
+  "attemptId": "51724783027/1",
+  "originalSha256": "sha256:3ec893cde41b393a2b4a30368d51133d8dd98b208cfaa771c37aea9233029157",
+  "proposedSha256": "sha256:c05efcd37ff477597b19d67db3efc2b35c3b887b6030d3a518687585f48b26e1",
+  "rawBefore": 1,
+  "rawAfter": 0,
+  "mapped": 0,
+  "plain": 1,
+  "hangul": 2030,
+  "images": 1,
+  "edits": [
+    {
+      "kind": "plain-li",
+      "start": 25606,
+      "from": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance AI 대표 종목 일별 종가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance AI 대표 종목 일별 종가</li>"
+    }
+  ]
+}
