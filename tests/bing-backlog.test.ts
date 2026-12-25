@@ -47,3 +47,19 @@ test('bing backlog: re-sends a sent post whose sitemap lastmod is newer than its
   assert.equal(r.state,'SUBMITTED');assert.deepEqual(r.submitted,[`${S}2026/12/p3.html`,`${S}2026/12/p0.html`]);
   assert.equal(r.changed,1);assert.equal(r.resubmitted,1);
 });
+test('bing backlog: another site uses its own post pattern, siteUrl and ledger file; MOTUS keeps the original ledger', async () => {
+  const m=await load() as unknown as {run:(a:object)=>Promise<{state:string;submitted:string[]}>;ledgerFor:(s?:string)=>string;postRe:(s?:string)=>RegExp;LEDGER:string};
+  const A='https://luin-ai-briefing.blogspot.com/';
+  assert.equal(m.ledgerFor(),m.LEDGER);assert.equal(m.ledgerFor(A),'data/daily-report/search-backlog/bing-submitted-luin-ai-briefing.blogspot.com.json');
+  assert.ok(m.postRe(A).test(`${A}2026/12/x.html`));assert.ok(!m.postRe(A).test(`${S}2026/12/x.html`));assert.ok(!m.postRe().test(`${A}2026/12/x.html`));
+  const xml=`<urlset><url><loc>${A}2026/12/a.html</loc></url><url><loc>${S}2026/12/b.html</loc></url><url><loc>${A}p/about.html</loc></url></urlset>`;
+  const calls:{url:string;body?:string|undefined}[]=[];
+  const f=(async(url:string,init?:{body?:string})=>{calls.push({url:String(url),body:init?.body});
+    if(String(url)===`${A}sitemap.xml`)return new Response(xml);
+    if(String(url).includes('GetUrlSubmissionQuota'))return new Response(JSON.stringify({d:{DailyQuota:10}}));
+    return new Response('{"d":null}');}) as unknown as typeof fetch;
+  const r=await m.run({key:'K',ledger:{},fetch:f,site:A});
+  assert.deepEqual(r.submitted,[`${A}2026/12/a.html`]);
+  assert.equal(JSON.parse(calls.find(c=>c.url.includes('SubmitUrlBatch'))!.body!).siteUrl,A);
+  assert.ok(calls.find(c=>c.url.includes('GetUrlSubmissionQuota'))!.url.includes(encodeURIComponent(A)));
+});
