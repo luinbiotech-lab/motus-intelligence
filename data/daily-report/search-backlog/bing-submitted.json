@@ -251,6 +251,17 @@
    "resubmitted": 14,
    "quota": 97,
    "submitted": 16
+  },
+  {
+   "state": "SUBMITTED",
+   "status": 200,
+   "at": "2026-12-25T00:41:32.915Z",
+   "posts": 140,
+   "pending": 0,
+   "changed": 2,
+   "resubmitted": 2,
+   "quota": 100,
+   "submitted": 2
   }
  ],
  "sentAt": {
@@ -269,6 +280,8 @@
   "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html": "2026-12-24T20:41:36.536Z",
   "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html": "2026-12-24T20:41:36.536Z",
   "https://motusnova.blogspot.com/2026/12/32-ai.html": "2026-12-24T20:41:36.536Z",
-  "https://motusnova.blogspot.com/2026/12/12-2-3-32.html": "2026-12-24T20:41:36.536Z"
+  "https://motusnova.blogspot.com/2026/12/12-2-3-32.html": "2026-12-24T20:41:36.536Z",
+  "https://motusnova.blogspot.com/2026/12/12-21-3-54.html": "2026-12-25T00:41:32.915Z",
+  "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html": "2026-12-25T00:41:32.915Z"
  }
 }

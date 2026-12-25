@@ -225,3 +225,14 @@
 {"at":"2026-12-24T00:46:28.631Z","event":"PLANNED","postId":"8475649959972075066","url":"https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html","image":true,"related":6}
 {"at":"2026-12-24T00:46:28.806Z","event":"PLANNED","postId":"6004335617873591226","url":"https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html","image":false,"related":6}
 {"at":"2026-12-24T00:46:29.019Z","event":"PLANNED","postId":"4542679642299003612","url":"https://motusnova.blogspot.com/2026/12/12-21-3-54.html","image":false,"related":6}
+{"at":"2026-12-25T00:40:59.123Z","event":"SKIPPED","postId":"8475649959972075066","reason":"post changed since the backup"}
+{"at":"2026-12-25T00:41:00.536Z","event":"BACKFILLED","postId":"6004335617873591226","url":"https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html","image":false,"related":6}
+{"at":"2026-12-25T00:41:01.784Z","event":"BACKFILLED","postId":"4542679642299003612","url":"https://motusnova.blogspot.com/2026/12/12-21-3-54.html","image":false,"related":6}
+{"at":"2026-12-25T00:41:37.085Z","event":"SKIPPED","postId":"799632253878295789","url":"https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:37.266Z","event":"SKIPPED","postId":"1693507671875437074","url":"https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:37.444Z","event":"SKIPPED","postId":"5441968017352115570","url":"https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:37.627Z","event":"SKIPPED","postId":"2385151746598533378","url":"https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:37.767Z","event":"SKIPPED","postId":"4548448583521705657","url":"https://motusnova.blogspot.com/2026/12/46-amd-58.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:37.928Z","event":"SKIPPED","postId":"1746381719495172308","url":"https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:38.107Z","event":"SKIPPED","postId":"929605919508588188","url":"https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html","reason":"already has internal links and an image"}
+{"at":"2026-12-25T00:41:38.368Z","event":"SKIPPED","postId":"6730315152880105041","url":"https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html","reason":"already has internal links and an image"}

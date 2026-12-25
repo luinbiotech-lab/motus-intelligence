@@ -1,41 +1,4 @@
 {
-  "updatedAt": "2026-12-24T00:46:29.019Z",
-  "items": [
-    {
-      "postId": "8475649959972075066",
-      "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
-      "title": "12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승",
-      "labels": [
-        "국내증시"
-      ],
-      "originalSha256": "sha256:1913d9504fb0e17ab2ccae04052c3667e08c6ace86b1570b7942b5b3e62ac8f3",
-      "proposedSha256": "sha256:9c552090cbbf94fd686bd4a5a6fd02c6dcffcbac43d02c6035437dfb4a7d9a0b",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-959dab643183.png",
-      "relatedCount": 6
-    },
-    {
-      "postId": "6004335617873591226",
-      "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
-      "title": "메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화",
-      "labels": [
-        "AI 인텔리전스"
-      ],
-      "originalSha256": "sha256:fdcd293eb56250b04449ebe7174cbcf0de3fb9c392dedf3c6e04d03d68246d82",
-      "proposedSha256": "sha256:51a2614137ed28566c85c8c085b42683ef93597d1bcf2e9bce31db49514db9ef",
-      "image": null,
-      "relatedCount": 6
-    },
-    {
-      "postId": "4542679642299003612",
-      "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
-      "title": "12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등",
-      "labels": [
-        "미국증시"
-      ],
-      "originalSha256": "sha256:d1c926b16382c92bd91c97ad56c7141188efa21f4ea8933f157b3a93ec869344",
-      "proposedSha256": "sha256:e8a415d07a6a9866d300e51d08a228c2efdbb935910546c20a86b2310e731ffc",
-      "image": null,
-      "relatedCount": 6
-    }
-  ]
+  "updatedAt": "2026-12-25T00:41:38.368Z",
+  "items": []
 }
