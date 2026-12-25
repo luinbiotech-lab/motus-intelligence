@@ -6,21 +6,9 @@
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "sourceRun": "49246189584",
-  "sourceCommit": "fbf2c63bb7cc39df2711c5d552935accd1b321bc",
-  "previousFingerprint": "sha256:f8562c5c50ecb62bc38cbec21bcead2cf2e480bbf5c9117224264d84083fcd1f",
-  "fingerprint": "sha256:6c5ecd7b8f110006fd8be5d0b3c8dd139d8dcc0f4ebc3ef3a0da69cc51977125",
-  "correction": {
-    "titleBefore": "구글의 AI 협력 확대, AI 시장 구도를 바꿀까",
-    "titleAfter": "구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까",
-    "changes": [
-      {
-        "kind": "RENAMED_TITLE_PARTNER",
-        "before": "구글, AI 협력 확대",
-        "after": "구글, Farm Bureau와의 AI 협력",
-        "evidence": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
-      }
-    ]
-  },
+  "sourceRun": "49297382600",
+  "sourceCommit": "aa9d982020303573bf85edbdf0150823338c988d",
+  "previousFingerprint": "sha256:6c5ecd7b8f110006fd8be5d0b3c8dd139d8dcc0f4ebc3ef3a0da69cc51977125",
+  "fingerprint": "sha256:26947bb15cb1048e25862ea2eb970fbd3b24bd7200885d16de476935f614ea10",
   "publishCallCount": 0
 }
