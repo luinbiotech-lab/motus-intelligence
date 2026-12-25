@@ -128,7 +128,7 @@ try{
     inspections.push({url,source:sourceOf.get(url),attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }
   // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
-  // whether Google recrawled each one after its republish time. Up to 30, within the same time budget.
+  // whether Google recrawled each one after its republish time. Up to 30, with their own 3-minute budget.
   const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();let sitemapState='PASS';
   try{const get=async(u:string)=>{const r=await fetch(u,{signal:timeout(20000)});if(!r.ok)throw new Error(`SITEMAP_HTTP_${r.status}`);return r.text()};
     const root=await get(`${BLOG}/sitemap.xml`);
