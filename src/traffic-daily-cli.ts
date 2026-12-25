@@ -127,6 +127,24 @@ try{
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     inspections.push({url,source:sourceOf.get(url),attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }
+  // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
+  // whether Google recrawled each one after its republish time. Up to 30, newest first, within the same time budget.
+  const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();
+  try{const xml=await (await fetch(`${BLOG}/sitemap.xml`,{signal:timeout(20000)})).text();
+    for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){const loc=/<loc>\s*([^<\s]+)/.exec(m[1]??'')?.[1],lastmod=/<lastmod>\s*([^<\s]+)/.exec(m[1]??'')?.[1];
+      if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch{/* optional */}
+  const republished=[...lastmodOf].sort((a,b)=>b[1].localeCompare(a[1])).map(([url])=>url).filter(url=>/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)).slice(0,30);
+  // Kept apart from 'inspections' so the daily sample (and later captures that read it) stays the same set.
+  const repInspections:Array<Record<string,unknown>>=[];
+  for(const url of republished.filter(url=>!urls.includes(url))){
+    if(Date.now()>inspectDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
+    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),inspectDeadline);
+    if(response instanceof Error){repInspections.push({url,source:'republished',attempts,error:response.message.slice(0,160)});continue}
+    if(!response.ok){repInspections.push({url,source:'republished',attempts,error:`HTTP ${response.status}: ${(await response.text()).slice(0,160)}`});continue}
+    const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
+    repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
+  }
+  const republishedSet=new Set(republished);
   const indexed=inspections.filter(item=>'verdict' in item&&item.verdict==='PASS').length;
   const inspectionSummary=summarizeInspections(inspections);
   if(inspectionSummary.unmeasured>0)console.log(`::warning::URL Inspection unmeasured ${inspectionSummary.unmeasured}/${inspectionSummary.total} ${JSON.stringify(inspectionSummary.byReason)}`);
@@ -149,11 +167,16 @@ try{
   // 2026-12-24 #315 (16:14 KST) removed raw API links from the renderer. Track daily how many sampled URLs Google has crawled since
   // then and what it decided. 'recrawled' means crawled after FIX_AT, not crawled with the fix: old posts keep old content until
   // republished, so the 12/31 check must look at posts published or updated after the first post-merge run.
-  const FIX_AT='2026-12-24T07:14:00Z';
   const since=inspections.filter(item=>typeof item.lastCrawlTime==='string'&&Date.parse(item.lastCrawlTime)>=Date.parse(FIX_AT));
   const recrawlSinceFix={fixAt:FIX_AT,inspected:inspections.length,recrawled:since.length,
     byCoverage:since.reduce<Record<string,number>>((acc,item)=>{const k=String(item.coverageState??'UNKNOWN');acc[k]=(acc[k]??0)+1;return acc},{}),
-    urls:since.map(item=>({url:item.url,lastCrawlTime:item.lastCrawlTime,coverageState:item.coverageState}))};
+    urls:since.map(item=>({url:item.url,lastCrawlTime:item.lastCrawlTime,coverageState:item.coverageState})),
+    // Republished posts: crawled after their own republish time means Google has seen the fixed version.
+    republished:(()=>{const rows=[...inspections,...repInspections].filter(item=>republishedSet.has(String(item.url))).map(item=>{const lastmod=lastmodOf.get(String(item.url))??null;
+      const seen=typeof item.lastCrawlTime==='string'&&lastmod!==null&&Date.parse(item.lastCrawlTime)>=Date.parse(lastmod);
+      return {url:item.url,source:item.source,republishedAt:lastmod,lastCrawlTime:item.lastCrawlTime??null,crawledAfterRepublish:seen,coverageState:item.coverageState??null,verdict:item.verdict??null,error:item.error??null}});
+      return {count:rows.length,crawledAfterRepublish:rows.filter(row=>row.crawledAfterRepublish).length,indexed:rows.filter(row=>row.verdict==='PASS').length,rows}})()};
+  console.log(`republished posts crawled after republish: ${recrawlSinceFix.republished.crawledAfterRepublish}/${recrawlSinceFix.republished.count}`);
   console.log(`recrawl since fix ${FIX_AT}: ${since.length}/${inspections.length}`);
   result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
 }catch(error){result.indexStatus={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
