@@ -319,6 +319,16 @@ export function titlePartner(title:string,publisher:string):string|null {
   if(PRODUCT.test(name)||productOwner(name)||COMPANIES.some(([pattern])=>pattern.test(name))||PLACES.some(([pattern])=>pattern.test(name)))return null;
   return name.toLowerCase().includes(own)?null:name;
 }
+/** The place a title opens an office in ('Opening an OpenAI Office in Canada' → '캐나다'). Null when the title opens no office or names no place. */
+export function officeOpeningPlace(title:string):string|null {
+  if(/\bMicrosoft Office\b|\bOffice ?365\b/i.test(title))return null; // the product, not a workplace
+  // The verb must open the office itself ('Opening an OpenAI Office', 'opens new office in'): 'New AI agents for back office',
+  // 'the Office of the Chief Economist' or 'the Federal Office for …' are not openings (review DISAGREE 998562a).
+  const verb=/\b(?:[Oo]pen(?:s|ed|ing)?|[Ll]aunch(?:es|ed|ing)?|[Ee]stablish(?:es|ed|ing)?)\s+(?:(?:an?|our|its|the|their|first|new|[A-Z][\w-]*)\s+){0,3}[Oo]ffices?\b(?!\s+(?:of|hours|for)\b)/;
+  const match=verb.exec(title)??/\b[Nn]ew\s+[Oo]ffices?\s+in\b/.exec(title);
+  if(!match)return null;
+  return findAll(title.slice(match.index+match[0].length),PLACES)[0]??findAll(title.slice(0,match.index),PLACES)[0]??null;
+}
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
@@ -462,6 +472,17 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
     return {topicId:input.topicId,publisher:input.publisher,company,topic:headline.replace(/ (?:발표|공개)(?:….*)?$/,''),headline:`${company}, ${headline}`,
       facts:[facts[0]!,(productInTitle&&product&&!announced.facts.join(' ').includes(product)?announced.facts.join(' ').replace(/^이번 발표에서 /,`이번 발표에서 ${product}용 `):announced.facts.join(' ')),...notes],interpretation:/ 이용 확대$/.test(announced.headline)&&lead?availabilityAnalysis(lead,rolloutPlace(input.title)):launch.analysis({place,product:lead,orgs:orgs.slice(0,2).join('·')||null}),watch:announced.watch??launch.watch,
       link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:'launch',evidenceBound:true,richness:Math.max(richness,2)+priority,announced:{sources:announced.sources}};
+  }
+  // 12/25 AI article: OpenAI's 'Opening an OpenAI Office in Canada' was read as a body-only partnership and became
+  // '오픈AI, AI 협력 확대'. A title that opens an office in a named place is that office opening, not a partnership.
+  const officePlace=!productInTitle?officeOpeningPlace(input.title):null;
+  if(officePlace){
+    const others=[...places.filter(name=>name!==officePlace).slice(0,2),...orgs.slice(0,2)];
+    const officeFacts=[facts[0]!,`발표 제목과 본문은 ${company}의 ${officePlace} 사무소 개설을 다룬다.${product?` 원문에서 언급된 제품·플랫폼은 ${product}이다.`:''}${others.length?` 원문에서 함께 언급된 국가·기업은 ${others.join(', ')}이다.`:''}`,...facts.slice(2)];
+    return {topicId:input.topicId,publisher:input.publisher,company,topic:`${officePlace} 사무소 개설`,headline:`${company}, ${officePlace} 사무소 개설`,facts:officeFacts,
+      interpretation:`MOTUS 분석: ${officePlace} 사무소 개설은 기업·공공 고객 영업과 정책 대응을 직접 맡겠다는 신호다. 현지 고객 계약과 채용 규모가 확인될 때 의미가 커진다.`,
+      watch:`${officePlace} 현지 고객 계약과 채용 규모, 현지 데이터 보관·규제 대응 계획이 공개되는지 확인할 필요가 있다.`,
+      link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
   }
   if(partnerBlocked&&!topic)return null;
   // A blocked partnership must not reappear in the analysis: neutral text, no partner list (review ad02742).
