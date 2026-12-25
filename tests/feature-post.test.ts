@@ -14,15 +14,24 @@ test('form checks', () => {
   assert.ok(featureProblems(base({html:base().html.replace('</p>','<a href="https://query1.finance.yahoo.com/v7/finance/spark">x</a></p>')})).includes('RAW_ENDPOINT_LINK'));
   assert.ok(featureProblems(base({html:base().html.replace('본문이다.','관전 포인트는 이렇다.')})).some(item=>item.startsWith('AI_TONE')));
   assert.ok(featureProblems(base({notBefore:'later'})).includes('NOT_BEFORE_FORMAT'));
+  assert.ok(featureProblems(base({notAfter:'soon'})).includes('NOT_AFTER_FORMAT'));
 });
 test('the year-end calendar manuscript passes the form checks', async () => {
   const post=await loadFeature('2026-yearend-market-calendar');
   assert.deepEqual(featureProblems(post,{heroOnDisk:true}),[]);
   assert.equal(post.notBefore,'2026-12-28T17:30:00+09:00');
+  assert.equal(post.notAfter,'2026-12-30T15:00:00+09:00');
+  assert.ok(!post.html.includes('연간 성적표'));
 });
 test('an unknown slug is refused', async () => {await assert.rejects(loadFeature('../config'));await assert.rejects(loadFeature('no-such-feature'))});
 test('the representative image is required (format standard MOT-052)', () => {
   assert.ok(featureProblems(base({html:'<article data-product="motus-feature" data-feature="sample-feature"><p>x</p></article>'})).includes('HERO_IMAGE_MISSING'));
   assert.ok(featureProblems(base(),{heroOnDisk:false}).includes('HERO_IMAGE_MISSING'));
   assert.deepEqual(featureProblems(base({html:'<article data-product="motus-feature" data-feature="sample-feature"><p>x</p></article>'}),{heroRequired:false}),[]);
+});
+
+test('backfill leaves feature articles alone', async()=>{
+  const {eligibility}=await import('../src/operations/backfill-links.js');
+  const state=eligibility('<article data-product="motus-feature" data-feature="x"><p>본문</p></article>');
+  assert.equal(state.eligible,false);
 });

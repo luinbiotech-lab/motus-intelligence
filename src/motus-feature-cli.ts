@@ -29,6 +29,8 @@ const heroImage=existsSync(join(FEATURE_ROOT,slug,'hero.png'));
 const problems=featureProblems(post,{heroRequired:process.env.MOTUS_HERO_IMAGE!=='off',heroOnDisk:heroImage});
 if(problems.length)done({state:'HOLD',reasons:problems,publishCallCount:0},1);
 if(post.notBefore&&Date.now()<Date.parse(post.notBefore))done({state:'HOLD',reasons:['BEFORE_NOT_BEFORE'],notBefore:post.notBefore,publishCallCount:0},1);
+// Future-tense manuscripts go stale: past notAfter the feature is held instead of published late.
+if(post.notAfter&&Date.now()>Date.parse(post.notAfter))done({state:'HOLD',reasons:['AFTER_NOT_AFTER'],notAfter:post.notAfter,publishCallCount:0},1);
 if(!execute)done({state:'SIMULATED',title:post.title,labels:post.labels,chars:post.html.length,publishCallCount:0});
 const raw=JSON.parse(await readFile(resolve('config/publishing.json'),'utf8')) as {blogger:BloggerPublishingConfig};
 const config={...raw.blogger,blogId:(process.env.BLOGGER_BLOG_ID??'').trim(),credentialAvailable:true,publishAsDraft:true};
