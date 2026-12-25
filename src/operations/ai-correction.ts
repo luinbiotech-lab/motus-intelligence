@@ -55,7 +55,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
     const office=item.topic==='AI 협력 확대'&&title&&!titleProduct(title)?officeOpeningPlace(title):null;
     if(office){
       const topic=`${office} 사무소 개설`,headline=`${item.company}, ${topic}`,text=officeOpeningText(office);
-      const whatHappened=[issue.whatHappened[0]!,...issue.whatHappened.slice(1).map(fact=>fact.replace(/^원문 본문은 AI 협력 확대에 관한 내용을 다룬다\./,`발표 제목과 본문은 ${item.company}의 ${topic}을 다룬다.`))];
+      const whatHappened=[issue.whatHappened[0]!,...issue.whatHappened.slice(1).map(fact=>fact.replace(/^(?:원문 본문은|발표 제목과 본문은) AI 협력 확대에 관한 내용을 다룬다\./,`발표 제목과 본문은 ${item.company}의 ${topic}을 다룬다.`))];
       changes.push({kind:'RENAMED_OFFICE_OPENING',before:issue.headline,after:headline,evidence:item.ref});
       item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?text.interpretation:issue.whyItMatters};
       item.topic=topic;item.eventType=undefined;item.analysis=text.interpretation;item.watch=text.watch;kept.push(item);continue;
