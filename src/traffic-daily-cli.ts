@@ -145,9 +145,11 @@ try{
     .sort((x,y)=>Date.parse(x[1])-Date.parse(y[1])).map(([url])=>url).slice(0,30);
   // Kept apart from 'inspections' so the daily sample (and later captures that read it) stays the same set.
   const repInspections:Array<Record<string,unknown>>=[];
+  // Own 3-minute budget (12/26 run 51809401177: the sample used the shared 6 minutes and 13 of 26 were skipped).
+  const republishedDeadline=Date.now()+3*60000;
   for(const url of republished){try{
-    if(Date.now()>inspectDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
-    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),inspectDeadline);
+    if(Date.now()>republishedDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
+    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),republishedDeadline);
     if(response instanceof Error){repInspections.push({url,source:'republished',attempts,error:response.message.slice(0,160)});continue}
     if(!response.ok){repInspections.push({url,source:'republished',attempts,error:`HTTP ${response.status}: ${(await response.text()).slice(0,160)}`});continue}
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
