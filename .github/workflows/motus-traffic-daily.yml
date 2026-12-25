@@ -21,7 +21,8 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 15→19 (12/26): republished-post inspection got its own 3 minutes; the 12/26 collect job took 10 minutes before that.
+    timeout-minutes: 19
     env:
       TZ: Asia/Seoul
     steps:
