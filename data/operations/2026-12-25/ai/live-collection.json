@@ -1,14 +1,26 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-25",
   "observedDate": "2026-12-25",
   "category": "AI_INTELLIGENCE",
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "sourceRun": "51783139070",
+  "sourceCommit": "d8bcc36bc9b0a2f6188f825a6d06a7c190a30077",
+  "previousFingerprint": "sha256:d5fa9d08186cb13f48e0a471b4c987024f795c95f69fa40e96fe7f7d456eff82",
+  "fingerprint": "sha256:cd4b911fbf5c424629bbea94265fb7a0e39f6002c72a874eeba14d17de0b552d",
+  "correction": {
+    "titleBefore": "오픈AI, AI 협력 확대…AI 보안·안전 강화도",
+    "titleAfter": "오픈AI의 캐나다 사무소 개설, 현지 고객 확보로 이어질까",
+    "changes": [
+      {
+        "kind": "RENAMED_OFFICE_OPENING",
+        "before": "오픈AI, AI 협력 확대",
+        "after": "오픈AI, 캐나다 사무소 개설",
+        "evidence": "https://openai.com/index/opening-an-openai-office-in-canada"
+      }
+    ]
+  },
+  "publishCallCount": 0
 }
