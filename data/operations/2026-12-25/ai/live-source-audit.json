@@ -12,7 +12,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -21,7 +21,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -30,7 +30,7 @@
       "url": "https://deepmind.google/blog/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "url": "https://blogs.nvidia.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://nvidianews.nvidia.com/releases.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -57,7 +57,7 @@
       "url": "https://blogs.microsoft.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -66,7 +66,7 @@
       "url": "https://news.microsoft.com/source/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://aws.amazon.com/blogs/aws/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -84,7 +84,7 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -93,7 +93,7 @@
       "url": "https://about.fb.com/news/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "url": "https://www.anthropic.com/news",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "status": "FAILED",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": "AI_PUBLICATION_DATE_MISMATCH"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null,
       "observedDate": "2026-12-21",
       "sourceTimestamp": "2026-12-21T14:00:00.000Z",
@@ -132,7 +132,7 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null,
       "observedDate": "Mon, 21 De",
       "sourceTimestamp": "Mon, 21 Dec 2026 20:13:00 GMT",
@@ -144,7 +144,7 @@
       "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null,
       "observedDate": "2026-12-21",
       "sourceTimestamp": "2026-12-21T14:00:00.000Z",
@@ -156,7 +156,7 @@
       "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null,
       "observedDate": "2026-12-21",
       "sourceTimestamp": "2026-12-21T00:00:00.000Z",
@@ -168,7 +168,7 @@
       "url": "https://openai.com/index/openai-safety-cases-update",
       "status": "FAILED",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": "AI_PUBLICATION_DATE_MISMATCH"
     },
     {
@@ -177,7 +177,7 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": null,
       "observedDate": "Mon, 21 De",
       "sourceTimestamp": "Mon, 21 Dec 2026 18:30:00 GMT",
@@ -189,25 +189,7 @@
       "url": "https://openai.com/index/opening-an-openai-office-in-canada",
       "status": "FAILED",
       "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
-      "error": "AI_PUBLICATION_DATE_MISMATCH"
-    },
-    {
-      "sourceId": "ai:page:9",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "status": "FAILED",
-      "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
-      "error": "AI_PUBLICATION_DATE_MISMATCH"
-    },
-    {
-      "sourceId": "ai:page:10",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://openai.com/index/next-generation-game-development",
-      "status": "FAILED",
-      "recordCount": 1,
-      "collectedAt": "2026-12-25T03:33:55.743Z",
+      "collectedAt": "2026-12-25T10:57:07.660Z",
       "error": "AI_PUBLICATION_DATE_MISMATCH"
     }
   ]

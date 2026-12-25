@@ -18,8 +18,8 @@
   "duplicateUncertainty": true,
   "articleFingerprint": "",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-25T03:33:55.743Z",
-  "expiresAt": "2026-12-25T05:03:55.743Z",
+  "verifiedAt": "2026-12-25T10:57:07.660Z",
+  "expiresAt": "2026-12-25T12:27:07.660Z",
   "sourceAuditIds": [
     "openai",
     "google-ai",
@@ -38,7 +38,7 @@
     "ai:page:5",
     "ai:page:7"
   ],
-  "sourceAuditFingerprint": "sha256:6e314945a76c9d2f64f110517021352e9e4b6d9524b0df3d42c8c98a370c0a15",
+  "sourceAuditFingerprint": "sha256:6d31bd141e899d55657b0e087efa6f7ad0f6fc7887580267a5850fc01e2df77f",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
