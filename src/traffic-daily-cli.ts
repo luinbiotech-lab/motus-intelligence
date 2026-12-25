@@ -134,13 +134,13 @@ try{
     const root=await get(`${BLOG}/sitemap.xml`);
     // A Blogger root sitemap becomes an index of ?page=N children once the blog grows; read the children then.
     const pages=[...root.matchAll(/<sitemap>\s*<loc>\s*([^<\s]+)/g)].map(m=>(m[1]??'').replace(/&amp;/g,'&')).filter(u=>u.startsWith(BLOG)).slice(0,20);
-    for(const xml of pages.length?await Promise.all(pages.map(get)):[root])for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+    for(const xml of pages.length?(await Promise.allSettled(pages.map(get))).flatMap(r=>r.status==='fulfilled'?[r.value]:(sitemapState='SITEMAP_PAGE_FAILED',[])):[root])for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
       const loc=/<loc>\s*([^<\s]+)/.exec(m[1]??'')?.[1],lastmod=/<lastmod>\s*([^<\s]+)/.exec(m[1]??'')?.[1];
       if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch(error){sitemapState=error instanceof Error?error.message.slice(0,80):'ERROR'}
   if(sitemapState!=='PASS')console.log(`::warning::republished tracking: sitemap ${sitemapState}`);
   // 'Republished' = updated on Blogger after FIX_AT (lastmod is the last update, so a later edit moves it forward; the field
   // below therefore means "Google crawled the current version"). Sample URLs are excluded first, then the 30 OLDEST updates
-  // are kept, so posts republished first stay tracked until 12/31.
+  // are inspected (updates past those 30 are only counted in updatedAfterFix).
   const republished=[...lastmodOf].filter(([url])=>/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)&&!urls.includes(url))
     .sort((x,y)=>Date.parse(x[1])-Date.parse(y[1])).map(([url])=>url).slice(0,30);
   // Kept apart from 'inspections' so the daily sample (and later captures that read it) stays the same set.
@@ -153,7 +153,8 @@ try{
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }catch(error){repInspections.push({url,source:'republished',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
-  const republishedSet=new Set(republished);
+  // Sample URLs updated after FIX_AT are reported from their sample inspection; only non-sample ones are inspected above.
+  const republishedSet=new Set([...urls.filter(url=>lastmodOf.has(url)&&/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)),...republished]);
   const indexed=inspections.filter(item=>'verdict' in item&&item.verdict==='PASS').length;
   const inspectionSummary=summarizeInspections(inspections);
   if(inspectionSummary.unmeasured>0)console.log(`::warning::URL Inspection unmeasured ${inspectionSummary.unmeasured}/${inspectionSummary.total} ${JSON.stringify(inspectionSummary.byReason)}`);
