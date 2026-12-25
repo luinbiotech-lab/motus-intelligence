@@ -3,7 +3,7 @@ import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
 import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
-import {printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
+import {koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -179,14 +179,18 @@ const KOREA_CAUSE_LINK=String.raw`(?:법안?|안)?(?: ?(?:불똥|여파|충격|�
 // Only the start, a clause break or a US subject may come right before the topic ('美반도체 수출통제법', '…관세 우려').
 const KOREA_CAUSE_BEFORE=String.raw`(?:^|[…,·] ?)(?:美 ?|미국의? )?`;
 /**
- * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Only on a 1%+ KOSPI day. The line must have one of
+ * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Any day with a direction (MO-111: under 1% too; a
+ * flat day never). The line must have one of
  * two anchored shapes: '<cause>에 코스피(가) N% 하락(했다|마감)' or the wire headline '코스피, N%대 하락 마감…<cause>'.
  * The noun fits the day (negative on a fall, positive on a rise) and the move word is the day's direction. The topic must
  * also be in the cause clause of `printedQuote` — the wire quote the article prints first (printedKoreaCauseQuote) — so the
  * title never says what the article does not.
  */
 export function koreaTitleCause(lines:string[],change:number|null,printedQuote:string|null):string|null {
-  if(change===null||Math.abs(change)<1||!printedQuote)return null;
+  if(change===null||Math.abs(change)<0.005||!printedQuote)return null;
+  // MO-111: with no 1% gate the printed quote is checked here as well (anchored, same direction, its size fits the close),
+  // and below a wire headline's size must fit too, so a '2% 넘게' line can never title a 0.6% day.
+  if(!koreaCauseShape(printedQuote,change))return null;
   const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
   const move=down?'하락|급락|약세':'상승|급등|강세';
   const index=printedQuote.search(/코스피(?! ?200)(?!\d)/);if(index<=0)return null;
@@ -203,7 +207,7 @@ export function koreaTitleCause(lines:string[],change:number|null,printedQuote:s
       const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?:${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
       const b=new RegExp(String.raw`^코스피,? ${pct}(?:${move})(?: 마감)?(?=…)${head}$`,'i');
       const m=text.match(a)??text.match(b);
-      if(m)return `${label} ${m[1]}`;
+      if(m&&koreaPctFits(text,change))return `${label} ${m[1]}`;
     }
   }
   return null;
@@ -302,7 +306,7 @@ function usPctFits(index:string,pct:RegExpExecArray|null,changes:number[],names:
 }
 /**
  * A short cause for the US title ('자금난 우려', '엔비디아 신용등급 강등'), or null. Only on a day all three indexes moved
- * the same way with one of them 1%+. Pass only the quotes the article prints (printedUSQuotes); usCloseTitle does.
+ * the same way (MO-111: also when none moved 1%; a stated size must still fit, usPctFits). Pass only the quotes the article prints (printedUSQuotes); usCloseTitle does.
  * Two anchored shapes, nothing else:
  *  A. '<topic> <noun>에 [<group> <move>,] <index> <move>' — the noun fits the day (우려·부담… on a fall, 기대감·호재… on a rise);
  *  B. '<US actor> <event>(까지 겹치며|에|로) [<group> <move>,] <index> <move>' — an event from a fixed list whose sign is
@@ -315,7 +319,7 @@ function usPctFits(index:string,pct:RegExpExecArray|null,changes:number[],names:
 export function usTitleCause(lines:string[],changes:number[],names?:string[]):string|null {
   if(changes.length!==3)return null;
   const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
-  if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
+  if(!down&&!up)return null;
   const noun=down?'우려|경계감|부담|공포|불안|악재|충격|쇼크':'기대감|기대|훈풍|호재|안도감';
   const link=String.raw`(?:에|으로|로|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
   const eventLink=String.raw`(?:(?:까지|도) (?:겹치며|겹치면서|더해지며|더해지면서)|에|으로|로)`;

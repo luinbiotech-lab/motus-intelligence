@@ -131,7 +131,9 @@ export function printedKoreaCauseQuote(deepSections:ArticleDeepSection[],session
   const view={deepSections,sessionDate,issueDate:sessionDate} as unknown as KoreaMarketDailyViewModel;
   const lead=quote(view,change);if(!lead)return null;
   const same=sameDayBody(lead.body,Number(sessionDate.slice(8,10)));
-  return koreaCauseLine(same,change)?same:null;
+  // MO-111: the title takes the same anchored cause line on a day under 1% too (the body prints this quote either way);
+  // only the 1%+ lead placement (leadCause) keeps the size gate.
+  return koreaCauseShape(same,change)?same:null;
 }
 function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
   const all=quotes(view),day=Number((view.sessionDate??view.issueDate).slice(8,10));
@@ -204,12 +206,24 @@ const KR_TAIL_UP=/^(?:가|는|도|를)?\s?(?:[\d.,]+% ?(?:대|넘게|가량|안�
 const KR_CAUSE_REJECT=/전망|예상|가능성|할 것|것으로|[ㄹ을] 수|할 수|우려가 크|듯|관측|불가피|여부|뉴욕|미 증시|미국 증시|나스닥|다우|S&P|일본|중국|대만|유럽|홍콩|아시아|닛케이|항셍|선물|지난|이번 ?주|전일|전날|어제|\d+일|반납|줄였|출발|급등락/;
 /** A quote that states why KOSPI moved this session: names the index after a cause clause and ends with the same-direction close. */
 export function koreaCauseLine(body:string,change:number):boolean {
-  if(Math.abs(change)<1||KR_CAUSE_REJECT.test(body))return false;
+  return Math.abs(change)>=1&&koreaCauseShape(body,change);
+}
+/**
+ * MO-111: the cause-line test without the 1% gate, for the title (printedKoreaCauseQuote). Every other rule is the same:
+ * an anchored '<cause>에 코스피 … <same-direction close>' with no forecast, other day or other market, and any stated size
+ * must fit the measured close. A flat day (보합, under 0.005%) has no direction and never matches.
+ */
+export function koreaCauseShape(body:string,change:number):boolean {
+  if(Math.abs(change)<0.005||KR_CAUSE_REJECT.test(body))return false;
   const m=body.match(KR_INDEX_WORD);if(!m||m.index===undefined||m.index<=0)return false;
   if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,m.index)+' '))return false;
   const tail=body.slice(m.index+m[0].length).trim();
   if(!(change<0?KR_TAIL_DOWN:KR_TAIL_UP).test(tail))return false;
-  const pct=tail.match(/([\d.,]+)% ?(대|넘게|가량|안팎|이상|가까이)?/);if(!pct)return true;
+  return koreaPctFits(tail,change);
+}
+/** The first size the text states ('2% 넘게', '1%대', '3% 가까이', '0.4%') fits the measured KOSPI change; no size: true. */
+export function koreaPctFits(text:string,change:number):boolean {
+  const pct=text.match(/([\d.,]+)% ?(대|넘게|가량|안팎|이상|가까이)?/);if(!pct)return true;
   const p=Number((pct[1]??'').replace(/,/g,'')),a=Math.abs(change),q=pct[2];
   if(q==='넘게'||q==='이상')return p<=a&&a<p+2;
   if(q==='대')return Math.floor(a)===Math.floor(p);
