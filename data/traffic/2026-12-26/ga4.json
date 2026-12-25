@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T15:46:40.253Z",
+ "measurementId": "G-YNMG66LK3L",
+ "tag": {
+  "home": {
+   "url": "https://motusnova.blogspot.com/",
+   "status": 429,
+   "loader": false,
+   "config": false,
+   "present": false
+  },
+  "state": "NOT_TESTED"
+ },
+ "api": {
+  "state": "BLOCKED",
+  "source": "search-console",
+  "error": "INSUFFICIENT_SCOPE"
+ }
+}

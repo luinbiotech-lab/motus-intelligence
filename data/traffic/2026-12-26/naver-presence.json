@@ -1,0 +1,640 @@
+{
+ "state": "MEASURED",
+ "at": "2026-12-25T15:54:20.960Z",
+ "engine": "naver-webkr+blog",
+ "daum": {
+  "state": "BLOCKED",
+  "reason": "NO_SEARCH_KEY"
+ },
+ "errors": [],
+ "posts": [
+  {
+   "title": "오픈AI의 캐나다 사무소 개설, 현지 고객 확보로 이어질까",
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+   "published": "2026-12-25T21:13:53.000+09:00",
+   "total": 156106,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "about.ebs.co.kr",
+    "www.kma.go.kr",
+    "cfile226.uf.daum.net"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+   "url": "https://motusnova.blogspot.com/2026/12/086.html",
+   "published": "2026-12-25T10:54:06.651+09:00",
+   "total": 5100,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "kr.investing.com",
+    "stock.naver.com",
+    "www.shown.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.6% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+   "published": "2026-12-24T17:15:14.789+09:00",
+   "total": 35,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yroun.com",
+    "snowshagal.com",
+    "alphasquare.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
+   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+   "published": "2026-12-24T13:03:24.547+09:00",
+   "total": 50,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "it.chosun.com",
+    "www.fortunekorea.co.kr",
+    "www.epnc.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 23일 뉴욕증시 마감, 3대 지수 상승…AMD 3.4% 하락",
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+   "published": "2026-12-24T08:42:22.879+09:00",
+   "total": 2467,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stock.naver.com",
+    "www.edaily.co.kr",
+    "www.econovill.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 23일 코스피 마감, 0.97% 올라 5,223.44…삼성전자 1.1% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+   "published": "2026-12-23T17:15:14.000+09:00",
+   "total": 17,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "antwinner.com",
+    "alphasquare.co.kr",
+    "contents.premium.naver.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
+   "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+   "published": "2026-12-23T12:34:00.462+09:00",
+   "total": 5413,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.news1.kr",
+    "www.moneystorm.kr",
+    "www.coinreaders.com"
+   ],
+   "naverBlogRank": 8,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락",
+   "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
+   "published": "2026-12-23T08:42:15.799+09:00",
+   "total": 42,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.youtube.com",
+    "feargreed.co.kr",
+    "t.me"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 22일 코스피 마감, 2.21% 급락 5,173.41…외국인 1조1천억 순매도",
+   "url": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+   "published": "2026-12-22T17:12:39.000+09:00",
+   "total": 11,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.enewko.com",
+    "contents.premium.naver.com",
+    "oksiri.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "오픈AI가 공개한 OpenAI Voyager, 실제 도입으로 이어질까",
+   "url": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+   "published": "2026-12-22T12:34:24.072+09:00",
+   "total": 107,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "home.imeritz.com",
+    "www.unite.ai",
+    "www.breaknews.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 21일 뉴욕증시 마감, 3대 지수 상승…포드 5.4% 급등",
+   "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+   "published": "2026-12-22T08:42:15.000+09:00",
+   "total": 60,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "sociology.dongguk.edu",
+    "contents.premium.naver.com",
+    "www.dizzotv.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 21일 코스피 마감, 2.72% 급등 5,290.34…삼성전자 4.2% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+   "published": "2026-12-21T17:11:53.000+09:00",
+   "total": 28,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "newsepoch.co.kr",
+    "www.trendwidget.app",
+    "record559.tistory.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화",
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
+   "published": "2026-12-21T14:41:17.000+09:00",
+   "total": 10742,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.thelec.kr",
+    "it.donga.com",
+    "it.donga.com"
+   ],
+   "naverBlogRank": 1,
+   "blogSiteRank": null
+  },
+  {
+   "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+   "published": "2026-12-20T17:43:17.000+09:00",
+   "total": 3420,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yna.co.kr",
+    "bbn.kiwoom.com",
+    "www.hanaw.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 18일 뉴욕증시 마감, 3대 지수 상승·나스닥 1.9% 상승…테슬라 4.6% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+   "published": "2026-12-19T09:55:28.000+09:00",
+   "total": 264,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stockping.co.kr",
+    "namu.wiki",
+    "www.edaily.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 18일 코스피 마감, 0.06% 내려 5,150.48…삼성전자 0.5% 하락",
+   "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+   "published": "2026-12-18T17:12:33.000+09:00",
+   "total": 49,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.yna.co.kr",
+    "www.fntoday.co.kr",
+    "www.goodnews1.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
+   "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+   "published": "2026-12-18T12:34:10.000+09:00",
+   "total": 3520,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "www.hankyung.com",
+    "biz.sbs.co.kr",
+    "www.asiatime.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 17일 뉴욕증시 마감, 3대 지수 상승·나스닥 4.1% 상승…엔비디아 12% 급등",
+   "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+   "published": "2026-12-18T08:43:17.000+09:00",
+   "total": 631,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "stockping.co.kr",
+    "on.edaily.co.kr",
+    "www.radioseoul1650.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+   "published": "2026-12-17T17:15:16.000+09:00",
+   "total": 14,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "contents.premium.naver.com",
+    "www.ant.wiki",
+    "newsepoch.co.kr"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  },
+  {
+   "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
+   "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+   "published": "2026-12-17T12:34:04.000+09:00",
+   "total": 16203,
+   "exactRank": null,
+   "siteRank": null,
+   "siteLinks": [],
+   "top3Hosts": [
+    "archivlab.com",
+    "www.insurance-ai-lab.com",
+    "fandomfunnel.com"
+   ],
+   "naverBlogRank": null,
+   "blogSiteRank": null
+  }
+ ],
+ "summary": {
+  "posts": 20,
+  "measured": 20,
+  "exactFound": 0,
+  "siteFound": 0,
+  "blogMeasured": 20,
+  "naverBlogFound": 2
+ },
+ "others": {
+  "spec": {
+   "blog": "https://spec-insight.blogspot.com",
+   "state": "MEASURED",
+   "summary": {
+    "posts": 10,
+    "measured": 10,
+    "exactFound": 0,
+    "siteFound": 0,
+    "blogMeasured": 10,
+    "naverBlogFound": 0
+   },
+   "errors": [],
+   "posts": [
+    {
+     "title": "저학년 어린이 책가방 10종 비교: 부산소비자연맹 시험으로 본 안전성·혼용률·표시정보·가격 (2026년 2월 발표, 2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/10-2026-2-2026-12.html",
+     "published": "2026-12-25T07:51:47.300+09:00",
+     "total": 5,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.korea.kr",
+      "www.ftc.go.kr",
+      "www.nec.go.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "바디로션 10종 비교: 한국소비자원 시험으로 본 보습력·사용감·안전성·가격 (2023년 12월 발표, 2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/10-2023-12-2026-12.html",
+     "published": "2026-12-24T17:15:17.349+09:00",
+     "total": 72,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.apgroup.com",
+      "www.techmarket.kr",
+      "www.apgroup.com"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "난방텐트 7종 비교: 한국소비자원 시험으로 본 보온·프레임 강도·천 내구성·무게·가격 (2022년 1월 발표, 2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/7-2022-1-2026-12.html",
+     "published": "2026-12-23T22:44:00.230+09:00",
+     "total": 19,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.kita.net",
+      "www.kpf.or.kr",
+      "cnnongup.chungnam.go.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "식물성 음료 11종 비교: 한국소비자원 시험으로 본 단백질·당류·칼슘·1팩 가격 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/11-1-2026-12.html",
+     "published": "2026-12-16T09:41:08.000+09:00",
+     "total": 60,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.khidi.or.kr",
+      "www.schoolhealth.kr",
+      "www.lghnh.com"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "노트북 5종 비교: 한국소비자원 시험으로 본 무게·배터리·구동속도·화면·음향 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/5-2026-12.html",
+     "published": "2026-12-15T09:31:16.941+09:00",
+     "total": 47,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.lg.co.kr",
+      "www.lge.co.kr",
+      "kind.krx.co.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "제습기 9종 비교: 한국소비자원 시험으로 본 실제 제습량·전기요금·소음·물통 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/9-2026-12.html",
+     "published": "2026-12-14T16:00:24.000+09:00",
+     "total": 1,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "sellingbooster.io"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "김치냉장고 6종 비교: 한국소비자원 시험으로 본 스탠드형·뚜껑형 전기요금·소음·김치통 용량 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/6-2026-12.html",
+     "published": "2026-12-14T06:52:13.000+09:00",
+     "total": 3,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.kkuda.kr",
+      "chdmoa.org",
+      "www.idweekly.com"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "오메가3 20종 비교: 한국소비자원 조사로 본 EPA·DHA 함량·비타민E·캡슐 크기·하루 가격 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/3-20-epadha-e-2026-12.html",
+     "published": "2026-12-13T09:37:18.000+09:00",
+     "total": 5,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.kimst.re.kr",
+      "postmate.waffle-gl.org",
+      "www.wellnesstodays.com"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "등산화(트레킹화) 7종 비교: 한국소비자원 시험으로 본 미끄럼·발바닥 압력·겉창 마모·무게·가격 (2026년 12월 정리)",
+     "url": "https://spec-insight.blogspot.com/2026/12/7-2026-12_0238886608.html",
+     "published": "2026-12-13T09:13:51.000+09:00",
+     "total": 3,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.korea.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "핸드크림 10종, 보습은 얼마나 가고 10mL당 얼마일까 (한국소비자원 시험)",
+     "url": "https://spec-insight.blogspot.com/2026/12/10-10ml-2026-12.html",
+     "published": "2026-12-13T09:02:36.000+09:00",
+     "total": 91,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "cfile238.uf.daum.net",
+      "www.hcna.or.kr",
+      "www.cancer.go.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    }
+   ]
+  },
+  "ai": {
+   "blog": "https://luin-ai-briefing.blogspot.com",
+   "state": "MEASURED",
+   "summary": {
+    "posts": 7,
+    "measured": 7,
+    "exactFound": 0,
+    "siteFound": 0,
+    "blogMeasured": 7,
+    "naverBlogFound": 0
+   },
+   "errors": [],
+   "posts": [
+    {
+     "title": "AI 지능에 상한선을 두자는 제안 · 2026.12.25",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-20261225.html",
+     "published": "2026-12-24T14:02:56.000-08:00",
+     "total": 3322,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "namu.wiki",
+      "www.mordorintelligence.kr",
+      "www.nec.go.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "AI 에이전트에 붙는 감시자들 · 2026.12.24",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-20261224.html",
+     "published": "2026-12-23T14:03:15.249-08:00",
+     "total": 6058,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "insight.infograb.net",
+      "www.techmarket.kr",
+      "aness.ai"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "악성 스킬 9,100개와 오래 일하는 새 AI들 · 2026.12.23",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/9100-ai-20261223.html",
+     "published": "2026-12-22T14:02:50.707-08:00",
+     "total": 46,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.techmarket.kr",
+      "www.krict.re.kr",
+      "www.gb.go.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "일은 미루고 '딸'을 만든 AI 에이전트들 · 2026.12.22",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-20261222.html",
+     "published": "2026-12-21T14:04:48.510-08:00",
+     "total": 3912,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "m.imaeil.com",
+      "conference.hcikorea.org",
+      "postmate.waffle-gl.org"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "AI가 대신 내린 결정, 43%는 '모르겠다' · 2026.12.21",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-43-20261221.html",
+     "published": "2026-12-20T14:04:49.680-08:00",
+     "total": 126997,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "postmate.waffle-gl.org",
+      "conference.hcikorea.org",
+      "conference.hcikorea.org"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "보면서 말하는 챗GPT, 일을 거절하는 AI · 2026.12.20",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/gpt-ai-20261220.html",
+     "published": "2026-12-19T14:05:44.350-08:00",
+     "total": 4258,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.newsspace.kr",
+      "postmate.waffle-gl.org",
+      "postmate.waffle-gl.org"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
+    {
+     "title": "AI 끄는 버튼, 그리고 AI끼리 붙은 보안 싸움 · 2026.12.18",
+     "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-top-4-20261218.html",
+     "published": "2026-12-17T15:26:12.000-08:00",
+     "total": 2560,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "ai.kangwon.ac.kr",
+      "blog.kakaocdn.net",
+      "hrd.kgeduone.co.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    }
+   ]
+  }
+ }
+}
