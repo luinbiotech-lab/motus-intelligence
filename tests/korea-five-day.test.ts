@@ -23,6 +23,7 @@ test('a facts line whose close is not the printed close is not used',()=>{
   const facts=(view.narrative?.facts??[]).map(item=>item.startsWith('코스피')?item.replace(/^코스피는 [\d,.]+로/,'코스피는 5,000.00으로'):item);
   const other={...view,narrative:{...view.narrative!,facts}} as KoreaMarketDailyViewModel;
   const text=koreaPressText(other).paragraphs.join(' ');
-  assert.ok(!/최근 5거래일로는|종가 고점/.test(text),text);
+  // KOSDAQ's own 10-session gap (its facts line is valid) may follow; the KOSPI line's figures must not.
+  assert.ok(!/최근 5거래일로는|5,351\.09/.test(text),text);
   assert.ok(text.includes('5거래일로는 0.51% 올랐다.'),text);
 });

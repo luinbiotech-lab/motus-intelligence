@@ -1,5 +1,6 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,rm,writeFile,readFile} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';
-import {appendRunRecord,buildDailyStatus,currentRunOutcome,delayMinutes,publishingRunCell,readRunRecords,scheduledKstTime} from '../src/production/run-record.js';
+import {appendRunRecord,buildDailyStatus,currentRunOutcome,delayMinutes,publishingRunCell,readRunRecords,scheduledKstTime,waitMinutesFrom} from '../src/production/run-record.js';
 import {appendPublishLedger} from '../src/production/publication-operation.js';
 import {mergeJsonl} from '../src/production/ops-data-merge.js';
 
@@ -102,4 +103,24 @@ test('a correction republish is recorded as REPUBLISHED, not a second PUBLISHED 
   assert.equal((await currentRunOutcome(root,republishStart)).state,'REPUBLISHED');
   assert.equal((await currentRunOutcome(root,'2026-12-22T12:00:00Z')).state,'PUBLISHED','a later run with no ledger event keeps the file state');
  }finally{await rm(root,{recursive:true,force:true})}
+});
+
+test('MOT-104 (#325 review): a planned window wait is shown apart from the GitHub delay', () => {
+  const run={runId:'1',attempt:'1',event:'schedule',schedule:'47 21 * * 0-4',category:'ai',operationDate:'2026-12-28',scheduledKst:'06:47',startedAt:'2026-12-28T03:30:00Z',arrivedAt:'2026-12-28T01:36:00Z',delayMinutes:229,waitMinutes:114,state:'PUBLISHED',reason:'',publicPostUrl:null};
+  assert.equal(publishingRunCell([run],true),'예약 06:47 · 229분 지연 · 발행 창 대기 114분');
+  assert.equal(publishingRunCell([(({waitMinutes:_w,...rest})=>rest)(run)],true),'예약 06:47 · 229분 지연');
+  assert.equal(delayMinutes('06:47','2026-12-28T01:36:00Z'),229,'measured from arrival');
+  assert.equal(waitMinutesFrom('6840'),114);
+  for(const bad of [undefined,'','-5','abc','1.5'])assert.equal(waitMinutesFrom(bad),0,String(bad));
+});
+
+test('MOT-104: the wait job exports its arrival time and wait, and the gate passes them to the run record', () => {
+  const workflow=readFileSync(join(process.cwd(),'.github','workflows','motus-daily-production.yml'),'utf8');
+  assert.match(workflow,/arrived_at: \$\{\{ steps\.wait\.outputs\.arrived_at \}\}/);
+  assert.match(workflow,/waited_seconds: \$\{\{ steps\.wait\.outputs\.waited_seconds \}\}/);
+  assert.match(workflow,/echo "arrived_at=\$\(date -u \+%FT%TZ\)" >> "\$GITHUB_OUTPUT"\n\s+case "\$SCHEDULE"/,'arrival is written before the sleep');
+  assert.match(workflow,/RUN_ARRIVED_AT: \$\{\{ needs\.schedule-window-wait\.outputs\.arrived_at \}\}/);
+  assert.match(workflow,/RUN_WAITED_SECONDS: \$\{\{ needs\.schedule-window-wait\.outputs\.waited_seconds \}\}/);
+  const cli=readFileSync(join(process.cwd(),'src','run-record-cli.ts'),'utf8');
+  assert.match(cli,/delayMinutes:delayMinutes\(scheduledKst,arrivedAt\)/);
 });

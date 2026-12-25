@@ -4,10 +4,11 @@ import {readFileSync} from 'node:fs';
 import {renderUSPressArticle,usStockRows} from '../src/publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 
-// 12/22 (US session) article as published (ops-data data/operations/2026-12-23/us/published-unit.json viewModel).
+// 12/22 (US session) article as published (ops-data data/operations/2026-12-23/us/published-unit.json viewModel; the same
+// fixture tests/us-press-fact-restore.test.ts loads as us-view-20261223.json).
 // Ledger MO-10: the top '뉴욕증시 마감' posts carry a per-stock table; ours named AMD, Nvidia, TSMC and the search-trend
 // movers only in prose (traffic analysis #97, 12/24).
-const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261222.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
+const view=JSON.parse(readFileSync(new URL('../../tests/fixtures/us-view-20261223.json',import.meta.url),'utf8')) as USMarketDailyViewModel;
 
 test('MO-10: the US article prints a stock table with the movers the body already names', () => {
   const rows=usStockRows(view);

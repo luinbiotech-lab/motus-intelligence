@@ -37,7 +37,11 @@ export function eligibility(content:string):Eligibility{
   const body=content.trim();
   if(!/^<article\b[\s\S]*<\/article>$/i.test(body))return {eligible:false,reason:'body is not a single <article> (not a pipeline post)'};
   if(body.includes(BACKFILL_MARKER))return {eligible:false,reason:'already backfilled'};
-  const needsLinks=!/data-section="related-posts"/.test(body),needsImage=!/<img\b/i.test(body);
+  // Feature articles (motus-feature-cli) are hand-checked one-offs: backfill leaves them as published.
+  if(body.includes('data-product="motus-feature"'))return {eligible:false,reason:'feature article (hand-checked, not backfilled)'};
+  // #196 (12/24): press posts carry their own related list (data-section="related", 4 posts + category hubs). Measured
+  // on the 12/24 backfill: 33 such posts were given a second block, about 10.7 more links each (19–35 -> 25–46).
+  const needsLinks=!/data-section="related(?:-posts)?"/.test(body),needsImage=!/<img\b/i.test(body);
   if(!needsLinks&&!needsImage)return {eligible:false,reason:'already has internal links and an image'};
   return {eligible:true,needsLinks,needsImage};
 }

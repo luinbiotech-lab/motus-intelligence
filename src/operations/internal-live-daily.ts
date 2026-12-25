@@ -13,7 +13,7 @@ import {KrxBokOfficialSourceAdapter,YahooKoreaSecondarySourceAdapter,parseDaumDa
 import {TwelveDataTimeSeriesProvider,type MarketSeriesPoint,type MarketTimeSeriesProvider} from './market-source-providers.js';
 import {collectPreRenderSearch,type PreRenderSearchContext} from '../search/editorial-demand.js';
 import {collectMarketResearch,collectKbBrokerResearch,collectGoldmanBrokerResearch} from './market-research-feeds.js';
-import {collectAIDeep,collectKoreaDeep,collectUSDeep} from './market-deep-collect.js';
+import {collectAIDeep,collectKoreaDeep,collectUSDeep,usCloseTitle} from './market-deep-collect.js';
 import type {PdfTextReader} from './broker-briefs.js';
 import type {VerifiedSearchTopic} from '../search/intelligence.js';
 import {fetchWithTransientRetry} from './http-retry.js';
@@ -22,9 +22,9 @@ import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate}
 import {loadNextSchedule} from './next-schedule.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
-import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pagePublishedDateDetail,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
+import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
 import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
-import {readFile,readdir} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {findPublishedTitle} from '../production/publication-operation.js';
 
@@ -74,6 +74,23 @@ const AI_CORROBORATION={veraRubinGoogleCloud:'https://cloud.google.com/blog/topi
 const NAVER={kospi:'https://m.stock.naver.com/api/index/KOSPI/basic',kosdaq:'https://m.stock.naver.com/api/index/KOSDAQ/basic',kospiHistory:'https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1',kosdaqHistory:'https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1',fx:'https://api.stock.naver.com/marketindex/exchange/FX_USDKRW',flow:'https://m.stock.naver.com/api/index/KOSPI/trend',kosdaqFlow:'https://m.stock.naver.com/api/index/KOSDAQ/trend',sector:'https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100',sectorClock:'https://m.stock.naver.com/api/index/KOSPI/basic',movers:'https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20'} as const;
 
 type Point=MarketSeriesPoint;
+/**
+ * Diagnostics (Clark M10 12/24, #196): a truncated copy of the first rejected OpenAI page, written only when the run sets
+ * MOTUS_AI_PAGE_SNAPSHOT_DIR (the production workflow points it at data/diagnostics/, uploaded with the gate artifact and
+ * never persisted to ops-data). Public page HTML only: the head of the page plus a window around the chosen date. Best effort.
+ */
+async function snapshotRejectedPage(dir:string|undefined,pageId:string,url:string,html:string,offset:number,storeDate:string):Promise<void>{
+  if(!dir)return;
+  try{
+    const head=html.slice(0,14000),window=offset>=14000?`\n<!-- MOTUS snapshot: window around chosen date offset ${offset} -->\n`+html.slice(Math.max(14000,offset-3000),offset+3000):'';
+    const target=join(dir,storeDate);await mkdir(target,{recursive:true});
+    await writeFile(join(target,`ai-page-date-mismatch-${pageId.replace(/[^a-z0-9-]+/gi,'-')}.html`),`<!-- MOTUS snapshot of ${url} (${html.length} chars, truncated) -->\n${head}${window}`,'utf8');
+  }catch(error){console.error('AI_PAGE_SNAPSHOT_FAILED '+message(error))}
+}
+
+/** Diagnostics must never change a run: a throw inside pageDateDiagnostics is logged and treated as no diagnostics. */
+function safePageDateDiagnostics(html:string):PageDateDiagnostics{try{return pageDateDiagnostics(html)}catch(error){console.error('AI_PAGE_DATES_DIAGNOSTICS_FAILED '+message(error));return {chosen:null,candidates:[]}}}
+
 export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
  constructor(private readonly fetcher:typeof fetch=fetch,private readonly environment:NodeJS.ProcessEnv=process.env,private readonly koreaOfficial:KoreaOfficialSourceAdapter=new KrxBokOfficialSourceAdapter(fetcher,environment),private readonly twelveProvider:MarketTimeSeriesProvider=new TwelveDataTimeSeriesProvider(environment,fetcher),private readonly koreaSecondary:KoreaOfficialSourceAdapter=new YahooKoreaSecondarySourceAdapter(fetcher),private readonly operationsRoot:string=join(process.cwd(),'data','operations')){}
  pdfText?:PdfTextReader;
@@ -119,6 +136,8 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Owner standard: an article without broker analysis of the session's causes is not published (HOLD, retried later).
    if(!deep.composition.hasCoreCommentary)throw new Error('BROKER_MARKET_COMMENTARY_UNAVAILABLE');
    const coreSeries=history.series.filter(item=>['sp500','nasdaq','dow-jones'].includes(item.key)),majorSeries=[...coreSeries].sort((a,b)=>Math.abs(b.latestChangePct)-Math.abs(a.latestChangePct))[0]!,orderedSeries=[majorSeries,...coreSeries.filter(item=>item!==majorSeries)],topicLabel=(key:string)=>key==='sp500'?'S&P 500':key==='nasdaq'?'나스닥':'다우존스',topics:VerifiedSearchTopic[]=[...orderedSeries.map(item=>({topicId:'us:index:'+item.key,label:topicLabel(item.key),aliases:[item.label,item.key==='sp500'?'S&P500':item.key==='nasdaq'?'NASDAQ':'Dow Jones','미국증시'],category:'US_MARKET' as const,claimRefs:[item.sourceUrl],sourceRefs:[item.sourceUrl],verificationStatus:'VERIFIED' as const})),{topicId:'us:10y',label:'미국 10년물',aliases:['미국 국채금리','10년물 국채금리','미국증시'],category:'US_MARKET' as const,claimRefs:[tenYear.url],sourceRefs:[tenYear.url],verificationStatus:'VERIFIED' as const}],searchContext=await collectPreRenderSearch(topics,at,this.environment),searchFocus=topics.find(item=>item.topicId===searchContext.selectedSecondaryTopicId)?.label,titleCandidates=buildUSEditorialTitleCandidates(history,metrics),searchedTitle=searchFocus?`${topicLabel(majorSeries.key)} ${movePhrase(majorSeries.latestChangePct)}, ${josa(searchFocus,'과','와')} 함께 보는 미국증시`:titleCandidates[0]!,view:USMarketDailyViewModel={publicationId:`motus-live-${observedDate}:us`,issueDate:observedDate,issueNumber:Number(observedDate.replaceAll('-','')),title:deep.title??searchedTitle,subtitle:deep.composition.sections.length?'증권가 분석과 투자자 관심 종목으로 읽는 미국 정규장 마감':'실제 시장 데이터로 읽는 미국 정규장 마감',category:'US_MARKET',canonicalLabel:'U.S. Market',displayLabel:'미국증시 (U.S. Market)',marketSummary:[usSummary.replace(' 아래에서 지수별 단기·3개월 흐름과 장기금리를 검증된 종가 기준으로 정리했다.',''),...deep.composition.leadAddition].join(' '),marketHistory:history,deepSections:deep.composition.sections,supportingMetrics:metrics,marketCommentary:deep.composition.sections.length?[]:['지수 방향만으로 결론을 내리지 않고 같은 기준일로 검증된 시장 변수만 함께 살펴볼 필요가 있다.','최근 3개월 경로는 하루 등락이 추세 변화인지 일시적 변동인지 판단하는 기준을 제공한다.'],sectorsCompanies:[],wallStreetResearch:brokerage.entries.map(item=>({headline:item.headline,institutionView:'Goldman Sachs의 공개 시장 리서치가 '+item.publishedAt.slice(0,10)+'에 게시됐다. 보고서 원문 링크를 출처에 연결했으며 구체적인 투자 의견·목표주가는 원문 검증 전까지 인용하지 않는다.',motusInterpretation:null,facts:['공식 사이트 공개일: '+item.publishedAt.slice(0,10)]})),marketResearch:researchResult.entries,checkpoints:[{headline:'다음 정규장 확인사항',watchFor:'미국 10년물 금리가 주요 지수 방향을 확인하는지 점검',validityHorizon:'NEXT_SESSION'}],sources:dedupe([...sources,...deep.sources.map(item=>({...source(item.label,item.url,item.publisher),role:'SUPPLEMENTARY' as const})),...researchResult.entries.map(item=>source(item.publisher+' 공개 시장기사 ('+item.publishedAt.slice(0,10)+')',item.url,item.publisher))]),narrative:narrativeFor(deep.driver??null)};
+   // MOT-110: the cause in the title comes only from a quote this view prints.
+   if(deep.usTitleParts)view.title=usCloseTitle(view,deep.usTitleParts);
    view.relatedPosts=await this.recentPosts('미국증시',view.issueDate);
    await attachChartImages(view.deepSections,{category:'us',issueDate:view.issueDate,storeDate:kstDate(at)});
    const hero=await prepareHeroImage({category:'us',issueDate:view.issueDate,storeDate:kstDate(at),title:view.title,...heroChart((view.deepSections??[]).find(item=>item.bars?.length))});if(hero)view.heroImage=hero;
@@ -153,13 +172,20 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    const events:Array<NonNullable<ReturnType<typeof synthesizeKoreanAIEvent>>&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:boolean;richness:number}>=[];
    // Diagnostics (MOT-033): why each fetched candidate did or did not become an event; logged, never gated on.
    const candidateLog:Array<Record<string,unknown>>=[];
+   // Diagnostics (Clark M10 12/24, #196): the page-date choice and the first date candidates of every fetched page; logged, never gated on.
+   const pageDateLog:Array<Record<string,unknown>>=[];let snapshotTaken=false;
    for(const [index,{source,item}] of order.entries()){
     if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>event.publisher)).size>=2)break;
     const pageId='ai:page:'+(index+1);let title=item.title,publishedAt=item.publishedAt,evidence='',basis:AIEvidenceBasis|null=null,fallbackReason:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT'='PAGE_BLOCKED';
     try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
      if(!publishedAt&&pageDate)publishedAt=pageDate;
-     if(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,result:'DATE_MISMATCH'});continue}
+     const mismatch=Boolean(pageDate&&publishedAt&&!datesAgree(pageDate,publishedAt)),dateDiagnostics=safePageDateDiagnostics(html),feedDate=publishedAt&&Number.isFinite(Date.parse(publishedAt))?new Date(Date.parse(publishedAt)).toISOString():null;
+     const dateRecord={page:pageId,publisher:source.publisher,url:item.link,result:mismatch?'DATE_MISMATCH':pageDate?'PAGE_DATE_AGREES':'NO_PAGE_DATE',feedDate,pageDate,pageDateSource:dateDiagnostics.chosen?.source??null,pageDateOffset:dateDiagnostics.chosen?.offset??null,pageDateOffsetBasis:dateDiagnostics.chosen?.offsetBasis??null,htmlChars:html.length,dateCandidates:dateDiagnostics.candidates};
+     pageDateLog.push(dateRecord);
+     if(mismatch){if(entry){entry.status='FAILED';entry.error='AI_PUBLICATION_DATE_MISMATCH'}candidateLog.push(dateRecord);
+      if(!snapshotTaken&&source.id==='openai'){snapshotTaken=true;await snapshotRejectedPage(this.environment.MOTUS_AI_PAGE_SNAPSHOT_DIR,pageId,item.link,html,dateDiagnostics.chosen?.offset??-1,kstDate(at))}
+      continue}
      // A timestamped page field is the publisher's own statement of when the article went out; feed dates can
      // reflect a later edit, so they only stand in when the page has no structured timestamp.
      const fromPage=Boolean(pageDateDetail&&(pageDateDetail.structured||!item.publishedAt));if(fromPage)publishedAt=pageDate!;
@@ -184,6 +210,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
+   console.error('AI_PAGE_DATES '+JSON.stringify(pageDateLog));
    const synthesized=selectAIEvents(events,Date.parse(at));if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
    const corroboratingSources:NewsletterSourceLink[]=[];if(synthesized.some(item=>/베라 루빈/.test(item.topic))){try{const html=await this.text(AI_CORROBORATION.veraRubinGoogleCloud,'AI_INTELLIGENCE','ai:corroboration:google-cloud-vera-rubin',at,audit),plain=clean(html),lower=plain.toLowerCase();if(/vera\s+rubin/.test(lower)&&/a5x/.test(lower)){corroboratingSources.push(source('구글 클라우드 A5X·Vera Rubin 공식 발표',AI_CORROBORATION.veraRubinGoogleCloud,'Google Cloud'))}else throw new Error('AI_CORROBORATION_CONTENT_MISMATCH')}catch{}}
    const topics:VerifiedSearchTopic[]=synthesized.map(item=>({topicId:item.topicId,label:item.company,aliases:[item.publisher,item.topic],category:'AI_INTELLIGENCE',claimRefs:[item.link],sourceRefs:[item.link,...corroboratingSources.map(source=>source.url)],verificationStatus:'VERIFIED'})),searchContext=await collectPreRenderSearch(topics,at,this.environment),decision=buildAIEditorialDecision(synthesized,searchContext),observedDate=new Date(at).toISOString().slice(0,10),sources=dedupe([...decision.ordered.map(item=>source(item.company+' 공식 발표',item.link,item.publisher)),...corroboratingSources]);
