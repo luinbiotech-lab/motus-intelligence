@@ -11,5 +11,9 @@ test('publish quality: link count, template similarity, report vs enforce', () =
   const fresh='<p>엔비디아는 12월 한 달 동안 네 번 크게 움직였고 그때마다 증권가가 꼽은 원인이 달랐다. 첫째는 수출 규제, 둘째는 실적 기대였다.</p><a href="https://a">a</a>';
   const p=check({html:fresh,others,mode:'enforce'});assert.equal(p.state,'PASS');assert.ok(p.maxSimilarity<0.3);
   assert.equal(check({html:fresh,others:[]}).state,'NOT_TESTED_SIMILARITY');
-  assert.equal(check({html:fresh,others:[{url:'self',html:body(1)}],selfUrl:'self'}).compared,0);
+  const self=check({html:fresh,others:[{url:'self',html:body(1)}],selfUrl:'self'});assert.equal(self.compared,0);assert.equal(self.state,'NOT_TESTED_SIMILARITY');
+  assert.equal(check({html:fresh,others:[{url:'same',html:fresh}]}).state,'NOT_TESTED_SIMILARITY','identical text is the post itself');
+  assert.equal(check({html:many,others:[]}).state,'WARN');assert.equal(check({html:many,others:[],mode:'enforce'}).state,'FAIL');
+  assert.equal(plainText('a &amp;lt; b &#8217; &#x27;'),"a &lt; b ’ '");
+  assert.equal(links('<!-- <a href="x">c</a> --><a href="  #top">t</a><a href="mailto:a@b">m</a>').length,1);
 });
