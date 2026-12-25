@@ -324,7 +324,7 @@ export function officeOpeningPlace(title:string):string|null {
   if(/\bMicrosoft Office\b|\bOffice ?365\b/i.test(title))return null; // the product, not a workplace
   // The verb must open the office itself ('Opening an OpenAI Office', 'opens new office in'): 'New AI agents for back office',
   // 'the Office of the Chief Economist' or 'the Federal Office for …' are not openings (review DISAGREE 998562a).
-  const verb=/\b(?:[Oo]pen(?:s|ed|ing)?|[Ll]aunch(?:es|ed|ing)?|[Ee]stablish(?:es|ed|ing)?)\s+(?:(?:an?|our|its|the|their|first|new|[A-Z][\w-]*)\s+){0,3}[Oo]ffices?\b(?!\s+(?:of|hours|for)\b)/;
+  const verb=/\b(?:[Oo]pen(?:s|ed|ing)?|[Ll]aunch(?:es|ed|ing)?|[Ee]stablish(?:es|ed|ing)?)\s+(?:(?:an?|our|its|the|their|first|new|[A-Z][\w-]*)\s+){0,3}[Oo]ffices?\b(?!\s+(?:(?:of|hours|for)\b|[A-Z]))/; // 'Office Assistant' is a product name (review e2dd51c)
   const match=verb.exec(title)??/\b[Nn]ew\s+[Oo]ffices?\s+in\b/.exec(title);
   if(!match)return null;
   return findAll(title.slice(match.index+match[0].length),PLACES)[0]??findAll(title.slice(0,match.index),PLACES)[0]??null;

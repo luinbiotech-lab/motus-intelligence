@@ -26,7 +26,7 @@ test('an office-opening title names the place, not a partnership', ()=>{
 });
 
 test('office words that are not an office opening stay null (review 998562a)', ()=>{
-  for(const title of ['New AI agents for back office operations in Japan','New research from the Office of the Chief Economist on India','Launching ChatGPT Gov for the UK Cabinet Office','Launching OpenAI for Countries in Germany with the Federal Office for Information Security','Open-sourcing tools for offices in Korea','New offices of the future: AI in Singapore','Office hours with our team in Canada'])
+  for(const title of ['New AI agents for back office operations in Japan','New research from the Office of the Chief Economist on India','Launching ChatGPT Gov for the UK Cabinet Office','Launching OpenAI for Countries in Germany with the Federal Office for Information Security','Open-sourcing tools for offices in Korea','New offices of the future: AI in Singapore','Office hours with our team in Canada','Launching an Office Assistant for teams in Japan','Launching the Office Agent in Japan'])
     assert.equal(officeOpeningPlace(title),null,title);
   assert.equal(officeOpeningPlace('OpenAI opens its first office in India'),'인도');
 });
