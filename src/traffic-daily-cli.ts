@@ -128,22 +128,31 @@ try{
     inspections.push({url,source:sourceOf.get(url),attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }
   // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
-  // whether Google recrawled each one after its republish time. Up to 30, newest first, within the same time budget.
-  const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();
-  try{const xml=await (await fetch(`${BLOG}/sitemap.xml`,{signal:timeout(20000)})).text();
-    for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){const loc=/<loc>\s*([^<\s]+)/.exec(m[1]??'')?.[1],lastmod=/<lastmod>\s*([^<\s]+)/.exec(m[1]??'')?.[1];
-      if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch{/* optional */}
-  const republished=[...lastmodOf].sort((a,b)=>b[1].localeCompare(a[1])).map(([url])=>url).filter(url=>/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)).slice(0,30);
+  // whether Google recrawled each one after its republish time. Up to 30, within the same time budget.
+  const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();let sitemapState='PASS';
+  try{const get=async(u:string)=>{const r=await fetch(u,{signal:timeout(20000)});if(!r.ok)throw new Error(`SITEMAP_HTTP_${r.status}`);return r.text()};
+    const root=await get(`${BLOG}/sitemap.xml`);
+    // A Blogger root sitemap becomes an index of ?page=N children once the blog grows; read the children then.
+    const pages=[...root.matchAll(/<sitemap>\s*<loc>\s*([^<\s]+)/g)].map(m=>(m[1]??'').replace(/&amp;/g,'&')).filter(u=>u.startsWith(BLOG)).slice(0,20);
+    for(const xml of pages.length?await Promise.all(pages.map(get)):[root])for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+      const loc=/<loc>\s*([^<\s]+)/.exec(m[1]??'')?.[1],lastmod=/<lastmod>\s*([^<\s]+)/.exec(m[1]??'')?.[1];
+      if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch(error){sitemapState=error instanceof Error?error.message.slice(0,80):'ERROR'}
+  if(sitemapState!=='PASS')console.log(`::warning::republished tracking: sitemap ${sitemapState}`);
+  // 'Republished' = updated on Blogger after FIX_AT (lastmod is the last update, so a later edit moves it forward; the field
+  // below therefore means "Google crawled the current version"). Sample URLs are excluded first, then the 30 OLDEST updates
+  // are kept, so posts republished first stay tracked until 12/31.
+  const republished=[...lastmodOf].filter(([url])=>/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)&&!urls.includes(url))
+    .sort((x,y)=>Date.parse(x[1])-Date.parse(y[1])).map(([url])=>url).slice(0,30);
   // Kept apart from 'inspections' so the daily sample (and later captures that read it) stays the same set.
   const repInspections:Array<Record<string,unknown>>=[];
-  for(const url of republished.filter(url=>!urls.includes(url))){
+  for(const url of republished){try{
     if(Date.now()>inspectDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
     const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),inspectDeadline);
     if(response instanceof Error){repInspections.push({url,source:'republished',attempts,error:response.message.slice(0,160)});continue}
     if(!response.ok){repInspections.push({url,source:'republished',attempts,error:`HTTP ${response.status}: ${(await response.text()).slice(0,160)}`});continue}
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
-  }
+  }catch(error){repInspections.push({url,source:'republished',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
   const republishedSet=new Set(republished);
   const indexed=inspections.filter(item=>'verdict' in item&&item.verdict==='PASS').length;
   const inspectionSummary=summarizeInspections(inspections);
@@ -175,7 +184,7 @@ try{
     republished:(()=>{const rows=[...inspections,...repInspections].filter(item=>republishedSet.has(String(item.url))).map(item=>{const lastmod=lastmodOf.get(String(item.url))??null;
       const seen=typeof item.lastCrawlTime==='string'&&lastmod!==null&&Date.parse(item.lastCrawlTime)>=Date.parse(lastmod);
       return {url:item.url,source:item.source,republishedAt:lastmod,lastCrawlTime:item.lastCrawlTime??null,crawledAfterRepublish:seen,coverageState:item.coverageState??null,verdict:item.verdict??null,error:item.error??null}});
-      return {count:rows.length,crawledAfterRepublish:rows.filter(row=>row.crawledAfterRepublish).length,indexed:rows.filter(row=>row.verdict==='PASS').length,rows}})()};
+      return {sitemapState,updatedAfterFix:lastmodOf.size,count:rows.length,crawledAfterRepublish:rows.filter(row=>row.crawledAfterRepublish).length,indexed:rows.filter(row=>row.verdict==='PASS').length,rows}})()};
   console.log(`republished posts crawled after republish: ${recrawlSinceFix.republished.crawledAfterRepublish}/${recrawlSinceFix.republished.count}`);
   console.log(`recrawl since fix ${FIX_AT}: ${since.length}/${inspections.length}`);
   result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
