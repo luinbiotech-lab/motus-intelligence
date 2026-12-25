@@ -5,7 +5,7 @@
 // Usage: BING_WEBMASTER_API_KEY=… node scripts/bing-site.mjs add|verify|status <siteUrl>
 const API='https://ssl.bing.com/webmaster/api.svc/json/';
 export const ALLOWED=['https://luin-ai-briefing.blogspot.com/','https://motusnova.blogspot.com/','https://spec-insight.blogspot.com/'];
-const mask=(t,key)=>String(t).split(key).join('***').split(encodeURIComponent(key)).join('***');
+const mask=(t,key)=>String(t).split(key).join('***').split(encodeURIComponent(key)).join('***').replace(/[\r\n]+/g,' ').replace(/::/g,': :');
 async function call(method,key,{fetch,body,query=''}){
  const url=`${API}${method}?apikey=${encodeURIComponent(key)}${query}`;
  const r=await fetch(url,body?{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)}:{signal:AbortSignal.timeout(20000)});

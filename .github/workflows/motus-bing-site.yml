@@ -32,4 +32,8 @@ jobs:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
           ACTION: ${{ inputs.action }}
           SITE: ${{ inputs.site }}
-        run: node scripts/bing-site.mjs "$ACTION" "$SITE" | tee -a "$GITHUB_STEP_SUMMARY"
+        # NOT_VERIFIED is informational and exits 0; read the printed state, a green run is not proof of verification.
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/bing-site.mjs "$ACTION" "$SITE" | tee -a "$GITHUB_STEP_SUMMARY"
