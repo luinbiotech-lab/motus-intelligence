@@ -86,6 +86,12 @@ const AI_HEADLINE=/\b(?:ai|a\.i\.|artificial intelligence|machine learning|gener
 export function isAIHeadline(title:string):boolean {return AI_HEADLINE.test(title)}
 export function isNewsLike(title:string):boolean {return !NON_NEWS.test(title)}
 
+const PUBLICATION_DATE_TEXT=/\\?"publicationDateText\\?"\s*:\s*\\?"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? \d{1,2}, 20\d{2})/i;
+/** Date-only `publicationDateText` (e.g. "December 21, 2026"), pinned to 12:00 UTC like a printed date line. */
+function publicationDateText(html:string):string|null {
+  const raw=html.match(PUBLICATION_DATE_TEXT)?.[1];if(!raw)return null;
+  const parsed=Date.parse(raw.replace(/\.? (\d{1,2}), /,' $1, ')+' 12:00:00 UTC');return Number.isFinite(parsed)?new Date(parsed).toISOString():null;
+}
 /** Publication date stated by the article page itself (meta, JSON-LD or <time>). */
 export function pagePublishedDate(html:string):string|null {return pagePublishedDateDetail(html)?.iso??null}
 
@@ -95,9 +101,13 @@ export function pagePublishedDateDetail(html:string):{iso:string;structured:bool
     /<meta\b[^>]*(?:property|name|itemprop)=["'](?:article:published_time|og:article:published_time|datePublished|publish[-_]?date|date)["'][^>]*content=["']([^"']+)["']/i,
     /<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["'](?:article:published_time|datePublished)["']/i,
     /"datePublished"\s*:\s*"([^"]+)"/i,
-    /<time\b[^>]*datetime=["']([^"']+)["']/i,
   ];
   for(const pattern of patterns){const raw=html.match(pattern)?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {iso:new Date(Date.parse(raw)).toISOString(),structured:/T\d{2}:\d{2}/.test(raw)}}
+  // 12/25 (MOT, AI SKIP): openai.com article pages carry no meta/JSON-LD date. Their first <time datetime> sits in a
+  // related-article card or an embedded agent transcript far down the page, so every OpenAI page failed as
+  // AI_PUBLICATION_DATE_MISMATCH. The page's own `publicationDateText` field (Next.js page data) is the article date.
+  const publication=publicationDateText(html);if(publication)return {iso:publication,structured:false};
+  const time=html.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1];if(time&&Number.isFinite(Date.parse(time)))return {iso:new Date(Date.parse(time)).toISOString(),structured:/T\d{2}:\d{2}/.test(time)};
   const text=decodeText(html.slice(0,60000)).match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? (\d{1,2}), (20\d{2})\b/);
   if(text){const parsed=Date.parse(`${text[1]} ${text[2]}, ${text[3]} 12:00:00 UTC`);if(Number.isFinite(parsed))return {iso:new Date(parsed).toISOString(),structured:false}}
   return null;
@@ -142,9 +152,10 @@ export function pageDateDiagnostics(html:string):PageDateDiagnostics {
     ['meta',/<meta\b[^>]*(?:property|name|itemprop)=["'](?:article:published_time|og:article:published_time|datePublished|publish[-_]?date|date)["'][^>]*content=["']([^"']+)["']/i],
     ['meta',/<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["'](?:article:published_time|datePublished)["']/i],
     ['jsonld',/"datePublished"\s*:\s*"([^"]+)"/i],
+    ['jsonld',PUBLICATION_DATE_TEXT],
     ['time',/<time\b[^>]*datetime=["']([^"']+)["']/i],
   ];
-  for(const [source,pattern] of order){const match=html.match(pattern),raw=match?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {chosen:{source,raw:capRaw(raw),iso:detail.iso,offset:match!.index!,offsetBasis:'html'},candidates}}
+  for(const [source,pattern] of order){if(pattern===PUBLICATION_DATE_TEXT){const match=html.match(pattern);if(match&&publicationDateText(html))return {chosen:{source,raw:capRaw(match[1]!),iso:detail.iso,offset:match.index!,offsetBasis:'html'},candidates};continue}const match=html.match(pattern),raw=match?.[1];if(raw&&Number.isFinite(Date.parse(raw)))return {chosen:{source,raw:capRaw(raw),iso:detail.iso,offset:match!.index!,offsetBasis:'html'},candidates}}
   const decoded=decodeText(head),text=decoded.match(new RegExp(PRINTED_DATE_SOURCE)),raw=text?.[0]??'',offset=raw?head.indexOf(raw):-1;
   return {chosen:{source:'text',raw:capRaw(raw),iso:detail.iso,offset:offset>=0?offset:text?.index??-1,offsetBasis:offset>=0?'html':'decoded'},candidates};
 }
