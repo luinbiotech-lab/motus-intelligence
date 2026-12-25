@@ -19,6 +19,8 @@ export const ARTICLE_FORMATS=[
   {workflow:'motus-daily-production.yml',source:'src/operations/internal-live-daily.ts',labels:['국내증시','미국증시','AI 인텔리전스']},
   {workflow:'motus-daily-report.yml',source:'src/motus-daily-report-cli.ts',labels:['리포트']},
   {workflow:'motus-weekly-production.yml',source:'src/motus-weekly-cli.ts',labels:['주간 증시']},
+  // Owner 2026-12-25: one-off year-end / new-year features (content/features), hero.png committed with each manuscript.
+  {workflow:'motus-feature-post.yml',source:'src/motus-feature-cli.ts',labels:['증시 특집']},
 ] as const;
 /** Workflows that hold Blogger credentials but never create an article (connection check, pages, fixes, reading). */
 export const NON_ARTICLE_WORKFLOWS=['motus-blogger-connection.yml','motus-blogger-privacy-page.yml','motus-existing-korea-close-title-correction.yml','motus-traffic-daily.yml',

@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {featureHeroUrl,featureProblems,loadFeature,FEATURE_LABEL,type FeaturePost} from '../src/operations/feature-post.js';
+
+const base=(over:Partial<FeaturePost>={}):FeaturePost=>({slug:'sample-feature',title:'2026 증시 폐장일 12월 30일…새해 첫 거래일 1월 4일',labels:[FEATURE_LABEL],notBefore:null,html:`<article data-product="motus-feature" data-feature="sample-feature"><img src="${featureHeroUrl('sample-feature')}"><p>본문이다.</p></article>`,...over});
+
+test('a well-formed feature has no problems', () => {assert.deepEqual(featureProblems(base()),[])});
+test('form checks', () => {
+  assert.ok(featureProblems(base({title:'짧은 제목'})).includes('TITLE_LENGTH'));
+  assert.ok(featureProblems(base({labels:[]})).includes('LABEL_MISSING'));
+  assert.ok(featureProblems(base({html:'<div>본문</div>'})).includes('ARTICLE_WRAPPER'));
+  assert.ok(featureProblems(base({html:'<article data-product="motus-feature"><p>x</p></article>'})).includes('FEATURE_MARKER'));
+  assert.ok(featureProblems(base({html:base().html.replace('<p>','<p onclick="x">')})).includes('UNSAFE_HTML'));
+  assert.ok(featureProblems(base({html:base().html.replace('</p>','<a href="https://query1.finance.yahoo.com/v7/finance/spark">x</a></p>')})).includes('RAW_ENDPOINT_LINK'));
+  assert.ok(featureProblems(base({html:base().html.replace('본문이다.','관전 포인트는 이렇다.')})).some(item=>item.startsWith('AI_TONE')));
+  assert.ok(featureProblems(base({notBefore:'later'})).includes('NOT_BEFORE_FORMAT'));
+});
+test('the year-end calendar manuscript passes the form checks', async () => {
+  const post=await loadFeature('2026-yearend-market-calendar');
+  assert.deepEqual(featureProblems(post,{heroOnDisk:true}),[]);
+  assert.equal(post.notBefore,'2026-12-28T17:30:00+09:00');
+});
+test('an unknown slug is refused', async () => {await assert.rejects(loadFeature('../config'));await assert.rejects(loadFeature('no-such-feature'))});
+test('the representative image is required (format standard MOT-052)', () => {
+  assert.ok(featureProblems(base({html:'<article data-product="motus-feature" data-feature="sample-feature"><p>x</p></article>'})).includes('HERO_IMAGE_MISSING'));
+  assert.ok(featureProblems(base(),{heroOnDisk:false}).includes('HERO_IMAGE_MISSING'));
+  assert.deepEqual(featureProblems(base({html:'<article data-product="motus-feature" data-feature="sample-feature"><p>x</p></article>'}),{heroRequired:false}),[]);
+});
