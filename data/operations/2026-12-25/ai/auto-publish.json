@@ -1,10 +1,21 @@
 {
-  "state": "SKIP",
-  "reasonCode": "AI_VERIFIED_EVENTS_INSUFFICIENT",
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "provenance validation failed"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-25T11:58:58.867Z"
+  },
   "reasonCodes": [
-    "AI_VERIFIED_EVENTS_INSUFFICIENT"
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "provenance validation failed"
   ],
-  "reason": "AI_VERIFIED_EVENTS_INSUFFICIENT",
+  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed",
   "insertCallCount": 0,
   "publishCallCount": 0
 }
