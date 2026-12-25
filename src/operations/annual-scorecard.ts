@@ -211,7 +211,7 @@ ${ordered.map(tableRow).join('\n')}
 </tbody></table>
 <div style="font-size:13.5px;line-height:1.7;color:#666;border-top:1px solid #eee;padding-top:12px;margin-top:1.6em">
 ${ordered.map(item=>`<p style="margin:0 0 4px">${sourceLine(item)}</p>`).join('\n')}
-<p style="margin:0">등락률은 ${spec.year-1}년 마지막 거래일 종가 대비 기준일 종가로 계산했다. 국내 지수는 ${ymd(koreaFinalDate)} 종가, 뉴욕증시는 ${ymd(usSessionDate)}(현지시간) 종가 기준이다. 투자 판단의 책임은 투자자 본인에게 있다.</p>
+<p style="margin:0">지수 등락률은 ${spec.year-1}년 마지막 거래일 종가 대비 기준일 종가로 계산했다. 국내 지수는 ${ymd(koreaFinalDate)} 종가, 뉴욕증시는 ${ymd(usSessionDate)}(현지시간) 종가 기준이다. 투자 판단의 책임은 투자자 본인에게 있다.</p>
 </div>
 </article>
 </body></html>
