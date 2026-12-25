@@ -1,24 +1,34 @@
 name: MOTUS Pull Request Validation
 on:
-  pull_request:
+  # 유료 GitHub 호스트 실행기 → 무료 자체 실행기 luin-ci(OS-138 패턴, 루치오 12/23 비용 지시).
+  # luin-ci 작업은 PR 이벤트에서 돌리지 않는다(포크 PR 코드가 VM에서 돌지 않게). main push + 수동 실행만.
+  # PR head 검사는 독립검토 뒤 클락 병합기가 이 워크플로를 PR 브랜치로 workflow_dispatch 실행 요청한다.
+  # 작업 이름(검사 이름) `validate`는 병합 정책과 맞추기 위해 그대로 둔다.
+  # 2026-12-25 기준 이 저장소에는 luin-ci 실행기가 아직 등록되지 않았다(GitHub App 설정 대기). 등록 전에는 대기열에 머문다.
+  push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
-# 12/13 Actions budget (Clark OS room): a newer push to the same PR cancels the run it supersedes; the check still
-# runs on every PR head before merge. Typical run is about 3.5 minutes, so the cap is 8.
 concurrency:
+  # 같은 ref의 새 실행이 오면 이전 실행 취소(VM 메모리 952MB, 저장소당 한 번에 한 작업). main은 취소하지 않는다.
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   validate:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    runs-on: luin-ci
+    # 호스트 실행기에서 약 3.5분, 로컬 테스트 약 3분. VM이 느릴 것을 감안해 12분.
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # npm 캐시는 GitHub 저장소 용량(비용)이라 쓰지 않는다.
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm}
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: nice -n 15 npm run typecheck
+      - run: nice -n 15 npm test
       # scripts/*.test.mjs are plain-node tests outside dist/tests (2026-12-10: a failing one passed CI unseen).
-      - run: node --test scripts/*.test.mjs
+      - run: nice -n 15 node --test --test-concurrency=1 scripts/*.test.mjs
