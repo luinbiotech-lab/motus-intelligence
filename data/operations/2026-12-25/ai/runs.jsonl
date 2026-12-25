@@ -1,0 +1,1 @@
+{"runId":"51705304719","attempt":"1","event":"schedule","schedule":"47 21 * * 0-4","category":"ai","operationDate":"2026-12-25","scheduledKst":"06:47","startedAt":"2026-12-25T03:30:20Z","delayMinutes":248,"arrivedAt":"2026-12-25T01:55:33Z","waitMinutes":94,"state":"SKIP","reason":"AI_VERIFIED_EVENTS_INSUFFICIENT","publicPostUrl":null}
