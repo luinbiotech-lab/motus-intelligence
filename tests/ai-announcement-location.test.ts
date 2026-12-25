@@ -66,3 +66,13 @@ test('data kept in a place is stored (보관), not processed; EU is one name in 
   assert.deepEqual(locationFacts(['Customers with EU data residency requirements can use these models while keeping data within the EU.']).map(entry=>entry.fact),['유럽연합(EU) 데이터 보관 요건이 있는 고객은 데이터를 유럽연합(EU) 안에 보관할 수 있다.']);
   assert.deepEqual(locationFacts(['Claude Sonnet 5.6 is now available on Amazon Bedrock with EU cross-Region inference.']).map(entry=>entry.fact),['제공 방식은 Amazon Bedrock의 유럽연합(EU) 교차 리전 추론(cross-Region inference)이다.']);
 });
+
+// 12/25 AI HOLD (publisher concentration): AWS What's New 'Amazon Connect Customer now supports four new locales for agentic
+// voice experiences' was NO_DETAIL because Amazon Connect was not a catalogued product, so only OpenAI items remained.
+test('Amazon Connect Customer notices name the product instead of dropping as NO_DETAIL',()=>{
+  const evidence='Amazon Connect Customer now supports four new locales for agentic voice, with 18 new natural-sounding voices across Catalan (ca-ES), Basque (eu-ES), Galician (gl-ES), and Cantonese (zh-HK). With this launch, you can deliver natural, human-like voice AI experiences to a broader range of customers across more regions and languages.';
+  const event=synthesizeEvidenceBoundAIEvent({topicId:'ai:6',publisher:'Amazon AWS',sourceId:'aws-whats-new',title:'Amazon Connect Customer now supports four new locales for agentic voice experiences',link:'https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/',publishedAt:'2026-12-21T18:30:00Z',evidence,basis:'OFFICIAL_PAGE'});
+  assert.ok(event);
+  assert.equal(event!.headline,'아마존웹서비스(AWS), Amazon Connect Customer 신규 기능 공개');
+  assert.match(event!.facts.join(' '),/발표의 중심 제품·플랫폼은 Amazon Connect Customer이다\./);
+});

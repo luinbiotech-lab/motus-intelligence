@@ -29,7 +29,7 @@ export function buildAIEditorialDecision(events:KoreanAIEvent[],search:PreRender
   // Owner 12/16 benchmark ("AI가 쓴 것처럼 작성하면 안 된다"): '…, 구글 움직임까지 읽기' was a fixed tail that said nothing
   // about the second item (12/16·12/17 titles). A two-item title now states both items the way a wire headline does.
   const title=major.announced?major.headline:(second?twoItemTitle(major,second):null)??aiHeadline(major);
-  const lead=second?`${selfBranded(major)?`${major.topic} 공개가`:`${josa(major.company,'이','가')} 공개한 ${josa(major.topic,'이','가')}`} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${aiLeadSubject(major)} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
+  const lead=second?`${aiLeadSubject(major)} 오늘 AI 산업의 중심축이다. 여기에 ${second.company}의 ${josa(second.topic,'을','를')} 함께 보면 경쟁이 제품 발표를 넘어 실제 도입과 운영 성과로 이동하는 흐름이 선명해진다. 각 항목은 공식 원문에서 확인한 사실과 MOTUS 분석을 나눠 적었다.`:`${aiLeadSubject(major)} 오늘 AI 산업의 핵심이다.${ordered.length>1?` ${ordered.slice(1).map(item=>`${item.company}의 ${item.topic}`).join(', ')} 발표도 함께 정리했다.`:''} 공식 원문에서 확인된 사실과 실제 도입·운영 성과에서 추가로 확인할 변수를 나눠 살펴본다.`;
   const depthByTopic=Object.fromEntries(ordered.map((event,index)=>[event.topicId,index===0||event.topicId===search.selectedSecondaryTopicId?2:1]));
   if(selected){effects.push('TITLE','LEAD','DEPTH')}
   return {ordered,title,lead,depthByTopic,searchEffects:[...new Set(effects)]};
@@ -75,7 +75,7 @@ const HEADLINE_IF_REPEATED:Record<string,{repeat:RegExp;build:(company:string,to
 };
 /** '구글이 공개한 X가' — but wider availability of a model is not something the publisher released (#210). */
 export function aiLeadSubject(event:{company:string;topic:string}):string {
-  return / (?:이용 확대|관련 소식)$/.test(event.topic)?`${event.company}의 ${josa(event.topic,'이','가')}`:selfBranded(event)?`${event.topic} 공개가`:`${josa(event.company,'이','가')} 공개한 ${josa(event.topic,'이','가')}`;
+  return / (?:이용 확대|관련 소식|사무소 개설)$/.test(event.topic)?`${event.company}의 ${josa(event.topic,'이','가')}`:selfBranded(event)?`${event.topic} 공개가`:`${josa(event.company,'이','가')} 공개한 ${josa(event.topic,'이','가')}`;
 }
 // 2026-12-22 AI title "오픈AI가 공개한 OpenAI Voyager, …": a product whose official name starts with the publisher's own brand
 // already says who made it, so '<회사>가 공개한' repeats the company. The name is kept as written; only the subject is dropped.
@@ -95,6 +95,8 @@ export function aiHeadline(input:KoreanAIEvent&{eventType?:string}):string {
   if(repeated&&repeated.repeat.test(event.topic))return repeated.build(event.company,event.topic);
   // Wider availability of someone else's model is not something the publisher "공개한" (12/11 AWS Claude Sonnet 5.5 case).
   // A body-only partnership reduced to '<product> 관련 소식' (#209): the post is about the product, nothing more is claimed.
+  // 12/25: an office opening is neither a release ('공개한') nor a partnership; it asks whether local customers follow.
+  if(/ 사무소 개설$/.test(event.topic))return `${event.company}의 ${event.topic}, 현지 고객 확보로 이어질까`;
   if(/ 관련 소식$/.test(event.topic))return `${event.company} ${event.topic.replace(/ 관련 소식$/,'')} 관련 발표, 실제 이용으로 이어질까`;
   if(event.eventType==='launch'&&/이용 확대$/.test(event.topic))return `${event.company}의 ${event.topic}, 실제 도입으로 이어질까`;
   const build=event.eventType?HEADLINE_BY_TYPE[event.eventType]:undefined;

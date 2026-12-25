@@ -14,10 +14,10 @@ import {koreanFontInstalled} from '../reports/pdf-render.js';
 
 export const HERO_WIDTH=1200,HERO_HEIGHT=630;
 export const HERO_BASE_URL='https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/';
-export type HeroCategory='us'|'korea'|'ai'|'weekly';
+export type HeroCategory='us'|'korea'|'ai'|'weekly'|'feature';
 /** issueDate is shown on the card; storeDate is the operation date whose ops-data folder holds the file. */
 export interface HeroInput {category:HeroCategory;issueDate:string;storeDate:string;title:string;moves:Array<{label:string;value:number}>;movesTitle?:string}
-export const HERO_LABEL:Record<HeroCategory,string>={us:'미국증시',korea:'국내증시',ai:'AI 인텔리전스',weekly:'주간 증시 전망'};
+export const HERO_LABEL:Record<HeroCategory,string>={us:'미국증시',korea:'국내증시',ai:'AI 인텔리전스',weekly:'주간 증시 전망',feature:'증시 특집'};
 export interface HeroImage {url:string;alt:string;width:number;height:number}
 
 const esc=(value:string)=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -110,7 +110,7 @@ h1{font-size:46px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overf
 .src{position:absolute;left:60px;right:60px;bottom:26px;display:flex;justify-content:space-between;font-size:24px;color:#888;border-top:1px solid #ddd;padding-top:12px}
 </style></head><body><div class="top"><h1>${esc(chartTitle(input.title))}</h1><span class="d">${esc(dateKo(input.issueDate))}, %</span></div>${bars}<div class="src"><span>자료: ${esc(CHART_SOURCE[input.category])}</span><span>MOTUS</span></div></body></html>`;
 }
-const CHART_SOURCE:Record<HeroCategory,string>={korea:'네이버페이 증권',us:'Yahoo Finance',ai:'Yahoo Finance',weekly:'네이버페이 증권·Yahoo Finance'};
+const CHART_SOURCE:Record<HeroCategory,string>={korea:'네이버페이 증권',us:'Yahoo Finance',ai:'Yahoo Finance',weekly:'네이버페이 증권·Yahoo Finance',feature:'MOTUS'};
 /** Section titles carry a 'topic: detail' form for the page; the graphic names only what is plotted. */
 export function chartTitle(title:string):string {return /투자자 검색 상위/.test(title)?'검색 상위 종목 등락률':title.replace(/^[^:]{1,12}:\s*/,'')}
 export function chartFileName(input:ChartImageInput):string {return `chart-${createHash('sha256').update(chartCardHtml(input)).digest('hex').slice(0,12)}.png`}

@@ -18,6 +18,8 @@ export async function collect({key,fetch=globalThis.fetch,now=new Date()}){
  const out={state:'MEASURED',at:now.toISOString(),site:SITE,aiPerformance:{state:'BLOCKED',reason:'NO_API_ENDPOINT'},errors:[]};
  try{out.crawl=rows(await call('GetCrawlStats',key,fetch),['InIndex','CrawledPages','CrawlErrors','InLinks','Code2xx','Code301','Code302','Code4xx','Code5xx','BlockedByRobotsTxt'])}catch(e){out.errors.push(String(e.code??e.name??'ERROR'))}
  try{out.traffic=rows(await call('GetRankAndTrafficStats',key,fetch),['Clicks','Impressions'])}catch(e){out.errors.push(String(e.code??e.name??'ERROR'))}
+ // 2026-12-25: which of our blogs this key can submit for (AI 브리핑 not yet known). Only Url and IsVerified are kept.
+ try{const sites=await call('GetUserSites',key,fetch);out.userSites=(Array.isArray(sites)?sites:[]).map(x=>({url:String(x?.Url??''),verified:x?.IsVerified===true})).filter(x=>x.url)}catch(e){out.errors.push(String(e.code??e.name??'ERROR'))}
  if(!out.crawl&&!out.traffic)out.state='FAILED';
  const last=out.crawl?.at(-1);out.summary={inIndex:last?.InIndex??null,crawledPages:last?.CrawledPages??null,crawlDate:last?.date??null,
   clicks7d:out.traffic?out.traffic.slice(-7).reduce((s,r)=>s+(r.Clicks??0),0):null,impressions7d:out.traffic?out.traffic.slice(-7).reduce((s,r)=>s+(r.Impressions??0),0):null};
@@ -26,6 +28,6 @@ export async function collect({key,fetch=globalThis.fetch,now=new Date()}){
 if(import.meta.url===`file://${process.argv[1]}`){
  const [dir]=process.argv.slice(2);
  try{const r=await collect({key:process.env.BING_WEBMASTER_API_KEY});mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/bing-stats.json`,JSON.stringify(r,null,1)+'\n');
-  console.log(`bing-stats: ${r.state} inIndex ${r.summary?.inIndex??'-'} clicks7d ${r.summary?.clicks7d??'-'} impressions7d ${r.summary?.impressions7d??'-'} errors ${r.errors?.join(',')||'-'}`);
+  console.log(`bing-stats: ${r.state} inIndex ${r.summary?.inIndex??'-'} clicks7d ${r.summary?.clicks7d??'-'} impressions7d ${r.summary?.impressions7d??'-'} errors ${r.errors?.join(',')||'-'} sites ${r.userSites?.map(x=>x.url+(x.verified?'':'(unverified)')).join(' ')||'-'}`);
  }catch(e){console.log(`::warning title=Bing stats failed::${e.code??e.name??'ERROR'}`);}
 }
