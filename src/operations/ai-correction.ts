@@ -11,16 +11,16 @@
  */
 import type {AIIntelligenceDailyViewModel} from '../intelligence/daily-masters.js';
 import {aiHeadline,aiLeadSubject} from './ai-editorial-synthesis.js';
-import {availabilityAnalysis,blockedPartnerText,josa,launchAnalysis,partnerNotInTitle,titleNamedProduct,titlePartner,titleProduct} from './ai-generic-synthesis.js';
+import {availabilityAnalysis,blockedPartnerText,josa,launchAnalysis,officeOpeningPlace,officeOpeningText,partnerNotInTitle,titleNamedProduct,titlePartner,titleProduct} from './ai-generic-synthesis.js';
 import {hasAnnounceVerb,isRegionalRollout,rolloutPlace} from './ai-announcement.js';
 
-export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY'|'RENAMED_TITLE_PRODUCT'|'RENAMED_TITLE_PARTNER'|'NEUTRAL_BODY_PRODUCT_ANALYSIS';before:string;after:string|null;evidence:string}
+export interface AICorrectionChange {kind:'REMOVED_BODY_ONLY_PARTNERSHIP'|'RENAMED_BODY_ONLY_PARTNERSHIP'|'RENAMED_REGIONAL_AVAILABILITY'|'RENAMED_TITLE_PRODUCT'|'RENAMED_TITLE_PARTNER'|'RENAMED_OFFICE_OPENING'|'NEUTRAL_BODY_PRODUCT_ANALYSIS';before:string;after:string|null;evidence:string}
 export interface AICorrectionResult {view:AIIntelligenceDailyViewModel;changes:AICorrectionChange[];titleBefore:string;titleAfter:string}
 
 const englishTitle=(fact:string|undefined)=>fact?.match(/「(.+?)」/)?.[1]??null;
 const AVAILABLE=/ 이제 (?:정식으로 )?이용할 수 있다\.$/;
 type Issue=AIIntelligenceDailyViewModel['issues'][number];
-interface Item {issue:Issue;company:string;topic:string;eventType?:string|undefined;ref:string;watchIndex:number;announced?:boolean;analysis?:string}
+interface Item {issue:Issue;company:string;topic:string;eventType?:string|undefined;ref:string;watchIndex:number;announced?:boolean;analysis?:string;watch?:string}
 
 function parse(issue:Issue,index:number):Item {
   const [company,...rest]=issue.headline.split(', '),body=rest.join(', ');
@@ -49,6 +49,16 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
       const topic=`${josa(partner,'과','와')}의 AI 협력`,headline=`${item.company}, ${topic}`;
       changes.push({kind:'RENAMED_TITLE_PARTNER',before:issue.headline,after:headline,evidence:item.ref});
       item.issue={...issue,headline};item.topic=topic;item.eventType='partnership';kept.push(item);continue;
+    }
+    // 12/25 AI article (MOT-115): 'Opening an OpenAI Office in Canada' was titled with the generic 'AI 협력 확대'. A title
+    // that opens an office in a named place is renamed to that office opening, with its own fact, analysis and watch text.
+    const office=item.topic==='AI 협력 확대'&&title&&!titleProduct(title)?officeOpeningPlace(title):null;
+    if(office){
+      const topic=`${office} 사무소 개설`,headline=`${item.company}, ${topic}`,text=officeOpeningText(office);
+      const whatHappened=[issue.whatHappened[0]!,...issue.whatHappened.slice(1).map(fact=>fact.replace(/^원문 본문은 AI 협력 확대에 관한 내용을 다룬다\./,`발표 제목과 본문은 ${item.company}의 ${topic}을 다룬다.`))];
+      changes.push({kind:'RENAMED_OFFICE_OPENING',before:issue.headline,after:headline,evidence:item.ref});
+      item.issue={...issue,headline,whatHappened,whyItMatters:issue.whyItMatters?text.interpretation:issue.whyItMatters};
+      item.topic=topic;item.eventType=undefined;item.analysis=text.interpretation;item.watch=text.watch;kept.push(item);continue;
     }
     const facts=issue.whatHappened.slice(1);
     if(item.eventType==='launch'&&title&&facts.length&&facts.every(fact=>AVAILABLE.test(fact))&&isRegionalRollout(title)&&!hasAnnounceVerb(title,[])){
@@ -99,7 +109,7 @@ export function correctAIView(input:AIIntelligenceDailyViewModel):AICorrectionRe
   view.industryConnections=view.industryConnections.filter(entry=>!entry.evidenceRefs.some(ref=>dropped.has(ref))).map(entry=>{const item=changed.get(entry.evidenceRefs[0]??'');return item?.analysis?{...entry,explanation:item.analysis}:entry});
   // The watch list was built one entry per item in the same order (evidence-bound articles); otherwise it is generic.
   if(view.whatToWatch.length===input.issues.length)view.whatToWatch=kept.map(item=>({...view.whatToWatch[item.watchIndex]!,headline:`${item.company} ${item.topic}`,
-    ...(item.eventType===undefined&&/관련 소식$/.test(item.topic)?{watchFor:blockedPartnerText(item.topic).watch}:{})}));
+    ...(item.eventType===undefined&&/관련 소식$/.test(item.topic)?{watchFor:blockedPartnerText(item.topic).watch}:{}),...(item.watch?{watchFor:item.watch}:{})}));
   view.sources=view.sources.filter(source=>!dropped.has(source.url));
   // The hero image carries the old title as text; summaries and daily reports read it from the unit (review 6dee069).
   if(view.title!==titleBefore)delete (view as {heroImage?:unknown}).heroImage;
