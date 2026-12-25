@@ -13,7 +13,7 @@ export function classify(i){
  if(i.error)return i.error==='SKIPPED_TIME_BUDGET'?'NOT_MEASURED':'INSPECTION_ERROR';
  if(i.verdict==='PASS')return 'INDEXED';
  const c=String(i.coverageState??''),crawled=typeof i.lastCrawlTime==='string'?Date.parse(i.lastCrawlTime):NaN;
- if(c.includes('리디렉션')||i.pageFetchState==='REDIRECT_ERROR')return Number.isFinite(crawled)&&crawled<Date.parse(RECOVERED_AT)?'STALE_REDIRECT_VERDICT':'REDIRECT_ERROR';
+ if(c==='리디렉션 오류'||i.pageFetchState==='REDIRECT_ERROR')return !Number.isFinite(crawled)?'OTHER':crawled<Date.parse(RECOVERED_AT)?'STALE_REDIRECT_VERDICT':'REDIRECT_ERROR';
  if(c.includes('크롤링됨'))return 'CRAWLED_NOT_INDEXED';
  if(c.includes('발견됨'))return 'DISCOVERED_NOT_CRAWLED';
  if(c.includes('알려지지 않은'))return 'UNKNOWN_TO_GOOGLE';
@@ -30,7 +30,8 @@ export const ACTIONS={
 };
 export function run({input,naver,bing,base,prev}){
  const ix=input?.indexStatus?.state==='PASS'?input.indexStatus:null;
- const rows=[...(ix?.inspections??[]),...(ix?.recrawlSinceFix?.republished?.rows??[]).filter(r=>r.source==='republished')];
+ const sample=ix?.inspections??[],seen=new Set(sample.map(i=>i.url));
+ const rows=[...sample,...(ix?.recrawlSinceFix?.republished?.rows??[]).filter(r=>!seen.has(r.url))];
  const urls=rows.map(i=>({url:i.url,source:i.source,cause:classify(i),coverageState:i.coverageState??null,lastCrawlTime:i.lastCrawlTime??null}));
  const byCause=urls.reduce((a,u)=>{a[u.cause]=(a[u.cause]??0)+1;return a},{});
  const today=metrics({input,naver,bing});
@@ -46,8 +47,8 @@ export function run({input,naver,bing,base,prev}){
   urls,vsBase,vsPrev};
 }
 export function markdown(r,date,baseDate,prevDate){
- return [`# MOTUS 색인 에이전트 ${date}`,'',`- 판정: **${r.effect}** (기준선 ${baseDate} 대비 공통 URL 색인 ${r.commonIndexedDelta??'데이터 미연결'}, 7일 조회 ${r.views7dDelta??'데이터 미연결'})`,
-  `- 재발행 글: ${r.republished?`${r.republished.count}편 중 재발행 뒤 크롤 ${r.republished.crawledAfterRepublish}, 색인 ${r.republished.indexed}`:'데이터 미연결'}`,
+ return [`# MOTUS 색인 에이전트 ${date}`,'',`- 판정: **${r.effect}** (기준선 ${baseDate} 대비 공통 URL 색인 변화 ${r.commonIndexedDelta??'데이터 미연결'})`,`- 참고: 7일 조회 변화 ${r.views7dDelta??'데이터 미연결'}(판정에 쓰지 않음)`,
+  `- 재발행 글(수정 효과): ${r.republished?`${r.republished.count}편 중 재발행 뒤 크롤 ${r.republished.crawledAfterRepublish}, 색인 ${r.republished.indexed}`:'데이터 미연결'}`,
   `- 원인별: ${Object.entries(r.byCause).map(([k,v])=>`${k} ${v}`).join(', ')||'데이터 미연결'}`,'','## 원인별 조치',...Object.entries(r.actions).map(([k,v])=>`- ${k}: ${v}`),
   '',`## 기준선 ${baseDate} 대비`,r.vsBase?table(r.vsBase,baseDate,date):'데이터 미연결','',`## 전날 ${prevDate??'-'} 대비`,r.vsPrev?table(r.vsPrev,prevDate,date):'데이터 미연결',''].join('\n');
 }
