@@ -14,17 +14,17 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:67ceb0113b11e7eedb83383a62c479c03aa708649837f6a1e0c341817a51777a",
+  "articleFingerprint": "sha256:2fffca0c0299c392bfdee580c8c1c3272030d86903bfe3409e2fb8bef9d6a705",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-16T14:44:05.988Z",
-  "expiresAt": "2026-12-16T16:14:05.988Z",
+  "verifiedAt": "2026-12-25T04:50:57.651Z",
+  "expiresAt": "2026-12-25T06:20:57.651Z",
   "sourceAuditIds": [
+    "ai:page:1",
     "ai:page:10",
-    "ai:page:3",
     "ai:page:4",
     "ai:page:5",
     "ai:page:6",
-    "ai:page:9",
+    "ai:page:7",
     "anthropic",
     "aws-news",
     "aws-whats-new",
@@ -58,7 +58,7 @@
     "nvidia-newsroom",
     "openai"
   ],
-  "sourceAuditFingerprint": "sha256:23a5f5631432e931fb4a1b8615696657deb3c6ec10681d78dcda6d96ffb895a9",
+  "sourceAuditFingerprint": "sha256:d643a0e241edf134cb509a47fbe0598b3fc60abbc63694db7ff06f3d8641bf76",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

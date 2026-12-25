@@ -1,14 +1,14 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-16",
   "observedDate": "2026-12-16",
   "category": "AI_INTELLIGENCE",
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "sourceRun": "49754384516",
+  "sourceCommit": "0032ee726e446291a0e98d3e1529f73b07d06859",
+  "previousFingerprint": "sha256:2042be851872a8b6931db1349b7b1fe33a8381596337ccf8fb1654164920c1a6",
+  "fingerprint": "sha256:2fffca0c0299c392bfdee580c8c1c3272030d86903bfe3409e2fb8bef9d6a705",
+  "publishCallCount": 0
 }

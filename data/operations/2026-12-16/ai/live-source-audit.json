@@ -12,7 +12,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -21,7 +21,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -30,7 +30,7 @@
       "url": "https://deepmind.google/blog/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "url": "https://blogs.nvidia.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://nvidianews.nvidia.com/releases.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -57,7 +57,7 @@
       "url": "https://blogs.microsoft.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -66,7 +66,7 @@
       "url": "https://news.microsoft.com/source/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://aws.amazon.com/blogs/aws/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -84,7 +84,7 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -93,7 +93,7 @@
       "url": "https://about.fb.com/news/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -102,17 +102,20 @@
       "url": "https://www.anthropic.com/news",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
       "sourceId": "ai:page:1",
       "category": "AI_INTELLIGENCE",
-      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-      "status": "FAILED",
+      "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+      "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": "AI_PUBLICATION_DATE_MISMATCH"
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null,
+      "observedDate": "2026-12-16",
+      "sourceTimestamp": "2026-12-16T05:16:27.000Z",
+      "dateField": "page.datePublished"
     },
     {
       "sourceId": "ai:page:2",
@@ -120,97 +123,94 @@
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": "AI_REDIRECT_OFF_OFFICIAL_DOMAIN:blog.google"
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": "AI_REDIRECT_OFF_OFFICIAL_DOMAIN"
     },
     {
       "sourceId": "ai:page:3",
       "category": "AI_INTELLIGENCE",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "status": "FAILED",
+      "recordCount": 1,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
+    },
+    {
+      "sourceId": "ai:page:4",
+      "category": "AI_INTELLIGENCE",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "Tue, 15 De",
       "sourceTimestamp": "Tue, 15 Dec 2026 18:00:00 +0000",
       "dateField": "rss.pubDate"
     },
     {
-      "sourceId": "ai:page:4",
+      "sourceId": "ai:page:5",
       "category": "AI_INTELLIGENCE",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "Tue, 15 De",
-      "sourceTimestamp": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "sourceTimestamp": "Tue, 15 Dec 2026 14:37:00 GMT",
       "dateField": "rss.pubDate"
     },
     {
-      "sourceId": "ai:page:5",
+      "sourceId": "ai:page:6",
       "category": "AI_INTELLIGENCE",
       "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-14",
       "sourceTimestamp": "2026-12-14T17:00:57.000Z",
       "dateField": "page.datePublished"
     },
     {
-      "sourceId": "ai:page:6",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://www.anthropic.com/news/risk-report-updates",
-      "status": "PASS",
-      "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null,
-      "observedDate": "2026-12-10",
-      "sourceTimestamp": "2026-12-10T00:00:00.000Z",
-      "dateField": "page.datePublished"
-    },
-    {
       "sourceId": "ai:page:7",
       "category": "AI_INTELLIGENCE",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "status": "FAILED",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": "AI_PUBLICATION_DATE_MISMATCH"
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null,
+      "observedDate": "2026-12-15",
+      "sourceTimestamp": "2026-12-15T00:00:00.000Z",
+      "dateField": "page.datePublished"
     },
     {
       "sourceId": "ai:page:8",
       "category": "AI_INTELLIGENCE",
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": "AI_REDIRECT_OFF_OFFICIAL_DOMAIN:blog.google"
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": "AI_REDIRECT_OFF_OFFICIAL_DOMAIN"
     },
     {
       "sourceId": "ai:page:9",
       "category": "AI_INTELLIGENCE",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "status": "PASS",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "status": "FAILED",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null,
-      "observedDate": "Tue, 15 De",
-      "sourceTimestamp": "Tue, 15 Dec 2026 15:00:00 +0000",
-      "dateField": "rss.pubDate"
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": "AI_PUBLICATION_DATE_MISMATCH"
     },
     {
       "sourceId": "ai:page:10",
       "category": "AI_INTELLIGENCE",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
-      "observedDate": "Mon, 14 De",
-      "sourceTimestamp": "Mon, 14 Dec 2026 18:00:00 GMT",
+      "observedDate": "Tue, 15 De",
+      "sourceTimestamp": "Tue, 15 Dec 2026 17:30:00 +0000",
       "dateField": "rss.pubDate"
     },
     {
@@ -219,70 +219,7 @@
       "url": "https://consensus.hankyung.com/analysis/list?report_type=EC&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:economy",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://m.stock.naver.com/api/research/economy?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 30,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:invest",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://m.stock.naver.com/api/research/invest?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:market",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://m.stock.naver.com/api/research/market?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:industry",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://m.stock.naver.com/api/research/industry?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:naver-research:list:company",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://m.stock.naver.com/api/research/company?page=1&pageSize=60",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:consensus:list:industry",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://consensus.hankyung.com/analysis/list?skinType=industry&report_type=IN&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
-      "status": "PASS",
-      "recordCount": 60,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
-      "error": null
-    },
-    {
-      "sourceId": "deep:consensus:list:company",
-      "category": "AI_INTELLIGENCE",
-      "url": "https://consensus.hankyung.com/analysis/list?skinType=business&report_type=CO&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
-      "status": "PASS",
-      "recordCount": 33,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -291,7 +228,70 @@
       "url": "https://consensus.hankyung.com/analysis/list?skinType=market&report_type=MK&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
       "status": "PASS",
       "recordCount": 58,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:invest",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://m.stock.naver.com/api/research/invest?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:market",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://m.stock.naver.com/api/research/market?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:company",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=business&report_type=CO&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 33,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:consensus:list:industry",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://consensus.hankyung.com/analysis/list?skinType=industry&report_type=IN&sdate=2026-12-09&edate=2026-12-17&now_page=1&pagenum=80",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:economy",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://m.stock.naver.com/api/research/economy?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 30,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:industry",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://m.stock.naver.com/api/research/industry?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
+      "error": null
+    },
+    {
+      "sourceId": "deep:naver-research:list:company",
+      "category": "AI_INTELLIGENCE",
+      "url": "https://m.stock.naver.com/api/research/company?page=1&pageSize=60",
+      "status": "PASS",
+      "recordCount": 60,
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/-/20261216_market_200412000.pdf",
       "status": "PASS",
       "recordCount": 4,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -310,7 +310,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/21/20261216_market_370535000.pdf",
       "status": "FAILED",
       "recordCount": 0,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": "NAVER_RESEARCH_EMPTY"
     },
     {
@@ -319,7 +319,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/18/20261216_market_589141000.pdf",
       "status": "PASS",
       "recordCount": 2,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -329,7 +329,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/18/20261216_market_772141000.pdf",
       "status": "PASS",
       "recordCount": 0,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -339,7 +339,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/21/20261216_market_648391000.pdf",
       "status": "PASS",
       "recordCount": 6,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -349,7 +349,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/64/20261216_market_351931000.pdf",
       "status": "PASS",
       "recordCount": 3,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -359,7 +359,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/63/20261216_market_607573000.pdf",
       "status": "PASS",
       "recordCount": 6,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -369,7 +369,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/61/20261216_market_602680000.pdf",
       "status": "PASS",
       "recordCount": 4,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -379,7 +379,7 @@
       "url": "https://stock.pstatic.net/stock-research/market/58/20261216_market_997851000.pdf",
       "status": "PASS",
       "recordCount": 4,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-16"
     },
@@ -389,7 +389,7 @@
       "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,PLTR&range=5d&interval=1d",
       "status": "PASS",
       "recordCount": 10,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-15"
     },
@@ -399,7 +399,7 @@
       "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654949",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-15"
     },
@@ -409,7 +409,7 @@
       "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654931",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-14"
     },
@@ -419,7 +419,7 @@
       "url": "https://consensus.hankyung.com/analysis/downpdf?report_idx=654930",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2026-12-16T14:44:05.988Z",
+      "collectedAt": "2026-12-16T08:33:51.960Z",
       "error": null,
       "observedDate": "2026-12-14"
     }
