@@ -1,10 +1,10 @@
 # MOTUS 일일 상태 2026-12-25
 
-갱신: 2026-12-25T07:46:19.982Z
+갱신: 2026-12-25T08:04:26.528Z
 
 | 카테고리 | 상태 | 사유 | 글 | 실행 수 | 발행 실행 |
 | --- | --- | --- | --- | --- | --- |
-| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/086.html) | 3 | 예약 06:45 · 247분 지연 |
+| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/086.html) | 4 | 예약 06:45 · 247분 지연 |
 | AI 인텔리전스 | SKIP | AI_VERIFIED_EVENTS_INSUFFICIENT |  | 2 | 미발행 · 첫 예약 06:47 248분 지연 |
 | 국내증시 | SKIP | KOREA_OPERATION_DATE_HOLIDAY |  | 4 | 미발행 · 첫 예약 18:40 431분 지연 |
 
