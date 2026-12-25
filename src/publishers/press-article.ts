@@ -17,6 +17,7 @@ import {quotative} from '../operations/market-narrative.js';
 import {truncatedClause} from '../operations/broker-briefs.js';
 import {RESULTS_TAG,aiRatingTitle} from '../operations/market-deep-sections.js';
 import {WIRE_DATELINE} from '../operations/market-wire.js';
+import {NYSE_EARLY_CLOSES,NYSE_HOLIDAYS} from '../operations/official-schedule.js';
 import {relatedCategoryHubs} from './related-posts.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {assertNoAiTone} from '../quality/ai-tone.js';
@@ -991,6 +992,17 @@ export function usScheduleLine(view:USMarketDailyViewModel):string|null {
   }
   return null;
 }
+// Clark M5 12/25: the 12/24 article did not say the session was the Christmas Eve early close or that the market was shut
+// the next day; the wire states both. Only the NYSE Group calendar in official-schedule is used, never a guess.
+export function usCalendarNote(sessionDate:string):string {
+  const date=sessionDate.slice(0,10),out:string[]=[];
+  const early=NYSE_EARLY_CLOSES.find(([d])=>d===date);
+  if(early)out.push(` 이날은 ${early[1]}이어서 정규장이 평소보다 3시간 이른 오후 1시(현지시간)에 끝났다.`);
+  const next=new Date(`${date}T00:00:00Z`);do next.setUTCDate(next.getUTCDate()+1);while(next.getUTCDay()===0||next.getUTCDay()===6);
+  const nextDate=next.toISOString().slice(0,10),holiday=NYSE_HOLIDAYS.find(([d])=>d===nextDate);
+  if(holiday)out.push(` ${Number(nextDate.slice(8,10))}일(현지시간)은 ${holiday[1]}로 휴장한다.`);
+  return out.join('');
+}
 export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraphs:string[];sectorHead:string|null;sectorParagraphs:string[];rateHead:string|null;rateParagraph:string|null;fxParagraph:string|null;scheduleParagraph:string|null;keyPoints:string[]} {
   const idx=usIndexes(view),movers=usMovers(view),sectors=usSectors(view).slice().sort((a,b)=>b.value-a.value),rate=usRate(view),staleRate=Boolean(rate?.asOf&&rate.asOf!==mdOf(view.issueDate)),quotes=usQuotes(view),streakS=sinceStreak(view),peak=fromPeak(view);
   const day=Number(usSessionDate(view).slice(8,10)),main=idx.filter(item=>item.key!=='russell-2000');
@@ -1019,7 +1031,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     paragraphs.push(`${day}일(현지시간) ${policy?`${usPolicyClause(policy)} `:''}뉴욕증시 ${josa(trio,'이','가')} ${mood}.${causeLead?` ${causeLead}`:''}${leadTail}`);
     const order=['dow-jones','sp500','nasdaq'].map(key=>main.find(item=>item.key===key)).filter((item):item is UsIndex=>Boolean(item));
     const clauses=order.map((item,i)=>`${i===0?`${josa(item.full,'은','는')} 전 거래일보다 `:`${josa(item.full,'은','는')} `}${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${fmt2(item.close)}${i<order.length-1?'에,':'에'}`);
-    paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.`);
+    paragraphs.push(`뉴욕증권거래소(NYSE)에서 ${clauses.join(' ')} 장을 마쳤다.${usCalendarNote(usSessionDate(view))}`);
     const sp=idx.find(item=>item.key==='sp500'),extra:string[]=[];
     if(sp&&streakS&&streakS.days>=2&&streakS.up===(sp.change>=0))extra.push(`S&P 500지수는 ${dayWord(streakS.days)} 연속 ${streakS.up?'올랐':'내렸'}고`);
     if(peak&&peak.gap>=3)extra.push(`${extra.length?'':'S&P 500지수는 '}최근 ${peak.days}거래일 종가 고점(${peak.month}월 ${peak.day}일 ${peak.level})보다 ${peak.gap}% 낮은 수준이다.`);
