@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:6bc78589887929aa86c00a70ec2304132766f03e7860b6f7c44f68ed092a6cb3",
+  "articleFingerprint": "sha256:973cce7935e2fd52e07d5bc24d25fe9a074c1d1e398f9301379daed9ff43e9ee",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-25T01:53:41.134Z",
-  "expiresAt": "2026-12-25T03:23:41.134Z",
+  "verifiedAt": "2026-12-25T03:22:35.227Z",
+  "expiresAt": "2026-12-25T04:52:35.227Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -33,10 +33,11 @@
     "deep:wire:report:www.newsis.com/view/NISX20261225_0003923834",
     "deep:wire:report:www.yna.co.kr/view/AKR20261225004151072",
     "deep:yahoo:most-active",
+    "deep:yahoo:spark:megacaps",
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
-    "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
+    "deep:yahoo:trending:excluded-non-equity:CIBR=ETF,IBIT=ETF,FXAIX=MUTUALFUND",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -55,7 +56,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:2b2f3ea7ecaf187549f090b01c271520577b5b425bd773c1630f1a1d42743e1c",
+  "sourceAuditFingerprint": "sha256:6c504d1e0a2a16fcc29144525dfe7b2af47df149c9f013aa17654f7f5a464619",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
