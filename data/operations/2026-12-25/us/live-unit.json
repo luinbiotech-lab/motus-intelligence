@@ -1,9 +1,2882 @@
 {
-  "schemaVersion": "1.0",
+  "publicationId": "motus-live-2026-12-24:us",
   "category": "US_MARKET",
-  "operationDate": "2026-12-25",
-  "status": "HOLD",
-  "observedDate": null,
-  "reasonCode": "BROKER_MARKET_COMMENTARY_UNAVAILABLE",
-  "unit": null
+  "observedDate": "2026-12-24",
+  "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+  "label": "미국증시",
+  "sourceCount": 14,
+  "itemCount": 4,
+  "readiness": "READY",
+  "readinessReasons": [],
+  "review": {
+    "state": "PENDING",
+    "reviewer": null,
+    "reviewedAt": null,
+    "history": []
+  },
+  "publicationState": "PREVIEW_READY",
+  "draftPostId": null,
+  "publicPostUrl": null,
+  "duplicateCount": 0,
+  "contentFingerprint": "6bc78589887929aa86c00a70ec2304132766f03e7860b6f7c44f68ed092a6cb3",
+  "render": {
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시</title></head><body><article data-product=\"motus-us-market\" data-layout=\"press-article-1\" data-history-status=\"verified\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">3대 지수 동반 상승…나스닥 0.63% 상승</p><p style=\"margin:0\">10년물 금리 5.04%로 상승</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.24 (현지시간) 마감 기준</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">24일(현지시간) 뉴욕증시 3대 지수가 일제히 올랐다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">뉴욕증권거래소(NYSE)에서 다우존스 산업평균지수는 전 거래일보다 0.86% 오른 50,539.15에, S&amp;P 500지수는 0.71% 오른 7,430.93에, 기술주 중심의 나스닥 종합지수는 0.63% 오른 25,187.15에 장을 마쳤다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">S&amp;P 500지수는 이틀 연속 올랐고 최근 63거래일 종가 고점(10월 6일 7,818.93)보다 4.96% 낮은 수준이다. 나스닥지수는 같은 기간 종가 고점(10월 6일 27,599.79)보다 8.74% 낮다. 최근 5거래일 기준으로는 다우지수가 3.20%, S&amp;P 500지수가 3.26%, 나스닥지수가 3.14% 올랐다. 중소형주 중심의 러셀 2000지수는 0.47% 올랐다. 반도체 종목으로 구성된 필라델피아 반도체지수(SOX)는 0.90% 내린 9,743.25에 마감했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">연합뉴스는 &quot;24일(현지시간) 미국 뉴욕증시는 '산타 랠리' 기대감 속에 일제히 상승 마감했다&quot;고 전했다.</p>\n<section data-section=\"us-rates\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">10년물 국채금리 1bp 상승</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 10년물 국채금리는 12월 24일 5.04%로 전 거래일(12월 23일 5.03%)보다 1bp 올랐다. 5거래일 전(12월 17일 4.99%)보다는 5bp 높다. 최근 20거래일 범위(4.84~5.08%)의 상단이다. 이틀 연속 상승이다. 금리 움직임(+1bp)이 크지 않아 이날 지수 등락(나스닥 +0.63%, S&amp;P 500 +0.71%)을 금리로 설명하기는 어렵다. 다음 거래일에는 10년물 금리가 5.25%를 넘어서는지, 5.00% 아래로 내려가는지가 관심사다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">야후 파이낸스에 따르면 달러인덱스(DXY)는 106.06으로 전 거래일보다 0.29% 내렸고, 변동성지수(VIX)는 14.82로 5.48% 내렸다.</p></section>\n<div data-section=\"press-table\"><table style=\"width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums\"><thead><tr><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:left\">지표</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">종가</th><th style=\"padding:9px 6px;border-top:2px solid #1a1a1a;border-bottom:1px solid #e6e6e6;font-weight:500;color:#666;font-size:13px;text-align:right\">등락</th></tr></thead><tbody><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">다우존스</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">50,539.15</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">▲0.86%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">S&amp;P 500</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">7,430.93</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">▲0.71%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">나스닥 종합</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">25,187.15</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">▲0.63%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">러셀 2000</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">2,701.40</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">▲0.47%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">미국 10년물 국채금리</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">5.04%</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#d22\">▲1bp</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">VIX (변동성지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">14.82</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">-5.48%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">DXY (달러인덱스)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">106.06</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">-0.29%</td></tr><tr><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left\">SOX (필라델피아 반도체지수)</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right\">9,743.25</td><td style=\"padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:#1a5fd1\">-0.90%</td></tr></tbody></table><p style=\"font-size:12.5px;color:#888;margin:0 0 24px\">자료: 야후 파이낸스·세인트루이스 연방준비은행(FRED)·미국 재무부. 12월 24일(현지시간) 종가.</p></div>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.6% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대</a><a href=\"https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/search/label/%EB%AF%B8%EA%B5%AD%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">미국증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EA%B5%AD%EB%82%B4%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">국내증시</a> · <a href=\"https://motusnova.blogspot.com/search/label/AI%20%EC%9D%B8%ED%85%94%EB%A6%AC%EC%A0%84%EC%8A%A4\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">AI 인텔리전스</a> · <a href=\"https://motusnova.blogspot.com/search/label/%EC%A3%BC%EA%B0%84%20%EC%A6%9D%EC%8B%9C\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">주간 증시</a> · <a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 야후 파이낸스·세인트루이스 연방준비은행(FRED)·미국 재무부 시세와 증권사 보고서, 언론 보도를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 14건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/%5EGSPC/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 S&amp;P 500</a></li><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/%5EIXIC/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 Nasdaq</a></li><li style=\"margin:4px 0\"><a href=\"https://fred.stlouisfed.org/series/DJIA\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 세인트루이스 연은(FRED) Dow Jones</a></li><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/%5ERUT/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 Russell 2000</a></li><li style=\"margin:4px 0\"><a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">미국 재무부 10년물 국채금리</a></li><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/%5EVIX/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 VIX (변동성지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/%5ESOX/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 SOX (필라델피아 반도체지수)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.nyse.com/trade/hours-calendars\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">NYSE 공식 거래일 캘린더</a></li><li style=\"margin:4px 0\"><a href=\"https://finance.yahoo.com/quote/DX-Y.NYB/history/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">야후 파이낸스 DXY</a></li><li style=\"margin:4px 0\"><a href=\"https://www.yna.co.kr/view/AKR20261225004151072\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">연합뉴스 「뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합)」 (2026-12-25)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.newsis.com/view/NISX20261225_0003923834\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">뉴시스 「뉴욕증시, 미중 무역 휴전 연장에 상승 마감…'산타랠리' 기대감」 (2026-12-25)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">CNBC Investing 시황 기사 (2026-12-23)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-24/japan-stock-foreign-inflows-set-for-13-year-high-in-2026\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-24)</a></li><li style=\"margin:4px 0\"><a href=\"https://www.bloomberg.com/news/articles/2026-12-24/em-stocks-currencies-gain-as-us-china-trade-truce-extended\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">Bloomberg Markets 시황 기사 (2026-12-24)</a></li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style=\"margin:10px 0 0;font-size:13px;color:#56657a\">RSS 리더를 쓴다면 <a href=\"https://motusnova.blogspot.com/feeds/posts/default\" target=\"_blank\" rel=\"noopener\" style=\"color:#56657a;text-decoration:underline\">MOTUS RSS 주소</a>를 추가해 새 기사를 받아 볼 수 있다.</p></div></article></body></html>",
+    "renderedSections": [
+      "press-head",
+      "lead",
+      "sectors",
+      "rates",
+      "indexes",
+      "related",
+      "sources"
+    ],
+    "label": "미국증시"
+  },
+  "viewModel": {
+    "publicationId": "motus-live-2026-12-24:us",
+    "issueDate": "2026-12-24",
+    "issueNumber": 20261224,
+    "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+    "subtitle": "증권가 분석과 투자자 관심 종목으로 읽는 미국 정규장 마감",
+    "category": "US_MARKET",
+    "canonicalLabel": "U.S. Market",
+    "displayLabel": "미국증시 (U.S. Market)",
+    "marketSummary": "24일(현지시간) 뉴욕증시에서 S&P 500 7,430.93(0.71% 상승), 나스닥 25,187.15(0.63% 상승), 다우존스 50,539.15(0.86% 상승)로 장을 마쳤다.",
+    "marketHistory": {
+      "asOf": "2026-12-24",
+      "sessionCount": 63,
+      "series": [
+        {
+          "key": "sp500",
+          "label": "S&P 500",
+          "dates": [
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "closes": [
+            7683.68994140625,
+            7670.83984375,
+            7651.5400390625,
+            7666.4501953125,
+            7722.72021484375,
+            7773.9501953125,
+            7818.93017578125,
+            7801.77001953125,
+            7765.35986328125,
+            7811.5400390625,
+            7807.240234375,
+            7805.4501953125,
+            7718.93994140625,
+            7744.06005859375,
+            7659.43994140625,
+            7690.72998046875,
+            7712.56982421875,
+            7757.169921875,
+            7663.43017578125,
+            7623.68017578125,
+            7676.77001953125,
+            7722.60009765625,
+            7743.97998046875,
+            7720.39013671875,
+            7580.06982421875,
+            7541.39990234375,
+            7568.919921875,
+            7688.6201171875,
+            7353.72998046875,
+            7376.85986328125,
+            7549.93994140625,
+            7520.93017578125,
+            7619.3798828125,
+            7592.39990234375,
+            7561.669921875,
+            7416.58984375,
+            7340.52978515625,
+            7323.6298828125,
+            7175.830078125,
+            6910.39013671875,
+            7237.169921875,
+            7201.08984375,
+            7182.77978515625,
+            7297.490234375,
+            7344.72998046875,
+            7404.2001953125,
+            7401.259765625,
+            7405.97998046875,
+            7297.06982421875,
+            7222.5400390625,
+            7257.080078125,
+            7258.06982421875,
+            7046.56982421875,
+            7066.169921875,
+            6984.580078125,
+            6893.4599609375,
+            6974.080078125,
+            7196.60009765625,
+            7301.330078125,
+            7349.16015625,
+            7318.06982421875,
+            7378.43994140625,
+            7430.93017578125
+          ],
+          "latestClose": 7430.93017578125,
+          "latestChangePct": 0.7114001711992785,
+          "sourceLabel": "Yahoo Finance",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+          "provenance": [
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-02",
+              "inputDate": "2026-12-02",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-03",
+              "inputDate": "2026-12-03",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-04",
+              "inputDate": "2026-12-04",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-07",
+              "inputDate": "2026-12-07",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-08",
+              "inputDate": "2026-12-08",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-09",
+              "inputDate": "2026-12-09",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-10",
+              "inputDate": "2026-12-10",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-11",
+              "inputDate": "2026-12-11",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-14",
+              "inputDate": "2026-12-14",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-15",
+              "inputDate": "2026-12-15",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-16",
+              "inputDate": "2026-12-16",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-17",
+              "inputDate": "2026-12-17",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-18",
+              "inputDate": "2026-12-18",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-21",
+              "inputDate": "2026-12-21",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-22",
+              "inputDate": "2026-12-22",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-23",
+              "inputDate": "2026-12-23",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-24",
+              "inputDate": "2026-12-24",
+              "field": "close",
+              "sourceId": "YAHOO:^GSPC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            }
+          ]
+        },
+        {
+          "key": "nasdaq",
+          "label": "Nasdaq",
+          "dates": [
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "closes": [
+            26820.380859375,
+            26797.5390625,
+            26861.060546875,
+            26871.599609375,
+            27190.859375,
+            27477.310546875,
+            27599.7890625,
+            27538.689453125,
+            27193.33984375,
+            27366.169921875,
+            27245.900390625,
+            27204.380859375,
+            26692.869140625,
+            26713.029296875,
+            26140.029296875,
+            26430.890625,
+            26424.8203125,
+            26702.859375,
+            26008.859375,
+            25955.33984375,
+            26169.380859375,
+            26477.810546875,
+            26549.849609375,
+            26184.720703125,
+            25437,
+            25164.310546875,
+            25372.009765625,
+            25736.509765625,
+            24315,
+            24579.4296875,
+            25253.140625,
+            25065.869140625,
+            25466.189453125,
+            25366.08984375,
+            25136.26953125,
+            24509.759765625,
+            24328.380859375,
+            24429.880859375,
+            23879.19921875,
+            22617.73046875,
+            24089.560546875,
+            23733.5390625,
+            23585.80078125,
+            24129.5,
+            24479.2109375,
+            24800.05078125,
+            24689.009765625,
+            24773.01953125,
+            24186.779296875,
+            23826.0390625,
+            24026.109375,
+            24063.380859375,
+            23334.33984375,
+            23587.9609375,
+            23308.75,
+            23106.4296875,
+            23448.5,
+            24420.1796875,
+            24888.1796875,
+            25017.279296875,
+            24745.98046875,
+            25028.9609375,
+            25187.150390625
+          ],
+          "latestClose": 25187.150390625,
+          "latestChangePct": 0.6320256502857471,
+          "sourceLabel": "Yahoo Finance",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+          "provenance": [
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-02",
+              "inputDate": "2026-12-02",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-03",
+              "inputDate": "2026-12-03",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-04",
+              "inputDate": "2026-12-04",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-07",
+              "inputDate": "2026-12-07",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-08",
+              "inputDate": "2026-12-08",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-09",
+              "inputDate": "2026-12-09",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-10",
+              "inputDate": "2026-12-10",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-11",
+              "inputDate": "2026-12-11",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-14",
+              "inputDate": "2026-12-14",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-15",
+              "inputDate": "2026-12-15",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-16",
+              "inputDate": "2026-12-16",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-17",
+              "inputDate": "2026-12-17",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-18",
+              "inputDate": "2026-12-18",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-21",
+              "inputDate": "2026-12-21",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-22",
+              "inputDate": "2026-12-22",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-23",
+              "inputDate": "2026-12-23",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-24",
+              "inputDate": "2026-12-24",
+              "field": "close",
+              "sourceId": "YAHOO:^IXIC",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            }
+          ]
+        },
+        {
+          "key": "dow-jones",
+          "label": "Dow Jones",
+          "dates": [
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "closes": [
+            51481.51,
+            51349.92,
+            50906.05,
+            50926.56,
+            51176.96,
+            51267.9,
+            51521.28,
+            51179.87,
+            51231.64,
+            51654.95,
+            51850.55,
+            51670.1,
+            51621.48,
+            52177.69,
+            52002.41,
+            51966.03,
+            52495.88,
+            52856.09,
+            52867.98,
+            52215.16,
+            52361.58,
+            52377.57,
+            52475.1,
+            52342.56,
+            51770.31,
+            51983.98,
+            51786.72,
+            53356.12,
+            51523.06,
+            51285.73,
+            52389.75,
+            52231.89,
+            52486.49,
+            52297.09,
+            52347.55,
+            51608.17,
+            50759.42,
+            50198.17,
+            49097.06,
+            48147.33,
+            49595.31,
+            50018.7,
+            50182.95,
+            50774.94,
+            50823.73,
+            50935.33,
+            51257.32,
+            51156.87,
+            50760.79,
+            50420.61,
+            50738.8,
+            50735.17,
+            49148.59,
+            48993.88,
+            48499.55,
+            47713.51,
+            47916.42,
+            48973.79,
+            49574.63,
+            49799.83,
+            49781.23,
+            50106.46,
+            50539.15
+          ],
+          "latestClose": 50539.15,
+          "latestChangePct": 0.863541347762349,
+          "sourceLabel": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+          "provenance": [
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-02",
+              "inputDate": "2026-12-02",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-03",
+              "inputDate": "2026-12-03",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-04",
+              "inputDate": "2026-12-04",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-07",
+              "inputDate": "2026-12-07",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-08",
+              "inputDate": "2026-12-08",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-09",
+              "inputDate": "2026-12-09",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-10",
+              "inputDate": "2026-12-10",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-11",
+              "inputDate": "2026-12-11",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-14",
+              "inputDate": "2026-12-14",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-15",
+              "inputDate": "2026-12-15",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-16",
+              "inputDate": "2026-12-16",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-17",
+              "inputDate": "2026-12-17",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-18",
+              "inputDate": "2026-12-18",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-21",
+              "inputDate": "2026-12-21",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-22",
+              "inputDate": "2026-12-22",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-23",
+              "inputDate": "2026-12-23",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-24",
+              "inputDate": "2026-12-24",
+              "field": "close",
+              "sourceId": "FRED:DJIA",
+              "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+              "collectionMode": "API"
+            }
+          ]
+        },
+        {
+          "key": "russell-2000",
+          "label": "Russell 2000",
+          "dates": [
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "closes": [
+            2817.909912109375,
+            2807.919921875,
+            2796.860107421875,
+            2806.6298828125,
+            2832.89990234375,
+            2847.139892578125,
+            2830.300048828125,
+            2793.199951171875,
+            2794.1298828125,
+            2806.97998046875,
+            2794.47998046875,
+            2783.3701171875,
+            2729.530029296875,
+            2767.27001953125,
+            2721.3701171875,
+            2728.300048828125,
+            2773.419921875,
+            2781.02001953125,
+            2784.030029296875,
+            2775.89990234375,
+            2786.419921875,
+            2818.8701171875,
+            2830.510009765625,
+            2859.219970703125,
+            2811.840087890625,
+            2805.8798828125,
+            2812.449951171875,
+            2856.949951171875,
+            2729.889892578125,
+            2754.110107421875,
+            2840.81005859375,
+            2821.3798828125,
+            2846.260009765625,
+            2799.06005859375,
+            2790.489990234375,
+            2742.93994140625,
+            2701.8701171875,
+            2714.31005859375,
+            2655.110107421875,
+            2581.7900390625,
+            2669.659912109375,
+            2684.93994140625,
+            2704.06005859375,
+            2750.300048828125,
+            2751.260009765625,
+            2766.06005859375,
+            2781.239990234375,
+            2778.699951171875,
+            2772.909912109375,
+            2725.260009765625,
+            2716.489990234375,
+            2734.860107421875,
+            2653.030029296875,
+            2646.159912109375,
+            2620.580078125,
+            2585.550048828125,
+            2606.77001953125,
+            2667.860107421875,
+            2687.169921875,
+            2695.659912109375,
+            2676.8701171875,
+            2688.780029296875,
+            2701.396728515625
+          ],
+          "latestClose": 2701.396728515625,
+          "latestChangePct": 0.46923508361705996,
+          "sourceLabel": "Yahoo Finance",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+          "provenance": [
+            {
+              "date": "2026-09-28",
+              "inputDate": "2026-09-28",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-29",
+              "inputDate": "2026-09-29",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-09-30",
+              "inputDate": "2026-09-30",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-01",
+              "inputDate": "2026-10-01",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-02",
+              "inputDate": "2026-10-02",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-05",
+              "inputDate": "2026-10-05",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-06",
+              "inputDate": "2026-10-06",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-07",
+              "inputDate": "2026-10-07",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-08",
+              "inputDate": "2026-10-08",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-09",
+              "inputDate": "2026-10-09",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-12",
+              "inputDate": "2026-10-12",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-13",
+              "inputDate": "2026-10-13",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-14",
+              "inputDate": "2026-10-14",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-15",
+              "inputDate": "2026-10-15",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-16",
+              "inputDate": "2026-10-16",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-19",
+              "inputDate": "2026-10-19",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-20",
+              "inputDate": "2026-10-20",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-21",
+              "inputDate": "2026-10-21",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-22",
+              "inputDate": "2026-10-22",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-23",
+              "inputDate": "2026-10-23",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-26",
+              "inputDate": "2026-10-26",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-27",
+              "inputDate": "2026-10-27",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-28",
+              "inputDate": "2026-10-28",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-29",
+              "inputDate": "2026-10-29",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-10-30",
+              "inputDate": "2026-10-30",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-02",
+              "inputDate": "2026-11-02",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-03",
+              "inputDate": "2026-11-03",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-04",
+              "inputDate": "2026-11-04",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-05",
+              "inputDate": "2026-11-05",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-06",
+              "inputDate": "2026-11-06",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-09",
+              "inputDate": "2026-11-09",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-10",
+              "inputDate": "2026-11-10",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-11",
+              "inputDate": "2026-11-11",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-12",
+              "inputDate": "2026-11-12",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-13",
+              "inputDate": "2026-11-13",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-16",
+              "inputDate": "2026-11-16",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-17",
+              "inputDate": "2026-11-17",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-18",
+              "inputDate": "2026-11-18",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-19",
+              "inputDate": "2026-11-19",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-20",
+              "inputDate": "2026-11-20",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-23",
+              "inputDate": "2026-11-23",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-24",
+              "inputDate": "2026-11-24",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-25",
+              "inputDate": "2026-11-25",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-27",
+              "inputDate": "2026-11-27",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-11-30",
+              "inputDate": "2026-11-30",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-01",
+              "inputDate": "2026-12-01",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-02",
+              "inputDate": "2026-12-02",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-03",
+              "inputDate": "2026-12-03",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-04",
+              "inputDate": "2026-12-04",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-07",
+              "inputDate": "2026-12-07",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-08",
+              "inputDate": "2026-12-08",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-09",
+              "inputDate": "2026-12-09",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-10",
+              "inputDate": "2026-12-10",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-11",
+              "inputDate": "2026-12-11",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-14",
+              "inputDate": "2026-12-14",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-15",
+              "inputDate": "2026-12-15",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-16",
+              "inputDate": "2026-12-16",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-17",
+              "inputDate": "2026-12-17",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-18",
+              "inputDate": "2026-12-18",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-21",
+              "inputDate": "2026-12-21",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-22",
+              "inputDate": "2026-12-22",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-23",
+              "inputDate": "2026-12-23",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            },
+            {
+              "date": "2026-12-24",
+              "inputDate": "2026-12-24",
+              "field": "close",
+              "sourceId": "YAHOO:^RUT",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+              "collectionMode": "API"
+            }
+          ]
+        }
+      ]
+    },
+    "deepSections": [
+      {
+        "key": "us-causes",
+        "placement": "early",
+        "role": "news",
+        "title": "상승·하락 요인",
+        "intro": "",
+        "paragraphs": [
+          {
+            "text": "연합뉴스는 “24일(현지시간) 미국 뉴욕증시는 '산타 랠리' 기대감 속에 일제히 상승 마감했다”고 전했다.",
+            "source": {
+              "label": "연합뉴스 「뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합)」 (12월 25일)",
+              "url": "https://www.yna.co.kr/view/AKR20261225004151072",
+              "kind": "article"
+            }
+          },
+          {
+            "text": "뉴시스는 “미국과 중국이 무역 전쟁 휴전을 6개월 연장하기로 합의한 점이 투자 심리를 자극했고, 이에 따라 산타랠리에 대한 기대감도 커졌다”고 전했다.",
+            "source": {
+              "label": "뉴시스 「뉴욕증시, 미중 무역 휴전 연장에 상승 마감…'산타랠리' 기대감」 (12월 25일)",
+              "url": "https://www.newsis.com/view/NISX20261225_0003923834",
+              "kind": "article"
+            }
+          }
+        ]
+      },
+      {
+        "key": "us-risks",
+        "placement": "risks",
+        "role": "watch",
+        "title": "위험 요인과 다음 확인 지표",
+        "paragraphs": [
+          {
+            "text": "다음 정규장에서는 미국 10년물 금리 방향과 함께, 증권가가 경계한 요인이 지수와 업종 흐름에 반영될지가 관심사다.",
+            "basis": "watch"
+          }
+        ]
+      },
+      {
+        "key": "us-rates-comment",
+        "placement": "early",
+        "role": "analysis",
+        "title": "금리 해설",
+        "paragraphs": [
+          {
+            "text": "미국 10년물 국채금리는 12월 24일 5.04%로 전 거래일(12월 23일 5.03%)보다 1bp 올랐다. 5거래일 전(12월 17일 4.99%)과 비교하면 +5bp이다. 최근 20거래일 범위 4.84%~5.08%에서 상단이다. 2거래일 연속 상승이다."
+          },
+          {
+            "text": "금리 움직임(+1bp)이 크지 않아 이날 지수 등락(나스닥 +0.63%, S&P 500 +0.71%)을 금리로 설명하기는 어렵다.",
+            "basis": "inference"
+          },
+          {
+            "basis": "watch",
+            "text": "다음 거래일에는 10년물 금리가 5.25%를 넘어서는지, 5.00% 아래로 내려가는지가 관심사다."
+          }
+        ]
+      }
+    ],
+    "supportingMetrics": [
+      {
+        "label": "U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
+        "value": "5.04%",
+        "change": "+1bp",
+        "direction": "UP"
+      },
+      {
+        "label": "VIX (변동성지수)",
+        "value": "14.82",
+        "change": "-5.48%",
+        "direction": "DOWN"
+      },
+      {
+        "label": "DXY (달러인덱스)",
+        "value": "106.06",
+        "change": "-0.29%",
+        "direction": "DOWN"
+      },
+      {
+        "label": "SOX (필라델피아 반도체지수)",
+        "value": "9,743.25",
+        "change": "-0.90%",
+        "direction": "DOWN"
+      }
+    ],
+    "marketCommentary": [],
+    "sectorsCompanies": [],
+    "wallStreetResearch": [],
+    "marketResearch": [
+      {
+        "publisher": "CNBC Investing",
+        "headline": "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
+        "url": "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html",
+        "publishedAt": "2026-12-23T16:22:33.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://www.cnbc.com/id/15839069/device/rss/rss.html"
+      },
+      {
+        "publisher": "Bloomberg Markets",
+        "headline": "Japan Stock Foreign Inflows Set for 13-Year High in 2026",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-24/japan-stock-foreign-inflows-set-for-13-year-high-in-2026",
+        "publishedAt": "2026-12-24T23:31:33.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+      },
+      {
+        "publisher": "Bloomberg Markets",
+        "headline": "EM Stocks, Currencies Gain as US-China Trade Truce Extended",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-24/em-stocks-currencies-gain-as-us-china-trade-truce-extended",
+        "publishedAt": "2026-12-24T10:31:09.000Z",
+        "kind": "FINANCIAL_MEDIA",
+        "sourceFeed": "https://feeds.bloomberg.com/markets/news.rss"
+      }
+    ],
+    "checkpoints": [
+      {
+        "headline": "다음 정규장 확인사항",
+        "watchFor": "미국 10년물 금리가 주요 지수 방향을 확인하는지 점검",
+        "validityHorizon": "NEXT_SESSION"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Yahoo Finance S&P 500",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "Yahoo Finance Nasdaq",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "FRED Dow Jones",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-05-06",
+        "publisher": "Federal Reserve Bank of St. Louis"
+      },
+      {
+        "label": "Yahoo Finance Russell 2000",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "U.S. Treasury U.S. 10Y Treasury Yield (미국 10년물 국채금리)",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+        "publisher": "U.S. Department of the Treasury"
+      },
+      {
+        "label": "Yahoo Finance VIX (변동성지수)",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "Yahoo Finance SOX (필라델피아 반도체지수)",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "NYSE 공식 거래일 캘린더",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "publisher": "New York Stock Exchange"
+      },
+      {
+        "label": "Yahoo Finance DXY",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1772330021&period2=1798250021&interval=1d",
+        "publisher": "Yahoo Finance"
+      },
+      {
+        "label": "연합뉴스 「뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합)」 (2026-12-25)",
+        "url": "https://www.yna.co.kr/view/AKR20261225004151072",
+        "publisher": "연합뉴스",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "뉴시스 「뉴욕증시, 미중 무역 휴전 연장에 상승 마감…'산타랠리' 기대감」 (2026-12-25)",
+        "url": "https://www.newsis.com/view/NISX20261225_0003923834",
+        "publisher": "뉴시스",
+        "role": "SUPPLEMENTARY"
+      },
+      {
+        "label": "CNBC Investing 공개 시장기사 (2026-12-23)",
+        "url": "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html",
+        "publisher": "CNBC Investing"
+      },
+      {
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-24)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-24/japan-stock-foreign-inflows-set-for-13-year-high-in-2026",
+        "publisher": "Bloomberg Markets"
+      },
+      {
+        "label": "Bloomberg Markets 공개 시장기사 (2026-12-24)",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-24/em-stocks-currencies-gain-as-us-china-trade-truce-extended",
+        "publisher": "Bloomberg Markets"
+      }
+    ],
+    "narrative": {
+      "facts": [
+        "S&P 500은 7,430.93으로 마감해 전 거래일보다 0.71% 상승했다. 최근 5거래일 기준으로는 3.26% 상승, 20거래일 기준으로는 3.45% 상승했다. 최근 63거래일 종가 고점(7,818.93, 2026-10-06)보다 4.96% 낮다.",
+        "나스닥 종합지수는 25,187.15로 마감해 전 거래일보다 0.63% 상승했다. 최근 5거래일 기준으로는 3.14% 상승, 20거래일 기준으로는 6.79% 상승했다. 최근 63거래일 종가 고점(27,599.79, 2026-10-06)보다 8.74% 낮다.",
+        "다우존스 산업평균지수는 50,539.15로 마감해 전 거래일보다 0.86% 상승했다. 최근 5거래일 기준으로는 3.20% 상승, 20거래일 기준으로는 0.71% 상승했다. 최근 63거래일 종가 고점(53,356.12, 2026-11-04)보다 5.28% 낮다.",
+        "러셀 2000은 2,701.40으로 마감해 전 거래일보다 0.47% 상승했다. 최근 5거래일 기준으로는 1.26% 상승, 20거래일 기준으로는 0.10% 하락했다. 최근 63거래일 종가 고점(2,859.22, 2026-10-29)보다 5.52% 낮다.",
+        "미국 10년물 국채금리는 5.04%로 직전 관측치보다 1bp 올랐다."
+      ],
+      "analysis": [
+        "S&P 500은 2거래일 연속 상승했다.",
+        "같은 날 미국 10년물 국채금리는 1bp 올랐고 S&P 500은 0.71% 상승했다.",
+        "금리가 올랐는데도 주가가 올라, 금리 부담보다 다른 호재가 더 크게 작용한 것으로 풀이된다.",
+        "연합뉴스는 “24일(현지시간) 미국 뉴욕증시는 '산타 랠리' 기대감 속에 일제히 상승 마감했다”고 분석했다.",
+        "다음 정규장에서는 10년물 금리 방향이 관건이다."
+      ]
+    },
+    "relatedPosts": [
+      {
+        "title": "12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.6% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+        "label": "국내증시",
+        "published": "2026-12-24"
+      },
+      {
+        "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
+        "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+        "label": "AI 인텔리전스",
+        "published": "2026-12-24"
+      },
+      {
+        "title": "주간 증시 전망(12/21~12/25)｜미국 PCE 물가·GDP 주목…지난주 나스닥 5.5% 상승·코스피 1.7% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+        "label": "주간 증시",
+        "published": "2026-12-20"
+      },
+      {
+        "title": "12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
+        "label": "미국증시",
+        "published": "2026-12-23"
+      },
+      {
+        "title": "12월 7일 코스피 마감, 0.34% 내려 5,223.94…검색 1위 삼성전자 1.8% 하락",
+        "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+        "label": "국내증시",
+        "published": "2026-12-07"
+      },
+      {
+        "title": "11월 23일 코스피 마감, 3.31% 급락 4,708.54…검색 1위 삼성전자 2.8% 하락",
+        "url": "https://motusnova.blogspot.com/2026/11/11-23-331-470854-1-28.html",
+        "label": "국내증시",
+        "published": "2026-11-23"
+      }
+    ],
+    "heroImage": {
+      "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-25/us/hero-4853514bdc9a.png",
+      "alt": "미국증시 2026년 12월 24일: 다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }
