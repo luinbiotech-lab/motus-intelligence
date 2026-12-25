@@ -20,6 +20,7 @@ import {fetchWithTransientRetry} from './http-retry.js';
 import {buildKoreaMarketNarrative,buildUSMarketNarrative,formatLevel,moveText,numberWithEul,type KoreaIndexHistory} from './market-narrative.js';
 import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate} from './market-calendar.js';
 import {loadNextSchedule} from './next-schedule.js';
+import {KRX_HOLIDAY_SOURCE,koreaHolidayNotice} from './official-schedule.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
 import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
@@ -280,6 +281,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    view.relatedPosts=await this.recentPosts('국내증시',view.issueDate);
    // Benchmark batch 2 (12/19): the evening close ends with the dated releases before the next Korean close (next-schedule.ts).
    if(evening)attachNextSchedule(view,audit,process.cwd(),at,slotDate+'T15:30:00+09:00');
+   if(evening)attachHolidayNotice(view,audit,at);
    await attachChartImages(view.deepSections,{category:'korea',issueDate:view.issueDate,storeDate:slotDate});
    const hero=await prepareHeroImage({category:'korea',issueDate:view.issueDate,storeDate:slotDate,title:view.title,...heroChart((view.deepSections??[]).find(item=>item.bars?.length))});if(hero)view.heroImage=hero;
    return {...ready(view,renderKoreaEditorialArticle(view),observedDate,audit,at,crossVerification),searchContext};
@@ -357,6 +359,16 @@ export function attachNextSchedule(view:KoreaMarketDailyViewModel,audit:Internal
  view.nextSchedule=schedule.items;
  if(!view.sources.some(item=>item.url===FF_CALENDAR_PAGE))view.sources.push({...source('Forex Factory 경제 일정',FF_CALENDAR_PAGE,'Forex Factory'),role:'SUPPLEMENTARY'});
  audit.push({sourceId:'calendar:forexfactory:weekly',category:'KOREA_MARKET',url:FF_CALENDAR_PAGE,status:'PASS',recordCount:schedule.items.length,collectedAt:schedule.collectedAt??at,error:null,referenceDate:schedule.week,dateField:'weekly.evidence.collectedAt',detail:`data/weekly/${schedule.week}/evidence.json`});
+}
+/**
+ * MO-55: the evening close says when the next weekday is a KRX holiday ('12월 25일(금)은 성탄절로 국내 증시가 휴장하며, 다음
+ * 거래일은 12월 28일(월)이다.'). The KRX holiday page is listed with its own PASS audit row, as the calendar source above.
+ */
+export function attachHolidayNotice(view:KoreaMarketDailyViewModel,audit:InternalSourceAuditEntry[],at:string):void {
+ const date=view.sessionDate??view.issueDate,notice=koreaHolidayNotice(date);if(!notice)return;
+ view.nextSessionNotice=notice;
+ if(!view.sources.some(item=>item.url===KRX_HOLIDAY_SOURCE.url))view.sources.push({...source(KRX_HOLIDAY_SOURCE.label,KRX_HOLIDAY_SOURCE.url,'한국거래소'),role:'SUPPLEMENTARY'});
+ audit.push({sourceId:'calendar:krx:holidays',category:'KOREA_MARKET',url:KRX_HOLIDAY_SOURCE.url,status:'PASS',recordCount:1,collectedAt:at,error:null,referenceDate:nextSessionDate('KOREA',date),dateField:'market-calendar.KOREA_HOLIDAYS',detail:'src/operations/market-calendar.ts'});
 }
 function ready(view:AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,render:DailyMasterRenderResult,observedDate:string,audit:InternalSourceAuditEntry[],at:string,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{const contentFingerprint=createHash('sha256').update(render.html).digest('hex'),unit:SplitPublicationUnit={publicationId:view.publicationId,category:view.category,observedDate,title:view.title,label:render.label,sourceCount:view.sources.length,itemCount:view.category==='AI_INTELLIGENCE'?view.issues.length:view.category==='US_MARKET'?view.marketHistory.series.length:view.indexMetrics.length+view.investorFlows.length+view.sectors.length+view.movers.length,readiness:'READY',readinessReasons:[],review:{state:'PENDING',reviewer:null,reviewedAt:null,history:[]},publicationState:'PREVIEW_READY',draftPostId:null,publicPostUrl:null,duplicateCount:0,contentFingerprint,render,viewModel:view};return {payload:{schemaVersion:'1.0',session:{state:'COMPLETED',observedDate,completedAt:at},unit},audit,crossVerification,state:'LIVE_READY',reason:null}}
 function hold(audit:InternalSourceAuditEntry[],error:unknown,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{return {payload:null,audit,crossVerification,state:'HOLD',reason:message(error)}}

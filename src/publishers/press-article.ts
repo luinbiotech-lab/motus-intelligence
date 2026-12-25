@@ -536,7 +536,8 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   const foreign=flow.find(item=>/외국인/.test(item.actor));
   // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
   // schedule collected by the weekly article (12/19); without one the article ends on the facts.
-  const closing:string|null=scheduleClosing(view.nextSchedule);
+  // MO-55: a KRX holiday before the next session is said first, then the dated releases.
+  const closing:string|null=[view.nextSessionNotice??null,scheduleClosing(view.nextSchedule)].filter(Boolean).join(' ')||null;
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
   return {dek:dek.slice(0,2),paragraphs,sessionHead,sessionParagraph,sessionRows,stockHead,stockParagraphs,capHead:caps?.head??null,capParagraph:caps?.text??null,fxHead,fxParagraph,closing,keyPoints};

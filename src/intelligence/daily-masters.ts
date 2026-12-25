@@ -81,6 +81,8 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   narrative?:{facts:string[];analysis:string[]};
   /** Dated high-impact releases between this article and the next Korean close (operations/next-schedule.ts). */
   nextSchedule?:{at:string;label:string}[];
+  /** KRX holiday before the next Korean session, evening close only (official-schedule.ts koreaHolidayNotice, MO-55). */
+  nextSessionNotice?:string;
 }
 export interface DailyMasterSplit { ai:AIIntelligenceDailyViewModel;us:USMarketDailyViewModel;korea:KoreaMarketDailyViewModel }
 export interface DailyMasterRenderResult { html:string;renderedSections:string[];label:string }

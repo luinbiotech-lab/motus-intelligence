@@ -9,7 +9,8 @@
  * A week outside the covered range is reported as NOT covered (never guessed): the caller writes a FAILED audit row
  * so the gap is visible in evidence.json, and the table is simply missing those rows.
  */
-import {KRX_SOURCE,koreaHolidayCoverage,koreaMarketHolidays} from './market-calendar.js';
+import {josa} from './ai-generic-synthesis.js';
+import {KRX_SOURCE,koreaHolidayCoverage,koreaMarketHolidays,nextSessionDate} from './market-calendar.js';
 
 /** BOK 금통위 통화정책방향 결정회의 dates (KST calendar dates). */
 export const BOK_MPC_SOURCE={label:'한국은행 통화정책방향 결정회의 일정',url:'https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755'};
@@ -127,3 +128,35 @@ export function officialSchedule(from:string,to:string):OfficialSchedule {
 function nextMonth(month:string):string {const y=Number(month.slice(0,4)),m=Number(month.slice(5,7));return m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,'0')}`}
 function nextDay(date:string):string {return new Date(Date.parse(`${date}T00:00:00Z`)+86400000).toISOString().slice(0,10)}
 function prevDay(date:string):string {return new Date(Date.parse(`${date}T00:00:00Z`)-86400000).toISOString().slice(0,10)}
+
+const longKstDay=(date:string)=>{const d=new Date(`${date}T00:00:00Z`);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WEEKDAY[d.getUTCDay()]})`};
+/** '로' after a vowel or ㄹ (성탄절로, 설 연휴로), '으로' after any other final consonant. */
+const ro=(word:string)=>{const code=word.charCodeAt(word.length-1)-0xac00;if(code<0||code>11171)return word+'로';const jong=code%28;return word+(jong===0||jong===8?'로':'으로')};
+/**
+ * MO-55 (traffic analysis #97, 12/25): the 12/24 Korea close said nothing about the 12/25 holiday, while the top
+ * '코스피 마감' post opened with '성탄절 휴장 하루 전'. When the next Korean session is not the next weekday, the evening
+ * close says which weekdays the market is shut and when it reopens. The dates are market-calendar.ts KOREA_HOLIDAYS (the
+ * list the daily runs already SKIP on); a reason is printed only when KRX_HOLIDAY_NAMES gives one for every closed day.
+ * Returns null when nothing is closed before the next session, or when the calendar year is not verified.
+ */
+export function koreaHolidayNotice(sessionDate:string):string|null {
+  let next:string;
+  try{next=nextSessionDate('KOREA',sessionDate)}catch{return null}
+  const coverage=koreaHolidayCoverage(),holidays=new Set(koreaMarketHolidays());
+  const closed:string[]=[];
+  for(let date=nextDay(sessionDate);date<next;date=nextDay(date)){
+    const weekday=new Date(`${date}T00:00:00Z`).getUTCDay();
+    if(weekday===0||weekday===6)continue;
+    if(!inRange(date,coverage)||!holidays.has(date))return null;
+    closed.push(date);
+  }
+  if(!closed.length)return null;
+  const names=closed.map(date=>KRX_HOLIDAY_NAMES[date]??null),known=names.every(Boolean)?[...new Set(names as string[])].map(name=>name==='연말 휴장'?'연말 휴장일':name):[];
+  // '2월 8일(월)·9일(화)', and a run of three or more as '9월 14일(화)~16일(목)'; the month is said again only when it changes.
+  const tail=(date:string,prev:string)=>date.slice(0,7)===prev.slice(0,7)?longKstDay(date).replace(/^\d+월 /,''):longKstDay(date);
+  const consecutive=closed.every((date,index)=>index===0||date===nextDay(closed[index-1]!));
+  const days=closed.length>=3&&consecutive?`${longKstDay(closed[0]!)}~${tail(closed.at(-1)!,closed[0]!)}`:closed.map((date,index)=>index===0?longKstDay(date):tail(date,closed[index-1]!)).join('·');
+  const subject=closed.length===1?josa(days,'은','는'):'';
+  const reason=known.length?`${ro(known.join('·'))} `:'';
+  return closed.length===1?`${subject} ${reason}국내 증시가 휴장하며, 다음 거래일은 ${longKstDay(next)}이다.`:`국내 증시는 ${days} ${reason}휴장하며, 다음 거래일은 ${longKstDay(next)}이다.`;
+}
