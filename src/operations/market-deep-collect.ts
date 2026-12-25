@@ -3,7 +3,7 @@ import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
 import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
-import {koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
+import {KR_SHARP,koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -197,17 +197,22 @@ export function koreaTitleCause(lines:string[],change:number|null,printedQuote:s
   // Re-review 059698f: the printed quote itself must not ease, concede or move the cause abroad ('관세 우려 완화에도…').
   if(KOREA_CAUSE_REJECT.test(printedQuote))return null;
   const clause=printedQuote.slice(0,index).replace(/\s+/g,'');
-  const pct=String.raw`(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?`;
+  // MO-111 review of f98df18: the KOSPI size and move word are captured inside the shape, so a stock's size earlier in the
+  // line ('삼성전자 0.6% 하락…') is never read as the index's.
+  const pct=String.raw`(?<pct>(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?)`;
   for(const raw of lines){
     const text=raw.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
     if(!text||KOREA_CAUSE_REJECT.test(text))continue;
     for(const [topic,label] of KOREA_CAUSE_TOPICS){
       if(!clause.includes(label.replace(/\s+/g,'')))continue;
-      const head=String.raw`${KOREA_CAUSE_BEFORE}(?:${topic})${KOREA_CAUSE_LINK} (${noun})`;
-      const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?:${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
-      const b=new RegExp(String.raw`^코스피,? ${pct}(?:${move})(?: 마감)?(?=…)${head}$`,'i');
-      const m=text.match(a)??text.match(b);
-      if(m&&koreaPctFits(text,change))return `${label} ${m[1]}`;
+      const head=String.raw`${KOREA_CAUSE_BEFORE}(?:${topic})${KOREA_CAUSE_LINK} (?<noun>${noun})`;
+      const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?<move>${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
+      const b=new RegExp(String.raw`^코스피,? ${pct}(?<move>${move})(?: 마감)?(?=…)${head}$`,'i');
+      const g=(text.match(a)??text.match(b))?.groups;if(!g)continue;
+      const size=g.pct!.trim();
+      // A stated size must fit the close; under 1%, '급락·급등' needs one (MO-111).
+      if(size?!koreaPctFits(size,change):Math.abs(change)<1&&KR_SHARP.test(g.move!))continue;
+      return `${label} ${g.noun}`;
     }
   }
   return null;
@@ -287,6 +292,7 @@ const US_EVENT_UP=String.raw`(?:(${US_RATED} 신용 ?등급 ?상향)|${US_EVENT_
 // A group of US stocks that fell (rose) with the index, between the cause and the index: '…우려에 반도체주 급락, 나스닥 …'.
 const US_GROUP=String.raw`(?:반도체주|반도체 ?업종|반도체 ?종목|칩주|기술주|대형 ?기술주|빅테크|성장주|AI ?관련주|AI주)`;
 const US_DOWN_WORD=/하락|급락|약세|반락/;
+const US_SHARP=/급락|급등/;
 /** '반도체 수출 규제' → '반도체 수출규제', 'AI버블' → 'AI 버블': one spelling per topic in the title. */
 function usCauseLabel(raw:string):string {
   return raw.replace(/\s+/g,' ').replace(/수출 (통제|규제)/,'수출$1').replace(/신용 등급/,'신용등급').replace(/등급(강등|상향)/,'등급 $1').replace(/^칩 ?/,'반도체 ').replace(/AI(버블|거품)/,'AI $1').replace(/금리(인상|인하)/,'금리 $1').replace(/관세(부과|인상|확대|발표|인하|유예)/,'관세 $1').replace(/(통제|규제)(법안?)? ?(강화|확대|통과|발표|시행)/,'$1$2 $3').trim();
@@ -320,6 +326,7 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
   if(changes.length!==3)return null;
   const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
   if(!down&&!up)return null;
+  const small=Math.max(...changes.map(Math.abs))<1;
   const noun=down?'우려|경계감|부담|공포|불안|악재|충격|쇼크':'기대감|기대|훈풍|호재|안도감';
   const link=String.raw`(?:에|으로|로|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
   const eventLink=String.raw`(?:(?:까지|도) (?:겹치며|겹치면서|더해지며|더해지면서)|에|으로|로)`;
@@ -352,6 +359,9 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     if(a&&(down?US_UP_TOPIC:US_DOWN_TOPIC).test(a[1]!))continue;
     const move=tail.exec(rest.trim());if(!move)continue;
     if(down!==US_DOWN_WORD.test(move[4]!)||(group&&down!==US_DOWN_WORD.test(groupMove!)))continue;
+    // MO-111 review of f98df18: when no index moved 1%, '급락·급등' fits only with a stated index size (checked below); a
+    // stock group's sharp move carries no size of its own, so it is refused on such a day.
+    if(small&&((group&&US_SHARP.test(groupMove!))||(US_SHARP.test(move[4]!)&&!move[1])))continue;
     if(!usPctFits(index,move[1]?move:null,changes,names))continue;
     return a?`${usCauseLabel(a[1]!)} ${a[2]}`:usCauseLabel(b![1]??b![2]!);
   }

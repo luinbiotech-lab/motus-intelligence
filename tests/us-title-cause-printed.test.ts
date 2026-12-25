@@ -119,9 +119,9 @@ test('negative probes: easing, recap, forecast, another market, wrong direction,
   for(const line of ['엔비디아 신용등급 강등에 3대 지수 상승','반도체 수출통제 우려에 반도체주 급락, 나스닥 1%대 상승','연준 금리 인하에 3대 지수 상승할 듯'])assert.equal(usTitleCause([line],U,NAMES),null,line);
   // A named index with a percentage and no names to check it against: no cause (fail closed).
   assert.equal(usTitleCause(['美 반도체 수출통제 우려에 반도체주 급락, 나스닥 2%대 하락'],D),null);
-  // Mixed days never get a cause. MO-111: a small same-direction day takes the same anchored line (SK states no size);
-  // tests/us-mo111-small-move-title.test.ts covers the small-day cases.
-  assert.equal(usTitleCause([SK],[-0.4,-0.6,-0.1],NAMES),'엔비디아 신용등급 강등');
+  // Mixed days never get a cause. MO-111: a small same-direction day may (tests/us-mo111-small-move-title.test.ts), but
+  // not this line: '반도체주 급락' is a sharp move with no size on a day no index moved 1%.
+  assert.equal(usTitleCause([SK],[-0.4,-0.6,-0.1],NAMES),null);
   assert.equal(usTitleCause([SK],[-0.42,-1.08,0.04],NAMES),null);
   assert.equal(usTitleCause([SK],[0.42,1.08,0.04],NAMES),null);
 });

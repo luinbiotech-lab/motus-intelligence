@@ -219,9 +219,15 @@ export function koreaCauseShape(body:string,change:number):boolean {
   if(!/(?:에|며|면서|으로|로|여파|영향|속|가)\s/.test(body.slice(0,m.index)+' '))return false;
   const tail=body.slice(m.index+m[0].length).trim();
   if(!(change<0?KR_TAIL_DOWN:KR_TAIL_UP).test(tail))return false;
+  // MO-111 review of f98df18: under 1%, a sharp-move word (급락·급등·덮쳤다·끌어내렸다) needs a stated size that fits.
+  if(Math.abs(change)<1&&KR_SHARP.test(tail)&&!KR_SIZE.test(tail))return false;
   return koreaPctFits(tail,change);
 }
-/** The first size the text states ('2% 넘게', '1%대', '3% 가까이', '0.4%') fits the measured KOSPI change; no size: true. */
+/** Sharp-move wording that a sub-1% day may carry only with a stated, fitting size (MO-111). */
+export const KR_SHARP=/급락|급등|덮쳤다|끌어내렸다/;
+const KR_SIZE=/[\d.,]+%/;
+/** The first size the text states ('2% 넘게', '1%대', '3% 가까이', '0.4%') fits the measured KOSPI change; no size: true.
+ * Pass only the KOSPI part of a line (the tail after the index word, or the size captured in a title shape). */
 export function koreaPctFits(text:string,change:number):boolean {
   const pct=text.match(/([\d.,]+)% ?(대|넘게|가량|안팎|이상|가까이)?/);if(!pct)return true;
   const p=Number((pct[1]??'').replace(/,/g,'')),a=Math.abs(change),q=pct[2];

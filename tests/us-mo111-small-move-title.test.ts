@@ -40,8 +40,24 @@ test('a printed anchored cause line titles a small same-direction day', () => {
   const title=usCloseTitle(view,P1221);
   assert.equal(title,'12월 21일 뉴욕증시 마감, 금리 인하 기대감에 3대 지수 상승…포드 5.4% 급등');
   assert.ok(title.length<=65);
-  // The SK event line (MOT-110) on a small down day with no stated size.
-  assert.equal(usTitleCause(['엔비디아 신용등급 강등까지 겹치며 반도체주 급락, 3대 지수 5거래일 만에 하락'],[-0.4,-0.6,-0.1],NAMES),'엔비디아 신용등급 강등');
+  // The MOT-110 event shape on a small down day, with plain move words.
+  assert.equal(usTitleCause(['엔비디아 신용등급 강등까지 겹치며 반도체주 하락, 3대 지수 5거래일 만에 하락'],[-0.4,-0.6,-0.1],NAMES),'엔비디아 신용등급 강등');
+});
+
+test('review of f98df18: under 1%, sharp-move wording needs a stated size that fits', () => {
+  // Probe from the review: '급락' with no size on a 0.1% day.
+  assert.equal(usTitleCause(['미국 관세 부과에 3대 지수 급락'],[-0.05,-0.1,-0.02],NAMES),null);
+  assert.equal(usTitleCause(['미국 관세 부과에 3대 지수 하락'],[-0.05,-0.1,-0.02],NAMES),'관세 부과');
+  assert.equal(usTitleCause(['연준 금리 인하 기대감에 3대 지수 급등'],C1221,NAMES),null);
+  // A stated size that fits the measured closes makes the sharp word a fact; one that does not fit never passes.
+  assert.equal(usTitleCause(['미국 관세 부과에 나스닥 0.9% 급락'],[-0.5,-0.9,-0.3],NAMES),'관세 부과');
+  assert.equal(usTitleCause(['미국 관세 부과에 나스닥 2% 급락'],[-0.5,-0.9,-0.3],NAMES),null);
+  // A stock group's sharp move has no size of its own: refused on a small day, kept on a 1%+ day.
+  const SK='엔비디아 신용등급 강등까지 겹치며 반도체주 급락, 3대 지수 5거래일 만에 하락';
+  assert.equal(usTitleCause([SK],[-0.4,-0.6,-0.1],NAMES),null);
+  assert.equal(usTitleCause([SK],[-0.42,-1.08,-0.04],NAMES),'엔비디아 신용등급 강등');
+  // A 1%+ day keeps the old rule: '급락' with no size is accepted.
+  assert.equal(usTitleCause(['미국 관세 부과에 3대 지수 급락'],[-1.2,-1.5,-1.1],NAMES),'관세 부과');
 });
 
 test('small day: no cause when the line is not printed or any rule fails', () => {

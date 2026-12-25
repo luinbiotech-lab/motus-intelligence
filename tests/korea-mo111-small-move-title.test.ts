@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {koreaTitle,koreaTitleCause,koreaTitleHead} from '../src/operations/market-deep-collect.js';
-import {koreaCauseLine,koreaPressText,printedKoreaCauseQuote} from '../src/publishers/press-article.js';
+import {koreaCauseLine,koreaCauseShape,koreaPressText,printedKoreaCauseQuote} from '../src/publishers/press-article.js';
 import type {ArticleDeepSection,KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 
 // The 12/24 close as published: KOSPI +0.44% to 5,246.43.
@@ -66,4 +66,31 @@ test('small day: no cause without evidence the body prints, or when any rule fai
   // A flat day (보합) has no direction: no cause.
   assert.equal(koreaTitleCause(['금리 인하 기대감에 코스피가 상승했다'],0.001,'금리 인하 기대감에 코스피가 상승했다'),null);
   assert.equal(koreaTitleCause(['금리 인하 기대감에 코스피가 상승했다'],null,'금리 인하 기대감에 코스피가 상승했다'),null);
+});
+
+test('review of f98df18: under 1%, 급락·급등·덮쳤다·끌어내렸다 need a stated size that fits', () => {
+  // Probe from the review.
+  assert.equal(koreaTitleCause(['관세 우려에 코스피가 급락했다'],-0.1,'관세 우려에 코스피가 급락했다'),null);
+  assert.equal(koreaTitleCause(['관세 우려에 코스피가 하락했다'],-0.1,'관세 우려에 코스피가 하락했다'),'관세 우려');
+  for(const body of ['관세 우려에 코스피가 급락했다','관세 우려가 코스피를 덮쳤다','관세 우려가 코스피를 끌어내렸다'])
+    assert.equal(koreaCauseShape(body,-0.6),false,body);
+  assert.equal(koreaCauseShape('금리 인하 기대감에 코스피가 급등했다',0.6),false);
+  // With a stated size that fits, the sharp word is the wire's own measured wording; a size that does not fit never passes.
+  assert.equal(koreaCauseShape('관세 우려에 코스피가 0.9% 급락했다',-0.9),true);
+  assert.equal(koreaTitleCause(['관세 우려에 코스피가 0.9% 급락했다'],-0.9,'관세 우려에 코스피가 0.9% 급락했다'),'관세 우려');
+  assert.equal(koreaTitleCause(['관세 우려에 코스피가 2% 급락했다'],-0.9,'관세 우려에 코스피가 하락했다'),null);
+  // A headline's sharp word with no size is refused under 1% even when the printed quote is plain.
+  assert.equal(koreaTitleCause(['코스피, 급락 마감…관세 우려'],-0.6,'관세 우려에 코스피가 하락했다'),null);
+  // A 1%+ day keeps the old rule.
+  assert.equal(koreaCauseShape('관세 우려에 코스피가 급락했다',-2.1),true);
+  assert.equal(koreaTitleCause(['관세 우려에 코스피가 급락했다'],-2.1,'관세 우려에 코스피가 급락했다'),'관세 우려');
+});
+
+test('review of f98df18: the KOSPI size is the one inside the matched shape, not the first % in the line', () => {
+  // Probe from the review: the stock's 0.6% fits -0.6, but the index part says '2% 넘게'.
+  assert.equal(koreaTitleCause(['삼성전자 0.6% 하락…관세 우려에 코스피 2% 넘게 하락'],-0.6,'관세 우려에 코스피가 하락했다'),null);
+  // And the other way round: a stock's size that does not fit must not hide a KOSPI size that does.
+  assert.equal(koreaTitleCause(['삼성전자 3% 하락…관세 우려에 코스피 0.6% 하락'],-0.6,'관세 우려에 코스피가 하락했다'),'관세 우려');
+  assert.equal(koreaTitleCause(['코스피, 2%대 하락 마감…관세 우려'],-0.6,'관세 우려에 코스피가 하락했다'),null);
+  assert.equal(koreaTitleCause(['코스피, 0.6% 하락 마감…관세 우려'],-0.6,'관세 우려에 코스피가 하락했다'),'관세 우려');
 });
