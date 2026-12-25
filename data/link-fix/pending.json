@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-25T09:10:18.981Z",
+  "updatedAt": "2026-12-25T09:50:18.186Z",
   "item": {
-    "postId": "2188309426968650667",
-    "url": "https://motusnova.blogspot.com/2026/11/11-26-029-471121-1-05.html",
-    "title": "11월 26일 코스피 마감, 0.29% 올라 4,711.21…검색 1위 삼성전자 0.5% 상승",
+    "postId": "3004021850924482110",
+    "url": "https://motusnova.blogspot.com/2026/11/ai-ai.html",
+    "title": "오픈AI의 AI 연구 성과 공개, 제품으로 이어질 시점",
     "labels": [
-      "국내증시"
+      "AI 인텔리전스"
     ],
-    "originalSha256": "sha256:cfca1d860d2b153bb2beeb6aef9df5703e2b60621874406ba74fb254c7064eeb",
-    "proposedSha256": "sha256:4a0a395461419519f684fda48703cd5c9fbf512a5266779c85cddfb98bbba9df",
-    "plannedAt": "2026-12-25T09:10:18.980Z",
-    "plannedAttemptId": "51760661360/1",
-    "rawBefore": 14,
-    "mapped": 2,
-    "plain": 12,
-    "hangul": 2128,
+    "originalSha256": "sha256:477865aad90885a39edfe0c3bf4b220211fb287a8e00a05beb152e7bf3a89596",
+    "proposedSha256": "sha256:abe0f4b37ea37eb2eb3c0c09325ddc345c7872e6947ddff34df3627c7bd10e3e",
+    "plannedAt": "2026-12-25T09:50:18.185Z",
+    "plannedAttemptId": "51765766054/1",
+    "rawBefore": 1,
+    "mapped": 0,
+    "plain": 1,
+    "hangul": 1846,
     "images": 1
   }
 }
