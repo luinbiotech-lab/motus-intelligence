@@ -1,14 +1,14 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-11",
-  "observedDate": null,
+  "observedDate": "2026-12-10",
   "category": "KOREA_MARKET",
-  "state": "SKIP",
-  "reasonCode": "KOREA_MORNING_EDITION_RETIRED",
-  "verification": "FAILED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "state": "LIVE_READY",
+  "reasonCode": null,
+  "verification": "VERIFIED",
+  "sourceRun": "48502205597",
+  "sourceCommit": "9a8a66897bb23b45f83433846e80864db36d2405",
+  "previousFingerprint": "sha256:454c0d719ecd55054632ff6378215455daa9d8015aba41f8d4685db8df13cc97",
+  "fingerprint": "sha256:21d1da903db450cad41390288c372b472ccd3f71691f9cc935c210d2b53d9aaa",
+  "publishCallCount": 0
 }
