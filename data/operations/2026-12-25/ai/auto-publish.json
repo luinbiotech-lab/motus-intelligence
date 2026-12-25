@@ -1,21 +1,79 @@
 {
-  "state": "HOLD",
   "gate": {
-    "state": "HOLD",
-    "reasons": [
-      "verification is not VERIFIED",
-      "unresolved verification conflict",
-      "provenance validation failed"
-    ],
-    "approval": null,
-    "checkedAt": "2026-12-25T11:58:58.867Z"
+    "state": "AUTO_PUBLISH_READY",
+    "reasons": [],
+    "approval": "AUTO_POLICY_APPROVAL",
+    "checkedAt": "2026-12-25T12:13:48.126Z"
   },
-  "reasonCodes": [
-    "verification is not VERIFIED",
-    "unresolved verification conflict",
-    "provenance validation failed"
+  "searchRegistration": {
+    "publicationId": "motus-live-2026-12-25:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+    "registeredAt": "2026-12-25T21:13:53+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-25:ai",
+      "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  },
+  "libraryRegistration": {
+    "idempotencyKey": "library:motus-live-2026-12-25:ai|https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html"
+  },
+  "weeklyFeed": {
+    "idempotencyKey": "weekly:motus-live-2026-12-25:ai"
+  },
+  "pdfCandidate": {
+    "idempotencyKey": "pdf:motus-live-2026-12-25:ai:sha256:d5fa9d08186cb13f48e0a471b4c987024f795c95f69fa40e96fe7f7d456eff82",
+    "visibility": "PRIVATE"
+  },
+  "audit": [
+    {
+      "at": "2026-12-25T12:13:48.126Z",
+      "event": "AUTO_PUBLISH_STATIC_GATE",
+      "detail": "AUTO_PUBLISH_READY"
+    },
+    {
+      "at": "2026-12-25T12:13:48.126Z",
+      "event": "REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-25T12:13:48.126Z",
+      "event": "FINAL_REMOTE_DUPLICATE_CHECK",
+      "detail": "PASS"
+    },
+    {
+      "at": "2026-12-25T12:13:48.126Z",
+      "event": "PUBLIC_PAGE_RATE_LIMITED",
+      "detail": "HTTP 429; Blogger API published readback and content verification passed"
+    },
+    {
+      "at": "2026-12-25T21:13:53+09:00",
+      "event": "PUBLISHED",
+      "detail": "AUTO_POLICY_APPROVAL"
+    }
   ],
-  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed",
-  "insertCallCount": 0,
-  "publishCallCount": 0
+  "state": "PUBLISHED",
+  "draftPostId": "1523179760475694504",
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+  "publishedAt": "2026-12-25T21:13:53+09:00",
+  "insertCallCount": 1,
+  "publishCallCount": 1,
+  "error": null
 }

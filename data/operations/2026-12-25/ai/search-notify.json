@@ -1,0 +1,20 @@
+{
+ "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+ "at": "2026-12-25T12:13:57.176Z",
+ "websub": [
+  {
+   "feed": "https://motusnova.blogspot.com/feeds/posts/default",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "feed": "https://motusnova.blogspot.com/atom.xml",
+   "status": 204,
+   "ok": true
+  }
+ ],
+ "bing": {
+  "state": "SUBMITTED",
+  "status": 200
+ }
+}

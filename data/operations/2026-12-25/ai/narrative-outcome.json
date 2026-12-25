@@ -1,15 +1,15 @@
 {
   "schema": "motus.ai-narrative-outcome/1",
   "mode": "SHADOW",
-  "bundleHash": "cc9d9db9143b9e6a",
-  "status": "VALID",
-  "reason": null,
+  "bundleHash": "ce6cd34e4572649b",
+  "status": "REJECTED",
+  "reason": "NARRATIVE_INVALID:ENTITY",
   "attempts": 2,
-  "errors": [],
+  "errors": [
+    "ENTITY:key3:ai",
+    "ENTITY:s3p1:ai"
+  ],
   "model": "claude-sonnet-5-5",
-  "durationMs": 32408,
-  "editorialQuality": {
-    "pass": true,
-    "reasons": []
-  }
+  "durationMs": 35054,
+  "editorialQuality": null
 }
