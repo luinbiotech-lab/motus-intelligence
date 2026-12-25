@@ -3,6 +3,8 @@ name: MOTUS Feature Post
 # Owner 2026-12-25 ("연말은 새해 띠와 연말연시 관련 내용으로 기사 발행해"): one-off feature articles from
 # content/features/<slug>/ (checked manuscript + post.json). Dispatch only. Without execute=true nothing is sent to
 # Blogger; with it the CLI publishes the slug once (same title + '증시 특집' label already live = SKIP).
+# A feature whose post.json names a `builder` (e.g. 2026-annual-market-scorecard) is built in the run from closes fetched
+# in the run; execute=false then shows the figures and uploads the built body for review, and missing data is a HOLD.
 on:
   workflow_dispatch:
     inputs:
@@ -47,9 +49,19 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          # Optional: KRX Open API cross-check of the previous year's last KOSPI/KOSDAQ close (built features only).
+          KRX_AUTH_KEY: ${{ secrets.KRX_AUTH_KEY }}
         run: |
           set -euo pipefail
           [[ "$SLUG" =~ ^[a-z0-9-]{3,60}$ ]] || { echo '::error::slug must be lowercase letters, digits and dashes'; exit 1; }
           flags=(--slug "$SLUG")
           if [[ "$EXECUTE" == "true" ]]; then export MOTUS_LIVE_PUBLISH_ENABLED=true; flags+=(--execute); else export MOTUS_LIVE_PUBLISH_ENABLED=false; fi
           node dist/src/motus-feature-cli.js "${flags[@]}"
+      - name: Upload built feature body
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motus-feature-${{ inputs.slug }}-${{ github.run_id }}
+          path: data/features/
+          if-no-files-found: ignore
+          retention-days: 30

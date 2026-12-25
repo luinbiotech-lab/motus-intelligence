@@ -4,6 +4,9 @@
  * Without --execute (or without MOTUS_LIVE_PUBLISH_ENABLED=true) nothing is sent to Blogger. A post with the same title
  * and the feature label that is already live is never duplicated; an earlier draft of it is reused.
  * Runs from .github/workflows/motus-feature-post.yml (workflow_dispatch only).
+ * A feature with post.json `builder` is built in the run from fetched data (feature-builders.ts), only inside its
+ * notBefore/notAfter window; the built body is written to data/features/<slug>/body.built.html for review (the
+ * workflow uploads it) and a HOLD from the builder publishes nothing.
  */
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -11,6 +14,8 @@ import {existsSync} from 'node:fs';
 import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {FEATURE_LABEL,FEATURE_ROOT,featureProblems,loadFeature} from './operations/feature-post.js';
+import {buildFeatureHtml} from './operations/feature-builders.js';
+import {mkdir} from 'node:fs/promises';
 import {heroCardHtml,renderHeroPng,validHeroPng} from './publishers/hero-card.js';
 import {GoogleBloggerApiAdapter,isPublicBloggerPostUrl,type BloggerPublishingConfig} from './services/blogger.js';
 
@@ -26,12 +31,21 @@ if(args.includes('--render-hero')){
   await writeFile(join(FEATURE_ROOT,slug,'hero.png'),bytes!);done({state:'HERO_RENDERED',bytes:bytes!.length});
 }
 const heroImage=existsSync(join(FEATURE_ROOT,slug,'hero.png'));
+let built:Record<string,unknown>|null=null;
+if(post.builder){
+  // Window first: a built feature fetches nothing before notBefore or after notAfter.
+  if(post.notBefore&&Date.now()<Date.parse(post.notBefore))done({state:'HOLD',reasons:['BEFORE_NOT_BEFORE'],notBefore:post.notBefore,publishCallCount:0},1);
+  if(post.notAfter&&Date.now()>Date.parse(post.notAfter))done({state:'HOLD',reasons:['AFTER_NOT_AFTER'],notAfter:post.notAfter,publishCallCount:0},1);
+  const result=await buildFeatureHtml(post,new Date().toISOString());
+  if(result.state==='HOLD')done({state:'HOLD',reasons:result.reasons,audit:result.audit,publishCallCount:0},1);
+  else{post.html=result.html;built=result.summary;const dir=join('data','features',slug);await mkdir(dir,{recursive:true});await writeFile(join(dir,'body.built.html'),result.html,'utf8');await writeFile(join(dir,'build.json'),JSON.stringify({...result.summary,audit:result.audit},null,2),'utf8')}
+}
 const problems=featureProblems(post,{heroRequired:process.env.MOTUS_HERO_IMAGE!=='off',heroOnDisk:heroImage});
 if(problems.length)done({state:'HOLD',reasons:problems,publishCallCount:0},1);
 if(post.notBefore&&Date.now()<Date.parse(post.notBefore))done({state:'HOLD',reasons:['BEFORE_NOT_BEFORE'],notBefore:post.notBefore,publishCallCount:0},1);
 // Future-tense manuscripts go stale: past notAfter the feature is held instead of published late.
 if(post.notAfter&&Date.now()>Date.parse(post.notAfter))done({state:'HOLD',reasons:['AFTER_NOT_AFTER'],notAfter:post.notAfter,publishCallCount:0},1);
-if(!execute)done({state:'SIMULATED',title:post.title,labels:post.labels,chars:post.html.length,publishCallCount:0});
+if(!execute)done({state:'SIMULATED',title:post.title,labels:post.labels,chars:post.html.length,...(built?{built}:{}),publishCallCount:0});
 const raw=JSON.parse(await readFile(resolve('config/publishing.json'),'utf8')) as {blogger:BloggerPublishingConfig};
 const config={...raw.blogger,blogId:(process.env.BLOGGER_BLOG_ID??'').trim(),credentialAvailable:true,publishAsDraft:true};
 const google=new GoogleBloggerApiAdapter();
@@ -44,5 +58,5 @@ try{
   const result=await google.publishDraftPost(postId,config),after=await google.readPost(postId,config);
   if(after.status!=='PUBLISHED'||!isPublicBloggerPostUrl(after.url)||after.url!==result.publicPostUrl||after.title!==post.title)throw new Error('readback after publish does not match (status, permalink or title)');
   if(!after.content.includes(`data-feature="${post.slug}"`))throw new Error('stored content is missing the feature marker');
-  done({state:'PUBLISHED',postId,publicPostUrl:after.url,title:post.title,publishCallCount:1});
+  done({state:'PUBLISHED',postId,publicPostUrl:after.url,title:post.title,...(built?{built}:{}),publishCallCount:1});
 }catch(error){done({state:'FAILED',reason:error instanceof Error?error.message:String(error)},1)}
