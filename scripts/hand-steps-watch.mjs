@@ -1,7 +1,8 @@
 // 2026-12-26 (루치오 "불필요한 중간단계를 없애"): the owner's one-time browser steps on our three Blogger blogs (theme
 // loader block, Naver/Bing/Google verification meta tags) used to need a second hand-off — someone had to say "태그 들어감"
 // before Bing verify was run. This watcher reads the public home pages itself, records which steps are visibly done, and
-// runs Bing VerifySite only when the msvalidate.01 tag in the live page equals the code Bing issued for that site.
+// asks Bing VerifySite when the live msvalidate.01 tag equals the code Bing issued, or when our runner cannot read the
+// page (Bing reads it itself; the answer, not our guess, decides VERIFIED).
 // Read-only towards the blogs. Never prints the API key. Missing evidence stays NOT_SEEN, never "done".
 // Usage: BING_WEBMASTER_API_KEY=… node scripts/hand-steps-watch.mjs [outDir]
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -56,7 +57,9 @@ export async function watch({ key, fetch = globalThis.fetch, now = new Date() } 
         const code = s.metaTag ? /content="([^"]+)"/.exec(s.metaTag)[1] : null;
         if (!s.added) r.bing = 'NOT_ADDED';
         else if (s.verified) r.bing = 'VERIFIED';
-        else if (code && r._ms.length === 1 && r._ms[0] === code) r.bing = (await bingRun('verify', site, { key, fetch })).state; // the only write
+        // the only write. Bing reads the page itself, so when our runner cannot (Blogger answers GitHub runners 429,
+        // 12/26 first run) we still ask Bing; when we can read it, we ask only if the live tag equals the issued code.
+        else if (r.themeLoader === 'NOT_TESTED' || (code && r._ms.length === 1 && r._ms[0] === code)) r.bing = (await bingRun('verify', site, { key, fetch })).state;
         else r.bing = r._ms.length ? 'TAG_MISMATCH' : 'WAITING_FOR_TAG';
       } catch (e) { r.bing = typeof e.code === 'string' ? e.code : (e.name || 'BING_ERROR'); }
     }
