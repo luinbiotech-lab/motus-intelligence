@@ -2,7 +2,7 @@
 // 1개로 색인 안 된 글의 원인 찾기): Google Lighthouse (GoogleChrome/lighthouse, Apache-2.0, pinned) SEO audits on indexed vs
 // crawled-not-indexed posts from today's index-agent.json. A technical audit that fails only on the not-indexed group points
 // at a fixable page cause; the same result on both groups rules page technique out and leaves content quality.
-// Read-only towards the blog. Usage: node scripts/seo-audit.mjs <data/traffic dir> <date> [perGroup=4]
+// Blogger/analytics requests are blocked so the audit's Chrome loads are not counted as page views (12/26). Read-only towards the blog. Usage: node scripts/seo-audit.mjs <data/traffic dir> <date> [perGroup=4]
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -32,7 +32,7 @@ export function compareGroups(results){
 }
 function audit(url){
  const out=join(mkdtempSync(join(tmpdir(),'lh-')),'r.json');
- execFileSync('npx',['--yes',LIGHTHOUSE,url,'--only-categories=seo','--output=json',`--output-path=${out}`,'--quiet',`--chrome-flags=--headless=new --no-sandbox ${process.env.LH_CHROME_FLAGS??''}`.trim()],{stdio:'ignore',timeout:50_000});
+ execFileSync('npx',['--yes',LIGHTHOUSE,url,'--only-categories=seo','--output=json',`--output-path=${out}`,'--quiet','--blocked-url-patterns=*://www.blogger.com/*','--blocked-url-patterns=*://*.blogger.com/*','--blocked-url-patterns=*://www.google-analytics.com/*','--blocked-url-patterns=*://www.googletagmanager.com/*',`--chrome-flags=--headless=new --no-sandbox ${process.env.LH_CHROME_FLAGS??''}`.trim()],{stdio:'ignore',timeout:50_000});
  const r=JSON.parse(readFileSync(out,'utf8'));
  return {score:r.categories.seo.score,failures:failures(r),finalUrl:r.finalDisplayedUrl};
 }
