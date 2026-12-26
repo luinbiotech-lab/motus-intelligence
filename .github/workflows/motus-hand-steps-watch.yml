@@ -1,0 +1,73 @@
+name: MOTUS hand-steps watch (theme loader, verification tags, Bing verify)
+
+# 2026-12-26 루치오 "불필요한 중간단계를 없애": nobody has to report "태그 들어감" any more. Every 6 hours this reads the
+# three blog home pages (public, read-only), records which one-time theme steps are visible, and asks Bing to verify a
+# site only when the live msvalidate.01 tag equals the code Bing issued (scripts/hand-steps-watch.mjs). Public repo, so
+# hosted minutes cost nothing. Result: ops-data data/hand-steps/<KST date>.json and latest.json.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: motus-hand-steps-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Read the blogs and verify Bing when the tag is live
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/hand-steps-watch.mjs out | tee -a "$GITHUB_STEP_SUMMARY"
+          # the artifact is readable in a public repo: refuse to upload if the key value is anywhere in the output
+          if [ -n "${BING_WEBMASTER_API_KEY:-}" ] && grep -rqF -- "$BING_WEBMASTER_API_KEY" out; then echo '::error title=Secret scan failed::key in output'; rm -rf out; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hand-steps-${{ github.run_id }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  persist:
+    needs: watch
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: ops-data, fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with:
+          name: hand-steps-${{ github.run_id }}
+          path: incoming
+      - name: Commit data/hand-steps/ to ops-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$(TZ=Asia/Seoul date +%F)"
+          if grep -RIlE -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|apikey=' incoming; then echo '::error title=Secret scan failed::'; exit 1; fi
+          git config user.name 'motus-operations-bot'; git config user.email 'actions@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin ops-data && git reset --hard origin/ops-data
+            mkdir -p data/hand-steps && cp incoming/hand-steps.json "data/hand-steps/$D.json" && cp incoming/hand-steps.json data/hand-steps/latest.json
+            git add data/hand-steps
+            if git diff --cached --quiet; then echo 'already up to date'; exit 0; fi
+            git commit -q -m "ops: hand-steps watch $D (${GITHUB_RUN_ID})"
+            if git push origin HEAD:ops-data; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
