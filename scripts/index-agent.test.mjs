@@ -17,3 +17,13 @@ test('index agent: causes, stale redirect verdicts, effect vs baseline', () => {
   assert.ok(markdown(r,'2026-12-31','2026-12-24',null).includes('IMPROVING'));
   assert.equal(run({input:{indexStatus:{state:'UNAVAILABLE'}},base}).effect,'NOT_TESTED');
 });
+
+test('changed vs unchanged split: changed = republished rows, crawl after the fix counted per group',async()=>{
+  const {split}=await import('./index-agent.mjs');
+  const P=x=>`https://motusnova.blogspot.com/2026/12/${x}.html`;
+  const urls=[{url:'https://motusnova.blogspot.com/',cause:'INDEXED',lastCrawlTime:'2026-12-25T00:00:00Z'},{url:P('a'),cause:'INDEXED',lastCrawlTime:'2026-12-25T00:00:00Z'},{url:P('b'),cause:'CRAWLED_NOT_INDEXED',lastCrawlTime:'2026-12-20T00:00:00Z'},{url:P('c'),cause:'NOT_MEASURED',lastCrawlTime:null},{url:P('d'),cause:'CRAWLED_NOT_INDEXED',lastCrawlTime:'2026-12-26T00:00:00Z'}];
+  const r=split(urls,new Set([P('a'),P('c')]));
+  assert.deepEqual([r.changed.count,r.changed.indexed,r.changed.crawledAfterFix,r.changed.measured],[2,1,1,1]);
+  assert.deepEqual([r.unchanged.count,r.unchanged.indexed,r.unchanged.crawledAfterFix,r.unchanged.measured],[2,0,1,2],'home page is not a post');
+  assert.equal(split(urls,new Set(),'SITEMAP_HTTP_500').state,'NOT_TESTED');
+});
