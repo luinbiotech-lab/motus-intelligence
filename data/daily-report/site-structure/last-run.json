@@ -1,15 +1,15 @@
 {
- "at": "2026-12-25T00:41:01.841Z",
+ "at": "2026-12-26T00:33:43.082Z",
  "execute": true,
  "settings": {
   "revertReportPosts": true,
   "archivePage": true
  },
  "robotsTxt": {
-  "status": 200,
-  "text": "User-agent: Mediapartners-Google\nDisallow:\n\nUser-agent: *\nDisallow: /search\nAllow: /\n\nSitemap: https://motusnova.blogspot.com/sitemap.xml\n\n#DaumWebMasterTool:6ff3ef87256f65c6b5c881586a7aa405f7354d935233b6f9c48123be28447a23:1kNYC9tT1d+z9+cZN4i42A=="
+  "status": 404,
+  "text": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width"
  },
- "livePostsBefore": 140,
+ "livePostsBefore": 142,
  "consolidation": {
   "candidates": 0,
   "reverted": 0,
@@ -17,16 +17,16 @@
  },
  "linkCleanup": {
   "targets": 27,
-  "scanned": 140,
-  "patched": 0,
+  "scanned": 142,
+  "patched": 5,
   "skippedNoArticle": [],
   "errors": []
  },
  "archivePage": {
   "pageId": "6312074423314396165",
   "url": "https://motusnova.blogspot.com/p/motus-archive.html",
-  "articles": 140,
-  "changed": false
+  "articles": 142,
+  "changed": true
  },
  "state": "DONE"
 }

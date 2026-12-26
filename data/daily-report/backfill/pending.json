@@ -1,4 +1,17 @@
 {
-  "updatedAt": "2026-12-25T00:41:38.368Z",
-  "items": []
+  "updatedAt": "2026-12-26T00:34:39.919Z",
+  "items": [
+    {
+      "postId": "2527253349463750893",
+      "url": "https://motusnova.blogspot.com/2026/12/086.html",
+      "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+      "labels": [
+        "미국증시"
+      ],
+      "originalSha256": "sha256:0d84736b88bedf0b63f69f240d64934ec15204c967d357b372df74ac26580f20",
+      "proposedSha256": "sha256:8d2856e4b2d536e5655a3b62f192792aa47af03400c6b67e6a2b333b48db06d8",
+      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-88129ab1bd88.png",
+      "relatedCount": 0
+    }
+  ]
 }

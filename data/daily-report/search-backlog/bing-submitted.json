@@ -139,7 +139,9 @@
   "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
   "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
   "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
-  "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html"
+  "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+  "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+  "https://motusnova.blogspot.com/2026/12/086.html"
  ],
  "runs": [
   {
@@ -262,6 +264,18 @@
    "resubmitted": 2,
    "quota": 100,
    "submitted": 2
+  },
+  {
+   "state": "SUBMITTED",
+   "site": "https://motusnova.blogspot.com/",
+   "status": 200,
+   "at": "2026-12-26T00:34:34.984Z",
+   "posts": 142,
+   "pending": 0,
+   "changed": 20,
+   "resubmitted": 20,
+   "quota": 100,
+   "submitted": 22
   }
  ],
  "sentAt": {
@@ -282,6 +296,28 @@
   "https://motusnova.blogspot.com/2026/12/32-ai.html": "2026-12-24T20:41:36.536Z",
   "https://motusnova.blogspot.com/2026/12/12-2-3-32.html": "2026-12-24T20:41:36.536Z",
   "https://motusnova.blogspot.com/2026/12/12-21-3-54.html": "2026-12-25T00:41:32.915Z",
-  "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html": "2026-12-25T00:41:32.915Z"
+  "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html": "2026-12-25T00:41:32.915Z",
+  "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/086.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/ai_0243523395.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-11-3-87.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/ai.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/38-ai.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/11/11-30-621-522117-1-64.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/11/11-27-434-491568-1-43.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/11/11-26-029-471121-1-05.html": "2026-12-26T00:34:34.984Z",
+  "https://motusnova.blogspot.com/2026/11/ai-ai.html": "2026-12-26T00:34:34.984Z"
  }
 }
