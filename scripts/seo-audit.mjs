@@ -41,11 +41,13 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  if(!dir||!date){console.log('usage: node scripts/seo-audit.mjs <dir> <date> [perGroup]');process.exit(2)}
  let agent;try{agent=JSON.parse(readFileSync(`${dir}/${date}/index-agent.json`,'utf8'))}catch{agent=null}
  const groups=agent?pick(agent,Number(per)):{indexed:[],notIndexed:[]};
+ // Install once before the first URL so the download does not eat the first audit's 50 seconds.
+ let installed=true;try{execFileSync('npx',['--yes',LIGHTHOUSE,'--version'],{stdio:'ignore',timeout:150_000})}catch{installed=false}
  const results=[];
  for(const [group,urls] of Object.entries(groups))for(const url of urls){
   try{results.push({group,url,...audit(url)})}catch(e){results.push({group,url,error:String(e.message??e).split('\n')[0].slice(0,160)})}
  }
- const r={tool:LIGHTHOUSE,state:agent?'RUN':'NOT_TESTED',...compareGroups(results),results};
+ const r={tool:LIGHTHOUSE,installed,indexAgent:agent?'PRESENT':'MISSING',...compareGroups(results),results};
  writeFileSync(`${dir}/${date}/seo-audit.json`,JSON.stringify(r,null,1)+'\n');
  console.log(`seo-audit ${date}: ${r.state}/${r.measured?.indexed}+${r.measured?.notIndexed} candidate ${JSON.stringify(r.candidateCauses)} shared ${JSON.stringify(r.shared)}`);
 }
