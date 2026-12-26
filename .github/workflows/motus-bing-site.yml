@@ -1,0 +1,39 @@
+name: MOTUS Bing site (add / verify)
+
+# 2026-12-26 루치오 "이젠 이런거 니가 직접해": add or verify one of our blogs in the Bing Webmaster account with the
+# existing API key (scripts/bing-site.mjs allows only our three blogspot sites). Manual dispatch only; never prints the key.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: add | verify | status
+        required: true
+        type: choice
+        options: [status, add, verify]
+      site:
+        description: Blog URL
+        required: true
+        type: choice
+        options: ['https://luin-ai-briefing.blogspot.com/', 'https://motusnova.blogspot.com/', 'https://spec-insight.blogspot.com/']
+
+permissions:
+  contents: read
+
+jobs:
+  bing-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Bing site ${{ inputs.action }}
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || secrets.BING_WEBMASTER_API_KE }}
+          ACTION: ${{ inputs.action }}
+          SITE: ${{ inputs.site }}
+        # NOT_VERIFIED is informational and exits 0; read the printed state, a green run is not proof of verification.
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/bing-site.mjs "$ACTION" "$SITE" | tee -a "$GITHUB_STEP_SUMMARY"

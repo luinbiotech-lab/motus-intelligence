@@ -128,7 +128,7 @@ try{
     inspections.push({url,source:sourceOf.get(url),attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }
   // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
-  // whether Google recrawled each one after its republish time. Up to 30, within the same time budget.
+  // whether Google recrawled each one after its republish time. Up to 30, with their own 3-minute budget.
   const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();let sitemapState='PASS';
   try{const get=async(u:string)=>{const r=await fetch(u,{signal:timeout(20000)});if(!r.ok)throw new Error(`SITEMAP_HTTP_${r.status}`);return r.text()};
     const root=await get(`${BLOG}/sitemap.xml`);
@@ -145,9 +145,11 @@ try{
     .sort((x,y)=>Date.parse(x[1])-Date.parse(y[1])).map(([url])=>url).slice(0,30);
   // Kept apart from 'inspections' so the daily sample (and later captures that read it) stays the same set.
   const repInspections:Array<Record<string,unknown>>=[];
+  // Own 3-minute budget (12/26 run 51809401177: the sample used the shared 6 minutes and 13 of 26 were skipped).
+  const republishedDeadline=Date.now()+3*60000;
   for(const url of republished){try{
-    if(Date.now()>inspectDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
-    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),inspectDeadline);
+    if(Date.now()>republishedDeadline){repInspections.push({url,source:'republished',error:'SKIPPED_TIME_BUDGET'});continue}
+    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),republishedDeadline);
     if(response instanceof Error){repInspections.push({url,source:'republished',attempts,error:response.message.slice(0,160)});continue}
     if(!response.ok){repInspections.push({url,source:'republished',attempts,error:`HTTP ${response.status}: ${(await response.text()).slice(0,160)}`});continue}
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
