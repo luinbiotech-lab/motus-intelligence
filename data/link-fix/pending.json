@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-26T13:10:18.771Z",
+  "updatedAt": "2026-12-26T13:50:13.356Z",
   "item": {
-    "postId": "5102500328258443720",
-    "url": "https://motusnova.blogspot.com/2026/11/11-25-616-469751-1-117.html",
-    "title": "11월 25일 코스피 마감, 6.16% 급락해 4,697.51…검색 1위 삼성전자 11.7% 급락",
+    "postId": "214116136973124899",
+    "url": "https://motusnova.blogspot.com/2026/11/59-ai.html",
+    "title": "엔비디아 5.9% 급락…증권가가 짚은 AI 투자 쟁점",
     "labels": [
-      "국내증시"
+      "AI 인텔리전스"
     ],
-    "originalSha256": "sha256:2b5642c1941d87d256e1f3e2fe5937302075ad0d36ec9b8e512cce95f9f3f3cf",
-    "proposedSha256": "sha256:90806299c72e67e049fb23ccdd9601322dab33fe7deeee109314737c6af43fa6",
-    "plannedAt": "2026-12-26T13:10:18.769Z",
-    "plannedAttemptId": "51952354130/1",
-    "rawBefore": 14,
-    "mapped": 2,
-    "plain": 12,
-    "hangul": 2044,
+    "originalSha256": "sha256:f6f2466a4268639808a11583fafa84964f8074390aee350d2821116bcd22d6e8",
+    "proposedSha256": "sha256:4b8b7a20e9c971defa838a7856da80607600a332db70d721828b2fe1b50cf99e",
+    "plannedAt": "2026-12-26T13:50:13.355Z",
+    "plannedAttemptId": "51956840119/1",
+    "rawBefore": 1,
+    "mapped": 0,
+    "plain": 1,
+    "hangul": 2392,
     "images": 1
   }
 }
