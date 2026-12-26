@@ -1,7 +1,8 @@
 // 2026-12-26 (루치오 "불필요한 중간단계를 없애"): the owner's one-time browser steps on our three Blogger blogs (theme
 // loader block, Naver/Bing/Google verification meta tags) used to need a second hand-off — someone had to say "태그 들어감"
 // before Bing verify was run. This watcher reads the public home pages itself, records which steps are visibly done, and
-// runs Bing VerifySite only when the msvalidate.01 tag in the live page equals the code Bing issued for that site.
+// asks Bing VerifySite when the live msvalidate.01 tag equals the code Bing issued, or when our runner cannot read the
+// page (Bing reads it itself; the answer, not our guess, decides VERIFIED).
 // Read-only towards the blogs. Never prints the API key. Missing evidence stays NOT_SEEN, never "done".
 // Usage: BING_WEBMASTER_API_KEY=… node scripts/hand-steps-watch.mjs [outDir]
 import { mkdirSync, writeFileSync } from 'node:fs';
