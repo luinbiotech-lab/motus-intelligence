@@ -5,6 +5,8 @@ test('inspect: reads loader and verify tags only in <head>', () => {
   const i = inspect(theme('motus', 'ABC'));
   assert.deepEqual(i.loaderBlogs, ['motus']); assert.deepEqual(i.verify['msvalidate.01'], ['ABC']);
   assert.deepEqual(inspect('<head></head>').loaderBlogs, []);
+  assert.deepEqual(inspect(`<head><!-- <script data-luin-blog='motus' src='${LOADER_URL}'></script><meta name='msvalidate.01' content='C'/> --></head>`), { loaderBlogs: [], verify: {} });
+  assert.equal(inspect("<meta name='msvalidate.01' content='BODY'/>"), null);
 });
 test('loaderVersion: index.html fallback is MISSING, not deployed', () => {
   assert.equal(loaderVersion({ ok: true, type: 'text/html', body: '<!doctype html>' }), 'MISSING');

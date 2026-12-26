@@ -13,7 +13,9 @@ const VERIFY = ['naver-site-verification', 'msvalidate.01', 'google-site-verific
 
 const attr = (tag, name) => { const m = new RegExp(`\\s${name.replace('.', '\\.')}\\s*=\\s*(['"])(.*?)\\1`, 'i').exec(tag); return m ? m[2] : null; };
 export function inspect(html) {
-  const head = String(html).split(/<\/head>/i)[0];
+  const h = String(html), end = h.search(/<\/head>/i);
+  if (end < 0) return null; // no </head>: cannot tell head from body → NOT_TESTED
+  const head = h.slice(0, end).replace(/<!--[\s\S]*?-->/g, ''); // a commented-out tag is not applied
   const tags = head.match(/<(?:meta|script)\b[^>]*>/gi) || [];
   const verify = {};
   for (const t of tags) {
@@ -41,12 +43,12 @@ export async function watch({ key, fetch = globalThis.fetch, now = new Date() } 
   const out = { at: now.toISOString(), loaderFile: loaderVersion(await get(LOADER_URL, fetch)), blogs: {} };
   for (const site of ALLOWED) {
     const blog = BLOGS[site], page = await get(site, fetch), r = { home: page.ok ? 'OK' : `HTTP_${page.status || page.error}` };
-    if (page.ok) {
-      const i = inspect(page.body);
+    const i = page.ok ? inspect(page.body) : null;
+    if (i) {
       r.themeLoader = i.loaderBlogs.includes(blog) ? 'DONE' : 'NOT_SEEN';
       for (const n of VERIFY) r[n] = (i.verify[n] || []).length === 1 ? 'IN_PAGE' : (i.verify[n] || []).length > 1 ? 'DUPLICATE' : 'NOT_SEEN';
       r._ms = i.verify['msvalidate.01'] || [];
-    } else { r.themeLoader = 'NOT_TESTED'; for (const n of VERIFY) r[n] = 'NOT_TESTED'; r._ms = []; }
+    } else { if (page.ok) r.home = 'NO_HEAD'; r.themeLoader = 'NOT_TESTED'; for (const n of VERIFY) r[n] = 'NOT_TESTED'; r._ms = []; }
     if (!key) r.bing = 'NOT_CONFIGURED';
     else {
       try {
@@ -56,7 +58,7 @@ export async function watch({ key, fetch = globalThis.fetch, now = new Date() } 
         else if (s.verified) r.bing = 'VERIFIED';
         else if (code && r._ms.length === 1 && r._ms[0] === code) r.bing = (await bingRun('verify', site, { key, fetch })).state; // the only write
         else r.bing = r._ms.length ? 'TAG_MISMATCH' : 'WAITING_FOR_TAG';
-      } catch (e) { r.bing = e.code || 'BING_ERROR'; }
+      } catch (e) { r.bing = typeof e.code === 'string' ? e.code : (e.name || 'BING_ERROR'); }
     }
     delete r._ms; out.blogs[blog] = r;
   }
@@ -74,4 +76,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = process.argv[2];
   if (dir) { mkdirSync(dir, { recursive: true }); writeFileSync(`${dir}/hand-steps.json`, JSON.stringify(o, null, 2) + '\n'); }
   console.log(summary(o));
+  // a run that could not look is not a pass: say so in the run, never write DONE for it
+  for (const [b, r] of Object.entries(o.blogs)) if (r.home !== 'OK' || r.bing === 'NOT_CONFIGURED' || /^BING_|Error$/.test(r.bing)) console.log(`::warning title=hand-steps ${b}::home ${r.home} · bing ${r.bing} (NOT_TESTED, 통과 아님)`);
 }
