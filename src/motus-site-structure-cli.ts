@@ -7,13 +7,13 @@
 import {appendFile,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {GoogleBloggerApiAdapter,type BloggerPublishingConfig} from './services/blogger.js';
-import {ARCHIVE_MARKER,ARCHIVE_TITLE,buildArchivePage,consolidationCandidates,linksTo,removeLinksTo} from './operations/site-structure.js';
+import {ARCHIVE_MARKER,ARCHIVE_TITLE,WEEKLY_HUB_ASCII_TITLE,WEEKLY_HUB_MARKER,WEEKLY_HUB_TITLE,buildWeeklyHubPage,buildArchivePage,consolidationCandidates,linksTo,removeLinksTo} from './operations/site-structure.js';
 import {existsSync} from 'node:fs';
 
 const execute=process.argv.includes('--execute')&&process.env.MOTUS_LIVE_PUBLISH_ENABLED==='true';
-const settings=JSON.parse(await readFile(resolve('config/site-structure.json'),'utf8')) as {revertReportPosts?:boolean;archivePage?:boolean;maxReverts?:number;cleanReportLinks?:boolean;maxLinkPatches?:number};
+const settings=JSON.parse(await readFile(resolve('config/site-structure.json'),'utf8')) as {revertReportPosts?:boolean;archivePage?:boolean;weeklyHubPage?:boolean;maxReverts?:number;cleanReportLinks?:boolean;maxLinkPatches?:number};
 const root=join('data','daily-report','site-structure'),at=new Date().toISOString();
-const result:Record<string,unknown>={at,execute,settings:{revertReportPosts:settings.revertReportPosts===true,archivePage:settings.archivePage===true}};
+const result:Record<string,unknown>={at,execute,settings:{revertReportPosts:settings.revertReportPosts===true,archivePage:settings.archivePage===true,weeklyHubPage:settings.weeklyHubPage===true}};
 const finish=async(code=0)=>{if(execute){await mkdir(root,{recursive:true});await writeFile(join(root,'last-run.json'),JSON.stringify(result,null,1)+'\n','utf8')}console.log(JSON.stringify(result));process.exit(code)};
 if(!execute){result.state='SIMULATED';await finish()}
 const blogId=process.env.BLOGGER_BLOG_ID?.trim();
@@ -88,6 +88,21 @@ if(settings.archivePage===true){
     result.archivePage={pageId:saved.pageId,url:saved.url,articles:page.count,changed:saved!==existing};
     await mkdir(root,{recursive:true});await writeFile(join(root,'archive-page.json'),JSON.stringify({pageId:saved.pageId,url:saved.url,articles:page.count,at},null,1)+'\n','utf8');
   }catch(error){failed=true;result.archivePage={error:String(error instanceof Error?error.message:error).slice(0,300)}}
+}
+if(settings.weeklyHubPage===true){
+  try{
+    const page=buildWeeklyHubPage(live,at),pages=await google.listPages(config);
+    const existing=pages.find(item=>item.content.includes(WEEKLY_HUB_MARKER))??pages.find(item=>item.title===WEEKLY_HUB_TITLE||item.title===WEEKLY_HUB_ASCII_TITLE)??null;
+    let saved=existing&&existing.content.trim()===page.html.trim()&&existing.status==='LIVE'?existing:null;
+    if(!saved){
+      // ASCII title first so the permalink is /p/motus-weekly-outlook.html, then the Korean title (same as the archive).
+      if(!existing){const created=await google.upsertPage({pageId:null,title:WEEKLY_HUB_ASCII_TITLE,content:page.html},config);saved=await google.upsertPage({pageId:created.pageId,title:WEEKLY_HUB_TITLE,content:page.html},config)}
+      else saved=await google.upsertPage({pageId:existing.pageId,title:WEEKLY_HUB_TITLE,content:page.html},config);
+    }
+    if(!saved.content.includes(WEEKLY_HUB_MARKER)||saved.status!=='LIVE'||!saved.url)throw new Error(`weekly hub readback: status ${saved.status}, url ${saved.url}`);
+    result.weeklyHubPage={pageId:saved.pageId,url:saved.url,weekly:page.count,changed:saved!==existing};
+    await mkdir(root,{recursive:true});await writeFile(join(root,'weekly-hub-page.json'),JSON.stringify({pageId:saved.pageId,url:saved.url,weekly:page.count,at},null,1)+'\n','utf8');
+  }catch(error){failed=true;result.weeklyHubPage={error:String(error instanceof Error?error.message:error).slice(0,300)}}
 }
 result.state=failed?'PARTIAL':'DONE';
 await finish(0);

@@ -1,8 +1,9 @@
 {
-  "_comment": "색인 개선(2026-12-14, 루치오 '색인 문제는 무조건 해결'): revertReportPosts=true면 '리포트' 라벨 글(데일리 리포트, 기사 3편의 요약 중복)을 초안으로 되돌린다(본문은 ops-data에 백업, 다시 발행하면 복구). archivePage=true면 구글이 따라갈 수 있는 전체 기사 목록 페이지(/p/)를 매일 갱신한다(라벨 페이지 /search/는 robots.txt로 막혀 있음). 끄려면 false로 바꿔 main에 병합. cleanReportLinks=true면 초안으로 돌린 리포트 글로 가는 링크(내부 404)를 기존 글에서 지운다(본문 백업).",
+  "_comment": "색인 개선(2026-12-14, 루치오 '색인 문제는 무조건 해결'): revertReportPosts=true면 '리포트' 라벨 글(데일리 리포트, 기사 3편의 요약 중복)을 초안으로 되돌린다(본문은 ops-data에 백업, 다시 발행하면 복구). archivePage=true면 구글이 따라갈 수 있는 전체 기사 목록 페이지(/p/)를 매일 갱신한다(라벨 페이지 /search/는 robots.txt로 막혀 있음). 끄려면 false로 바꿔 main에 병합. cleanReportLinks=true면 초안으로 돌린 리포트 글로 가는 링크(내부 404)를 기존 글에서 지운다(본문 백업). weeklyHubPage=true면 '주간 증시' 라벨 글을 최신순으로 모은 /p/motus-weekly-outlook.html을 매일 갱신한다(2026-12-26, 유입·색인 방 보강안 C).",
   "revertReportPosts": true,
   "archivePage": true,
   "maxReverts": 40,
   "cleanReportLinks": true,
-  "maxLinkPatches": 150
+  "maxLinkPatches": 150,
+  "weeklyHubPage": true
 }
