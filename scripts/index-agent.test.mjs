@@ -35,7 +35,8 @@ test('per-category index rate: experiment window and 7-day age only; no labels =
   const urls=[{url:P('k1'),cause:'INDEXED'},{url:P('k2'),cause:'CRAWLED_NOT_INDEXED'},{url:P('u1'),cause:'NOT_MEASURED'},{url:P('old'),cause:'INDEXED'},{url:P('new'),cause:'INDEXED'}];
   const r=byCategory(urls,labels,'2027-01-06');
   assert.equal(r.state,'MEASURED');
-  assert.deepEqual(r.byCategory,{'국내증시':{count:2,measured:2,indexed:1},'미국증시':{count:1,measured:0,indexed:0}});
+  assert.deepEqual(r.byCategory,{'국내증시':{expected:2,count:2,measured:2,indexed:1},'미국증시':{expected:1,count:1,measured:0,indexed:0}});
+  assert.deepEqual(byCategory(urls,labels,'2027-01-12').byCategory['국내증시'],{expected:2,count:2,measured:2,indexed:1},'posts older than 14 days drop out of the window');
   assert.equal(byCategory(urls,{state:'FAIL'},'2027-01-05').state,'NOT_TESTED');
   assert.equal(byCategory(urls,labels,'2026-12-30').state,'NOT_TESTED');
 });

@@ -45,14 +45,19 @@ export const ACTIONS={
 // they are (AI gets ending-only rewording #363, not an overlap variable). Index rate per category for posts published from
 // EXPERIMENT_START that are at least 7 days old on the capture date.
 export const EXPERIMENT_START='2026-12-28',CATEGORIES=['국내증시','미국증시','AI 인텔리전스','주간 증시'];
-export function byCategory(urls,labels,date,minAgeDays=7){
+// Upper bound: inspected 'recent' posts cover about 20 days, after which only indexed posts stay (carried) — a survivor bias.
+export function byCategory(urls,labels,date,minAgeDays=7,maxAgeDays=14){
  if(labels?.state!=='PASS')return {state:'NOT_TESTED',reason:labels?.state??'NO_LABELS'};
- const cut=Date.parse(`${date}T00:00:00+09:00`)-minAgeDays*86400_000,start=Date.parse(`${EXPERIMENT_START}T00:00:00+09:00`);
+ const day=Date.parse(`${date}T00:00:00+09:00`),cut=day-minAgeDays*86400_000,start=Math.max(Date.parse(`${EXPERIMENT_START}T00:00:00+09:00`),day-maxAgeDays*86400_000);
+ const inWindow=p=>{const t=Date.parse(p?.published??'');return t>=start&&t<=cut};
+ const catOf=p=>CATEGORIES.find(c=>p.labels.includes(c))??'기타';
  const out={};
- for(const u of urls){const p=labels.posts?.[u.url];if(!p)continue;const t=Date.parse(p.published??'');if(!(t>=start&&t<=cut))continue;
-  const cat=CATEGORIES.find(c=>p.labels.includes(c))??'기타';const g=(out[cat]??={count:0,measured:0,indexed:0});
+ // expected = every cohort post in the window (from the feed), so posts missing from the inspection set show up.
+ for(const p of Object.values(labels.posts??{}))if(inWindow(p)){const g=(out[catOf(p)]??={expected:0,count:0,measured:0,indexed:0});g.expected++}
+ for(const u of urls){const p=labels.posts?.[u.url];if(!p||!inWindow(p))continue;
+  const g=(out[catOf(p)]??={expected:0,count:0,measured:0,indexed:0});
   g.count++;if(!['NOT_MEASURED','INSPECTION_ERROR'].includes(u.cause))g.measured++;if(u.cause==='INDEXED')g.indexed++}
- return {state:Object.keys(out).length?'MEASURED':'NOT_TESTED',reason:Object.keys(out).length?null:'NO_POSTS_OLD_ENOUGH',experimentStart:EXPERIMENT_START,minAgeDays,byCategory:out};
+ return {state:Object.keys(out).length?'MEASURED':'NOT_TESTED',reason:Object.keys(out).length?null:'NO_POSTS_OLD_ENOUGH',experimentStart:EXPERIMENT_START,minAgeDays,maxAgeDays,byCategory:out};
 }
 export function run({input,naver,bing,base,prev,labels,date}){
  const ix=input?.indexStatus?.state==='PASS'?input.indexStatus:null;
@@ -77,7 +82,7 @@ export function markdown(r,date,baseDate,prevDate){
  return [`# MOTUS 색인 에이전트 ${date}`,'',`- 판정: **${r.effect}** (기준선 ${baseDate} 대비 공통 URL 색인 변화 ${r.commonIndexedDelta??'데이터 미연결'})`,`- 참고: 7일 조회 변화 ${r.views7dDelta??'데이터 미연결'}(판정에 쓰지 않음)`,
   `- 재발행 글(수정 효과): ${r.republished?`${r.republished.count}편 중 재발행 뒤 크롤 ${r.republished.crawledAfterRepublish}, 색인 ${r.republished.indexed}`:'데이터 미연결'}`,
   `- 바꾼 글 vs 안 바꾼 글: ${r.changedVsUnchanged?.state==='NOT_TESTED'?`NOT_TESTED(사이트맵 ${r.changedVsUnchanged.sitemapState})`:r.changedVsUnchanged?['changed','unchanged'].map(k=>{const g=r.changedVsUnchanged[k];return `${k==='changed'?'바꾼 글':'안 바꾼 글'} ${g.count}편(측정 ${g.measured}) 색인 ${g.indexed}·수정 뒤 크롤 ${g.crawledAfterFix}`}).join(' / ')+' (바꾼 글에 수정 뒤 새로 발행된 글 포함)':'데이터 미연결'}`,
-  `- 국내증시 겹침 시험(${EXPERIMENT_START}~, 발행 7일 뒤): ${r.experiment?.state==='MEASURED'?Object.entries(r.experiment.byCategory).map(([k,g])=>`${k} ${g.indexed}/${g.measured}`).join(' · '):`NOT_TESTED(${r.experiment?.reason??'-'})`}`,
+  `- 국내증시 겹침 시험(${EXPERIMENT_START}~, 발행 7~14일): ${r.experiment?.state==='MEASURED'?Object.entries(r.experiment.byCategory).map(([k,g])=>`${k} ${g.indexed}/${g.measured}(대상 ${g.expected})`).join(' · '):`NOT_TESTED(${r.experiment?.reason??'-'})`}`,
   `- 원인별: ${Object.entries(r.byCause).map(([k,v])=>`${k} ${v}`).join(', ')||'데이터 미연결'}`,'','## 원인별 조치',...Object.entries(r.actions).map(([k,v])=>`- ${k}: ${v}`),
   '',`## 기준선 ${baseDate} 대비`,r.vsBase?table(r.vsBase,baseDate,date):'데이터 미연결','',`## 전날 ${prevDate??'-'} 대비`,r.vsPrev?table(r.vsPrev,prevDate,date):'데이터 미연결',''].join('\n');
 }
