@@ -27,6 +27,10 @@ test('watch: verifies on Bing only when the live tag equals the issued code; nev
   const o = await watch({ key: 'SECRETK', fetch: sites({ [B]: theme('briefing', 'ABC'), [M]: theme('motus', 'WRONG') }, bing, calls) });
   assert.equal(o.blogs.briefing.bing, 'VERIFIED'); assert.equal(o.blogs.briefing.themeLoader, 'DONE');
   assert.equal(o.blogs.motus.bing, 'TAG_MISMATCH'); assert.equal(calls.filter((c) => c === 'VerifySite').length, 1);
+  // page unreadable for us → Bing is asked (it reads the page itself); a real verify answer, not our guess
+  const c2 = [], b2 = { [S]: { verified: false, code: 'SSS' } };
+  const u = await watch({ key: 'K', fetch: sites({}, b2, c2) });
+  assert.equal(u.blogs.spec.home, 'HTTP_500'); assert.equal(c2.filter((c) => c === 'VerifySite').length, 1); assert.equal(u.blogs.spec.bing, 'VERIFIED');
   assert.equal(o.blogs.spec.home, 'HTTP_500'); assert.equal(o.blogs.spec.themeLoader, 'NOT_TESTED'); assert.equal(o.blogs.spec.bing, 'VERIFIED');
   assert.equal(o.loaderFile, 'MISSING'); assert.ok(!JSON.stringify(o).includes('SECRETK'));
   const n = await watch({ fetch: sites({ [B]: theme('briefing') }, {}, []) });

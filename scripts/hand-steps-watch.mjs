@@ -56,7 +56,9 @@ export async function watch({ key, fetch = globalThis.fetch, now = new Date() } 
         const code = s.metaTag ? /content="([^"]+)"/.exec(s.metaTag)[1] : null;
         if (!s.added) r.bing = 'NOT_ADDED';
         else if (s.verified) r.bing = 'VERIFIED';
-        else if (code && r._ms.length === 1 && r._ms[0] === code) r.bing = (await bingRun('verify', site, { key, fetch })).state; // the only write
+        // the only write. Bing reads the page itself, so when our runner cannot (Blogger answers GitHub runners 429,
+        // 12/26 first run) we still ask Bing; when we can read it, we ask only if the live tag equals the issued code.
+        else if (r.themeLoader === 'NOT_TESTED' || (code && r._ms.length === 1 && r._ms[0] === code)) r.bing = (await bingRun('verify', site, { key, fetch })).state;
         else r.bing = r._ms.length ? 'TAG_MISMATCH' : 'WAITING_FOR_TAG';
       } catch (e) { r.bing = typeof e.code === 'string' ? e.code : (e.name || 'BING_ERROR'); }
     }
