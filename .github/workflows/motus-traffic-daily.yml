@@ -99,6 +99,11 @@ jobs:
           NAVER_WEBKR_CLIENT_ID: ${{ secrets.NAVER_WEBKR_CLIENT_ID }}
           NAVER_WEBKR_CLIENT_SECRET: ${{ secrets.NAVER_WEBKR_CLIENT_SECRET }}
         run: node scripts/naver-presence.mjs "data/traffic/$RUN_DATE"
+      - name: Post labels — URL → category from the public feed (read-only)
+        # 2026-12-26: for index-agent's per-category index rate (국내증시 overlap experiment from 12/28). Never fails the run.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/post-labels.mjs "data/traffic/$RUN_DATE/post-labels.json"
       - name: Index agent — classify causes, decide actions, check the effect against 12/24 (read-only)
         # 2026-12-26: writes index-agent.json/.md next to the capture (scripts/index-agent.mjs). Never fails the run.
         continue-on-error: true
