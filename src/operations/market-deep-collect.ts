@@ -3,7 +3,7 @@ import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
 import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
-import {printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
+import {KR_SHARP,koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -81,7 +81,11 @@ export async function collectUSDeep(input:{sessionDate:string;operationDate:stri
     // the title here had prices only. A short cause noun from a broker/wire line that explains the index move goes first.
     // MOT-110: the cause is added by usCloseTitle once the view exists, from the quotes the article prints (not from every
     // collected line, which may never reach the page).
-    const usTitleParts=composition.titleFocus?{prefix:sessionDatePrefix(input.sessionDate),indexPhrase,focus:composition.titleFocus,changes:input.indexChanges,names:input.indexNames??[]}:null;
+    // MOT-113 (12/24 session): no stock moved 3%+, so there was no titleFocus and the article fell back to the search title
+    // ('다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시'), which drops the session date and '뉴욕증시 마감' (owner 11/05·11/07).
+    // The close title is now always built; without a stock focus it names the largest index move.
+    const focus=composition.titleFocus??usIndexFocus(input.indexChanges.map((value,index)=>({name:input.indexNames?.[index]??'',value})),indexPhrase);
+    const usTitleParts=focus!==null?{prefix:sessionDatePrefix(input.sessionDate),indexPhrase,focus,changes:input.indexChanges,names:input.indexNames??[]}:null;
     return {composition,title:usTitleParts?usTitle(usTitleParts.prefix,null,indexPhrase,usTitleParts.focus):null,sources,driver:sessionDriver(bundle?.briefs??[],'US',wire?.reports??[]),usTitleParts};
   }catch{return empty}
 }
@@ -175,31 +179,40 @@ const KOREA_CAUSE_LINK=String.raw`(?:법안?|안)?(?: ?(?:불똥|여파|충격|�
 // Only the start, a clause break or a US subject may come right before the topic ('美반도체 수출통제법', '…관세 우려').
 const KOREA_CAUSE_BEFORE=String.raw`(?:^|[…,·] ?)(?:美 ?|미국의? )?`;
 /**
- * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Only on a 1%+ KOSPI day. The line must have one of
+ * A short cause for the Korea title ('반도체 수출통제 우려'), or null. Any day with a direction (MO-111: under 1% too; a
+ * flat day never). The line must have one of
  * two anchored shapes: '<cause>에 코스피(가) N% 하락(했다|마감)' or the wire headline '코스피, N%대 하락 마감…<cause>'.
  * The noun fits the day (negative on a fall, positive on a rise) and the move word is the day's direction. The topic must
  * also be in the cause clause of `printedQuote` — the wire quote the article prints first (printedKoreaCauseQuote) — so the
  * title never says what the article does not.
  */
 export function koreaTitleCause(lines:string[],change:number|null,printedQuote:string|null):string|null {
-  if(change===null||Math.abs(change)<1||!printedQuote)return null;
+  if(change===null||Math.abs(change)<0.005||!printedQuote)return null;
+  // MO-111: with no 1% gate the printed quote is checked here as well (anchored, same direction, its size fits the close),
+  // and below a wire headline's size must fit too, so a '2% 넘게' line can never title a 0.6% day.
+  if(!koreaCauseShape(printedQuote,change))return null;
   const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감';
   const move=down?'하락|급락|약세':'상승|급등|강세';
   const index=printedQuote.search(/코스피(?! ?200)(?!\d)/);if(index<=0)return null;
   // Re-review 059698f: the printed quote itself must not ease, concede or move the cause abroad ('관세 우려 완화에도…').
   if(KOREA_CAUSE_REJECT.test(printedQuote))return null;
   const clause=printedQuote.slice(0,index).replace(/\s+/g,'');
-  const pct=String.raw`(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?`;
+  // MO-111 review of f98df18: the KOSPI size and move word are captured inside the shape, so a stock's size earlier in the
+  // line ('삼성전자 0.6% 하락…') is never read as the index's.
+  const pct=String.raw`(?<pct>(?:[\d.,]+%(?:대)? ?(?:넘게|가량|안팎|이상|가까이)? ?)?)`;
   for(const raw of lines){
     const text=raw.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
     if(!text||KOREA_CAUSE_REJECT.test(text))continue;
     for(const [topic,label] of KOREA_CAUSE_TOPICS){
       if(!clause.includes(label.replace(/\s+/g,'')))continue;
-      const head=String.raw`${KOREA_CAUSE_BEFORE}(?:${topic})${KOREA_CAUSE_LINK} (${noun})`;
-      const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?:${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
-      const b=new RegExp(String.raw`^코스피,? ${pct}(?:${move})(?: 마감)?(?=…)${head}$`,'i');
-      const m=text.match(a)??text.match(b);
-      if(m)return `${label} ${m[1]}`;
+      const head=String.raw`${KOREA_CAUSE_BEFORE}(?:${topic})${KOREA_CAUSE_LINK} (?<noun>${noun})`;
+      const a=new RegExp(String.raw`${head}(?:에|속에?|여파에|으로|로) 코스피(?:가|는|도)? (?:\d{1,2}일 )?${pct}(?<move>${move})(?:했다| 마감했다|하며 마감했다|해 마감했다| 마감)?\.?$`,'i');
+      const b=new RegExp(String.raw`^코스피,? ${pct}(?<move>${move})(?: 마감)?(?=…)${head}$`,'i');
+      const g=(text.match(a)??text.match(b))?.groups;if(!g)continue;
+      const size=g.pct!.trim();
+      // A stated size must fit the close; under 1%, '급락·급등' needs one (MO-111).
+      if(size?!koreaPctFits(size,change):Math.abs(change)<1&&KR_SHARP.test(g.move!))continue;
+      return `${label} ${g.noun}`;
     }
   }
   return null;
@@ -234,6 +247,18 @@ export function koreaTitleHead(change:number|null,close:number,focus?:string|nul
  * move ("나스닥 5.52% 폭락"); ours said only "3대 지수 하락". When all three indices move the same way and the largest
  * moved 1% or more, that index and its move are named; otherwise the plain phrase stays.
  */
+/**
+ * MOT-113: the title tail when no stock moved enough to lead it. The largest index move is named unless the index phrase
+ * already names it; on a same-direction day the direction word is not repeated ('3대 지수 상승…다우 0.86%'). Null when the
+ * index names are missing (the old search-title fallback then stays).
+ */
+export function usIndexFocus(changes:Array<{name:string;value:number}>,indexPhrase:string):string|null {
+  if(!changes.length||changes.some(item=>!item.name))return null;
+  const top=[...changes].sort((a,b)=>Math.abs(b.value)-Math.abs(a.value))[0]!,size=Math.abs(top.value);
+  if(size<0.005||indexPhrase.includes(top.name))return '';
+  const pct=`${top.name} ${size.toFixed(2)}%`;
+  return indexPhrase==='3대 지수 혼조'?`${pct} ${moveWord(top.value)}`:pct;
+}
 export function usIndexPhrase(changes:Array<{name:string;value:number}>):string {
   const ups=changes.filter(item=>item.value>0.005).length,downs=changes.filter(item=>item.value<-0.005).length;
   if(!changes.length||(ups!==changes.length&&downs!==changes.length))return '3대 지수 혼조';
@@ -250,7 +275,7 @@ const TITLE_REJECT=/코스피|코스닥|KOSPI|KOSDAQ|국내증시|한국증시|�
 // A word that ends like a verb, adjective or particle is not a noun ('커진 우려', '들어 관세 우려', '지표로 불거진 우려').
 /** The cause is left out when it would push the title past 65 characters (the SEO audit's upper bound). */
 export function usTitle(date:string,cause:string|null,indexPhrase:string,focus:string):string {
-  const plain=`${date}뉴욕증시 마감, ${indexPhrase}…${focus}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}…${focus}`:plain;
+  const tail=focus?`…${focus}`:'',plain=`${date}뉴욕증시 마감, ${indexPhrase}${tail}`,withCause=cause?`${date}뉴욕증시 마감, ${cause}에 ${indexPhrase}${tail}`:plain;
   return withCause.length<=65?withCause:plain;
 }
 // Known US-session topics only (re-review 64e84d0): an adverb, a time word or 'this/other' never leads the phrase.
@@ -267,6 +292,7 @@ const US_EVENT_UP=String.raw`(?:(${US_RATED} 신용 ?등급 ?상향)|${US_EVENT_
 // A group of US stocks that fell (rose) with the index, between the cause and the index: '…우려에 반도체주 급락, 나스닥 …'.
 const US_GROUP=String.raw`(?:반도체주|반도체 ?업종|반도체 ?종목|칩주|기술주|대형 ?기술주|빅테크|성장주|AI ?관련주|AI주)`;
 const US_DOWN_WORD=/하락|급락|약세|반락/;
+const US_SHARP=/급락|급등/;
 /** '반도체 수출 규제' → '반도체 수출규제', 'AI버블' → 'AI 버블': one spelling per topic in the title. */
 function usCauseLabel(raw:string):string {
   return raw.replace(/\s+/g,' ').replace(/수출 (통제|규제)/,'수출$1').replace(/신용 등급/,'신용등급').replace(/등급(강등|상향)/,'등급 $1').replace(/^칩 ?/,'반도체 ').replace(/AI(버블|거품)/,'AI $1').replace(/금리(인상|인하)/,'금리 $1').replace(/관세(부과|인상|확대|발표|인하|유예)/,'관세 $1').replace(/(통제|규제)(법안?)? ?(강화|확대|통과|발표|시행)/,'$1$2 $3').trim();
@@ -286,7 +312,7 @@ function usPctFits(index:string,pct:RegExpExecArray|null,changes:number[],names:
 }
 /**
  * A short cause for the US title ('자금난 우려', '엔비디아 신용등급 강등'), or null. Only on a day all three indexes moved
- * the same way with one of them 1%+. Pass only the quotes the article prints (printedUSQuotes); usCloseTitle does.
+ * the same way (MO-111: also when none moved 1%; a stated size must still fit, usPctFits). Pass only the quotes the article prints (printedUSQuotes); usCloseTitle does.
  * Two anchored shapes, nothing else:
  *  A. '<topic> <noun>에 [<group> <move>,] <index> <move>' — the noun fits the day (우려·부담… on a fall, 기대감·호재… on a rise);
  *  B. '<US actor> <event>(까지 겹치며|에|로) [<group> <move>,] <index> <move>' — an event from a fixed list whose sign is
@@ -299,7 +325,8 @@ function usPctFits(index:string,pct:RegExpExecArray|null,changes:number[],names:
 export function usTitleCause(lines:string[],changes:number[],names?:string[]):string|null {
   if(changes.length!==3)return null;
   const down=changes.every(value=>value<-0.005),up=changes.every(value=>value>0.005);
-  if((!down&&!up)||Math.max(...changes.map(Math.abs))<1)return null;
+  if(!down&&!up)return null;
+  const small=Math.max(...changes.map(Math.abs))<1;
   const noun=down?'우려|경계감|부담|공포|불안|악재|충격|쇼크':'기대감|기대|훈풍|호재|안도감';
   const link=String.raw`(?:에|으로|로|(?:가|이) (?:재부각|부각|확산|고조|심화|확대|커지|번지)(?:되며|되면서|하며|하면서|되자|돼|며|면서))`;
   const eventLink=String.raw`(?:(?:까지|도) (?:겹치며|겹치면서|더해지며|더해지면서)|에|으로|로)`;
@@ -332,6 +359,9 @@ export function usTitleCause(lines:string[],changes:number[],names?:string[]):st
     if(a&&(down?US_UP_TOPIC:US_DOWN_TOPIC).test(a[1]!))continue;
     const move=tail.exec(rest.trim());if(!move)continue;
     if(down!==US_DOWN_WORD.test(move[4]!)||(group&&down!==US_DOWN_WORD.test(groupMove!)))continue;
+    // MO-111 review of f98df18: when no index moved 1%, '급락·급등' fits only with a stated index size (checked below); a
+    // stock group's sharp move carries no size of its own, so it is refused on such a day.
+    if(small&&((group&&US_SHARP.test(groupMove!))||(US_SHARP.test(move[4]!)&&!move[1])))continue;
     if(!usPctFits(index,move[1]?move:null,changes,names))continue;
     return a?`${usCauseLabel(a[1]!)} ${a[2]}`:usCauseLabel(b![1]??b![2]!);
   }

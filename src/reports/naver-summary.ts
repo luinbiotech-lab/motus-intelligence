@@ -6,6 +6,7 @@
  * the full MOTUS article. Deterministic, no AI call. Facts come only from the published units.
  */
 import {aiTonePhrasesIn} from '../quality/ai-tone.js';
+import {clipAtBoundary} from '../publishers/text-clip.js';
 export interface NaverSummaryPart {category:'korea'|'us'|'ai';title:string;url:string;keyPoints:string[];synthesis?:string|null;checkpoint?:string|null;heroImageUrl?:string|null;topStock?:string|null}
 export interface NaverSummary {date:string;title:string;body:string;tags:string[];category:string;imageUrl:string|null;markdown:string}
 
@@ -103,5 +104,6 @@ export function phoneText(summary:NaverSummary):string{return ['[제목]',summar
  * headline alone, so the second is never cut mid-word. */
 function naverTitle(day:string,parts:string[]):string {
   const both=`${day} 증시 브리핑: ${parts.join(', ')}`;
-  return both.length<=80?both:`${day} 증시 브리핑: ${parts[0]??''}`.slice(0,80);
+  // MO-112: the first headline alone is shortened only at a word boundary too.
+  return both.length<=80?both:clipAtBoundary(`${day} 증시 브리핑: ${parts[0]??''}`,80)??`${day} 증시 브리핑`;
 }

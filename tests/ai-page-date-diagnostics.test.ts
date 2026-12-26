@@ -4,7 +4,7 @@ import {mkdtemp,readdir,readFile,rm} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {pageDateDiagnostics,pagePublishedDateDetail} from '../src/operations/ai-sources.js';
+import {datesAgree,pageDateDiagnostics,pagePublishedDate,pagePublishedDateDetail} from '../src/operations/ai-sources.js';
 import {RepositoryInternalDailyBuilder} from '../src/operations/internal-live-daily.js';
 
 // Clark M10 12/24 (motus-intelligence#196): OpenAI article pages are rejected as AI_PUBLICATION_DATE_MISMATCH day after
@@ -94,4 +94,24 @@ test('snapshot directory comes from the builder environment, not process.env', (
   assert.doesNotMatch(source,/process\.env\.MOTUS_AI_PAGE_SNAPSHOT_DIR/);
   assert.match(source,/this\.environment\.MOTUS_AI_PAGE_SNAPSHOT_DIR/);
   assert.match(source,/safePageDateDiagnostics\(html\)/);
+});
+
+// 12/25 AI SKIP: openai.com pages have no meta/JSON-LD date; the first <time> is a related-article card or an
+// embedded agent transcript. The page's own publicationDateText (Next.js flight data, escaped) is the article date.
+test('openai page date comes from publicationDateText, not a related-card or transcript <time>',()=>{
+  const related='<html><head><title>The next generation of game development | OpenAI</title></head><body><main><p>OpenAI December 21, 2026</p>'
+    +'<a href="/index/animating-worlds/"><time dateTime="2026-12-23T00:00:00Z">Dec 23, 2026</time></a></main>'
+    +'<script>self.__next_f.push([1,"{\\"publicationDateText\\":\\"December 21, 2026\\",\\"pageType\\":\\"Article\\"}"])</script></body></html>';
+  assert.equal(pagePublishedDate(related),'2026-12-21T12:00:00.000Z');
+  assert.equal(pagePublishedDateDetail(related)?.structured,false);
+  assert.ok(datesAgree(pagePublishedDate(related)!,'2026-12-21T05:44:00.000Z'));
+  const transcript='<main><div>Subagent “Volta”<time dateTime="2026-12-17T20:58:02-08:00">Dec 17 | 20:58:02 PST</time></div></main>'
+    +'<script>self.__next_f.push([1,"{\\"publicationDateText\\":\\"December 23, 2026\\"}"])</script>';
+  assert.equal(pagePublishedDate(transcript),'2026-12-23T12:00:00.000Z');
+  assert.equal(pageDateDiagnostics(transcript).chosen?.source,'jsonld');
+  // A re-dated stale post still fails: its own publicationDateText disagrees even when a related card agrees with the feed.
+  const staleOpenAI='<a href="/index/x"><time dateTime="2026-12-21T00:00:00Z">Dec 21</time></a><script>self.__next_f.push([1,"{\\"publicationDateText\\":\\"September 2, 2026\\"}"])</script>';
+  assert.equal(datesAgree(pagePublishedDate(staleOpenAI)!,'2026-12-21T05:00:00.000Z'),false);
+  // Pages without publicationDateText keep the existing <time> behaviour.
+  assert.equal(pagePublishedDate('<time datetime="2026-10-21T10:00:00Z">Oct 21</time>'),'2026-10-21T10:00:00.000Z');
 });
