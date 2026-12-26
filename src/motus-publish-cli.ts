@@ -6,6 +6,7 @@ import type {SplitPublicationUnit} from './intelligence/split-daily-production.j
 import {evaluateAutoPublishGate,executeAutoPublish,type AutoPublishResult} from './production/auto-publish.js';
 import {candidateFromVerification,type ProductionVerificationArtifact} from './production/verification-artifact.js';
 import {GoogleBloggerApiAdapter,type BloggerPublishingConfig} from './services/blogger.js';
+import {writeQualityReport} from './production/publish-quality-report.js';
 import {acquirePublicationLock,appendPublishLedger,findPublishedSameSession,findPublishedTitle,outcomeFileFor,persistedPublicationDecision,publicationIdentity,readPublishLedger} from './production/publication-operation.js';
 
 const args=process.argv.slice(2);const value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
@@ -14,6 +15,8 @@ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['ai','us','korea'].includes(name))throw 
 const root=join(process.cwd(),'data','operations',date,name),unitPath=join(root,'live-unit.json'),verificationPath=join(root,'verification.json'),sourceAuditPath=join(root,'live-source-audit.json'),crossPath=join(root,'cross-verification.json');await mkdir(root,{recursive:true});
 if(!existsSync(unitPath)||!existsSync(verificationPath)){await finish({state:'HOLD',reason:'verified live unit or verification artifact missing',publishCallCount:0});}
 const rawUnit=JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit&{status?:string;reasonCode?:string;readinessReasons?:string[]};if(!rawUnit.render||!rawUnit.viewModel||rawUnit.readiness!=='READY'){const reasons=[rawUnit.reasonCode,...(rawUnit.readinessReasons??[])].filter((item):item is string=>Boolean(item));await finish({state:rawUnit.status==='SKIP'?'SKIP':'HOLD',reasonCode:reasons[0]??'LIVE_UNIT_NOT_PUBLICATION_READY',reasonCodes:reasons.length?reasons:['LIVE_UNIT_NOT_PUBLICATION_READY'],reason:reasons.join('; ')||'live unit is not publication-ready',insertCallCount:0,publishCallCount:0});}const unit=rawUnit;
+// #196 follow-up (12/26): links ≤10 and same-label similarity ≤0.30, report mode only; written beside auto-publish.json, never blocks.
+await writeQualityReport({html:unit.render.html,label:unit.render.label??unit.label,outPath:join(root,'quality-check.json'),selfUrl:unit.publicPostUrl??null});
 const verification=JSON.parse(await readFile(verificationPath,'utf8')) as ProductionVerificationArtifact;
 if(verification.operationDate!==date)await finish({state:'HOLD',reason:'verification operationDate does not match requested operation',publishCallCount:0});
 if(!existsSync(sourceAuditPath))await finish({state:'HOLD',reason:'source audit artifact missing',publishCallCount:0});

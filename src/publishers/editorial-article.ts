@@ -6,6 +6,7 @@ import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {assertNoAiTone} from '../quality/ai-tone.js';
 import {ARCHIVE_PAGE_URL,relatedCategoryHubs} from './related-posts.js';
 import {renderKoreaPressArticle,renderUSPressArticle,renderAIPressArticle} from './press-article.js';
+import {MAX_BODY_ANCHORS,pickLinkedSources} from './source-links.js';
 
 const BODY='font-family:Arial,&quot;Noto Sans KR&quot;,sans-serif;color:#172033;line-height:1.78;font-size:17px;width:100%;max-width:820px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere';
 const SECTION='width:100%;max-width:100%;box-sizing:border-box;margin:26px 0 0';
@@ -193,19 +194,21 @@ function normalized(value:string){return value.replace(/\s+/g,' ').trim()}
 export function isStructuredLeveragedProduct(label:string):boolean {return /레버리지|인버스|선물단일종목|ETN|ETF|[23]X/i.test(label)}
 function metricProse(values:Array<{label:string;displayValue:string}>){return `<p style="margin:0">${values.map(item=>`${esc(item.label)} ${esc(item.displayValue)}`).join(' · ')}</p>`;}
 function flow(values:Array<{label:string;displayValue:string;direction:'UP'|'DOWN'|'FLAT'}>){const max=Math.max(...values.map(item=>Math.abs(Number(item.displayValue.replace(/[^0-9.-]/g,'')))),1);return `<div data-visualization="korea-investor-flow" style="width:100%;max-width:100%;box-sizing:border-box">${values.map(item=>{const size=Math.max(2,Math.round(Math.abs(Number(item.displayValue.replace(/[^0-9.-]/g,'')))/max*50));const color=item.direction==='UP'?'#c62828':item.direction==='DOWN'?'#1565c0':'#59697d',side=item.direction==='DOWN'?`right:50%`:`left:50%`;return `<div style="margin:0 0 12px;width:100%;max-width:100%;box-sizing:border-box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 5px"><strong>${esc(item.label)}</strong><span style="color:${color};font-weight:800">${esc(item.displayValue)}</span></div><div style="position:relative;height:10px;background:#eef2f6;border-radius:999px;overflow:hidden"><span style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#9aa6b2"></span><span style="position:absolute;${side};top:0;height:100%;width:${size}%;background:${color};border-radius:999px"></span></div></div>`;}).join('')}</div>`;}
-function sources(values:NewsletterSourceLink[]){const unique=[...new Map(values.map(item=>[item.url,item])).values()];return section('자료',`<details style="border:1px solid ${C.line};border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;color:${C.navy};font-size:15px">출처 ${unique.length}건 보기</summary><ul style="margin:10px 0 0;padding-left:20px;font-size:14px">${unique.map(item=>`<li style="margin:5px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="${LINK}">${esc(item.label)}</a></li>`).join('')}</ul></details>`);}
+/** The source list. Without a budget every entry is linked; with one (#196, weekly), one entry per domain is linked up to the budget and the rest are named as plain text. */
+function sources(values:NewsletterSourceLink[],budget=Infinity){const unique=[...new Map(values.map(item=>[item.url,item])).values()];const linked=Number.isFinite(budget)?pickLinkedSources(unique,item=>item.url,budget):new Set(unique.keys());return section('자료',`<details style="border:1px solid ${C.line};border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;color:${C.navy};font-size:15px">출처 ${unique.length}건 보기</summary><ul style="margin:10px 0 0;padding-left:20px;font-size:14px">${unique.map((item,index)=>linked.has(index)?`<li style="margin:5px 0"><a href="${attr(item.url)}" target="_blank" rel="nofollow noopener noreferrer" style="${LINK}">${esc(item.label)}</a></li>`:`<li data-source-plain="1" style="margin:5px 0">${esc(item.label)}</li>`).join('')}</ul></details>`);}
 function finish(product:string,title:string,label:string,parts:string[],renderedSections:string[]):DailyMasterRenderResult {const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body><article data-product="motus-${product}" data-layout="editorial-article-4q" style="${BODY}">${parts.join('\n')}</article></body></html>`;assertNewsletterPublicHtmlSafe(html);for(const forbidden of BLOGGER_EDITORIAL_MASTER.forbiddenPublicLabels)if(new RegExp(`>${forbidden}<`).test(html))throw new Error(`forbidden public analytical label: ${forbidden}`);return {html,renderedSections,label};}
 function esc(value:string){return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function attr(value:string){return esc(value).replace(/'/g,'&#39;');}
 function explainTerms(value:string,seen:Set<string>):string {const terms:[string,string][]=[['VIX','VIX (변동성지수)'],['DXY','DXY (달러인덱스)'],['미국 10년물','미국 10년물 국채금리']];let output=value;for(const [term,label] of terms){if(seen.has(term))continue;if(output.includes(label)){seen.add(term);continue;}const index=output.indexOf(term);if(index<0)continue;output=`${output.slice(0,index)}${label}${output.slice(index+term.length)}`;seen.add(term);}return output;}
 
 /** One weekly section (intro, table, links, quoted paragraphs) in the editorial style; also used to add a section to a published post. */
-export function renderWeeklySection(item:import('../operations/weekly-review.js').WeeklySection):string {
+export function renderWeeklySection(item:import('../operations/weekly-review.js').WeeklySection,options:{linked?:(url:string)=>boolean;inlineSources?:boolean}={}):string {
+  const linked=options.linked??(()=>true),inline=options.inlineSources??true,cite=(source?:{label:string;url:string;kind?:'article'})=>inline?sourceLink(source):'';
   const table=(data:{headers:string[];rows:string[][];note?:string})=>`<div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:340px"><thead><tr>${data.headers.map(cell=>`<th style="text-align:left;padding:8px 10px;background:#eef3f9;color:#03162e;border-bottom:2px solid #173a63;white-space:nowrap">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${data.rows.map(row=>`<tr>${row.map((cell,index)=>`<td style="padding:8px 10px;border-bottom:1px solid #dbe3ec;vertical-align:top;${index===0?'font-weight:700;white-space:nowrap;':''}${/^\$?[\d,.]+(?:원|%)?$/.test(cell)?'white-space:nowrap;':''}${/^[+-]\d|^[+-]?\d+bp$/.test(cell)?`white-space:nowrap;color:${cell.startsWith('-')?'#1f5fbf':cell.startsWith('+')?'#c62828':'#172033'};font-weight:700`:''}">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${data.note?`<p style="margin:8px 0 0;color:#4a5a6e;font-size:13px">${esc(data.note)}</p>`:''}`;
   let body=item.intro?`<p style="margin:0 0 12px;color:#4a5a6e;font-size:15px">${esc(item.intro)}</p>`:'';
   if(item.table)body+=table(item.table);
-  if(item.links?.length)body+=`<ul style="margin:0;padding:0;list-style:none;border-top:1px solid ${C.line}">${item.links.map(link=>`<li style="margin:0;padding:12px 2px;border-bottom:1px solid ${C.line}"><span style="display:block;color:${C.gold};font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px">${esc(link.meta)}</span><a href="${attr(link.url)}" style="color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere">${esc(link.label)}</a></li>`).join('')}</ul>`;
+  if(item.links?.length)body+=`<ul style="margin:0;padding:0;list-style:none;border-top:1px solid ${C.line}">${item.links.map(link=>`<li style="margin:0;padding:12px 2px;border-bottom:1px solid ${C.line}"><span style="display:block;color:${C.gold};font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 0 3px">${esc(link.meta)}</span>${linked(link.url)?`<a href="${attr(link.url)}" style="color:#0b2545;text-decoration:none;font-weight:700;line-height:1.5;overflow-wrap:anywhere">${esc(link.label)}</a>`:`<span style="color:#0b2545;font-weight:700;line-height:1.5;overflow-wrap:anywhere">${esc(link.label)}</span>`}</li>`).join('')}</ul>`;
   const role:Role|undefined=/broker/.test(item.key)?'broker':item.key==='weekly-calendar'?'watch':item.key==='weekly-daily'?'news':item.table||/-pdf$/.test(item.key)?'data':undefined;
-  if(item.paragraphs?.length)body+=role==='broker'?`<div style="background:${C.goldSoft};border:1px solid ${C.goldLine};padding:12px 12px 2px">${item.paragraphs.map(brokerCard).join('')}</div>`:item.paragraphs.map(p=>`<p style="margin:0 0 13px">${emph(p.text)}${sourceLink(p.source)}</p>`).join('');
+  if(item.paragraphs?.length)body+=role==='broker'?`<div style="background:${C.goldSoft};border:1px solid ${C.goldLine};padding:12px 12px 2px">${item.paragraphs.map(p=>{if(inline)return brokerCard(p);const {source:_cited,...rest}=p;return brokerCard(rest)}).join('')}</div>`:item.paragraphs.map(p=>`<p style="margin:0 0 13px">${emph(p.text)}${cite(p.source)}</p>`).join('');
   return roleSection(item.title,body,role,item.key);
 }
 
@@ -225,15 +228,37 @@ export const DAILY_REPORT_LABEL='리포트';
 // 2026-11-11 owner: the post list showed '[' as the report's thumbnail (no image in the post). The report reuses the
 // representative image of one of the day's articles (already validated by heroFigure), so the list shows a real thumbnail.
 export function renderDailyReportArticle(view:{date:string;title:string;subtitle:string;lead:string;sections:import('../operations/weekly-review.js').WeeklySection[];sources:Array<{label:string;url:string}>;heroImage?:{url:string;alt:string;width:number;height:number}}):DailyMasterRenderResult {
-  const parts=[masthead(view.title,view.subtitle,DAILY_REPORT_LABEL,view.date)+heroFigure(view.heroImage),lead(view.lead).replace('<p data-section="editorial-lead"',`<p data-section="editorial-lead" data-daily-report="${attr(view.date)}"`),...view.sections.map(renderWeeklySection)];
+  const parts=[masthead(view.title,view.subtitle,DAILY_REPORT_LABEL,view.date)+heroFigure(view.heroImage),lead(view.lead).replace('<p data-section="editorial-lead"',`<p data-section="editorial-lead" data-daily-report="${attr(view.date)}"`),...view.sections.map(item=>renderWeeklySection(item))];
   parts.push(sources(view.sources.map(item=>({...item,publisher:''}))));
   const result=finish('daily-report',view.title,DAILY_REPORT_LABEL,parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
   assertNoAiTone(result.html);return result;
 }
 /** Weekly review: the same editorial masthead and sections as the daily articles, with tables for the numbers and the calendar. */
+/**
+ * #196 link budget (12/26): the weekly outlook carried 22–26 anchors (15 of them the week's daily posts). It now keeps
+ * at most MAX_BODY_ANCHORS: the PDF link (one slot is held for it even before --attach-pdf adds it), at least
+ * WEEKLY_INTERNAL_LINKS of the week's posts (one per category first), and one source link per domain. A quoted
+ * report is named in its paragraph and listed in the source list, so the paragraph no longer repeats its link.
+ * Every post title and every source stays on the page as text.
+ */
+export const WEEKLY_INTERNAL_LINKS=4;
+const isInternal=(url:string)=>/^https:\/\/motusnova\.blogspot\.com\//.test(url);
+export function weeklyLinkPlan(view:Pick<import('../operations/weekly-review.js').WeeklyArticle,'sections'|'sources'>):{internal:Set<string>;sourceList:NewsletterSourceLink[];sourceBudget:number} {
+  const links=view.sections.flatMap(item=>item.links??[]),internal=links.filter(link=>isInternal(link.url)),fixed=links.length-internal.length;
+  const reserve=fixed+(view.sections.some(item=>item.key==='weekly-pdf')?0:1),available=Math.max(0,MAX_BODY_ANCHORS-reserve);
+  const cited=view.sections.flatMap(item=>(item.paragraphs??[]).map(p=>p.source).filter((source):source is NonNullable<typeof source>=>Boolean(source)&&/^https:\/\//.test(source!.url)));
+  const sourceList=[...new Map([...view.sources,...cited].map(item=>[item.url,{label:item.label,url:item.url,publisher:''}])).values()];
+  const domains=pickLinkedSources(sourceList,item=>item.url,Infinity).size;
+  const quota=Math.min(internal.length,available,Math.max(WEEKLY_INTERNAL_LINKS,available-domains));
+  const picked=new Set<string>(),categories=new Set<string>(),category=(meta:string)=>meta.split('·').at(-1)!.trim();
+  for(const link of internal){if(picked.size>=quota)break;if(categories.has(category(link.meta)))continue;categories.add(category(link.meta));picked.add(link.url)}
+  for(const link of internal){if(picked.size>=quota)break;picked.add(link.url)}
+  return {internal:picked,sourceList,sourceBudget:available-picked.size};
+}
 export function renderWeeklyEditorialArticle(view:import('../operations/weekly-review.js').WeeklyArticle):DailyMasterRenderResult {
-  const parts=[masthead(view.title,view.subtitle,'주간 증시',view.weekEnd)+heroFigure(view.heroImage),lead(view.lead),...view.sections.map(renderWeeklySection)];
-  parts.push(sources(view.sources.map(item=>({...item,publisher:''}))));
+  const plan=weeklyLinkPlan(view),linked=(url:string)=>!isInternal(url)||plan.internal.has(url);
+  const parts=[masthead(view.title,view.subtitle,'주간 증시',view.weekEnd)+heroFigure(view.heroImage),lead(view.lead),...view.sections.map(item=>renderWeeklySection(item,{linked,inlineSources:false}))];
+  parts.push(sources(plan.sourceList,plan.sourceBudget));
   return finish('weekly-intelligence',view.title,'주간 증시',parts,['masthead','lead',...view.sections.map(item=>item.key),'sources']);
 }
 

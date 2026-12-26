@@ -50,5 +50,8 @@ const decodeText=(value:string)=>value.replace(/&lt;/g,'<').replace(/&gt;/g,'>')
 function sourceShown(source:{url:string;label:string},links:Set<string>,plain:Set<string>):boolean{
   if(links.has(canonical(source.url)))return true;
   const reader=readerSourceUrl(source.url);
-  return reader===null?plain.has(readerSourceLabel(source.label))||plain.has(source.label):links.has(canonical(reader));
+  if(reader!==null&&links.has(canonical(reader)))return true;
+  // #196 link budget (12/26): a source outside the anchor budget, or a second source of an already linked domain, is
+  // listed by name as plain text; the name must still be on the page.
+  return plain.has(readerSourceLabel(source.label))||plain.has(source.label);
 }
