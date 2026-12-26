@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
-import {ARCHIVE_MARKER,buildArchivePage,consolidationCandidates,linksTo,removeLinksTo,type LivePost} from '../src/operations/site-structure.js';
+import {ARCHIVE_MARKER,WEEKLY_HUB_MARKER,buildWeeklyHubPage,buildArchivePage,consolidationCandidates,linksTo,removeLinksTo,type LivePost} from '../src/operations/site-structure.js';
 
 const posts:LivePost[]=[
   {postId:'1',title:'12월 11일 코스피 마감',url:'https://motusnova.blogspot.com/2026/12/a.html',labels:['국내증시'],publishedAt:'2026-12-11T08:11:00Z'},
@@ -44,4 +44,19 @@ test('internal 404 cleanup: removes the list item or link to a reverted report, 
   assert.equal(p.removed,1);assert.ok(p.html.includes('/2026/12/b.html'));assert.ok(!p.html.includes('2026-12-10'));
   assert.equal(linksTo(p.html,[report]),false);assert.equal(linksTo(press,[report]),true);
   assert.equal(removeLinksTo(editorial,[]).html,editorial);
+});
+
+test('weekly hub lists only weekly posts newest first by KST month, escaped, ending with the archive link', ()=>{
+  const extra:LivePost[]=[...posts,{postId:'6',title:'주간 증시 전망 <11월> & 델',url:'https://motusnova.blogspot.com/2026/11/w2.html',labels:['주간 증시'],publishedAt:'2026-11-22T11:39:00Z'}];
+  const {html,count}=buildWeeklyHubPage(extra,'2026-12-26T12:00:00Z');
+  assert.equal(count,2);
+  assert.ok(html.startsWith(`<div ${WEEKLY_HUB_MARKER}>`));
+  const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(hrefs,['https://motusnova.blogspot.com/2026/12/w.html','https://motusnova.blogspot.com/2026/11/w2.html','https://motusnova.blogspot.com/p/motus-archive.html']);
+  assert.match(html,/<h3>2026년 12월<\/h3>[\s\S]*<h3>2026년 11월<\/h3>/);
+  assert.match(html,/주간 증시 전망 &lt;11월&gt; &amp; 델/);
+  assert.match(html,/\(12\/13 발행\)/);
+  assert.match(html,/지난 주간 전망 \(2편\)/);
+  assert.doesNotMatch(html,/a\.html|b\.html|2026-12-10/);
+  assert.match(html,/2026년 12월 26일 갱신/);
 });
