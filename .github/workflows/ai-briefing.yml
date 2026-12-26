@@ -1,6 +1,11 @@
 name: LUIN AI 브리핑 Blogger 게시
 on:
-  # 12/18 루치오: 원문 붙이기 형식은 안 씀 → 예약 게시 멈춤. 기사 성격별 한국어 정리(v2) 자동화가 준비되면 다시 켠다.
+  # 12/18 루치오: 원문 붙이기 형식은 안 씀(옛 07:30 예약 제거). 예약 실행은 사람이 고친 v2 원고(content/ai-briefing/<날짜>.json)만 게시한다.
+  # 12/26: Claude 세션이 멈춰도 미리 써 둔 원고는 제시간에 나가도록 예약 실행(원고 없으면 건너뜀).
+  # 06:55 KST 본 실행, 08:20 KST 예비(같은 날짜 글을 교체만 하므로 두 번 돌아도 중복 글 없음).
+  schedule:
+    - cron: '55 21 * * *'
+    - cron: '20 23 * * *'
   workflow_dispatch:
     inputs:
       mode: { description: 'preview|draft|live|replace(content/ai-briefing/오늘.json으로 오늘 공개 글 교체, 없으면 새 글)', default: 'draft' }
@@ -15,9 +20,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: "게시 (수동 실행만: replace=그날 원고로 게시·교체)"
+      - name: "예약 실행: 오늘(KST) 원고 찾기 (원고 브랜치 우선, 없으면 main)"
+        if: github.event_name == 'schedule'
+        id: draft
+        run: |
+          DAY=$(TZ=Asia/Seoul date +%F)
+          git fetch --depth=1 origin claude/project-thread-e2f9sh 2>/dev/null && git show FETCH_HEAD:content/ai-briefing/$DAY.json > /tmp/d.json 2>/dev/null && cp /tmp/d.json content/ai-briefing/$DAY.json && echo "src=drafts-branch" || true
+          if [ -f content/ai-briefing/$DAY.json ]; then echo "found=1" >> "$GITHUB_OUTPUT"; echo "DRAFT_FOUND $DAY"; else echo "found=0" >> "$GITHUB_OUTPUT"; echo "SKIPPED_NO_DRAFT $DAY (Claude 작성 대기, 실패 아님)"; fi
+      - name: "게시 (수동: 입력 mode / 예약: replace=그날 원고로 게시·교체)"
+        if: github.event_name != 'schedule' || steps.draft.outputs.found == '1'
         env:
-          MODE: ${{ github.event.inputs.mode || 'draft' }}
+          MODE: ${{ github.event_name == 'schedule' && 'replace' || github.event.inputs.mode || 'draft' }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
