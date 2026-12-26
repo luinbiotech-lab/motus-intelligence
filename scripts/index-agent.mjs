@@ -9,6 +9,16 @@ import {read,metrics,compare,table} from './traffic-compare.mjs';
 export const BASELINE='2026-12-24';
 // Redirect-error verdicts from before the 12/11 site-wide recovery are stale (MOT-035, motus-handoff 12/13).
 const RECOVERED_AT='2026-12-11T03:02:00Z';
+// The renderer fix (#315) went live at FIX_AT; a post whose sitemap lastmod is later was re-rendered (32 republishes or the
+// 61-post link fix — the sitemap cannot tell them apart). 12/31 judgement compares changed vs unchanged posts (coordinator 12/26).
+export const FIX_AT='2026-12-24T07:14:00Z';
+export function split(urls,changedSet){
+ const group=list=>({count:list.length,indexed:list.filter(u=>u.cause==='INDEXED').length,
+  crawledAfterFix:list.filter(u=>Number.isFinite(Date.parse(u.lastCrawlTime??''))&&Date.parse(u.lastCrawlTime)>Date.parse(FIX_AT)).length,
+  measured:list.filter(u=>!['NOT_MEASURED','INSPECTION_ERROR'].includes(u.cause)).length,
+  byCause:list.reduce((a,u)=>{a[u.cause]=(a[u.cause]??0)+1;return a},{})});
+ return {rule:`changed = sitemap lastmod after ${FIX_AT} (republished or link-fixed)`,changed:group(urls.filter(u=>changedSet.has(u.url))),unchanged:group(urls.filter(u=>!changedSet.has(u.url)))};
+}
 export function classify(i){
  if(i.error)return i.error==='SKIPPED_TIME_BUDGET'?'NOT_MEASURED':'INSPECTION_ERROR';
  if(i.verdict==='PASS')return 'INDEXED';
@@ -40,15 +50,17 @@ export function run({input,naver,bing,base,prev}){
  const idx=d(vsBase,'commonIndexed'),views=d(vsBase,'views7d');
  const effect=ix?(idx===null?'NOT_TESTED':idx>0?'IMPROVING':idx<0?'WORSE':'FLAT'):'NOT_TESTED';
  const rep=ix?.recrawlSinceFix?.republished;
+ const changedVsUnchanged=ix&&rep?split(urls,new Set((rep.rows??[]).map(r=>r.url))):null;
  return {state:ix?'MEASURED':'NOT_TESTED',effect,commonIndexedDelta:idx,views7dDelta:views,
   republished:rep?{count:rep.count??null,crawledAfterRepublish:rep.crawledAfterRepublish??null,indexed:rep.indexed??null}:null,
-  byCause,actions:Object.fromEntries(Object.keys(byCause).map(k=>[k,ACTIONS[k]])),
+  changedVsUnchanged,byCause,actions:Object.fromEntries(Object.keys(byCause).map(k=>[k,ACTIONS[k]])),
   tasksForArticleRoom:urls.filter(u=>u.cause==='CRAWLED_NOT_INDEXED').map(u=>u.url),newRedirectErrors:urls.filter(u=>u.cause==='REDIRECT_ERROR').map(u=>u.url),
   urls,vsBase,vsPrev};
 }
 export function markdown(r,date,baseDate,prevDate){
  return [`# MOTUS 색인 에이전트 ${date}`,'',`- 판정: **${r.effect}** (기준선 ${baseDate} 대비 공통 URL 색인 변화 ${r.commonIndexedDelta??'데이터 미연결'})`,`- 참고: 7일 조회 변화 ${r.views7dDelta??'데이터 미연결'}(판정에 쓰지 않음)`,
   `- 재발행 글(수정 효과): ${r.republished?`${r.republished.count}편 중 재발행 뒤 크롤 ${r.republished.crawledAfterRepublish}, 색인 ${r.republished.indexed}`:'데이터 미연결'}`,
+  `- 바꾼 글 vs 안 바꾼 글: ${r.changedVsUnchanged?['changed','unchanged'].map(k=>{const g=r.changedVsUnchanged[k];return `${k==='changed'?'바꾼 글':'안 바꾼 글'} ${g.count}편(측정 ${g.measured}) 색인 ${g.indexed}·수정 뒤 크롤 ${g.crawledAfterFix}`}).join(' / '):'데이터 미연결'}`,
   `- 원인별: ${Object.entries(r.byCause).map(([k,v])=>`${k} ${v}`).join(', ')||'데이터 미연결'}`,'','## 원인별 조치',...Object.entries(r.actions).map(([k,v])=>`- ${k}: ${v}`),
   '',`## 기준선 ${baseDate} 대비`,r.vsBase?table(r.vsBase,baseDate,date):'데이터 미연결','',`## 전날 ${prevDate??'-'} 대비`,r.vsPrev?table(r.vsPrev,prevDate,date):'데이터 미연결',''].join('\n');
 }
