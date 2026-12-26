@@ -1,0 +1,12 @@
+{
+ "_note": "LUIN AI 글모음 TOP 10 한국어 제목(t)·한 줄 요약(s). 원문 제목·수집 요약 범위 안에서만 옮김(새 숫자·내용 없음). luin-media-hub Worker가 수집 한 바퀴마다 읽음. 매일 갱신: 미디어 방 저녁 루틴. 2026-12-26 첫 판.",
+ "updated": "2026-12-26",
+ "items": {
+  "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda": {"t": "젠슨 황 \"엔비디아, 이제 프런티어 AI 모델 회사가 된다\"", "s": ""},
+  "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight": {"t": "오픈소스 AI 지지자들, 워싱턴 정책 싸움 준비", "s": ""},
+  "https://huggingface.co/papers/2612.41291": {"t": "3DGameAgentBench: 게임 요구사항이 바뀔 때 코딩 에이전트 평가", "s": "자연어 설명으로 플레이 가능한 3D 게임을 만드는 코딩 에이전트를, 대화가 이어지며 요구사항이 추가·수정되는 상황에서 평가하는 논문입니다."},
+  "https://huggingface.co/papers/2612.31967": {"t": "조직형 AGI: 자율 에이전트에서 스스로 진화하는 조직으로", "s": "과학·공학·상업의 큰 진전은 개인이 아니라 지속되는 조직에서 나왔다는 관점에서, 에이전트를 조직 단위로 보는 논문입니다."},
+  "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth": {"t": "젠슨 황과 '창업자 신화'의 그늘", "s": "젠슨 황을 다시 엔비디아 경영 전면에 세운 결정을 비판적으로 본 칼럼입니다."},
+  "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/": {"t": "2026년, AI 연구자들의 '속도 때문에 그만두기'가 나타난 해", "s": "개발 속도가 안전을 앞지른다는 우려로 AI 연구자들이 일을 그만두고, 규제 요구도 커지고 있다는 기사입니다."}
+ }
+}
