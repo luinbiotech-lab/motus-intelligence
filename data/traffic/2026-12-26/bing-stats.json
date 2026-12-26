@@ -1,6 +1,6 @@
 {
  "state": "MEASURED",
- "at": "2026-12-25T15:54:19.323Z",
+ "at": "2026-12-26T12:12:17.164Z",
  "site": "https://motusnova.blogspot.com/",
  "aiPerformance": {
   "state": "BLOCKED",
@@ -8,19 +8,6 @@
  },
  "errors": [],
  "crawl": [
-  {
-   "date": "2026-12-11",
-   "InIndex": 11,
-   "CrawledPages": 1,
-   "CrawlErrors": 0,
-   "InLinks": 0,
-   "Code2xx": 11,
-   "Code301": 0,
-   "Code302": 0,
-   "Code4xx": 0,
-   "Code5xx": 0,
-   "BlockedByRobotsTxt": 0
-  },
   {
    "date": "2026-12-12",
    "InIndex": 12,
@@ -189,14 +176,22 @@
    "Code4xx": 0,
    "Code5xx": 0,
    "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-25",
+   "InIndex": 21,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 22,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
   }
  ],
  "traffic": [
-  {
-   "date": "2026-12-10",
-   "Clicks": 0,
-   "Impressions": 0
-  },
   {
    "date": "2026-12-11",
    "Clicks": 0,
@@ -261,9 +256,18 @@
    "date": "2026-12-23",
    "Clicks": 0,
    "Impressions": 0
+  },
+  {
+   "date": "2026-12-24",
+   "Clicks": 0,
+   "Impressions": 0
   }
  ],
  "userSites": [
+  {
+   "url": "https://luin-ai-briefing.blogspot.com/",
+   "verified": false
+  },
   {
    "url": "https://motusnova.blogspot.com/",
    "verified": true
@@ -278,9 +282,9 @@
   }
  ],
  "summary": {
-  "inIndex": 20,
-  "crawledPages": 2,
-  "crawlDate": "2026-12-24",
+  "inIndex": 21,
+  "crawledPages": 1,
+  "crawlDate": "2026-12-25",
   "clicks7d": 0,
   "impressions7d": 0
  }

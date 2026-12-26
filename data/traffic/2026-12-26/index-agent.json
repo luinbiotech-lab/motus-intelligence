@@ -1,0 +1,895 @@
+{
+ "state": "MEASURED",
+ "effect": "FLAT",
+ "commonIndexedDelta": 0,
+ "views7dDelta": 14,
+ "republished": {
+  "count": 39,
+  "crawledAfterRepublish": 1,
+  "indexed": 0
+ },
+ "byCause": {
+  "INDEXED": 2,
+  "STALE_REDIRECT_VERDICT": 20,
+  "DISCOVERED_NOT_CRAWLED": 6,
+  "UNKNOWN_TO_GOOGLE": 2,
+  "CRAWLED_NOT_INDEXED": 40
+ },
+ "actions": {
+  "INDEXED": "유지",
+  "STALE_REDIRECT_VERDICT": "12/11 이전 옛 판정: 재크롤 대기(재발행되면 lastmod로 Bing 재제출)",
+  "DISCOVERED_NOT_CRAWLED": "크롤 수요 부족: 내부 링크·외부 링크(네이버 요약) 우선, Bing은 자동 제출됨",
+  "UNKNOWN_TO_GOOGLE": "사이트맵 반영 대기: 사이트맵 다운로드 시각 확인",
+  "CRAWLED_NOT_INDEXED": "품질 판정: 기사 방에 본문 보강 대상(반복 문장·얇은 본문·링크 과다) 전달, 재발행되면 Bing 자동 재제출"
+ },
+ "tasksForArticleRoom": [
+  "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+  "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+  "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+  "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+  "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
+  "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+  "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+  "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+  "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+  "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
+  "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+  "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+  "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+  "https://motusnova.blogspot.com/2026/12/12-ai.html",
+  "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+  "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+  "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+  "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+  "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+  "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+  "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+  "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+  "https://motusnova.blogspot.com/2026/12/31-ai.html",
+  "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+  "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+  "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+  "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+  "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+  "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+  "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+  "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+  "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+  "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+  "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+  "https://motusnova.blogspot.com/2026/12/57-ai.html",
+  "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+  "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+  "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+  "https://motusnova.blogspot.com/2026/12/78-ai.html",
+  "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html"
+ ],
+ "newRedirectErrors": [],
+ "urls": [
+  {
+   "url": "https://motusnova.blogspot.com/",
+   "source": "fixed",
+   "cause": "INDEXED",
+   "coverageState": "제출되고 색인이 생성되었습니다.",
+   "lastCrawlTime": "2026-12-25T05:38:20Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
+   "source": "fixed",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-13T08:00:13Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+   "source": "fixed",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-05T14:35:59Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/amd-37-ai.html",
+   "source": "fixed",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-05T14:35:44Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/359-5648-1-31.html",
+   "source": "fixed",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-05T14:36:34Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/3-58.html",
+   "source": "fixed",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-05T14:36:45Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+   "source": "fixed",
+   "cause": "INDEXED",
+   "coverageState": "제출되고 색인이 생성되었습니다.",
+   "lastCrawlTime": "2026-12-25T04:57:17Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+   "source": "article",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/086.html",
+   "source": "article",
+   "cause": "UNKNOWN_TO_GOOGLE",
+   "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-25T16:18:52Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-25T21:26:01Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+   "source": "recent",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T13:06:45Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T12:59:09Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T13:10:54Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T13:13:06Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-openai-voyager.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T13:40:06Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-21-3-54.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T14:01:42Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-21-272-529034-42.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T13:43:29Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-23T14:36:55Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12211225-pce-gdp-55-17.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-22T13:13:17Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T16:49:10Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-18-006-515048-05.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T16:48:48Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T15:56:21Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-17-3-41-12.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T16:51:53Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:13:05Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:43:13Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-16-3-15-amd-93.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T13:46:39Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:39:02Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-16-059-503969-13.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:40:30Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:47:12Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-15-236-501004-1-22.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T13:45:38Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-17T14:40:45Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-14-3-12-41.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-16T13:57:24Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-16T15:11:49Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-14-132-513124-1-02.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-16T15:25:25Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12141218-ppi-35-34.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-15T15:10:12Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-14T15:02:08Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-14T13:36:03Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html",
+   "source": "recent",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-10-3-31-78.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T07:58:34Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai.html",
+   "source": "recent",
+   "cause": "UNKNOWN_TO_GOOGLE",
+   "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-10-171-535109-1-25.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T06:40:41Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-9-3-amd-45.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T07:58:18Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-9-127-526088-1-25.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T05:59:16Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/aws-amazon-bedrock.html",
+   "source": "recent",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-8-3-x-54.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T07:26:09Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/57-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T08:06:56Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-8-200-532841-1-08.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T08:02:49Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-7-3-15-10.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T16:57:22Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-7-034-522394-1-18.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-11T06:06:04Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/78-ai.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T16:55:12Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/1271211-fomccpi-02-66.html",
+   "source": "recent",
+   "cause": "CRAWLED_NOT_INDEXED",
+   "coverageState": "크롤링됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": "2026-12-20T18:28:24Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html",
+   "source": "recent",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-07T12:31:04Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
+   "source": "recent",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-06T15:53:43Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai_01316040356.html",
+   "source": "recent",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-06T15:53:48Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
+   "source": "recent",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-06T15:52:42Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-3-317-551827-1-23.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-04T10:45:01Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/32-ai.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-03T12:19:05Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-2-3-32.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-03T12:16:21Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-2-122-534886-1-08.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-03T12:19:04Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-03T12:33:48Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-1-3-13-amd-84.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-03T12:33:28Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-1-121-528458-1-07.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-01T13:29:25Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/38-ai.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-01T13:29:01Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/11-30-3-14-73.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-01T13:29:25Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/11-30-621-522117-1-64.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-12-01T13:45:28Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/11-27-434-491568-1-43.html",
+   "source": "republished",
+   "cause": "STALE_REDIRECT_VERDICT",
+   "coverageState": "리디렉션 오류",
+   "lastCrawlTime": "2026-11-30T05:16:45Z"
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/11-26-029-471121-1-05.html",
+   "source": "republished",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/11/ai-ai.html",
+   "source": "republished",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
+  }
+ ],
+ "vsBase": [
+  {
+   "metric": "views7d",
+   "base": 226,
+   "day": 240,
+   "delta": 14
+  },
+  {
+   "metric": "views30d",
+   "base": 1261,
+   "day": 1201,
+   "delta": -60
+  },
+  {
+   "metric": "sampleInspected",
+   "base": 57,
+   "day": 57,
+   "delta": 0
+  },
+  {
+   "metric": "sampleIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  },
+  {
+   "metric": "sampleCoverage",
+   "base": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 12,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 38,
+    "발견됨 - 현재 색인이 생성되지 않음": 5
+   },
+   "day": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 9,
+    "발견됨 - 현재 색인이 생성되지 않음": 4,
+    "Google에는 아직 알려지지 않은 URL입니다.": 2,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 40
+   },
+   "delta": null
+  },
+  {
+   "metric": "fixedInspected",
+   "base": 7,
+   "day": 7,
+   "delta": 0
+  },
+  {
+   "metric": "fixedIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  },
+  {
+   "metric": "fixedCoverage",
+   "base": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 5
+   },
+   "day": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 5
+   },
+   "delta": null
+  },
+  {
+   "metric": "recrawledSinceFix",
+   "base": null,
+   "day": 4,
+   "delta": null
+  },
+  {
+   "metric": "republished",
+   "base": null,
+   "day": {
+    "count": 39,
+    "crawledAfterRepublish": 1,
+    "indexed": 0
+   },
+   "delta": null
+  },
+  {
+   "metric": "scWindow",
+   "base": "2026-12-16~2026-12-24 (last data 2026-12-20)",
+   "day": "2026-12-18~2026-12-26 (last data 2026-12-25)",
+   "delta": null
+  },
+  {
+   "metric": "scClicksWindow",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "scImpressionsWindow",
+   "base": 1,
+   "day": 3,
+   "delta": 2
+  },
+  {
+   "metric": "bingCrawlDate",
+   "base": "2026-12-23",
+   "day": "2026-12-25",
+   "delta": null
+  },
+  {
+   "metric": "bingInIndex",
+   "base": 20,
+   "day": 21,
+   "delta": 1
+  },
+  {
+   "metric": "bingImpressions7d",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "bingClicks7d",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "naverMeasured",
+   "base": 20,
+   "day": 20,
+   "delta": 0
+  },
+  {
+   "metric": "naverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "naverBlogFound",
+   "base": 1,
+   "day": 2,
+   "delta": 1
+  },
+  {
+   "metric": "specNaverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "aiNaverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "commonUrls",
+   "base": 54,
+   "day": 54,
+   "delta": 0
+  },
+  {
+   "metric": "commonIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  }
+ ],
+ "vsPrev": [
+  {
+   "metric": "views7d",
+   "base": 260,
+   "day": 240,
+   "delta": -20
+  },
+  {
+   "metric": "views30d",
+   "base": 1235,
+   "day": 1201,
+   "delta": -34
+  },
+  {
+   "metric": "sampleInspected",
+   "base": 57,
+   "day": 57,
+   "delta": 0
+  },
+  {
+   "metric": "sampleIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  },
+  {
+   "metric": "sampleCoverage",
+   "base": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 10,
+    "발견됨 - 현재 색인이 생성되지 않음": 6,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 38,
+    "Google에는 아직 알려지지 않은 URL입니다.": 1
+   },
+   "day": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 9,
+    "발견됨 - 현재 색인이 생성되지 않음": 4,
+    "Google에는 아직 알려지지 않은 URL입니다.": 2,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 40
+   },
+   "delta": null
+  },
+  {
+   "metric": "fixedInspected",
+   "base": 7,
+   "day": 7,
+   "delta": 0
+  },
+  {
+   "metric": "fixedIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  },
+  {
+   "metric": "fixedCoverage",
+   "base": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 5
+   },
+   "day": {
+    "제출되고 색인이 생성되었습니다.": 2,
+    "리디렉션 오류": 5
+   },
+   "delta": null
+  },
+  {
+   "metric": "recrawledSinceFix",
+   "base": 0,
+   "day": 4,
+   "delta": 4
+  },
+  {
+   "metric": "republished",
+   "base": null,
+   "day": {
+    "count": 39,
+    "crawledAfterRepublish": 1,
+    "indexed": 0
+   },
+   "delta": null
+  },
+  {
+   "metric": "scWindow",
+   "base": "2026-12-17~2026-12-25 (last data 2026-12-24)",
+   "day": "2026-12-18~2026-12-26 (last data 2026-12-25)",
+   "delta": null
+  },
+  {
+   "metric": "scClicksWindow",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "scImpressionsWindow",
+   "base": 2,
+   "day": 3,
+   "delta": 1
+  },
+  {
+   "metric": "bingCrawlDate",
+   "base": "2026-12-24",
+   "day": "2026-12-25",
+   "delta": null
+  },
+  {
+   "metric": "bingInIndex",
+   "base": 20,
+   "day": 21,
+   "delta": 1
+  },
+  {
+   "metric": "bingImpressions7d",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "bingClicks7d",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "naverMeasured",
+   "base": 20,
+   "day": 20,
+   "delta": 0
+  },
+  {
+   "metric": "naverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "naverBlogFound",
+   "base": 1,
+   "day": 2,
+   "delta": 1
+  },
+  {
+   "metric": "specNaverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "aiNaverWebFound",
+   "base": 0,
+   "day": 0,
+   "delta": 0
+  },
+  {
+   "metric": "commonUrls",
+   "base": 56,
+   "day": 56,
+   "delta": 0
+  },
+  {
+   "metric": "commonIndexed",
+   "base": 2,
+   "day": 2,
+   "delta": 0
+  }
+ ]
+}
