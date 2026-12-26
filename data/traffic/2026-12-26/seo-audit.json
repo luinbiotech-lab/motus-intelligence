@@ -14,7 +14,7 @@
   {
    "group": "indexed",
    "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/11/20-33.html --only-categories=seo --output=json --output-path=/tmp/lh-JmBR7t/r"
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/11/20-33.html --only-categories=seo --output=json --output-path=/tmp/lh-tXqWf0/r"
   },
   {
    "group": "notIndexed",
@@ -34,7 +34,7 @@
   {
    "group": "notIndexed",
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/46-amd-58.html --only-categories=seo --output=json --output-path=/tmp/lh-rcfd"
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/46-amd-58.html --only-categories=seo --output=json --output-path=/tmp/lh-Ubwx"
   }
  ]
 }
