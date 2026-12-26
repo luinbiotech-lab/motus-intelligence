@@ -14,13 +14,13 @@ export const NAVER_BLOG='blog.naver.com/divine_calling';
 // 2026-12-26 (블로그 방 제안): what is actually on our Naver blog, from its public RSS, so the draft collection can mark
 // posts as published without a manual "올렸음" tap. Titles/links of our own blog only.
 export const NAVER_RSS='https://rss.blog.naver.com/divine_calling.xml';
-const unxml=v=>String(v??'').replace(/^<!\[CDATA\[|\]\]>$/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
+const unxml=v=>String(v??'').trim().replace(/^<!\[CDATA\[|\]\]>$/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
 export function parseNaverRss(xml,limit=30){
  return [...String(xml??'').matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,limit).map(([,item])=>{const tag=name=>unxml(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1]);
-  const t=Date.parse(tag('pubDate'));return {title:tag('title'),link:tag('link').split('?')[0],category:tag('category')||null,publishedAt:Number.isFinite(t)?new Date(t).toISOString():null}}).filter(p=>p.title&&p.link.includes(NAVER_BLOG));
+  const t=Date.parse(tag('pubDate'));return {title:tag('title'),link:tag('link').split('?')[0],category:tag('category')||null,publishedAt:Number.isFinite(t)?new Date(t).toISOString():null}}).filter(p=>p.title&&new RegExp(`(^|//|\\.)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|$)`).test(p.link));
 }
 export async function naverBlogPosts(fetchImpl=globalThis.fetch){
- try{const r=await fetchImpl(NAVER_RSS);if(!r.ok)return {state:'FAILED',error:`HTTP ${r.status}`,posts:[]};const posts=parseNaverRss(await r.text());return {state:'PASS',count:posts.length,posts}}
+ try{const r=await fetchImpl(NAVER_RSS,{signal:AbortSignal.timeout(20000)});if(!r.ok)return {state:'FAILED',error:`HTTP ${r.status}`,posts:[]};const posts=parseNaverRss(await r.text());return {state:'PASS',count:posts.length,posts}}
  catch(e){return {state:'FAILED',error:String(e?.name??'ERROR'),posts:[]}}
 }
 export const isOurNaverPost=item=>[item?.link,item?.bloggerlink].some(value=>new RegExp(`(^|//|\\s)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|\\?|$)`).test(String(value??'')));
