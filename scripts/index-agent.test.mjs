@@ -27,3 +27,15 @@ test('changed vs unchanged split: changed = republished rows, crawl after the fi
   assert.deepEqual([r.unchanged.count,r.unchanged.indexed,r.unchanged.crawledAfterFix,r.unchanged.measured],[2,0,1,2],'home page is not a post');
   assert.equal(split(urls,new Set(),'SITEMAP_HTTP_500').state,'NOT_TESTED');
 });
+
+test('per-category index rate: experiment window and 7-day age only; no labels = NOT_TESTED',async()=>{
+  const {byCategory}=await import('./index-agent.mjs');
+  const P=x=>`https://motusnova.blogspot.com/2027/01/${x}.html`;
+  const labels={state:'PASS',posts:{[P('k1')]:{labels:['국내증시'],published:'2026-12-28T17:00:00+09:00'},[P('k2')]:{labels:['국내증시'],published:'2026-12-29T17:00:00+09:00'},[P('u1')]:{labels:['미국증시'],published:'2026-12-29T07:00:00+09:00'},[P('old')]:{labels:['국내증시'],published:'2026-12-20T17:00:00+09:00'},[P('new')]:{labels:['국내증시'],published:'2027-01-03T17:00:00+09:00'}}};
+  const urls=[{url:P('k1'),cause:'INDEXED'},{url:P('k2'),cause:'CRAWLED_NOT_INDEXED'},{url:P('u1'),cause:'NOT_MEASURED'},{url:P('old'),cause:'INDEXED'},{url:P('new'),cause:'INDEXED'}];
+  const r=byCategory(urls,labels,'2027-01-06');
+  assert.equal(r.state,'MEASURED');
+  assert.deepEqual(r.byCategory,{'국내증시':{count:2,measured:2,indexed:1},'미국증시':{count:1,measured:0,indexed:0}});
+  assert.equal(byCategory(urls,{state:'FAIL'},'2027-01-05').state,'NOT_TESTED');
+  assert.equal(byCategory(urls,labels,'2026-12-30').state,'NOT_TESTED');
+});
