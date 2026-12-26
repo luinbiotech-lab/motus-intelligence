@@ -1294,6 +1294,17 @@ export function hedge(sentence:string):string|null {
   for(const [pattern,ending] of rules)if(pattern.test(text))return text.replace(pattern,ending);
   return null;
 }
+/**
+ * im-not-ai rules G-1 and D-11 (2026-12-26 tone check of the 12/25 AI post): four announcements each ending '~로 풀이된다'
+ * and every watch line opening '앞으로는' read as machine text. Across the whole article the interpretive ending rotates
+ * (풀이된다 → 해석된다 → 보인다 → 읽힌다); every form stays interpretive, so no reading becomes a stated fact. '앞으로는'
+ * is kept on the first watch line only.
+ */
+export function varyReadings(groups:string[][]):string[][] {
+  const forms=['풀이된다','해석된다','보인다','읽힌다'];let n=0,ahead=0;
+  return groups.map(list=>list.map(text=>text.replace(/로 (?:풀이된다|보인다)\./g,()=>`로 ${forms[n++%forms.length]}.`)
+    .replace(/(^|\. )앞으로는 /g,(all,lead:string)=>ahead++===0?all:lead)));
+}
 /** A synthesis watch line ('A, B를 확인할 필요가 있다.') as a press closing ('앞으로는 A, B가 관심이다.'). */
 export function watchLine(watchFor:string):string|null {
   const m=watchFor.trim().match(/^(.+?)(?:을|를)? 확인할 필요가 있다\.$/);if(!m)return null;
@@ -1418,7 +1429,7 @@ export function aiPressText(view:AIIntelligenceDailyViewModel):{dek:string[];par
   const usedWatch=new Set<string>();
   // PR #198: on a broker-led day announcements are facts only, so no forward line is printed for any of them (consistent
   // across announcements); otherwise the type-level line is printed once (2026-12-08 boilerplate repetition HOLD).
-  const news=view.issues.map(issue=>{const watch=issueLed?null:watchFor(issue),line=watch?watchLine(watch):null;const keep=line&&!usedWatch.has(line)?watch:null;const list=announcement(issue,!issueLed,keep);if(keep&&line&&list.some(text=>text.includes(line)))usedWatch.add(line);return list}).filter(list=>list.length);
+  const news=varyReadings(view.issues.map(issue=>{const watch=issueLed?null:watchFor(issue),line=watch?watchLine(watch):null;const keep=line&&!usedWatch.has(line)?watch:null;const list=announcement(issue,!issueLed,keep);if(keep&&line&&list.some(text=>text.includes(line)))usedWatch.add(line);return list}).filter(list=>list.length));
   const dek:string[]=[],paragraphs:string[]=[];
   if(sorted.length>=3){
     const up=sorted.filter(row=>row.change>0).length,down=sorted.filter(row=>row.change<0).length,weak=sorted.slice(-2).reverse(),strong=sorted[0]!;

@@ -18,7 +18,8 @@ test('AI 12/8: on a broker-led day no announcement gets a forward line (PR #198:
 test('AI: without a broker-led issue a shared watch line is still printed once across announcements', () => {
   const plain={...view,deepSections:(view.deepSections??[]).filter(item=>item.key!=='ai-issue')};
   const text=aiPressText(plain).newsParagraphs.join(' ');
-  assert.equal((text.match(/앞으로는 제공 지역과 가격/g)??[]).length,1);
+  assert.equal((text.match(/제공 지역과 가격/g)??[]).length,1);
+  assert.ok((text.match(/앞으로는/g)??[]).length<=1,'im-not-ai D-11: 앞으로는 once per article');
 });
 
 test('AI 12/8: the article passes the editorial repetition gate', () => {

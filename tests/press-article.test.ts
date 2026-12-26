@@ -210,3 +210,17 @@ test('a broker report from the session day reads 이날, not 지난 N일 (12/24 
   assert.match(text,/iM증권은 이날 낸 현대차 보고서에서/);
   assert.doesNotMatch(text,/지난 \d+일 낸/);
 });
+
+test('im-not-ai G-1/D-11: interpretive endings rotate and 앞으로는 is printed once per article', async () => {
+  const {varyReadings}=await import('../src/publishers/press-article.js');
+  const out=varyReadings([
+    ['A는 신호로 풀이된다. 의미가 커지는 것으로 보인다. 앞으로는 계약 규모가 관심이다.'],
+    ['B는 조건이 되는 것으로 풀이된다. 신뢰도의 기준으로 보인다.'],
+    ['C는 과금 구조에 달린 것으로 풀이된다. 앞으로는 가격이 관심이다.'],
+  ]).flat().join(' ');
+  assert.equal((out.match(/풀이된다/g)??[]).length,2);
+  assert.equal((out.match(/앞으로는/g)??[]).length,1);
+  assert.match(out,/가격이 관심이다/);
+  // every reading stays interpretive: no hedged sentence was turned into a plain assertion
+  assert.equal((out.match(/로 (?:풀이된다|해석된다|보인다|읽힌다)\./g)??[]).length,5);
+});
