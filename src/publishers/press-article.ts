@@ -18,12 +18,12 @@ import {truncatedClause} from '../operations/broker-briefs.js';
 import {RESULTS_TAG,aiRatingTitle} from '../operations/market-deep-sections.js';
 import {WIRE_DATELINE} from '../operations/market-wire.js';
 import {NYSE_EARLY_CLOSES,NYSE_HOLIDAYS} from '../operations/official-schedule.js';
-import {relatedCategoryHubs} from './related-posts.js';
+import {ARCHIVE_PAGE_URL,relatedCategoryHubs} from './related-posts.js';
 import {assertNewsletterPublicHtmlSafe} from './motus-newsletter.js';
 import {assertNoAiTone} from '../quality/ai-tone.js';
 import {UNKNOWN_BASIS,basisLabel,basisSources,sharedBasis} from '../reports/stock-basis.js';
 import {validateMarketHistory} from './motus.js';
-import {readerSourceUrl} from './source-links.js';
+import {MAX_BODY_ANCHORS,countAnchors,pickLinkedSources,readerSourceUrl} from './source-links.js';
 import {clipAtBoundary} from './text-clip.js';
 
 const INK='#1a1a1a',MUTED='#777',RULE='#e3e3e3',UP='#d22',DOWN='#1a5fd1';
@@ -620,13 +620,16 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   // Review 50b91e1: the large-cap source is listed only when its paragraph is printed.
   const capRecord=text.capParagraph?(view.deepSections??[]).find(item=>item.key==='korea-largecaps')?.records?.[0]:undefined;
   const sourceList=capRecord&&!view.sources.some(item=>item.url===capRecord.source.url)?[...view.sources,{label:'야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)',url:capRecord.source.url,publisher:'야후 파이낸스'}]:view.sources;
-  parts.push(note(sourceList,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도'));
+  parts.push(note(sourceList,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도',sourceBudget(parts)));
   return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead',...(text.sessionHead&&text.sessionParagraph?['session']:[]),'stocks',...(text.capParagraph?['largecaps']:[]),'fx','indexes','related','sources'],label:'국내증시'};
 }
 
+// #196 link budget (12/26): three related posts and the crawlable archive page. The four label hubs live under
+// /search/, which robots.txt disallows, so they carried four anchors and no crawl value; the archive links every post.
+export const PRESS_RELATED_POSTS=3;
 function related(posts:KoreaMarketDailyViewModel['relatedPosts'],label:string):string {
-  const items=(posts??[]).filter(post=>/^https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[\w.-]+\.html$/.test(post.url)&&post.title).slice(0,4);
-  const hubs=relatedCategoryHubs(label).map(hub=>`<a href="${attr(hub.url)}" style="color:#555;text-decoration:underline;text-underline-offset:2px">${esc(hub.label)}</a>`).join(' · ');
+  const items=(posts??[]).filter(post=>/^https:\/\/motusnova\.blogspot\.com\/\d{4}\/\d{2}\/[\w.-]+\.html$/.test(post.url)&&post.title).slice(0,PRESS_RELATED_POSTS);
+  const hubs=relatedCategoryHubs(label).filter(hub=>hub.url===ARCHIVE_PAGE_URL).map(hub=>`<a href="${attr(hub.url)}" style="color:#555;text-decoration:underline;text-underline-offset:2px">${esc(hub.label)}</a>`).join(' · ');
   if(!items.length&&!hubs)return '';
   return `<div data-section="related" style="border-top:2px solid ${INK};margin-top:34px;padding-top:12px"><h3 style="font-size:15px;margin:0 0 6px;color:${INK}">관련 기사</h3>${items.map(post=>`<a href="${attr(post.url)}" style="display:block;color:${INK};text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee">${esc(post.title)}</a>`).join('')}${hubs?`<p data-section="category-hubs" style="margin:10px 0 0;font-size:13.5px;color:#555">${hubs}</p>`:''}</div>`;
 }
@@ -636,7 +639,7 @@ export const TELEGRAM_CHANNEL_URL='https://t.me/motus_briefing';
 // Backlog M8 (subscribe, 2026-12-22): a second, quieter way to follow new articles: the blog's public Atom feed.
 export const RSS_FEED_URL='https://motusnova.blogspot.com/feeds/posts/default';
 // 2026-12-11: subscribers were 0 after 3 days with a small grey line; make it a visible box with a button-styled link.
-const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style="margin:10px 0 0;font-size:13px;color:#56657a">RSS 리더를 쓴다면 <a href="${RSS_FEED_URL}" target="_blank" rel="noopener" style="color:#56657a;text-decoration:underline">MOTUS RSS 주소</a>를 추가해 새 기사를 받아 볼 수 있다.</p></div>`;
+const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style="margin:10px 0 0;font-size:13px;color:#56657a">RSS 리더를 쓴다면 MOTUS RSS 주소(${RSS_FEED_URL.replace(/^https:\/\//,'')})를 추가해 새 기사를 받아 볼 수 있다.</p></div>`;
 // 2026-12-11 (M6/AI tone): internal source labels such as 'YAHOO_FINANCE KOSPI' or '네이버금융 KOSPI 전일 마감' (on a same-day close)
 // leaked to readers. Rewrite them to the names a newsroom would print; only the visible text changes, URLs stay.
 const KR_FIELD:Record<string,string>={KOSPI:'코스피',KOSDAQ:'코스닥',USD_KRW:'원·달러 환율'};
@@ -649,17 +652,21 @@ export function readerSourceLabel(label:string):string {
   return label.replace(/^네이버금융 /,'네이버페이 증권 ').replace(/ 공개 시장기사 \(/,' 시황 기사 (').replace(/^Yahoo Finance (?=\S)/,'야후 파이낸스 ').replace(/^FRED /,'미국 세인트루이스 연은(FRED) ').replace(/^U\.S\. Treasury U\.S\. 10Y Treasury Yield.*$/,'미국 재무부 10년물 국채금리');
 }
 // #196 (indexing, 12/24): raw data endpoints (JSON/CSV/XML) are linked as their human page or printed as plain text.
-function sourceItem(item:NewsletterSourceLink):string {
-  const href=readerSourceUrl(item.url);
+// #196 link budget (12/26): an entry outside the budget, or a second entry of an already linked domain, is plain text.
+function sourceItem(item:NewsletterSourceLink,linked:boolean):string {
+  const href=linked?readerSourceUrl(item.url):null;
   return href?`<li style="margin:4px 0"><a href="${attr(href)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`:`<li data-source-plain="1" style="margin:4px 0">${esc(item.label)}</li>`;
 }
-function note(values:NewsletterSourceLink[],basis:string):string {
+function note(values:NewsletterSourceLink[],basis:string,budget:number):string {
   const byUrl=[...new Map(values.map(item=>[item.url,{...item,label:readerSourceLabel(item.label)}])).values()];
   // Two raw endpoints for the same series (e.g. two chart periods) become one reader page: the entry is listed once.
   const unique=[...new Map(byUrl.map(item=>[`${readerSourceUrl(item.url)??''}|${item.label}`,item])).values()];
-  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map(sourceItem).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
+  const linked=pickLinkedSources(unique,item=>readerSourceUrl(item.url),Math.max(0,budget-countAnchors(TELEGRAM_LINE)));
+  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map((item,index)=>sourceItem(item,linked.has(index))).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
 }
 
+/** Anchors left for the source list once the parts above it (body, related posts) and the subscribe box are placed. */
+const sourceBudget=(parts:string[])=>MAX_BODY_ANCHORS-countAnchors(parts.filter(Boolean).join(''));
 function head(dek:string[],issueDate:string,desk='MOTUS 마켓데스크',dateNote=''):string {
   return `<header data-section="press-head" style="margin:0 0 20px">${dek.length?`<div data-section="dek" style="border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all">${dek.map(line=>`<p style="margin:0">${esc(line)}</p>`).join('')}</div>`:''}<div data-section="byline" style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:${MUTED};border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};padding:9px 0"><b style="color:#333;font-weight:500">${esc(desk)}</b><span>${esc(issueDate.replace(/-/g,'.'))}${dateNote?` ${esc(dateNote)}`:''}</span></div></header>`;
 }
@@ -1217,7 +1224,7 @@ export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRen
   const providers=usProviders(view);
   if(rows.length)parts.push(table(rows,`자료: ${providers.join('·')}. ${dateLabel}(현지시간) 종가.`));
   parts.push(related(view.relatedPosts,'미국증시'));
-  parts.push(note(view.sources,`${providers.join('·')} 시세와 증권사 보고서, 언론 보도`));
+  parts.push(note(view.sources,`${providers.join('·')} 시세와 증권사 보고서, 언론 보도`,sourceBudget(parts)));
   return {html:wrap('us-market',view.title,parts,historyVerified(view)?'verified':'fallback'),renderedSections:['press-head','lead','sectors',...(stockRows.length?['stocks']:[]),'rates','indexes','related','sources'],label:'미국증시'};
 }
 
@@ -1455,6 +1462,6 @@ export function renderAIPressArticle(view:AIIntelligenceDailyViewModel):DailyMas
   if(text.newsHead&&text.newsParagraphs.length)parts.push(`<section data-section="ai-news">${H2(text.newsHead)}${text.newsParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   if(text.researchParagraphs.length)parts.push(`<section data-section="ai-research">${H2('증권가가 본 AI 산업')}${text.researchParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   parts.push(related(view.relatedPosts,'AI 인텔리전스'));
-  parts.push(note(view.sources,'기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세'));
+  parts.push(note(view.sources,'기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세',sourceBudget(parts)));
   return {html:wrap('ai-intelligence',view.title,parts),renderedSections:['press-head','lead','stocks','news','related','sources'],label:'AI 인텔리전스'};
 }

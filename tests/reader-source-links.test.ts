@@ -54,4 +54,8 @@ test('production verification accepts reader pages and plain attribution, and st
   assert.equal(buildProductionVerification(payload(withoutPlain),'internal',audit,at).sourceLinksPass,false);
   const withoutReader=render.html.replace(/<li[^>]*><a href="https:\/\/finance\.yahoo\.com\/quote\/[^"]+"[^>]*>[^<]*<\/a><\/li>/,'');
   assert.equal(buildProductionVerification(payload(withoutReader),'internal',audit,at).sourceLinksPass,false);
+  // #196 review (12/26): every source anchor turned into a plain entry (names still shown) must fail; plain text never stands alone.
+  const allPlain=render.html.replace(/<li([^>]*)><a href="https?:\/\/[^"]+"[^>]*>([^<]*)<\/a>(.*?)<\/li>/g,'<li data-source-plain="1">$2$3</li>');
+  assert.doesNotMatch(allPlain.slice(allPlain.indexOf('data-section="sources"')>=0?allPlain.indexOf('data-section="sources"'):0),/<li[^>]*><a href=/);
+  assert.equal(buildProductionVerification(payload(allPlain),'internal',audit,at).sourceLinksPass,false);
 });

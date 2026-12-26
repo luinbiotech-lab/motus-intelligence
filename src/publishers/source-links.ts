@@ -37,3 +37,32 @@ export function readerSourceUrl(url:string):string|null {
   if(/\.(?:json|csv|xml)$/i.test(path))return null;
   return url;
 }
+
+/**
+ * Link budget (Clark order #196, 2026-12-26). Published daily posts carried about 30 anchors (24–33 measured on the
+ * 12/22–12/25 korea/us/ai units, 22–26 on the 12/07 and 12/14 weekly outlooks); top-ranking comparable pages carry
+ * 5–8. A post body now carries at most MAX_BODY_ANCHORS anchors. Every source stays listed by name; only the anchor
+ * is dropped:
+ *  - one source link per domain (per-row quote pages such as eight Yahoo Finance stock histories, or several broker
+ *    PDFs on stock.pstatic.net, keep one link; the other entries are plain-text attribution);
+ *  - a source repeated inside a paragraph ('[리포트 원문]') is not linked again; the source list names it;
+ *  - entries beyond the budget are plain text.
+ */
+export const MAX_BODY_ANCHORS=10;
+export const countAnchors=(html:string)=>(html.match(/<a\s/gi)??[]).length;
+/** The host a link counts against (www. ignored), or '' when the URL does not parse. */
+export function linkDomain(url:string):string {try{return new URL(url).hostname.toLowerCase().replace(/^www\./,'')}catch{return ''}}
+/**
+ * Which entries keep their anchor: the first entry of each domain, in list order, until the budget is spent. An
+ * entry whose href is null (raw endpoint with no reader page) never takes a link. Returns the kept indexes.
+ */
+export function pickLinkedSources<T>(items:readonly T[],href:(item:T)=>string|null,budget:number):Set<number> {
+  const kept=new Set<number>(),domains=new Set<string>();
+  items.forEach((item,index)=>{
+    if(kept.size>=budget)return;
+    const url=href(item);if(!url)return;
+    const domain=linkDomain(url)||url;if(domains.has(domain))return;
+    domains.add(domain);kept.add(index);
+  });
+  return kept;
+}

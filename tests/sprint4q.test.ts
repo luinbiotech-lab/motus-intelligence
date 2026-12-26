@@ -39,7 +39,9 @@ test('AI editorial article explains three verified official events with clickabl
   const ai=createNextLiveCycle().units.find(unit=>unit.category==='AI_INTELLIGENCE')!;
   assert.equal(ai.itemCount,3);
   assert.equal(ai.sourceCount,3);
-  assert.equal((ai.render.html.match(/<a\b[^>]*href="https:\/\/openai\.com\//g)??[]).length,3);
+  // #196 link budget (12/26): one link per source domain; the other two OpenAI sources are listed by name as plain text.
+  assert.equal((ai.render.html.match(/<a\b[^>]*href="https:\/\/openai\.com\//g)??[]).length,1);
+  assert.equal((ai.render.html.match(/<li data-source-plain="1"/g)??[]).length,2);
   assert.match(ai.render.html,/Ironclad/);
   assert.match(ai.render.html,/Atlassian/);
   assert.match(ai.render.html,/수학 결과/);
