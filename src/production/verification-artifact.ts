@@ -27,7 +27,7 @@ export function buildProductionVerification(payload:LiveDailyPayload,sourceMode:
  const coreSources=coreEvidenceSources(unit.viewModel.sources),sourceDomains=new Set(coreSources.map(source=>providerDomain(source.url))),sourceDiversityPass=sourceDomains.size>=2;
  const provenancePass=sourceMode!=='snapshot'&&urls.length>0&&urls.every(url=>passed.has(canonical(url)))&&sourceDiversityPass;
  const plainSources=new Set([...html.matchAll(/<li\b[^>]*data-source-plain="1"[^>]*>([^<]*)<\/li>/gi)].map(match=>decodeText(match[1]!)));
- const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&unit.viewModel.sources.every(source=>sourceShown(source,renderedLinks,plainSources));
+ const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&unit.viewModel.sources.every(source=>sourceShown(source,renderedLinks,plainSources))&&sourceLinked(unit.viewModel.sources,renderedLinks);
  const mobilePass=/max-width\s*:\s*100%/i.test(html)&&/(overflow-x\s*:\s*hidden|word-break\s*:\s*keep-all)/i.test(html);
  const quality=evaluateEditorialQuality(unit.title,html),editorialQualityPass=quality.pass;
  const concentration=unit.category==='AI_INTELLIGENCE'?publisherConcentrationWarning(coreSources.map(item=>item.publisher).filter((value):value is string=>Boolean(value)),(unit.viewModel as AIIntelligenceDailyViewModel).issues.length===1):null,editorialWarnings=[...quality.notes,...(concentration?[concentration]:[])];
@@ -47,6 +47,12 @@ const decodeText=(value:string)=>value.replace(/&lt;/g,'<').replace(/&gt;/g,'>')
  * #196 (12/24): a source passes when the article links it, links its reader page (readerSourceUrl), or, for a raw data
  * endpoint with no reader page, prints its attribution as a plain-text entry of the source list.
  */
+/** #196 (12/26 review): plain-text entries never stand alone; when any source has a linkable page, at least one source must be linked. */
+function sourceLinked(sources:{url:string;label:string}[],links:Set<string>):boolean{
+  const linkable=sources.filter(source=>/^https?:\/\//.test(source.url));
+  if(!linkable.length)return true;
+  return linkable.some(source=>links.has(canonical(source.url))||(readerSourceUrl(source.url)!==null&&links.has(canonical(readerSourceUrl(source.url)!))));
+}
 function sourceShown(source:{url:string;label:string},links:Set<string>,plain:Set<string>):boolean{
   if(links.has(canonical(source.url)))return true;
   const reader=readerSourceUrl(source.url);
