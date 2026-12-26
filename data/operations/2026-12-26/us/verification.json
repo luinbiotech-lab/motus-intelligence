@@ -16,8 +16,8 @@
   "duplicateUncertainty": true,
   "articleFingerprint": "sha256:326351db520c2e54652a4f0b6766c9f70f5636f7ee88d75c80dd333aaea15ab8",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-26T01:48:37.433Z",
-  "expiresAt": "2026-12-26T03:18:37.433Z",
+  "verifiedAt": "2026-12-26T03:22:00.926Z",
+  "expiresAt": "2026-12-26T04:52:00.926Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -38,7 +38,7 @@
     "deep:yahoo:spark:stocks",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "deep:yahoo:trending:excluded-non-equity:SGOV=ETF,SCHD=ETF,JEPQ=ETF,QQQI=ETF",
+    "deep:yahoo:trending:excluded-non-equity:VTV=ETF,SCHD=ETF,SGOV=ETF,SPMO=ETF",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -57,7 +57,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:002cd68a31c63592641efd2d96ddc8d58cf8e0f03d6ba0f73ccb203d7c349cfb",
+  "sourceAuditFingerprint": "sha256:53113a8ef22e39a7f39fdd5582d33c91d7bb327031ab6de51f132e6279382e6e",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

@@ -182,14 +182,14 @@
           "latestClose": 7430.93017578125,
           "latestChangePct": 0.7114001711992785,
           "sourceLabel": "Yahoo Finance",
-          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
           "provenance": [
             {
               "date": "2026-09-28",
               "inputDate": "2026-09-28",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -197,7 +197,7 @@
               "inputDate": "2026-09-29",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -205,7 +205,7 @@
               "inputDate": "2026-09-30",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -213,7 +213,7 @@
               "inputDate": "2026-10-01",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -221,7 +221,7 @@
               "inputDate": "2026-10-02",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -229,7 +229,7 @@
               "inputDate": "2026-10-05",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -237,7 +237,7 @@
               "inputDate": "2026-10-06",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -245,7 +245,7 @@
               "inputDate": "2026-10-07",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -253,7 +253,7 @@
               "inputDate": "2026-10-08",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -261,7 +261,7 @@
               "inputDate": "2026-10-09",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -269,7 +269,7 @@
               "inputDate": "2026-10-12",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -277,7 +277,7 @@
               "inputDate": "2026-10-13",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -285,7 +285,7 @@
               "inputDate": "2026-10-14",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -293,7 +293,7 @@
               "inputDate": "2026-10-15",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -301,7 +301,7 @@
               "inputDate": "2026-10-16",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -309,7 +309,7 @@
               "inputDate": "2026-10-19",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -317,7 +317,7 @@
               "inputDate": "2026-10-20",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -325,7 +325,7 @@
               "inputDate": "2026-10-21",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -333,7 +333,7 @@
               "inputDate": "2026-10-22",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -341,7 +341,7 @@
               "inputDate": "2026-10-23",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -349,7 +349,7 @@
               "inputDate": "2026-10-26",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -357,7 +357,7 @@
               "inputDate": "2026-10-27",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -365,7 +365,7 @@
               "inputDate": "2026-10-28",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -373,7 +373,7 @@
               "inputDate": "2026-10-29",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -381,7 +381,7 @@
               "inputDate": "2026-10-30",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -389,7 +389,7 @@
               "inputDate": "2026-11-02",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -397,7 +397,7 @@
               "inputDate": "2026-11-03",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -405,7 +405,7 @@
               "inputDate": "2026-11-04",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -413,7 +413,7 @@
               "inputDate": "2026-11-05",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -421,7 +421,7 @@
               "inputDate": "2026-11-06",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -429,7 +429,7 @@
               "inputDate": "2026-11-09",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -437,7 +437,7 @@
               "inputDate": "2026-11-10",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -445,7 +445,7 @@
               "inputDate": "2026-11-11",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -453,7 +453,7 @@
               "inputDate": "2026-11-12",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -461,7 +461,7 @@
               "inputDate": "2026-11-13",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -469,7 +469,7 @@
               "inputDate": "2026-11-16",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -477,7 +477,7 @@
               "inputDate": "2026-11-17",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -485,7 +485,7 @@
               "inputDate": "2026-11-18",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -493,7 +493,7 @@
               "inputDate": "2026-11-19",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -501,7 +501,7 @@
               "inputDate": "2026-11-20",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -509,7 +509,7 @@
               "inputDate": "2026-11-23",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -517,7 +517,7 @@
               "inputDate": "2026-11-24",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -525,7 +525,7 @@
               "inputDate": "2026-11-25",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -533,7 +533,7 @@
               "inputDate": "2026-11-27",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -541,7 +541,7 @@
               "inputDate": "2026-11-30",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -549,7 +549,7 @@
               "inputDate": "2026-12-01",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -557,7 +557,7 @@
               "inputDate": "2026-12-02",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -565,7 +565,7 @@
               "inputDate": "2026-12-03",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -573,7 +573,7 @@
               "inputDate": "2026-12-04",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -581,7 +581,7 @@
               "inputDate": "2026-12-07",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -589,7 +589,7 @@
               "inputDate": "2026-12-08",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -597,7 +597,7 @@
               "inputDate": "2026-12-09",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -605,7 +605,7 @@
               "inputDate": "2026-12-10",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -613,7 +613,7 @@
               "inputDate": "2026-12-11",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -621,7 +621,7 @@
               "inputDate": "2026-12-14",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -629,7 +629,7 @@
               "inputDate": "2026-12-15",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -637,7 +637,7 @@
               "inputDate": "2026-12-16",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -645,7 +645,7 @@
               "inputDate": "2026-12-17",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -653,7 +653,7 @@
               "inputDate": "2026-12-18",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -661,7 +661,7 @@
               "inputDate": "2026-12-21",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -669,7 +669,7 @@
               "inputDate": "2026-12-22",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -677,7 +677,7 @@
               "inputDate": "2026-12-23",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -685,7 +685,7 @@
               "inputDate": "2026-12-24",
               "field": "close",
               "sourceId": "YAHOO:^GSPC",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             }
           ]
@@ -2114,14 +2114,14 @@
           "latestClose": 2701.39990234375,
           "latestChangePct": 0.46935312332616286,
           "sourceLabel": "Yahoo Finance",
-          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+          "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
           "provenance": [
             {
               "date": "2026-09-28",
               "inputDate": "2026-09-28",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2129,7 +2129,7 @@
               "inputDate": "2026-09-29",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2137,7 +2137,7 @@
               "inputDate": "2026-09-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2145,7 +2145,7 @@
               "inputDate": "2026-10-01",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2153,7 +2153,7 @@
               "inputDate": "2026-10-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2161,7 +2161,7 @@
               "inputDate": "2026-10-05",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2169,7 +2169,7 @@
               "inputDate": "2026-10-06",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2177,7 +2177,7 @@
               "inputDate": "2026-10-07",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2185,7 +2185,7 @@
               "inputDate": "2026-10-08",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2193,7 +2193,7 @@
               "inputDate": "2026-10-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2201,7 +2201,7 @@
               "inputDate": "2026-10-12",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2209,7 +2209,7 @@
               "inputDate": "2026-10-13",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2217,7 +2217,7 @@
               "inputDate": "2026-10-14",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2225,7 +2225,7 @@
               "inputDate": "2026-10-15",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2233,7 +2233,7 @@
               "inputDate": "2026-10-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2241,7 +2241,7 @@
               "inputDate": "2026-10-19",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2249,7 +2249,7 @@
               "inputDate": "2026-10-20",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2257,7 +2257,7 @@
               "inputDate": "2026-10-21",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2265,7 +2265,7 @@
               "inputDate": "2026-10-22",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2273,7 +2273,7 @@
               "inputDate": "2026-10-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2281,7 +2281,7 @@
               "inputDate": "2026-10-26",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2289,7 +2289,7 @@
               "inputDate": "2026-10-27",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2297,7 +2297,7 @@
               "inputDate": "2026-10-28",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2305,7 +2305,7 @@
               "inputDate": "2026-10-29",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2313,7 +2313,7 @@
               "inputDate": "2026-10-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2321,7 +2321,7 @@
               "inputDate": "2026-11-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2329,7 +2329,7 @@
               "inputDate": "2026-11-03",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2337,7 +2337,7 @@
               "inputDate": "2026-11-04",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2345,7 +2345,7 @@
               "inputDate": "2026-11-05",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2353,7 +2353,7 @@
               "inputDate": "2026-11-06",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2361,7 +2361,7 @@
               "inputDate": "2026-11-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2369,7 +2369,7 @@
               "inputDate": "2026-11-10",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2377,7 +2377,7 @@
               "inputDate": "2026-11-11",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2385,7 +2385,7 @@
               "inputDate": "2026-11-12",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2393,7 +2393,7 @@
               "inputDate": "2026-11-13",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2401,7 +2401,7 @@
               "inputDate": "2026-11-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2409,7 +2409,7 @@
               "inputDate": "2026-11-17",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2417,7 +2417,7 @@
               "inputDate": "2026-11-18",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2425,7 +2425,7 @@
               "inputDate": "2026-11-19",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2433,7 +2433,7 @@
               "inputDate": "2026-11-20",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2441,7 +2441,7 @@
               "inputDate": "2026-11-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2449,7 +2449,7 @@
               "inputDate": "2026-11-24",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2457,7 +2457,7 @@
               "inputDate": "2026-11-25",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2465,7 +2465,7 @@
               "inputDate": "2026-11-27",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2473,7 +2473,7 @@
               "inputDate": "2026-11-30",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2481,7 +2481,7 @@
               "inputDate": "2026-12-01",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2489,7 +2489,7 @@
               "inputDate": "2026-12-02",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2497,7 +2497,7 @@
               "inputDate": "2026-12-03",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2505,7 +2505,7 @@
               "inputDate": "2026-12-04",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2513,7 +2513,7 @@
               "inputDate": "2026-12-07",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2521,7 +2521,7 @@
               "inputDate": "2026-12-08",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2529,7 +2529,7 @@
               "inputDate": "2026-12-09",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2537,7 +2537,7 @@
               "inputDate": "2026-12-10",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2545,7 +2545,7 @@
               "inputDate": "2026-12-11",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2553,7 +2553,7 @@
               "inputDate": "2026-12-14",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2561,7 +2561,7 @@
               "inputDate": "2026-12-15",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2569,7 +2569,7 @@
               "inputDate": "2026-12-16",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2577,7 +2577,7 @@
               "inputDate": "2026-12-17",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2585,7 +2585,7 @@
               "inputDate": "2026-12-18",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2593,7 +2593,7 @@
               "inputDate": "2026-12-21",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2601,7 +2601,7 @@
               "inputDate": "2026-12-22",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2609,7 +2609,7 @@
               "inputDate": "2026-12-23",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             },
             {
@@ -2617,7 +2617,7 @@
               "inputDate": "2026-12-24",
               "field": "close",
               "sourceId": "YAHOO:^RUT",
-              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
               "collectionMode": "API"
             }
           ]
@@ -2713,16 +2713,16 @@
             "text": "Okta(OKTA)는 230.47달러로 0.26% 하락했다(야후 파이낸스 검색 2위)."
           },
           {
-            "text": "서비스나우(NOW)는 80.26달러로 2.79% 상승했다(야후 파이낸스 검색 3위)."
+            "text": "Vistra(VST)는 148.74달러로 0.55% 상승했다(야후 파이낸스 검색 6위)."
           },
           {
-            "text": "NextEra Energy(NEE)는 83.95달러로 0.50% 상승했다(야후 파이낸스 검색 4위)."
+            "text": "존슨앤드존슨(JNJ)은 257.76달러로 0.62% 상승했다(야후 파이낸스 검색 8위)."
           },
           {
-            "text": "Eastman Kodak Company(KODK)는 11.16달러로 4.40% 상승했다(야후 파이낸스 검색 6위)."
+            "text": "Eastman Kodak Company(KODK)는 11.16달러로 4.40% 상승했다(야후 파이낸스 검색 9위)."
           },
           {
-            "text": "어도비(ADBE)는 209.30달러로 2.07% 상승했다(야후 파이낸스 검색 7위)."
+            "text": "Plug Power(PLUG)는 1.11달러로 0.00% 보합했다(야후 파이낸스 검색 10위)."
           }
         ],
         "image": {
@@ -2829,7 +2829,7 @@
     "sources": [
       {
         "label": "Yahoo Finance S&P 500",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772416117&period2=1798336117&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1772421720&period2=1798341720&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2844,7 +2844,7 @@
       },
       {
         "label": "Yahoo Finance Russell 2000",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772416117&period2=1798336117&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=1772421720&period2=1798341720&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2854,12 +2854,12 @@
       },
       {
         "label": "Yahoo Finance VIX (변동성지수)",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1772416117&period2=1798336117&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1772421720&period2=1798341720&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
         "label": "Yahoo Finance SOX (필라델피아 반도체지수)",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1772416117&period2=1798336117&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1772421720&period2=1798341720&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2869,7 +2869,7 @@
       },
       {
         "label": "Yahoo Finance DXY",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1772416117&period2=1798336117&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1772421720&period2=1798341720&interval=1d",
         "publisher": "Yahoo Finance"
       },
       {
@@ -2892,7 +2892,7 @@
       },
       {
         "label": "Yahoo Finance 종목 일별 종가",
-        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPCX,OKTA,NOW,NEE,SGOV,KODK,ADBE,SCHD,VKTX,JEPQ,NIO,QQQI,NVDA,ANT,SNDK,INTC,MSTR,CRWV,NU,NFLX&range=5d&interval=1d",
+        "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPCX,OKTA,VTV,SCHD,SGOV,VST,SPMO,JNJ,KODK,PLUG,RKLB,ADBE,NVDA,ANT,SNDK,INTC,MSTR,CRWV,NU,NFLX&range=5d&interval=1d",
         "publisher": "Yahoo Finance",
         "role": "SUPPLEMENTARY"
       },
