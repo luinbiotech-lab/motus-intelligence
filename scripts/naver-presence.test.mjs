@@ -51,3 +51,12 @@ test('another blog is measured against its own host and feed',async()=>{
  assert.equal(r.posts[0].exactRank,2);assert.equal(r.posts[0].siteRank,2);assert.equal(r.posts[0].blogSiteRank,2);
  assert.equal(isOurs(URL_A,'spec-insight.blogspot.com'),false);
 });
+
+test('our Naver blog RSS → posted list (own blog only, CDATA, entities)',async()=>{
+  const {parseNaverRss,naverBlogPosts}=await import('./naver-presence.mjs');
+  const xml=`<rss><channel><item><title>
+<![CDATA[12월 28일 코스피 마감 &amp; 미국]]></title><link>https://blog.naver.com/divine_calling/224000000001?fromRss=true&trackingCode=rss</link><category><![CDATA[증시 브리핑]]></category><pubDate>Mon, 28 Dec 2026 18:20:00 +0900</pubDate></item><item><title>남의 글</title><link>https://blog.naver.com/divine_callingx/1</link><pubDate>Mon, 28 Dec 2026 18:20:00 +0900</pubDate></item></channel></rss>`;
+  assert.deepEqual(parseNaverRss(xml),[{title:'12월 28일 코스피 마감 & 미국',link:'https://blog.naver.com/divine_calling/224000000001',category:'증시 브리핑',publishedAt:'2026-12-28T09:20:00.000Z'}]);
+  assert.equal((await naverBlogPosts(async()=>({ok:false,status:403}))).state,'FAILED');
+  assert.equal((await naverBlogPosts(async()=>({ok:true,text:async()=>xml}))).count,1);
+});

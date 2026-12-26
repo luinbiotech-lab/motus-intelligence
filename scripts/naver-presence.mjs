@@ -11,6 +11,18 @@ const API='https://naverapihub.apigw.ntruss.com/search/v1/webkr';
 const BLOG_API='https://naverapihub.apigw.ntruss.com/search/v1/blog';
 // Our Naver blog (daily summaries are posted there by hand, with a link back to the article).
 export const NAVER_BLOG='blog.naver.com/divine_calling';
+// 2026-12-26 (블로그 방 제안): what is actually on our Naver blog, from its public RSS, so the draft collection can mark
+// posts as published without a manual "올렸음" tap. Titles/links of our own blog only.
+export const NAVER_RSS='https://rss.blog.naver.com/divine_calling.xml';
+const unxml=v=>String(v??'').trim().replace(/^<!\[CDATA\[|\]\]>$/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
+export function parseNaverRss(xml,limit=30){
+ return [...String(xml??'').matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,limit).map(([,item])=>{const tag=name=>unxml(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1]);
+  const t=Date.parse(tag('pubDate'));return {title:tag('title'),link:tag('link').split('?')[0],category:tag('category')||null,publishedAt:Number.isFinite(t)?new Date(t).toISOString():null}}).filter(p=>p.title&&new RegExp(`(^|//|\\.)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|$)`).test(p.link));
+}
+export async function naverBlogPosts(fetchImpl=globalThis.fetch){
+ try{const r=await fetchImpl(NAVER_RSS,{signal:AbortSignal.timeout(20000)});if(!r.ok)return {state:'FAILED',error:`HTTP ${r.status}`,posts:[]};const posts=parseNaverRss(await r.text());return {state:'PASS',count:posts.length,posts}}
+ catch(e){return {state:'FAILED',error:String(e?.name??'ERROR'),posts:[]}}
+}
 export const isOurNaverPost=item=>[item?.link,item?.bloggerlink].some(value=>new RegExp(`(^|//|\\s)${NAVER_BLOG.replace(/[.]/g,'\\.')}(/|\\?|$)`).test(String(value??'')));
 const strip=text=>String(text??'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
 export const isOurs=(link,host=HOST)=>{try{const url=new URL(String(link));return url.hostname===host||url.hostname===`m.${host}`}catch{return false}};
@@ -67,6 +79,7 @@ if(import.meta.url===`file://${process.argv[1]}`){
  const wid=process.env.NAVER_WEBKR_CLIENT_ID?.trim(),wsecret=process.env.NAVER_WEBKR_CLIENT_SECRET?.trim(),pair=Boolean(wid&&wsecret);
  const webId=pair?wid:id,webSecret=pair?wsecret:secret;
  const r=await collect({id,secret,webId,webSecret});
+ r.naverBlog=await naverBlogPosts();
  r.others={};for(const [key,blog] of Object.entries(OTHER_BLOGS)){try{const o=await collect({id,secret,webId,webSecret,blog,limit:10});r.others[key]={blog,state:o.state,summary:o.summary,errors:o.errors,posts:o.posts}}catch(e){r.others[key]={blog,state:'FAILED',errors:[String(e?.name??'ERROR')]}}}mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/naver-presence.json`,JSON.stringify(r,null,1)+'\n');
   const s=r.summary;console.log(`naver-presence: ${r.state} web exact ${s?.exactFound??'-'}/${s?.measured??'-'} site ${s?.siteFound??'-'}/${s?.measured??'-'} naver-blog ${s?.naverBlogFound??'-'}/${s?.blogMeasured??'-'} errors ${r.errors?.join(',')||'-'}`);
   for(const [key,o] of Object.entries(r.others??{}))console.log(`naver-presence ${key}: ${o.state} web site ${o.summary?.siteFound??'-'}/${o.summary?.measured??'-'} errors ${o.errors?.join(',')||'-'}`);
