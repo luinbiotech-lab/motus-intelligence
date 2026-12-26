@@ -83,6 +83,8 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   nextSchedule?:{at:string;label:string}[];
   /** KRX holiday before the next Korean session, evening close only (official-schedule.ts koreaHolidayNotice, MO-55). */
   nextSessionNotice?:string;
+  /** BOK 금통위 decision on the session day, from ECOS 722Y001 (operations/bok-base-rate.ts, MO-55). */
+  policyRateNotice?:string;
 }
 export interface DailyMasterSplit { ai:AIIntelligenceDailyViewModel;us:USMarketDailyViewModel;korea:KoreaMarketDailyViewModel }
 export interface DailyMasterRenderResult { html:string;renderedSections:string[];label:string }
