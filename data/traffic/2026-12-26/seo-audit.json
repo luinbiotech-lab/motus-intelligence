@@ -1,0 +1,40 @@
+{
+ "tool": "lighthouse@13.9.1",
+ "installed": true,
+ "indexAgent": "PRESENT",
+ "state": "NOT_TESTED",
+ "measured": {
+  "indexed": 0,
+  "notIndexed": 0
+ },
+ "audits": [],
+ "candidateCauses": [],
+ "shared": [],
+ "results": [
+  {
+   "group": "indexed",
+   "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/11/20-33.html --only-categories=seo --output=json --output-path=/tmp/lh-JmBR7t/r"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html --only-categories=seo --output=json --output-path=/t"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html --only-categories=seo --output=json --outpu"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html --only-categories=seo --output=json --output-path=/t"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/46-amd-58.html --only-categories=seo --output=json --output-path=/tmp/lh-rcfd"
+  }
+ ]
+}

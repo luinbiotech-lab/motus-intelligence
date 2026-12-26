@@ -1,6 +1,6 @@
 {
  "state": "MEASURED",
- "at": "2026-12-26T12:12:18.250Z",
+ "at": "2026-12-26T13:45:58.912Z",
  "engine": "naver-webkr+blog",
  "daum": {
   "state": "BLOCKED",
@@ -12,7 +12,7 @@
    "title": "오픈AI의 캐나다 사무소 개설, 현지 고객 확보로 이어질까",
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
    "published": "2026-12-25T21:13:53.000+09:00",
-   "total": 155148,
+   "total": 155278,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -28,14 +28,14 @@
    "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
    "url": "https://motusnova.blogspot.com/2026/12/086.html",
    "published": "2026-12-25T10:54:06.651+09:00",
-   "total": 5534,
+   "total": 5533,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
    "top3Hosts": [
     "kr.investing.com",
-    "stock.naver.com",
-    "www.shown.co.kr"
+    "kr.investing.com",
+    "stock.naver.com"
    ],
    "naverBlogRank": null,
    "blogSiteRank": null
@@ -44,7 +44,7 @@
    "title": "12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.6% 상승",
    "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
    "published": "2026-12-24T17:15:14.789+09:00",
-   "total": 39,
+   "total": 40,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -76,7 +76,7 @@
    "title": "12월 23일 뉴욕증시 마감, 3대 지수 상승…AMD 3.4% 하락",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
    "published": "2026-12-24T08:42:22.879+09:00",
-   "total": 2505,
+   "total": 2504,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -99,7 +99,7 @@
    "top3Hosts": [
     "alphasquare.co.kr",
     "steemit.com",
-    "contents.premium.naver.com"
+    "www.youtube.com"
    ],
    "naverBlogRank": null,
    "blogSiteRank": null
@@ -108,7 +108,7 @@
    "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
    "published": "2026-12-23T12:34:00.462+09:00",
-   "total": 5435,
+   "total": 5434,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -204,7 +204,7 @@
    "title": "메타, 신규 AI 제품·기능 공개…앤트로픽은 AI 보안·안전 강화",
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai_01452252365.html",
    "published": "2026-12-21T14:41:17.000+09:00",
-   "total": 10925,
+   "total": 11019,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -268,7 +268,7 @@
    "title": "엔비디아 12% 급등…증권가가 짚은 AI 투자 쟁점",
    "url": "https://motusnova.blogspot.com/2026/12/12-ai.html",
    "published": "2026-12-18T12:34:10.000+09:00",
-   "total": 3680,
+   "total": 3688,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -316,7 +316,7 @@
    "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
    "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
    "published": "2026-12-17T12:34:04.000+09:00",
-   "total": 16402,
+   "total": 16437,
    "exactRank": null,
    "siteRank": null,
    "siteLinks": [],
@@ -337,6 +337,192 @@
   "blogMeasured": 20,
   "naverBlogFound": 2
  },
+ "naverBlog": {
+  "state": "PASS",
+  "count": 30,
+  "posts": [
+   {
+    "title": "1인 AI 개발 일지 12/22: 첫 오류 마감 점검, 새 오류 19건 중 17건을 그날 닫았다",
+    "link": "https://blog.naver.com/divine_calling/224528378532",
+    "category": "AI Industry",
+    "publishedAt": "2026-12-23T11:14:11.000Z"
+   },
+   {
+    "title": "1인 AI 개발 총정리(2026년 10월~12/17): 사업 10여 개를 AI와 함께 만든 두 달",
+    "link": "https://blog.naver.com/divine_calling/224528376908",
+    "category": "AI Industry",
+    "publishedAt": "2026-12-23T11:12:33.000Z"
+   },
+   {
+    "title": "AI 끄는 버튼, 그리고 AI끼리 붙은 보안 싸움 · 2026.12.18",
+    "link": "https://blog.naver.com/divine_calling/224528362980",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-12-23T10:58:10.000Z"
+   },
+   {
+    "title": "보습크림 추천: 소비자원 시험 8종 가성비 비교 (2026년 12월)",
+    "link": "https://blog.naver.com/divine_calling/224528361724",
+    "category": "생활탐구",
+    "publishedAt": "2026-12-23T10:56:55.000Z"
+   },
+   {
+    "title": "12월 23일 증시 브리핑: 코스피 마감, 0.97% 올라 5,223.44, AMD 5.8% 급락",
+    "link": "https://blog.naver.com/divine_calling/224528361053",
+    "category": "주식탐구",
+    "publishedAt": "2026-12-23T10:56:12.000Z"
+   },
+   {
+    "title": "보면서 말하는 챗GPT, 일을 거절하는 AI · 2026.12.20",
+    "link": "https://blog.naver.com/divine_calling/224525768611",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-12-21T14:39:20.000Z"
+   },
+   {
+    "title": "12월 21일 증시 브리핑: 코스피 마감, 2.72% 급등 5,290.34, 메타, 신규 AI 제품·기능 공개",
+    "link": "https://blog.naver.com/divine_calling/224525764989",
+    "category": "주식탐구",
+    "publishedAt": "2026-12-21T14:35:34.000Z"
+   },
+   {
+    "title": "테슬라 모델 3 스노우타이어 추천: 18·19인치 6종 시험 성적·가격 비교",
+    "link": "https://blog.naver.com/divine_calling/224524438101",
+    "category": "생활탐구",
+    "publishedAt": "2026-12-20T15:55:33.000Z"
+   },
+   {
+    "title": "보습크림 추천: 소비자원 시험 8종 가성비 비교 (2026년 12월)",
+    "link": "https://blog.naver.com/divine_calling/224524437608",
+    "category": "생활탐구",
+    "publishedAt": "2026-12-20T15:54:47.000Z"
+   },
+   {
+    "title": "카본 전기매트 추천 2026: 소비자원 시험 10종, 가격대별 가성비 정리",
+    "link": "https://blog.naver.com/divine_calling/224509017654",
+    "category": "생활탐구",
+    "publishedAt": "2026-12-08T11:53:15.000Z"
+   },
+   {
+    "title": "12월 8일 증시 브리핑: 코스피 마감, 2.00% 올라 5,328.41, 테슬라 10% 급락",
+    "link": "https://blog.naver.com/divine_calling/224509013980",
+    "category": "주식탐구",
+    "publishedAt": "2026-12-08T11:49:18.000Z"
+   },
+   {
+    "title": "11월 30일 증시 브리핑: 코스피 마감, 6.21% 급등해 5,221.17",
+    "link": "https://blog.naver.com/divine_calling/224498998397",
+    "category": "주식탐구",
+    "publishedAt": "2026-11-30T15:21:22.000Z"
+   },
+   {
+    "title": "11월 11일 증시 브리핑: 코스피 마감, 2.60% 급등 5,375.36, 오라클 8.8% 급등",
+    "link": "https://blog.naver.com/divine_calling/224474888174",
+    "category": "주식탐구",
+    "publishedAt": "2026-11-12T13:46:35.000Z"
+   },
+   {
+    "title": "엔비디아가 공개한 RTX Spark 생태계 출시 준비, 마이크로소프트 움직임까지 읽기",
+    "link": "https://blog.naver.com/divine_calling/224458394826",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-10-29T15:04:18.000Z"
+   },
+   {
+    "title": "S&P 500 상승, 나스닥과 함께 보는 미국증시",
+    "link": "https://blog.naver.com/divine_calling/224458391257",
+    "category": "주식탐구",
+    "publishedAt": "2026-10-29T15:00:24.000Z"
+   },
+   {
+    "title": "메타 Muse 싱가포르 출시…AWS는 GPU 공유, 오라클은 AI 설비 확장",
+    "link": "https://blog.naver.com/divine_calling/224457234823",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-10-28T15:43:47.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.17 허브스팟 / 생성형AI 의존 문제",
+    "link": "https://blog.naver.com/divine_calling/224414483697",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-16T22:53:16.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.16 마이크로소프트 / Templafy / AI 개발 속도조절",
+    "link": "https://blog.naver.com/divine_calling/224413301640",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-15T23:10:52.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.15 LG AI성과 / 에이전틱AI",
+    "link": "https://blog.naver.com/divine_calling/224412751489",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-15T09:11:33.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.14 [생성형AI 관리필요 / AI종말론]",
+    "link": "https://blog.naver.com/divine_calling/224410775768",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-13T22:21:59.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.13 아스트라6, 오픈AI, 엔비디아, 클로드",
+    "link": "https://blog.naver.com/divine_calling/224410097399",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-13T04:36:33.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.12 ChatGPT·Supabase",
+    "link": "https://blog.naver.com/divine_calling/224410076965",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-13T04:05:48.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.11 OpenAI / GPT-6 Astra",
+    "link": "https://blog.naver.com/divine_calling/224408585259",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-11T09:37:48.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026-09-10 [OpenAI / 모두의AI / 소버린AI]",
+    "link": "https://blog.naver.com/divine_calling/224406727871",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-09T22:42:45.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.09 렌토서팁, ChatGPT 대화기록",
+    "link": "https://blog.naver.com/divine_calling/224406077314",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-09T06:48:58.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.08 오픈AI 아스트라 / AGI도래",
+    "link": "https://blog.naver.com/divine_calling/224404446935",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-08T00:16:19.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.03 PATINEX·KAIST·ChatGPT",
+    "link": "https://blog.naver.com/divine_calling/224399439202",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-03T01:49:08.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.02 EU GPT 검색엔진 지정 / 오픈AI 광고매출",
+    "link": "https://blog.naver.com/divine_calling/224398111725",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-01T23:28:24.000Z"
+   },
+   {
+    "title": "[오늘의 AI뉴스] 2026.09.01 ChatGPT·EU·KISA",
+    "link": "https://blog.naver.com/divine_calling/224397641639",
+    "category": "AI News-Issues",
+    "publishedAt": "2026-09-01T10:19:57.000Z"
+   },
+   {
+    "title": "정부의 부동산 정책 과연 신뢰할 만한가?",
+    "link": "https://blog.naver.com/divine_calling/224396673863",
+    "category": "부동산탐구",
+    "publishedAt": "2026-08-31T14:59:23.000Z"
+   }
+  ]
+ },
  "others": {
   "spec": {
    "blog": "https://spec-insight.blogspot.com",
@@ -351,6 +537,22 @@
    },
    "errors": [],
    "posts": [
+    {
+     "title": "구스다운 점퍼 9종 비교: 한국소비자원 시험으로 본 보온성·충전재·안전성·표시·가격 (2026년 12월)",
+     "url": "https://spec-insight.blogspot.com/2026/12/9-2026-12_01180621629.html",
+     "published": "2026-12-26T21:13:24.776+09:00",
+     "total": 4,
+     "exactRank": null,
+     "siteRank": null,
+     "siteLinks": [],
+     "top3Hosts": [
+      "www.yna.co.kr",
+      "in.naver.com",
+      "www.yna.co.kr"
+     ],
+     "naverBlogRank": null,
+     "blogSiteRank": null
+    },
     {
      "title": "저학년 어린이 책가방 10종 비교: 부산소비자연맹 시험으로 본 안전성·혼용률·표시정보·가격 (2026년 2월 발표, 2026년 12월 정리)",
      "url": "https://spec-insight.blogspot.com/2026/12/10-2026-2-2026-12.html",
@@ -371,7 +573,7 @@
      "title": "바디로션 10종 비교: 한국소비자원 시험으로 본 보습력·사용감·안전성·가격 (2023년 12월 발표, 2026년 12월 정리)",
      "url": "https://spec-insight.blogspot.com/2026/12/10-2023-12-2026-12.html",
      "published": "2026-12-24T17:15:17.349+09:00",
-     "total": 72,
+     "total": 76,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -490,22 +692,6 @@
      ],
      "naverBlogRank": null,
      "blogSiteRank": null
-    },
-    {
-     "title": "핸드크림 10종, 보습은 얼마나 가고 10mL당 얼마일까 (한국소비자원 시험)",
-     "url": "https://spec-insight.blogspot.com/2026/12/10-10ml-2026-12.html",
-     "published": "2026-12-13T09:02:36.000+09:00",
-     "total": 92,
-     "exactRank": null,
-     "siteRank": null,
-     "siteLinks": [],
-     "top3Hosts": [
-      "cfile238.uf.daum.net",
-      "www.hcna.or.kr",
-      "www.cancer.go.kr"
-     ],
-     "naverBlogRank": null,
-     "blogSiteRank": null
     }
    ]
   },
@@ -526,7 +712,7 @@
      "title": "공항 세관신고 86만 명 유출, AI 해킹 추정 · 2026.12.26",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/86-ai-20261226.html",
      "published": "2026-12-26T04:04:47.593-08:00",
-     "total": 69,
+     "total": 70,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -542,7 +728,7 @@
      "title": "AI 지능에 상한선을 두자는 제안 · 2026.12.25",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-20261225.html",
      "published": "2026-12-24T14:02:56.000-08:00",
-     "total": 3365,
+     "total": 3366,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -558,7 +744,7 @@
      "title": "AI 에이전트에 붙는 감시자들 · 2026.12.24",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-20261224.html",
      "published": "2026-12-23T14:03:15.249-08:00",
-     "total": 6110,
+     "total": 6114,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -606,7 +792,7 @@
      "title": "AI가 대신 내린 결정, 43%는 '모르겠다' · 2026.12.21",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-43-20261221.html",
      "published": "2026-12-20T14:04:49.680-08:00",
-     "total": 128205,
+     "total": 128496,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -622,7 +808,7 @@
      "title": "보면서 말하는 챗GPT, 일을 거절하는 AI · 2026.12.20",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/gpt-ai-20261220.html",
      "published": "2026-12-19T14:05:44.350-08:00",
-     "total": 4266,
+     "total": 4268,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
@@ -638,7 +824,7 @@
      "title": "AI 끄는 버튼, 그리고 AI끼리 붙은 보안 싸움 · 2026.12.18",
      "url": "https://luin-ai-briefing.blogspot.com/2026/12/ai-top-4-20261218.html",
      "published": "2026-12-17T15:26:12.000-08:00",
-     "total": 2648,
+     "total": 2655,
      "exactRank": null,
      "siteRank": null,
      "siteLinks": [],
