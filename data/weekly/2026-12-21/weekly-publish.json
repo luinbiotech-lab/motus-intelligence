@@ -1,8 +1,9 @@
 {
   "identity": "weekly|2026-12-21",
   "runDate": "2026-12-28",
-  "state": "SKIP",
-  "reason": "this week is already published",
+  "state": "REFRESHED",
   "postId": "3238721939767110743",
-  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html"
+  "publicPostUrl": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
+  "title": "주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
+  "publishCallCount": 1
 }
