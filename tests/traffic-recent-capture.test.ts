@@ -12,6 +12,7 @@ test('a capture within 30 minutes stops a second collection; anything else colle
 });
 test('the workflow runs the guard before collecting and lets force override it',()=>{
   const yml=readFileSync('.github/workflows/motus-traffic-daily.yml','utf8');
-  assert.match(yml,/collect:\n    needs: guard\n    if: needs\.guard\.outputs\.skip != 'true'/);
+  assert.ok(yml.includes("collect:\n    needs: guard\n    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}"));
+  assert.ok(yml.includes("if: ${{ !cancelled() && needs.collect.result == 'success' }}"));
   assert.match(yml,/FORCE: \$\{\{ inputs\.force \}\}/);
 });

@@ -48,7 +48,7 @@ jobs:
           node scripts/traffic-recent-capture.mjs "$RUNNER_TEMP/last.json"
   collect:
     needs: guard
-    if: needs.guard.outputs.skip != 'true'
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     # 15→19 (12/26): republished-post inspection got its own 3 minutes; 19→27 (12/26): SEO audit step (10 minutes incl. one install).
     timeout-minutes: 29
@@ -153,6 +153,8 @@ jobs:
 
   persist:
     needs: collect
+    # success() would also look at guard: persist whatever collect actually gathered.
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
     permissions:
       contents: write
     runs-on: ubuntu-24.04
