@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEEKLY_TITLE_MAX,buildWeeklyArticle,collectWeeklyResearch,pdfSummarySentences,pickPdfOutlook,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote,titleEarningsNames} from '../src/operations/weekly-review.js';
+import {WEEKLY_TITLE_MAX,buildWeeklyArticle,collectWeeklyResearch,pdfSummarySentences,pickPdfOutlook,earningsName,earningsTableOrder,fiscalQuarterLabel,titleEarnings,headlineEvents,parseNasdaqEarnings,weeklyTitle,isWeeklyMarketReport,joinEvents,koreanEventName,parseForexFactory,parseMotusFeed,pickBrokerSentences,sparkCloses,summarySentences,weekWindow,weeklyQuote,type WeeklyEvidence,type WeeklyQuote,titleEarningsNames,collectCalendarShadow} from '../src/operations/weekly-review.js';
 import type {EarningsEvent} from '../src/operations/weekly-review.js';
 import {withOfficialSchedule,calendarRows} from '../src/operations/weekly-review.js';
 import {officialSchedule,earlyCloseKst,secondThursday,KRX_HOLIDAY_NAMES} from '../src/operations/official-schedule.js';
@@ -426,4 +426,14 @@ test('MO-98: the 12/28 week table shows 국내 휴장 12/31·1/1 next to the NYS
   const christmas=withOfficialSchedule([],weekWindow('2026-12-20'),[]);
   assert.deepEqual(christmas.filter(item=>item.source==='KRX').map(item=>item.koreanTitle),['국내 증시 휴장(성탄절)']);
   assert.ok(christmas.some(item=>item.source==='NYSE'&&item.koreanTitle==='뉴욕증시 휴장(성탄절)'));
+});
+
+test('MO-95 calendar shadow keeps Nasdaq rows per next-week day and records a failure without throwing', async () => {
+  const seen:string[]=[];
+  const fetcher=(async(url:unknown)=>{seen.push(String(url));if(String(url).endsWith('2026-12-29'))return new Response('no',{status:403});return new Response(JSON.stringify({data:{rows:[{eventName:'x'}]}}),{status:200})}) as unknown as typeof fetch;
+  const out=await collectCalendarShadow(weekWindow('2026-12-27'),fetcher);
+  assert.equal(seen.length,out.length);
+  assert.equal(out[0]?.date,'2026-12-28');
+  assert.deepEqual([out[0]?.status,out[0]?.count],['PASS',1]);
+  assert.deepEqual([out[1]?.status,out[1]?.error,out[1]?.rows.length],['FAILED','HTTP_403',0]);
 });
