@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T02:30:19.553Z",
+  "updatedAt": "2026-12-27T03:10:17.357Z",
   "item": {
-    "postId": "4355523108899318222",
-    "url": "https://motusnova.blogspot.com/2026/11/31-ai.html",
-    "title": "엔비디아 31% 급등…증권가가 짚은 AI 투자 쟁점",
+    "postId": "8422836724188254884",
+    "url": "https://motusnova.blogspot.com/2026/11/11-23-3-65-31.html",
+    "title": "11월 23일 뉴욕증시 마감, 3대 지수 상승·나스닥 6.5% 급등…엔비디아 31% 급등",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:e437ecd4e2f81430652190ce97816c08395e1f581e75a0f81a1abff1f50e9640",
-    "proposedSha256": "sha256:30e5723a9186c10cdb7a54856852d07a8178c0348509063f6be077658e753c36",
-    "plannedAt": "2026-12-27T02:30:19.552Z",
-    "plannedAttemptId": "52044624441/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 1557,
+    "originalSha256": "sha256:803d532e4703deda0e5dcce1024d8d1b6198b5f5489c61e7ecd5ae1ef10d9777",
+    "proposedSha256": "sha256:5d64f4b1f67df6de8f0719d4c36695609ec2e605dbe0ad51738fa27305d3a92e",
+    "plannedAt": "2026-12-27T03:10:17.356Z",
+    "plannedAttemptId": "52048762015/1",
+    "rawBefore": 13,
+    "mapped": 7,
+    "plain": 6,
+    "hangul": 1720,
     "images": 1
   }
 }
