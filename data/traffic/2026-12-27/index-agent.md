@@ -1,11 +1,11 @@
 # MOTUS 색인 에이전트 2026-12-27
 
 - 판정: **FLAT** (기준선 2026-12-24 대비 공통 URL 색인 변화 0)
-- 참고: 7일 조회 변화 -33(판정에 쓰지 않음)
-- 재발행 글(수정 효과): 55편 중 재발행 뒤 크롤 1, 색인 0
-- 바꾼 글 vs 안 바꾼 글: 바꾼 글 55편(측정 55) 색인 0·수정 뒤 크롤 1 / 안 바꾼 글 22편(측정 22) 색인 1·수정 뒤 크롤 2 (바꾼 글에 수정 뒤 새로 발행된 글 포함)
+- 참고: 7일 조회 변화 -21(판정에 쓰지 않음)
+- 재발행 글(수정 효과): 56편 중 재발행 뒤 크롤 1, 색인 0
+- 바꾼 글 vs 안 바꾼 글: 바꾼 글 56편(측정 56) 색인 0·수정 뒤 크롤 1 / 안 바꾼 글 21편(측정 21) 색인 1·수정 뒤 크롤 2 (바꾼 글에 수정 뒤 새로 발행된 글 포함)
 - 국내증시 겹침 시험(2026-12-28~, 발행 7~14일): NOT_TESTED(NO_POSTS_OLD_ENOUGH)
-- 원인별: INDEXED 2, STALE_REDIRECT_VERDICT 27, DISCOVERED_NOT_CRAWLED 6, CRAWLED_NOT_INDEXED 40, UNKNOWN_TO_GOOGLE 3
+- 원인별: INDEXED 2, STALE_REDIRECT_VERDICT 27, DISCOVERED_NOT_CRAWLED 8, CRAWLED_NOT_INDEXED 40, UNKNOWN_TO_GOOGLE 1
 
 ## 원인별 조치
 - INDEXED: 유지
@@ -17,16 +17,16 @@
 ## 기준선 2026-12-24 대비
 | 지표 | 2026-12-24 | 2026-12-27 | 변화 |
 |---|---|---|---|
-| views7d | 226 | 193 | -33 |
-| views30d | 1261 | 1170 | -91 |
+| views7d | 226 | 205 | -21 |
+| views30d | 1261 | 1182 | -79 |
 | sampleInspected | 57 | 57 | 0 |
 | sampleIndexed | 2 | 2 | 0 |
-| sampleCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":12,"크롤링됨 - 현재 색인이 생성되지 않음":38,"발견됨 - 현재 색인이 생성되지 않음":5} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":4,"크롤링됨 - 현재 색인이 생성되지 않음":40,"Google에는 아직 알려지지 않은 URL입니다.":2} | - |
+| sampleCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":12,"크롤링됨 - 현재 색인이 생성되지 않음":38,"발견됨 - 현재 색인이 생성되지 않음":5} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":5,"크롤링됨 - 현재 색인이 생성되지 않음":40,"Google에는 아직 알려지지 않은 URL입니다.":1} | - |
 | fixedInspected | 7 | 7 | 0 |
 | fixedIndexed | 2 | 2 | 0 |
 | fixedCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":5} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":5} | - |
 | recrawledSinceFix | 데이터 미연결 | 4 | - |
-| republished | 데이터 미연결 | {"count":55,"crawledAfterRepublish":1,"indexed":0} | - |
+| republished | 데이터 미연결 | {"count":56,"crawledAfterRepublish":1,"indexed":0} | - |
 | scWindow | 2026-12-16~2026-12-24 (last data 2026-12-20) | 2026-12-19~2026-12-27 (last data 2026-12-25) | - |
 | scClicksWindow | 0 | 0 | 0 |
 | scImpressionsWindow | 1 | 3 | +2 |
@@ -45,16 +45,16 @@
 ## 전날 2026-12-26 대비
 | 지표 | 2026-12-26 | 2026-12-27 | 변화 |
 |---|---|---|---|
-| views7d | 259 | 193 | -66 |
-| views30d | 1220 | 1170 | -50 |
+| views7d | 259 | 205 | -54 |
+| views30d | 1220 | 1182 | -38 |
 | sampleInspected | 57 | 57 | 0 |
 | sampleIndexed | 2 | 2 | 0 |
-| sampleCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":6,"크롤링됨 - 현재 색인이 생성되지 않음":40} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":4,"크롤링됨 - 현재 색인이 생성되지 않음":40,"Google에는 아직 알려지지 않은 URL입니다.":2} | - |
+| sampleCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":6,"크롤링됨 - 현재 색인이 생성되지 않음":40} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":9,"발견됨 - 현재 색인이 생성되지 않음":5,"크롤링됨 - 현재 색인이 생성되지 않음":40,"Google에는 아직 알려지지 않은 URL입니다.":1} | - |
 | fixedInspected | 7 | 7 | 0 |
 | fixedIndexed | 2 | 2 | 0 |
 | fixedCoverage | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":5} | {"제출되고 색인이 생성되었습니다.":2,"리디렉션 오류":5} | - |
 | recrawledSinceFix | 4 | 4 | 0 |
-| republished | {"count":43,"crawledAfterRepublish":1,"indexed":0} | {"count":55,"crawledAfterRepublish":1,"indexed":0} | - |
+| republished | {"count":43,"crawledAfterRepublish":1,"indexed":0} | {"count":56,"crawledAfterRepublish":1,"indexed":0} | - |
 | scWindow | 2026-12-18~2026-12-26 (last data 2026-12-25) | 2026-12-19~2026-12-27 (last data 2026-12-25) | - |
 | scClicksWindow | 0 | 0 | 0 |
 | scImpressionsWindow | 3 | 3 | 0 |

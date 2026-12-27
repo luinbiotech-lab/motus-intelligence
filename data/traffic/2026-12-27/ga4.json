@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T04:41:00.995Z",
+ "at": "2026-12-27T04:51:50.046Z",
  "measurementId": "G-YNMG66LK3L",
  "tag": {
   "home": {
@@ -11,12 +11,12 @@
   },
   "postPage": {
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
-   "status": 200,
-   "loader": true,
-   "config": true,
-   "present": true
+   "status": 429,
+   "loader": false,
+   "config": false,
+   "present": false
   },
-  "state": "PASS"
+  "state": "NOT_TESTED"
  },
  "api": {
   "state": "BLOCKED",
