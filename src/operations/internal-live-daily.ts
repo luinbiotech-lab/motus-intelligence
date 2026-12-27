@@ -21,6 +21,7 @@ import {buildKoreaMarketNarrative,buildUSMarketNarrative,formatLevel,moveText,nu
 import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate} from './market-calendar.js';
 import {loadNextSchedule} from './next-schedule.js';
 import {KRX_HOLIDAY_SOURCE,koreaHolidayNotice} from './official-schedule.js';
+import {BOK_BASE_RATE_SOURCE,bokRateDecisionSentence,fetchBokBaseRateDecision} from './bok-base-rate.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
 import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
@@ -282,6 +283,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Benchmark batch 2 (12/19): the evening close ends with the dated releases before the next Korean close (next-schedule.ts).
    if(evening)attachNextSchedule(view,audit,process.cwd(),at,slotDate+'T15:30:00+09:00');
    if(evening)attachHolidayNotice(view,audit,at);
+   if(evening)await attachPolicyRateNotice(view,audit,at,this.fetcher,this.environment);
    await attachChartImages(view.deepSections,{category:'korea',issueDate:view.issueDate,storeDate:slotDate});
    const hero=await prepareHeroImage({category:'korea',issueDate:view.issueDate,storeDate:slotDate,title:view.title,...heroChart((view.deepSections??[]).find(item=>item.bars?.length))});if(hero)view.heroImage=hero;
    return {...ready(view,renderKoreaEditorialArticle(view),observedDate,audit,at,crossVerification),searchContext};
@@ -369,6 +371,18 @@ export function attachHolidayNotice(view:KoreaMarketDailyViewModel,audit:Interna
  view.nextSessionNotice=notice;
  if(!view.sources.some(item=>item.url===KRX_HOLIDAY_SOURCE.url))view.sources.push({...source(KRX_HOLIDAY_SOURCE.label,KRX_HOLIDAY_SOURCE.url,'한국거래소'),role:'SUPPLEMENTARY'});
  audit.push({sourceId:'calendar:krx:holidays',category:'KOREA_MARKET',url:KRX_HOLIDAY_SOURCE.url,status:'PASS',recordCount:1,collectedAt:at,error:null,referenceDate:nextSessionDate('KOREA',date),dateField:'market-calendar.KOREA_HOLIDAYS',detail:'src/operations/market-calendar.ts'});
+}
+/**
+ * MO-55: on a BOK 금통위 day the evening close states the decision read from ECOS (bok-base-rate.ts). The BOK base-rate
+ * page is listed with its own PASS row; without the day's row (not yet published, no key, error) nothing is printed and
+ * the row is NOT_USED, so an optional line can never hold the article.
+ */
+export async function attachPolicyRateNotice(view:KoreaMarketDailyViewModel,audit:InternalSourceAuditEntry[],at:string,fetcher:typeof fetch,environment:NodeJS.ProcessEnv,retry:{retries?:number}={}):Promise<void> {
+ const date=view.sessionDate??view.issueDate,result=await fetchBokBaseRateDecision(date,fetcher,environment,retry);if(!result)return;
+ audit.push({sourceId:'official:bok:base-rate',category:'KOREA_MARKET',url:BOK_BASE_RATE_SOURCE.url,status:result.status,recordCount:result.recordCount,collectedAt:at,error:result.error,referenceDate:date,dateField:'ecos.722Y001.D.0101000.TIME',detail:'ECOS StatisticSearch 722Y001/D/0101000'});
+ if(!result.decision)return;
+ view.policyRateNotice=bokRateDecisionSentence(result.decision);
+ if(!view.sources.some(item=>item.url===BOK_BASE_RATE_SOURCE.url))view.sources.push({...source(BOK_BASE_RATE_SOURCE.label,BOK_BASE_RATE_SOURCE.url,'한국은행'),role:'SUPPLEMENTARY'});
 }
 function ready(view:AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,render:DailyMasterRenderResult,observedDate:string,audit:InternalSourceAuditEntry[],at:string,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{const contentFingerprint=createHash('sha256').update(render.html).digest('hex'),unit:SplitPublicationUnit={publicationId:view.publicationId,category:view.category,observedDate,title:view.title,label:render.label,sourceCount:view.sources.length,itemCount:view.category==='AI_INTELLIGENCE'?view.issues.length:view.category==='US_MARKET'?view.marketHistory.series.length:view.indexMetrics.length+view.investorFlows.length+view.sectors.length+view.movers.length,readiness:'READY',readinessReasons:[],review:{state:'PENDING',reviewer:null,reviewedAt:null,history:[]},publicationState:'PREVIEW_READY',draftPostId:null,publicPostUrl:null,duplicateCount:0,contentFingerprint,render,viewModel:view};return {payload:{schemaVersion:'1.0',session:{state:'COMPLETED',observedDate,completedAt:at},unit},audit,crossVerification,state:'LIVE_READY',reason:null}}
 function hold(audit:InternalSourceAuditEntry[],error:unknown,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{return {payload:null,audit,crossVerification,state:'HOLD',reason:message(error)}}
