@@ -7,7 +7,7 @@ import type {KoreaCrossVerificationArtifact} from '../operations/korea-official.
 import {validateLiveDailyPayload,type LiveDailyPayload} from '../operations/live-daily.js';
 import {evaluateEditorialQuality,publisherConcentrationWarning} from './editorial-quality.js';
 import {readerSourceUrl} from '../publishers/source-links.js';
-import {readerSourceLabel} from '../publishers/press-article.js';
+import {expandSourceGroup,readerSourceLabel} from '../publishers/press-article.js';
 
 export type LiveSourceMode='internal'|'http'|'snapshot';
 export interface ProductionVerificationArtifact {
@@ -26,7 +26,8 @@ export function buildProductionVerification(payload:LiveDailyPayload,sourceMode:
  const unit=payload.unit,reasons=validateLiveDailyPayload(unit.category,payload,freshnessAt),urls=unit.viewModel.sources.map(source=>source.url),passed=new Set(audit.filter(item=>item.status==='PASS').map(item=>canonical(item.url))),html=unit.render.html;
  const coreSources=coreEvidenceSources(unit.viewModel.sources),sourceDomains=new Set(coreSources.map(source=>providerDomain(source.url))),sourceDiversityPass=sourceDomains.size>=2;
  const provenancePass=sourceMode!=='snapshot'&&urls.length>0&&urls.every(url=>passed.has(canonical(url)))&&sourceDiversityPass;
- const plainSources=new Set([...html.matchAll(/<li\b[^>]*data-source-plain="1"[^>]*>([^<]*)<\/li>/gi)].map(match=>decodeText(match[1]!)));
+ // 12/27 Korea template variation: a grouped line ('네이버페이 증권: 코스피 일별 시세, 투자자 수급') names each of its labels.
+ const plainSources=new Set([...html.matchAll(/<li\b[^>]*data-source-plain="1"[^>]*>([^<]*)<\/li>/gi)].flatMap(match=>{const text=decodeText(match[1]!);return [text,...(/data-source-group="1"/.test(match[0])?expandSourceGroup(text)??[]:[])]}));
  const renderedLinks=new Set([...html.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)].map(match=>canonical(decode(match[1]!)))),sourceLinksPass=urls.length>0&&unit.viewModel.sources.every(source=>sourceShown(source,renderedLinks,plainSources))&&sourceLinked(unit.viewModel.sources,renderedLinks);
  const mobilePass=/max-width\s*:\s*100%/i.test(html)&&/(overflow-x\s*:\s*hidden|word-break\s*:\s*keep-all)/i.test(html);
  const quality=evaluateEditorialQuality(unit.title,html),editorialQualityPass=quality.pass;
