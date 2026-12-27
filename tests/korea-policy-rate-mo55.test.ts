@@ -87,3 +87,8 @@ test('attach: an ordinary day adds nothing; a 금통위 day without the row adds
   assert.equal(late.policyRateNotice,undefined);assert.equal(late.sources.length,sources);
   assert.deepEqual(lateAudit.map(row=>[row.sourceId,row.status,row.error]),[['official:bok:base-rate','NOT_USED','BOK_BASE_RATE_DAY_NOT_PUBLISHED']]);
 });
+
+test('an unchanged rate is not printed until ECOS pre-filling is ruled out', async () => {
+  const flat={StatisticSearch:{row:[{TIME:'20261125',DATA_VALUE:'3'},{TIME:'20261126',DATA_VALUE:'3'}]}};
+  assert.deepEqual(await fetchBokBaseRateDecision('2026-11-26',async()=>json(flat),{BOK_ECOS_API_KEY:KEY}),{decision:null,status:'NOT_USED',recordCount:2,error:'BOK_BASE_RATE_UNCHANGED_UNCONFIRMED'});
+});
