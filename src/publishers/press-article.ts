@@ -422,7 +422,7 @@ export function reportParagraph(section:ArticleDeepSection|undefined,rows:Stock[
   return out.length?out.join(' '):null;
 }
 /** Lead, index, flow and quote paragraphs plus the two subtitle lines, all from verified figures. */
-export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];sessionHead:string|null;sessionParagraph:string|null;sessionRows:Session[];stockHead:string|null;stockParagraphs:string[];capHead:string|null;capParagraph:string|null;fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
+export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];paragraphs:string[];tallyAfter:number;sessionHead:string|null;sessionParagraph:string|null;sessionRows:Session[];stockHead:string|null;stockParagraphs:string[];capHead:string|null;capParagraph:string|null;fxHead:string|null;fxParagraph:string|null;closing:string|null;keyPoints:string[]} {
   const {kospi,kosdaq}=indexes(view),flow=flows(view),{rows,section}=stocks(view),q=quote(view,indexes(view).kospi?.change??null),fxv=fx(view),s=streak(view),high=tenDay(view);
   const day=Number((view.sessionDate??view.issueDate).slice(8,10)),D=view.sessionDate??view.issueDate;
   const lead=flow.slice().sort((a,b)=>Math.abs(b.eok)-Math.abs(a.eok))[0];
@@ -492,12 +492,14 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   }
   // Clark M5 (12/11 국내): on 5.36% down the CPI cause sat in the fourth paragraph while the wire led with it. On a 1%+ day a
   // quote that explains the KOSPI move in the same direction follows the first sentence; otherwise it stays after the flows.
+  // MO-73: the paragraph the rise/fall tally follows. It moves past the lead cause quotes so M5 keeps them next to the lead.
+  let tallyAfter=0;
   if(q){const line=`${josa(q.publisher,'은','는')} "${q.body}"${quotative(q.body)} 전했다.`;
-    if(kospi&&kospi.change!==null&&leadCause(sameDayBody(q.body,day),kospi.change)&&paragraphs.length)paragraphs.splice(1,0,line);else paragraphs.push(line);
+    if(kospi&&kospi.change!==null&&leadCause(sameDayBody(q.body,day),kospi.change)&&paragraphs.length){paragraphs.splice(1,0,line);tallyAfter=1;}else paragraphs.push(line);
     // 12/22 length review: a second outlet's cause quote (korea-causes) was collected but never printed. One more quote is
     // added when it comes from another outlet, explains the move in the same direction and is not the same sentence.
     const change=kospi?.change??null,second=change===null?undefined:quotes(view).find(item=>item.publisher!==q.publisher&&/다$/.test(item.body)&&leadCause(sameDayBody(item.body,day),change)&&!item.body.includes(q.body)&&!q.body.includes(item.body));
-    if(second)paragraphs.splice(paragraphs.indexOf(line)+1,0,`${second.publisher}도 "${second.body}"${quotative(second.body)} 전했다.`);}
+    if(second){paragraphs.splice(paragraphs.indexOf(line)+1,0,`${second.publisher}도 "${second.body}"${quotative(second.body)} 전했다.`);if(tallyAfter)tallyAfter=2;}}
   // 12/24 depth review: the session from open to close (korea-intraday), apart from what the lead already said.
   const kpRow=kospi&&kospi.change!==null?sessionRow(view,'KOSPI',kospi.level):null,kqRow=kosdaq&&kosdaq.change!==null?sessionRow(view,'KOSDAQ',kosdaq.level):null;
   const sessionRows=[kpRow,kqRow].filter((row):row is Session=>row!==null);
@@ -580,7 +582,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   const closing:string|null=[view.nextSessionNotice??null,scheduleClosing(view.nextSchedule)].filter(Boolean).join(' ')||null;
   if(rows.length>=2&&kospi?.change!=null){const idx=kospi.change,beat=rows.filter(row=>idx>=0?row.change>idx:row.change<idx).sort((a,b)=>idx>=0?b.change-a.change:a.change-b.change).slice(0,2);if(beat.length){const floors=beat.map(row=>Math.floor(Math.abs(row.change))),same=floors.every(value=>value===floors[0]);dek.push(`${beat.map(row=>row.name).join('·')} ${same?`${floors[0]}%대`:`${Math.min(...floors)}% 넘게`} ${idx>=0?'올라 지수 웃돌아':'내려 지수보다 약세'}`)}}
   const keyPoints=[kospi||kosdaq?`지수: ${[kospi?`KOSPI ${kospi.level}`:'',kosdaq?`KOSDAQ ${kosdaq.level}`:''].filter(Boolean).join(', ')}.`:'',flow.length?`수급: ${flow.map(item=>`${item.actor} ${item.eok>0?'+':'-'}${Math.abs(item.eok).toLocaleString('en-US')}억원`).join(', ')}.`:'',rows[0]?`검색 1위 ${rows[0].name} ${rows[0].change>0?'+':rows[0].change<0?'-':''}${pct2(rows[0].change)}%${timeNote(rows[0])}.`:''].filter(Boolean);
-  return {dek:dek.slice(0,2),paragraphs,sessionHead,sessionParagraph,sessionRows,stockHead,stockParagraphs,capHead:caps?.head??null,capParagraph:caps?.text??null,fxHead,fxParagraph,closing,keyPoints};
+  return {dek:dek.slice(0,2),paragraphs,tallyAfter,sessionHead,sessionParagraph,sessionRows,stockHead,stockParagraphs,capHead:caps?.head??null,capParagraph:caps?.text??null,fxHead,fxParagraph,closing,keyPoints};
 }
 
 function chartSvg(rows:Stock[],index:number|null,dateLabel:string):string {
@@ -601,7 +603,8 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   // The day's hero card (MOTUS ops-data URL only) goes above the body like a news photo, as in the AI press layout.
   const hero=opsImage(view.heroImage);if(hero)parts.push(`<figure data-section="hero" style="margin:0 0 22px">${hero}</figure>`);
   // The first body paragraph keeps the 'editorial-lead' marker: the daily-PDF and weekly tools insert after it.
-  text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
+  // MO-73 (Codex P2 #373): the rise/fall tally goes directly after the lead (and its cause quotes), before the index detail.
+  text.paragraphs.forEach((paragraph,index)=>{parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph)));if(index===text.tallyAfter&&view.marketBreadthNotice)parts.push(P(esc(view.marketBreadthNotice)).replace('<p ','<p data-section="korea-breadth" '))});
   // Luin MINOR 2026-12-02: one chart that explains the session. Investor flows come first; the search-top chart is used
   // only when no flows were collected.
   const flowRows=flows(view);

@@ -21,6 +21,7 @@ import {buildKoreaMarketNarrative,buildUSMarketNarrative,formatLevel,moveText,nu
 import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate} from './market-calendar.js';
 import {loadNextSchedule} from './next-schedule.js';
 import {KRX_HOLIDAY_SOURCE,koreaHolidayNotice} from './official-schedule.js';
+import {KOREA_BREADTH_SOURCES,breadthTitle,fetchMarketBreadth,marketBreadthSentence,type BreadthMarket} from './market-breadth.js';
 import {BOK_BASE_RATE_SOURCE,bokRateDecisionSentence,fetchBokBaseRateDecision} from './bok-base-rate.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
@@ -283,6 +284,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Benchmark batch 2 (12/19): the evening close ends with the dated releases before the next Korean close (next-schedule.ts).
    if(evening)attachNextSchedule(view,audit,process.cwd(),at,slotDate+'T15:30:00+09:00');
    if(evening)attachHolidayNotice(view,audit,at);
+   if(evening)await attachMarketBreadthNotice(view,audit,at,this.fetcher);
    if(evening)await attachPolicyRateNotice(view,audit,at,this.fetcher,this.environment);
    await attachChartImages(view.deepSections,{category:'korea',issueDate:view.issueDate,storeDate:slotDate});
    const hero=await prepareHeroImage({category:'korea',issueDate:view.issueDate,storeDate:slotDate,title:view.title,...heroChart((view.deepSections??[]).find(item=>item.bars?.length))});if(hero)view.heroImage=hero;
@@ -373,6 +375,23 @@ export function attachHolidayNotice(view:KoreaMarketDailyViewModel,audit:Interna
  audit.push({sourceId:'calendar:krx:holidays',category:'KOREA_MARKET',url:KRX_HOLIDAY_SOURCE.url,status:'PASS',recordCount:1,collectedAt:at,error:null,referenceDate:nextSessionDate('KOREA',date),dateField:'market-calendar.KOREA_HOLIDAYS',detail:'src/operations/market-calendar.ts'});
 }
 /**
+ * MO-73: the evening close states the KOSPI·KOSDAQ rise/fall tally right after the lead (market-breadth.ts), and on a
+ * clear KOSPI disagreement with the index the title ends with it (benchmark 12/27). Only tallies dated to the session are
+ * used; a failure is a NOT_USED row and the article and title are unchanged. Without a KOSPI tally nothing is printed.
+ */
+export async function attachMarketBreadthNotice(view:KoreaMarketDailyViewModel,audit:InternalSourceAuditEntry[],at:string,fetcher:typeof fetch):Promise<void> {
+ const date=view.sessionDate??view.issueDate,markets:BreadthMarket[]=['KOSPI','KOSDAQ'];
+ const results=await Promise.all(markets.map(market=>fetchMarketBreadth(date,fetcher,market)));
+ markets.forEach((market,index)=>{const result=results[index]!;audit.push({sourceId:`naver:${market.toLowerCase()}:breadth`,category:'KOREA_MARKET',url:KOREA_BREADTH_SOURCES[market].url,status:result.status,recordCount:result.recordCount,collectedAt:at,error:result.error,referenceDate:date,dateField:'dealTrendInfo.bizdate',detail:'upDownStockInfo riseCount/fallCount/steadyCount'})});
+ const kospi=results[0]!.breadth,kosdaq=results[1]!.breadth;
+ if(!kospi)return;
+ const direction=(re:RegExp)=>view.indexMetrics.find(metric=>re.test(metric.label))?.direction??null;
+ const kospiDirection=direction(/KOSPI|코스피/i);
+ view.marketBreadthNotice=marketBreadthSentence(kospi,kospiDirection,kosdaq,direction(/KOSDAQ|코스닥/i));
+ view.title=breadthTitle(view.title,kospi,kospiDirection);
+ for(const breadth of [kospi,kosdaq]){if(!breadth)continue;const src=KOREA_BREADTH_SOURCES[breadth.market];if(!view.sources.some(item=>item.url===src.url))view.sources.push({...source(src.label,src.url,'네이버페이 증권'),role:'SUPPLEMENTARY'})}
+ }
+ /**
  * MO-55: on a BOK 금통위 day the evening close states the decision read from ECOS (bok-base-rate.ts). The BOK base-rate
  * page is listed with its own PASS row; without the day's row (not yet published, no key, error) nothing is printed and
  * the row is NOT_USED, so an optional line can never hold the article.
