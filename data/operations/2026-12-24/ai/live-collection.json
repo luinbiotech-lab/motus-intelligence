@@ -1,14 +1,17 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-24",
-  "observedDate": null,
+  "observedDate": "2026-12-24",
   "category": "AI_INTELLIGENCE",
-  "state": "SKIP",
-  "reasonCode": "AI_VERIFIED_EVENTS_INSUFFICIENT",
-  "verification": "FAILED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "state": "LIVE_READY",
+  "reasonCode": null,
+  "verification": "VERIFIED",
+  "sourceRun": "51505515783",
+  "sourceCommit": "d06d3b96f6be80f29a131127229203f3dff5b303",
+  "previousFingerprint": "sha256:d55f6cb3e99692db23f8528cd078dc91c2be1813b1a7c339910472e2cab98786",
+  "fingerprint": "sha256:c8ce960a39987c1c727572f1e35ccb5c22bd2bee442f72aef6baeed507568617",
+  "retractedQuotes": [
+    "유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.24)」에서 “11월 근원 PCE가 3년래 최고치로 확인되며 연준 금리 인상 베팅이 강화됐지만, 앤트로픽이 10% 넘게 급등하며 AI 성장주로 매수세가 되돌아온 하루였습니다”라고 진단했다."
+  ],
+  "publishCallCount": 0
 }
