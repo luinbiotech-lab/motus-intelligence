@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T06:27:24.031Z",
+  "updatedAt": "2026-12-27T06:58:23.563Z",
   "item": {
-    "postId": "8331358712922637082",
-    "url": "https://motusnova.blogspot.com/2026/11/11-19-3-23-amd-77.html",
-    "title": "11월 19일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.3% 하락…AMD 7.7% 급락",
+    "postId": "6575796435896910387",
+    "url": "https://motusnova.blogspot.com/2026/11/11-19-139-513789-1-09.html",
+    "title": "11월 19일 코스피 마감, 1.39% 올라 5,137.89…검색 1위 삼성전자 0.9% 상승",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:acbb837ee56b0bf10c0dfdbb629aa111997dfc6b6b55b3ce59e6c8dfdc7dbb6a",
-    "proposedSha256": "sha256:3628af8444318e37a62b44049a94cdd112bf70fc7f8531fd2ce38e0b01d67191",
-    "plannedAt": "2026-12-27T06:27:24.029Z",
-    "plannedAttemptId": "52068794823/1",
-    "rawBefore": 11,
-    "mapped": 7,
-    "plain": 4,
-    "hangul": 2204,
+    "originalSha256": "sha256:96dcc3e498e6d53dd60b3c95a13945290800e81ef46b1dd2d5bae467c1223d9e",
+    "proposedSha256": "sha256:f3a5eec75afcec5a4fdb0abb93875aac64af2424b9536f7dd20435c2afca6e41",
+    "plannedAt": "2026-12-27T06:58:23.561Z",
+    "plannedAttemptId": "52071961405/1",
+    "rawBefore": 14,
+    "mapped": 2,
+    "plain": 12,
+    "hangul": 2110,
     "images": 1
   }
 }
