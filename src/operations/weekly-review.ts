@@ -28,6 +28,8 @@ export interface WeeklyAudit {sourceId:string;url:string;status:'PASS'|'FAILED';
 export interface EarningsEvent {date:string;symbol:string;name:string;koreanName:string|null;marketCapUsd:number;timing:'BMO'|'AMC'|'UNKNOWN';kstLabel:string;fiscalQuarter:string}
 export interface KoreaFlows {date:string;foreign:number;institution:number;individual:number;url:string}
 export interface WeeklyEvidence {window:WeekWindow;quotes:WeeklyQuote[];broker:WeeklyBrokerQuote[];calendar:CalendarEvent[];calendarCoversNextWeek:boolean;posts:MotusWeekPost[];audit:WeeklyAudit[];collectedAt:string;
+  /** MO-95 shadow rows from a second calendar, collected only while Forex Factory is not on next week. Never printed. */
+  calendarShadow?:CalendarShadow[];
   /** Three months of daily closes for the PDF charts, by symbol (exchange dates, up to the week's end). */
   charts?:Record<string,Array<{date:string;close:number}>>;
   /** KOSPI investor net buying (100 million won) on the week's last Korean session. */
@@ -348,6 +350,22 @@ export async function collectCalendar(window:WeekWindow,fetcher:typeof fetch,aud
   return nextWeek.coversNextWeek?nextWeek:thisWeek;
 }
 
+/**
+ * MO-95: Sunday morning runs HOLD because Forex Factory rolls to next week only in the Korean afternoon. Before Nasdaq's
+ * economic calendar can stand in, its real rows (date meaning, time zone, names) have to be seen on a Sunday morning, so
+ * for now they are only stored in evidence.json. They do not count toward calendarCoversNextWeek and are never printed.
+ */
+export const NASDAQ_ECONOMIC='https://api.nasdaq.com/api/calendar/economicevents?date=';
+export interface CalendarShadow {date:string;status:'PASS'|'FAILED';count:number;rows:unknown[];error:string|null}
+export async function collectCalendarShadow(window:WeekWindow,fetcher:typeof fetch):Promise<CalendarShadow[]> {
+  const days:string[]=[];for(let day=window.nextStart;day<=window.nextEnd;day=addDays(day,1))days.push(day);
+  return Promise.all(days.map(async(date):Promise<CalendarShadow>=>{
+    try{const body=await getJson<{data?:{rows?:unknown[]|null}|null}>(fetcher,NASDAQ_ECONOMIC+date,8000,{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}),rows=Array.isArray(body.data?.rows)?body.data.rows:[];
+      return {date,status:'PASS',count:rows.length,rows:rows.slice(0,150),error:null}}
+    catch(error){return {date,status:'FAILED',count:0,rows:[],error:errText(error)}}
+  }));
+}
+
 /* ---------------- The week's MOTUS daily articles ---------------- */
 
 export const MOTUS_FEED='https://motusnova.blogspot.com/feeds/posts/default?alt=json&max-results=40';
@@ -475,7 +493,8 @@ export async function collectWeeklyEvidence(runDate:string,fetcher:typeof fetch=
   const window=weekWindow(runDate),audit:WeeklyAudit[]=[];
   const [quotes,broker,calendar,posts,charts,earnings]=await Promise.all([collectWeeklyQuotes(window,fetcher,audit),collectWeeklyResearch(window,fetcher,audit),collectCalendar(window,fetcher,audit),collectMotusPosts(window,fetcher,audit),collectWeeklyCharts(window,fetcher,audit),collectEarnings(window,fetcher,audit)]);
   const kospi=quotes.find(item=>item.symbol==='^KS11'),flows=await collectKoreaFlows(window,fetcher,audit,kospi?.weekCloseDate??null);
-  return {window,quotes,broker,calendar:withOfficialSchedule(calendar.events,window,audit),calendarCoversNextWeek:calendar.coversNextWeek,posts,audit,collectedAt,charts,flows,earnings};
+  const calendarShadow=calendar.coversNextWeek?undefined:await collectCalendarShadow(window,fetcher);
+  return {...(calendarShadow?{calendarShadow}:{}),window,quotes,broker,calendar:withOfficialSchedule(calendar.events,window,audit),calendarCoversNextWeek:calendar.coversNextWeek,posts,audit,collectedAt,charts,flows,earnings};
 }
 
 /* ---------------- Article ---------------- */
