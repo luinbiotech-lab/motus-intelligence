@@ -110,7 +110,7 @@ test('the wait job runs before the gate, within GitHub limits, and can never blo
  const gate=workflow.slice(workflow.indexOf('  verified-production-gate:'),workflow.indexOf('    env:',workflow.indexOf('  verified-production-gate:')));
  assert.match(gate,/needs: schedule-window-wait/);
  assert.match(gate,/if: \$\{\{ !cancelled\(\) \}\}/);
- assert.match(gate,/timeout-minutes: 30/);
+ assert.match(gate,/timeout-minutes: 60/); // 30 + the AI rewrite trial wait (<= 30, 12/28-1/3)
  // ops-data hydration and data collection both happen in the gate job, i.e. after the wait.
  const gateStart=workflow.indexOf('  verified-production-gate:');
  assert.ok(workflow.indexOf('Hydrate canonical operations state from ops-data')>gateStart);
