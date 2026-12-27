@@ -13,6 +13,11 @@ test('matching, rounded and other-window claims stay',()=>{
   for(const text of ['엔비디아가 4% 넘게 급등했다.','엔비디아는 4.4% 올랐다.','앤트로픽이 3% 가까이 상승','앤트로픽은 올해 10% 넘게 급등','엔비디아 시간외 10% 급락',
     '앤트로픽 투자 소식에 아마존 10% 급등','메타버스 10% 급등','엔비디아 매출 40% 상승'])assert.equal(contradictedMove(text,moves),null,text);
 });
+test('conditional, negated, joint and earlier-day figures are not this session\'s move',()=>{
+  for(const text of ['AI 수요가 유지되면 엔비디아는 10% 상승할 수 있다.','엔비디아가 4% 하락하지 않았다','엔비디아 10% 상승 여력','메타 10% 급등하면 부담','전일 엔비디아가 31% 급등한 뒤 차익실현',
+    '18일 엔비디아가 5% 급락','브로드컴과 엔비디아 10% 급등','대만 증시에서 엔비디아 10% 급등'])assert.equal(contradictedMove(text,moves),null,text);
+  assert.equal(contradictedMove('AI 투자 심리 회복 속에 앤트로픽이 10% 넘게 급등하며 매수세가 되돌아온 하루였습니다',moves),'앤트로픽이 10% 넘게 급등');
+});
 test('the AI composition drops the contradicted line and keeps the rest',()=>{
   const stock=(symbol:string,koreanName:string,changePct:number)=>({symbol,name:koreanName,koreanName,changePct,close:100,date:'2026-12-23',trendingRank:null,mostActiveRank:null,marketCap:null});
   const brief={publisher:'유안타증권',report:{title:'Daily',broker:'유안타증권',analysts:'',date:'2026-12-24',url:'https://example.com/a'},digests:[],statements:[
