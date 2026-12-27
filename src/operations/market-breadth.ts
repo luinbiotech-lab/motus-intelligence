@@ -86,7 +86,8 @@ export function marketBreadthSentence(kospi:MarketBreadth,indexDirection:IndexDi
   else first=`유가증권시장에서는 ${kospi.rise}개 종목이 오르고 ${kospi.fall}개 종목이 내렸다${tail(kospi)}.`;
   if(!kosdaq)return first;
   const kgap=breadthDivergence(kosdaq,kosdaqDirection);
-  const second=kgap==='UP'?`코스닥도 지수는 올랐지만 내린 종목이 ${kosdaq.fall}개로 오른 종목 ${kosdaq.rise}개보다 많았다${tail(kosdaq)}.`
+  // '도' only when KOSPI showed the same split; otherwise it would say KOSPI rose too.
+  const second=kgap==='UP'?`코스닥${gap==='UP'?'도 지수는':'은 지수가'} 올랐지만 내린 종목이 ${kosdaq.fall}개로 오른 종목 ${kosdaq.rise}개보다 많았다${tail(kosdaq)}.`
     :kgap==='DOWN'?`코스닥은 지수가 내렸지만 오른 종목이 ${kosdaq.rise}개로 내린 종목 ${kosdaq.fall}개보다 많았다${tail(kosdaq)}.`
     :`코스닥에서는 ${kosdaq.rise}개 종목이 오르고 ${kosdaq.fall}개 종목이 내렸다${tail(kosdaq)}.`;
   return `${first} ${second}`;

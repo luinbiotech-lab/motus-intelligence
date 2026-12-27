@@ -1,3 +1,4 @@
+import {koreaPressText} from '../src/publishers/press-article.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -45,6 +46,14 @@ test('the sentence: disagreement first, same direction said so, KOSDAQ as a seco
   assert.equal(marketBreadthSentence(kospi(),'UP',kosdaq(),'UP'),'코스피는 올랐지만 유가증권시장에서는 내린 종목이 490개로 오른 종목 368개보다 많았다(보합 50개). 코스닥도 지수는 올랐지만 내린 종목이 919개로 오른 종목 728개보다 많았다(보합 101개, 상한가 2개).');
   assert.equal(marketBreadthSentence(kospi(),null),'유가증권시장에서는 368개 종목이 오르고 490개 종목이 내렸다(보합 50개).');
 });
+test('코스닥도 is written only when KOSPI showed the same split', () => {
+  for(const direction of ['DOWN','FLAT','UP'] as const){
+    const sentence=marketBreadthSentence(kospi(),direction,kosdaq(),'UP');
+    assert.equal(sentence.includes('코스닥도 지수는 올랐지만'),direction==='UP');
+    assert.equal(sentence.includes('코스닥은 지수가 올랐지만'),direction!=='UP');
+  }
+});
+
 test('the title ends with the tally only on a clear KOSPI disagreement', () => {
   const title='12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.7% 상승';
   assert.equal(breadthTitle(title,kospi(),'UP'),'12월 24일 코스피 마감, 0.44% 올라 5,246.43…내린 종목 490개, 오른 종목보다 많아');
@@ -70,9 +79,11 @@ test('the Korea close prints the tally directly after the lead, retitles, and li
   assert.deepEqual(audit.map(row=>[row.sourceId,row.status,row.referenceDate]),[['naver:kospi:breadth','PASS','2026-12-24'],['naver:kosdaq:breadth','PASS','2026-12-24']]);
   assert.deepEqual(v.sources.slice(sources).map(item=>item.url),[KOREA_BREADTH_SOURCES.KOSPI.url,KOREA_BREADTH_SOURCES.KOSDAQ.url]);
   const html=renderKoreaEditorialArticle(v).html;
-  // Codex P2 (#373): the very next paragraph after the lead is the tally, not the end of the lead block.
-  const lead=html.indexOf('data-section="editorial-lead"'),nextP=html.indexOf('<p ',lead+1);
-  assert.ok(lead>=0);assert.equal(html.indexOf('data-section="korea-breadth"'),nextP+3);
+  // Codex P2 (#373): the tally follows the lead (and its cause quotes, Clark M5), never the end of the lead block.
+  const tally=html.indexOf('data-section="korea-breadth"'),between=html.slice(html.indexOf('data-section="editorial-lead"'),tally).split('<p ').slice(1,-1);
+  assert.ok(html.indexOf('data-section="editorial-lead"')>=0&&tally>0);
+  assert.equal(between.length,koreaPressText(v).tallyAfter);
+  assert.ok(between.every(paragraph=>paragraph.includes('전했다.')),'only cause quotes may sit between the lead and the tally');
 });
 test('KOSDAQ failing alone keeps the KOSPI sentence and lists only the KOSPI source', async () => {
   const v=view1224(),audit:InternalSourceAuditEntry[]=[],sources=v.sources.length;
@@ -88,4 +99,11 @@ test('a stale KOSPI tally (holiday or not yet updated) changes nothing but the N
   assert.equal(v.marketBreadthNotice,undefined);assert.equal(v.title,title);assert.equal(v.sources.length,sources);
   assert.deepEqual(audit.map(row=>row.status),['NOT_USED','NOT_USED']);
   assert.equal(renderKoreaEditorialArticle(v).html,before);
+});
+test('with a lead cause quote the tally follows the quote, not splits it from the lead (Clark M5)', () => {
+  const v=JSON.parse(readFileSync(new URL('../../tests/fixtures/korea-view-20261211.json',import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
+  v.marketBreadthNotice='유가증권시장에서는 100개 종목이 오르고 800개 종목이 내렸다.';
+  const html=renderKoreaEditorialArticle(v).html,cause=html.indexOf('위험회피 심리'),tally=html.indexOf('data-section="korea-breadth"');
+  assert.ok(cause>0&&cause<tally);
+  assert.equal(html.indexOf('<p ',cause),tally-3);
 });
