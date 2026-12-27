@@ -73,7 +73,7 @@ concurrency:
   # pending run per group). Same-category runs still serialize.
   # 12/27: republishes of every category share one queue, so the 40-minute / 10-a-day pace (read from the ledgers
   # persisted by the run before) cannot be passed by two categories running at once.
-  group: motus-production-${{ inputs.republish && 'republish' || (github.event.schedule == '45 21 * * 1-5' || github.event.schedule == '40 23 * * 1-5' || github.event.schedule == '40 1 * * 2-6') && 'us' || (github.event.schedule == '30 3 * * 1-5' || github.event.schedule == '47 21 * * 0-4') && 'ai' || (github.event.schedule == '17 21 * * 0-4' || github.event.schedule == '25 23 * * 0-4' || github.event.schedule == '25 1 * * 1-5' || github.event.schedule == '40 2 * * 1-5' || github.event.schedule == '40 4 * * 1-5' || github.event.schedule == '40 9 * * 1-5') && 'korea' || inputs.category || 'manual') }}
+  group: motus-production-${{ inputs.republish && 'republish' || (github.event.schedule == '45 21 * * 1-5' || github.event.schedule == '40 23 * * 1-5' || github.event.schedule == '40 1 * * 2-6') && 'us' || (github.event.schedule == '30 3 * * 1-5' || github.event.schedule == '47 21 * * 0-4') && 'ai' || (github.event.schedule == '17 21 * * 0-4' || github.event.schedule == '25 23 * * 0-4' || github.event.schedule == '25 1 * * 1-5' || github.event.schedule == '40 2 * * 1-5' || github.event.schedule == '40 4 * * 1-5' || github.event.schedule == '40 9 * * 1-5') && 'korea' || inputs.category || 'manual' }}
   cancel-in-progress: false
 
 jobs:
