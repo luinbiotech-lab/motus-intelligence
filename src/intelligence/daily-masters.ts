@@ -83,7 +83,7 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   nextSchedule?:{at:string;label:string}[];
   /** KRX holiday before the next Korean session, evening close only (official-schedule.ts koreaHolidayNotice, MO-55). */
   nextSessionNotice?:string;
-  /** KOSPI rise/fall tally on the session day (operations/market-breadth.ts, MO-73). */
+  /** KOSPI·KOSDAQ rise/fall tally on the session day (operations/market-breadth.ts, MO-73). */
   marketBreadthNotice?:string;
 }
 export interface DailyMasterSplit { ai:AIIntelligenceDailyViewModel;us:USMarketDailyViewModel;korea:KoreaMarketDailyViewModel }
