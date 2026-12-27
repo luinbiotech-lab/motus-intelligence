@@ -63,3 +63,22 @@ test('facts mode refuses a dropped negation or a dropped hedge (Codex P1 on #370
   assert.equal(check('<p>효과는 단정하기 어렵다.</p>','<p>효과가 크다.</p>'),'FAIL');
   assert.equal(check('<p>효과는 단정하기 어렵다.</p>','<p>아직 효과를 단정하기는 어렵다.</p>'),'PASS');
 });
+test('APPLIED path on the real 12/25 AI article: VERIFIED, fingerprints agree, the publish gate is ready (review 5116fa6)',async()=>{
+  const cli=join(process.cwd(),'dist','src','motus-polish-cli.js'),root=mkdtempSync(join(tmpdir(),'polish-ok-')),dir=join(root,'data','operations','2026-12-25','ai');
+  mkdirSync(dir,{recursive:true});cpSync(new URL('../../tests/fixtures/polish-ai-20261225/',import.meta.url),dir,{recursive:true});
+  cpSync(join(process.cwd(),'scripts','polish-guard.mjs'),join(root,'scripts','polish-guard.mjs'));
+  const run=(...argv:string[])=>JSON.parse(execFileSync('node',[cli,...argv,'--date','2026-12-25','--category','ai'],{cwd:root,encoding:'utf8',env:{...process.env,GITHUB_RUN_ID:'42'}}).trim().split('\n').pop()!);
+  run('draft');
+  const draft=JSON.parse(readFileSync(join(dir,'polish-draft.json'),'utf8')) as {fingerprint:string;paragraphs:{index:number;text:string}[]};
+  const p=draft.paragraphs.find(x=>x.text.startsWith('캐나다 사무소 개설은'))!;
+  assert.ok(p,'fixture paragraph');
+  writeFileSync(join(root,'c.json'),JSON.stringify({fingerprint:draft.fingerprint,paragraphs:{[p.index]:p.text.replace('캐나다 사무소 개설은 기업·공공','이번 사무소 개설은 캐나다의 기업·공공').replace('현지 고객 계약과 채용 규모가 확인될 때 의미가 커지는 것으로 보인다.','의미는 현지 고객 계약과 채용 규모가 확인될 때 커지는 것으로 보인다.')}}));
+  const result=run('apply','--polished',join(root,'c.json'));
+  assert.equal(result.state,'APPLIED');assert.deepEqual(result.changed,[p.index]);
+  const unit=JSON.parse(readFileSync(join(dir,'live-unit.json'),'utf8')),verification=JSON.parse(readFileSync(join(dir,'verification.json'),'utf8')),plan=JSON.parse(readFileSync(join(dir,'editorial-plan.json'),'utf8'));
+  assert.equal(verification.verification,'VERIFIED');
+  assert.equal(verification.articleFingerprint,'sha256:'+sha256(unit.render.html));assert.equal(unit.contentFingerprint,sha256(unit.render.html));
+  assert.equal(plan.articleFingerprint,verification.articleFingerprint);
+  assert.ok(existsSync(join(dir,'polish-result-42.json'))&&existsSync(join(dir,'live-unit.before-polish.json')));
+  assert.ok(!unit.render.html.includes('캐나다 사무소 개설은 기업')&&unit.render.html.includes('이번 사무소 개설은 캐나다의'));
+});

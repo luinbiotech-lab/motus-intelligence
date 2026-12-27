@@ -292,6 +292,8 @@ jobs:
           [[ "$WAIT" =~ ^[0-9]+$ ]] && (( WAIT <= 30 )) || WAIT=0
           if (( WAIT == 0 )); then echo 'AI rewrite trial off'; exit 0; fi
           echo "POLISH_STARTED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+          # A draft persisted by an earlier run of the same date (ops-data, cache) must not start a wait.
+          rm -f "data/operations/$RUN_DATE/ai/polish-draft.json"
           node dist/src/motus-polish-cli.js draft --date "$RUN_DATE" --category ai
           if [[ -f "data/operations/$RUN_DATE/ai/polish-draft.json" ]]; then echo "wait=$WAIT" >> "$GITHUB_OUTPUT"; fi
       - name: AI rewrite trial - upload the draft

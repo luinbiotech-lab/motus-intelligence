@@ -14,7 +14,7 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync,mkdtempSync,writeFileSync} from 'node:fs';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import type {SplitPublicationUnit} from './intelligence/split-daily-production.js';
@@ -49,7 +49,9 @@ if(command&&['draft','apply','result'].includes(command)){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||name!=='ai')throw new Error('--date YYYY-MM-DD and --category ai required (trial: AI posts only)');
   const root=join(process.cwd(),'data','operations',date,name),unitPath=join(root,'live-unit.json'),started=value('--started')??null,at=new Date().toISOString();
   const minutes=started&&Number.isFinite(Date.parse(started))?Math.round((Date.parse(at)-Date.parse(started))/6000)/10:null;
-  const record=async(state:string,extra:Record<string,unknown>={})=>{const result={trial:'ai-rewrite-20261228',date,category:'AI_INTELLIGENCE',state,minutes,at,...extra};await writeFile(join(root,'polish-result.json'),JSON.stringify(result,null,2)+'\n','utf8');console.log(JSON.stringify(result));return result};
+  // Review 5116fa6: a later run of the same date must not erase an earlier run's outcome, so each run also keeps its own file.
+  const runId=process.env.GITHUB_RUN_ID??null;
+  const record=async(state:string,extra:Record<string,unknown>={})=>{const result={trial:'ai-rewrite-20261228',date,category:'AI_INTELLIGENCE',state,minutes,at,runId,...extra},text=JSON.stringify(result,null,2)+'\n';await writeFile(join(root,'polish-result.json'),text,'utf8');if(runId&&/^\d+$/.test(runId))await writeFile(join(root,`polish-result-${runId}.json`),text,'utf8');console.log(JSON.stringify(result));return result};
   const live=existsSync(join(root,'live-collection.json'))?JSON.parse(await readFile(join(root,'live-collection.json'),'utf8')) as {state?:string}:null;
   const unit=existsSync(unitPath)?JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit:null;
   if(command==='result'){await record(value('--state')??'TIMEOUT',{reason:value('--reason')??null})}
@@ -82,10 +84,13 @@ if(command&&['draft','apply','result'].includes(command)){
             const verification=buildProductionVerification({schemaVersion:'1.0',session:{state:'COMPLETED',observedDate:candidate.observedDate,completedAt:at},unit:candidate},'internal',audit.entries??[],at,null,date,original.verifiedAt??at);
             if(original.verification!=='VERIFIED'||verification.verification!=='VERIFIED')await record('VERIFY_FAIL',{changed:next.changed,guard,unresolved:verification.unresolvedConflicts});
             else{
+              // Review 5116fa6: every file is written to a temporary name first and then renamed, so a failure while writing
+              // leaves the original unit and verification together (a half-written pair would HOLD the original too).
+              const planPath=join(root,'editorial-plan.json'),plan=existsSync(planPath)?JSON.parse(await readFile(planPath,'utf8')):null;if(plan)plan.articleFingerprint=verification.articleFingerprint;
+              const files:[string,unknown][]=[[unitPath,candidate],[join(root,'verification.json'),verification],...(plan?[[planPath,plan] as [string,unknown]]:[])];
               await writeFile(join(root,'live-unit.before-polish.json'),JSON.stringify(unit,null,2)+'\n','utf8');
-              await writeFile(unitPath,JSON.stringify(candidate,null,2)+'\n','utf8');
-              await writeFile(join(root,'verification.json'),JSON.stringify(verification,null,2)+'\n','utf8');
-              const planPath=join(root,'editorial-plan.json');if(existsSync(planPath)){const plan=JSON.parse(await readFile(planPath,'utf8'));plan.articleFingerprint=verification.articleFingerprint;await writeFile(planPath,JSON.stringify(plan,null,2)+'\n','utf8')}
+              for(const [path,data] of files)await writeFile(path+'.polish-tmp',JSON.stringify(data,null,2)+'\n','utf8');
+              for(const [path] of files)await rename(path+'.polish-tmp',path);
               await record('APPLIED',{changed:next.changed,guard,previousFingerprint:'sha256:'+unit.contentFingerprint,fingerprint:'sha256:'+candidate.contentFingerprint});
             }
           }
