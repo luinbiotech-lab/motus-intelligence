@@ -85,6 +85,8 @@ export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   nextSessionNotice?:string;
   /** KOSPI·KOSDAQ rise/fall tally on the session day (operations/market-breadth.ts, MO-73). */
   marketBreadthNotice?:string;
+  /** BOK 금통위 decision on the session day, from ECOS 722Y001 (operations/bok-base-rate.ts, MO-55). */
+  policyRateNotice?:string;
 }
 export interface DailyMasterSplit { ai:AIIntelligenceDailyViewModel;us:USMarketDailyViewModel;korea:KoreaMarketDailyViewModel }
 export interface DailyMasterRenderResult { html:string;renderedSections:string[];label:string }
