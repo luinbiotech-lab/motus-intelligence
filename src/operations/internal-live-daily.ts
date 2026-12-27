@@ -21,6 +21,7 @@ import {buildKoreaMarketNarrative,buildUSMarketNarrative,formatLevel,moveText,nu
 import {isCompletedSession,latestCompletedSession,marketSession,nextSessionDate} from './market-calendar.js';
 import {loadNextSchedule} from './next-schedule.js';
 import {KRX_HOLIDAY_SOURCE,koreaHolidayNotice} from './official-schedule.js';
+import {KOREA_BREADTH_SOURCE,fetchMarketBreadth,marketBreadthSentence} from './market-breadth.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
 import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
@@ -282,6 +283,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Benchmark batch 2 (12/19): the evening close ends with the dated releases before the next Korean close (next-schedule.ts).
    if(evening)attachNextSchedule(view,audit,process.cwd(),at,slotDate+'T15:30:00+09:00');
    if(evening)attachHolidayNotice(view,audit,at);
+   if(evening)await attachMarketBreadthNotice(view,audit,at,this.fetcher);
    await attachChartImages(view.deepSections,{category:'korea',issueDate:view.issueDate,storeDate:slotDate});
    const hero=await prepareHeroImage({category:'korea',issueDate:view.issueDate,storeDate:slotDate,title:view.title,...heroChart((view.deepSections??[]).find(item=>item.bars?.length))});if(hero)view.heroImage=hero;
    return {...ready(view,renderKoreaEditorialArticle(view),observedDate,audit,at,crossVerification),searchContext};
@@ -369,6 +371,18 @@ export function attachHolidayNotice(view:KoreaMarketDailyViewModel,audit:Interna
  view.nextSessionNotice=notice;
  if(!view.sources.some(item=>item.url===KRX_HOLIDAY_SOURCE.url))view.sources.push({...source(KRX_HOLIDAY_SOURCE.label,KRX_HOLIDAY_SOURCE.url,'한국거래소'),role:'SUPPLEMENTARY'});
  audit.push({sourceId:'calendar:krx:holidays',category:'KOREA_MARKET',url:KRX_HOLIDAY_SOURCE.url,status:'PASS',recordCount:1,collectedAt:at,error:null,referenceDate:nextSessionDate('KOREA',date),dateField:'market-calendar.KOREA_HOLIDAYS',detail:'src/operations/market-calendar.ts'});
+}
+/**
+ * MO-73: the evening close states the KOSPI rise/fall tally after the lead (market-breadth.ts). Only a tally dated to the
+ * session is used; any failure is a NOT_USED row and the article is unchanged.
+ */
+export async function attachMarketBreadthNotice(view:KoreaMarketDailyViewModel,audit:InternalSourceAuditEntry[],at:string,fetcher:typeof fetch):Promise<void> {
+ const date=view.sessionDate??view.issueDate,result=await fetchMarketBreadth(date,fetcher);
+ audit.push({sourceId:'naver:kospi:breadth',category:'KOREA_MARKET',url:KOREA_BREADTH_SOURCE.url,status:result.status,recordCount:result.recordCount,collectedAt:at,error:result.error,referenceDate:date,dateField:'dealTrendInfo.bizdate',detail:'upDownStockInfo riseCount/fallCount/steadyCount'});
+ if(!result.breadth)return;
+ const direction=view.indexMetrics.find(metric=>/KOSPI|코스피/i.test(metric.label))?.direction??null;
+ view.marketBreadthNotice=marketBreadthSentence(result.breadth,direction);
+ if(!view.sources.some(item=>item.url===KOREA_BREADTH_SOURCE.url))view.sources.push({...source(KOREA_BREADTH_SOURCE.label,KOREA_BREADTH_SOURCE.url,'네이버페이 증권'),role:'SUPPLEMENTARY'});
 }
 function ready(view:AIIntelligenceDailyViewModel|USMarketDailyViewModel|KoreaMarketDailyViewModel,render:DailyMasterRenderResult,observedDate:string,audit:InternalSourceAuditEntry[],at:string,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{const contentFingerprint=createHash('sha256').update(render.html).digest('hex'),unit:SplitPublicationUnit={publicationId:view.publicationId,category:view.category,observedDate,title:view.title,label:render.label,sourceCount:view.sources.length,itemCount:view.category==='AI_INTELLIGENCE'?view.issues.length:view.category==='US_MARKET'?view.marketHistory.series.length:view.indexMetrics.length+view.investorFlows.length+view.sectors.length+view.movers.length,readiness:'READY',readinessReasons:[],review:{state:'PENDING',reviewer:null,reviewedAt:null,history:[]},publicationState:'PREVIEW_READY',draftPostId:null,publicPostUrl:null,duplicateCount:0,contentFingerprint,render,viewModel:view};return {payload:{schemaVersion:'1.0',session:{state:'COMPLETED',observedDate,completedAt:at},unit},audit,crossVerification,state:'LIVE_READY',reason:null}}
 function hold(audit:InternalSourceAuditEntry[],error:unknown,crossVerification:KoreaCrossVerificationArtifact|null=null):InternalBuildResult{return {payload:null,audit,crossVerification,state:'HOLD',reason:message(error)}}

@@ -602,6 +602,8 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   const hero=opsImage(view.heroImage);if(hero)parts.push(`<figure data-section="hero" style="margin:0 0 22px">${hero}</figure>`);
   // The first body paragraph keeps the 'editorial-lead' marker: the daily-PDF and weekly tools insert after it.
   text.paragraphs.forEach((paragraph,index)=>parts.push(index===0?P(esc(paragraph)).replace('<p ','<p data-section="editorial-lead" '):P(esc(paragraph))));
+  // MO-73: the KOSPI rise/fall tally (Naver integration, session-dated) right after the lead, as the top posts do.
+  if(view.marketBreadthNotice)parts.push(P(esc(view.marketBreadthNotice)).replace('<p ','<p data-section="korea-breadth" '));
   // Luin MINOR 2026-12-02: one chart that explains the session. Investor flows come first; the search-top chart is used
   // only when no flows were collected.
   const flowRows=flows(view);
