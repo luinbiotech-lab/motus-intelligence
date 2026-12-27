@@ -50,7 +50,7 @@ const classes={
   negation:/않|없|못|아니/g};
 const groupTotal=new Set(['interp']);
 for(const [k,re] of Object.entries(classes)){const xb=b.text.match(re)||[],xa=a.text.match(re)||[];
-  if(factsMode){if(k==='quantity'||k==='necessary'){for(const x of new Set(xa))if(!xb.includes(x))problems.push(`${k} 새로 생김: "${x}"`)}if(k==='source'){for(const x of new Set(xb))if(!xa.includes(x))problems.push(`source 빠짐: "${x}"`)}if(k==='interp'&&xa.length<xb.length)problems.push(`해석 표시 줄어듦: ${xb.length} → ${xa.length}`);continue}
+  if(factsMode){if(k==='quantity'||k==='necessary'){for(const x of new Set(xa))if(!xb.includes(x))problems.push(`${k} 새로 생김: "${x}"`)}if(k==='source'){for(const x of new Set(xb))if(!xa.includes(x))problems.push(`source 빠짐: "${x}"`)}if(k==='interp'&&xa.length<xb.length)problems.push(`해석 표시 줄어듦: ${xb.length} → ${xa.length}`);if(k==='negation'&&xa.length!==xb.length)problems.push(`부정 표현 개수 달라짐: ${xb.length} → ${xa.length}`);if(k==='modal'&&xa.length<xb.length)problems.push(`불확실 표시 줄어듦: ${xb.length} → ${xa.length}`);continue}
   if(groupTotal.has(k)){if(xb.length!==xa.length)problems.push(`${k} 개수 달라짐: ${xb.length} → ${xa.length}`);continue}
   const cb=count(xb),ca=count(xa);for(const x of new Set([...cb.keys(),...ca.keys()]))if((cb.get(x)||0)!==(ca.get(x)||0))problems.push(`${k} 달라짐: "${x}" ${cb.get(x)||0} → ${ca.get(x)||0}`);}
 const stems=t=>new Set((t.match(/[가-힣]{2,}/g)||[]).map(w=>w.slice(0,2)));

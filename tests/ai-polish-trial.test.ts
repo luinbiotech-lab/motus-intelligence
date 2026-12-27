@@ -56,3 +56,10 @@ test('the workflow runs the trial only for new AI posts, caps the wait and keeps
   assert.match(flow,/wait for the rewritten paragraphs[\s\S]*?continue-on-error: true\n\s+timeout-minutes: 32/);
   assert.ok(flow.indexOf('AI rewrite trial - wait')<flow.indexOf('Evaluate gate without live publication'));
 });
+test('facts mode refuses a dropped negation or a dropped hedge (Codex P1 on #370)',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'guard-')),guard=join(process.cwd(),'scripts','polish-guard.mjs');
+  const check=(a:string,b:string)=>{writeFileSync(join(dir,'a'),a);writeFileSync(join(dir,'b'),b);try{return JSON.parse(execFileSync('node',[guard,join(dir,'a'),join(dir,'b'),'--facts','--json'],{encoding:'utf8'})).verdict}catch(error){return JSON.parse((error as {stdout:string}).stdout).verdict}};
+  assert.equal(check('<p>제품은 출시되지 않았다.</p>','<p>제품은 출시됐다.</p>'),'FAIL');
+  assert.equal(check('<p>효과는 단정하기 어렵다.</p>','<p>효과가 크다.</p>'),'FAIL');
+  assert.equal(check('<p>효과는 단정하기 어렵다.</p>','<p>아직 효과를 단정하기는 어렵다.</p>'),'PASS');
+});
