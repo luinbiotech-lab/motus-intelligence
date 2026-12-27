@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.1",
+  "category": "AI_INTELLIGENCE",
+  "operationDate": "2026-12-27",
+  "observedDate": "2026-12-27",
+  "sourceMode": "internal",
+  "verification": "FAILED",
+  "unresolvedConflicts": [
+    "AI_VERIFIED_EVENTS_INSUFFICIENT"
+  ],
+  "provenancePass": false,
+  "sourceDiversityPass": false,
+  "sourceLinksPass": false,
+  "mobilePass": false,
+  "editorialQualityPass": false,
+  "leakagePass": true,
+  "duplicateCheck": "PENDING_REMOTE",
+  "duplicateUncertainty": true,
+  "articleFingerprint": "",
+  "commerceEnabled": false,
+  "verifiedAt": "2026-12-27T02:12:14.768Z",
+  "expiresAt": "2026-12-27T03:42:14.768Z",
+  "sourceAuditIds": [
+    "openai",
+    "google-ai",
+    "google-deepmind",
+    "nvidia",
+    "nvidia-newsroom",
+    "microsoft",
+    "microsoft-source",
+    "aws-news",
+    "aws-whats-new",
+    "meta",
+    "anthropic",
+    "ai:page:1"
+  ],
+  "sourceAuditFingerprint": "sha256:9f6d798051a057ee15858dd064ad40ae187f820c905c18ec3cb8a86d3ae1591a",
+  "crossVerificationFingerprint": null,
+  "crossVerification": null
+}
