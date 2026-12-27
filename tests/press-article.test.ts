@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {eokWon,eokWonRounded,wonPrice,ro,koreaPressText,renderKoreaPressArticle} from '../src/publishers/press-article.js';
 import type {KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 
@@ -184,7 +187,7 @@ test('press articles end with the Telegram channel link, after (not inside) the 
   const htmls=[renderKoreaPressArticle(view()).html,renderUSPressArticle(us()).html,renderAIPressArticle(ai()).html];
   for(const html of htmls){
     const sources=html.slice(html.indexOf('data-section="sources"'));
-    assert.match(sources,/<\/section><div data-section="telegram"[^>]*>[\s\S]*?<a href="https:\/\/t\.me\/motus_briefing"[^>]*>텔레그램 채널 MOTUS 브리핑 구독하기<\/a><p[^>]*>RSS 리더를 쓴다면 MOTUS RSS 주소\(motusnova\.blogspot\.com\/feeds\/posts\/default\)를 추가해 새 기사를 받아 볼 수 있다\.<\/p><\/div>/);
+    assert.match(sources,/<\/section><div data-section="telegram"[^>]*>[\s\S]*?<a href="https:\/\/t\.me\/motus_briefing"[^>]*>텔레그램 채널 MOTUS 브리핑 구독하기<\/a><p[^>]*>(RSS 리더를 쓴다면 MOTUS RSS 주소\(motusnova\.blogspot\.com\/feeds\/posts\/default\)를 추가해 새 기사를 받아 볼 수 있다\.|RSS motusnova\.blogspot\.com\/feeds\/posts\/default)<\/p><\/div>/);
     // #196 link budget (12/26): the RSS address is printed as text, so the subscribe box spends one anchor.
     assert.equal((html.slice(html.indexOf('data-section="telegram"')).match(/<a\s/g)??[]).length,1);
   }

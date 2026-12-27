@@ -159,7 +159,9 @@ export async function collectAIDeep(input:{operationDate:string;candidateUSSessi
     const [bundle,bellwethers]=await Promise.all([collectBrokerResearch({sessionDate:previous,operationDate:input.operationDate,fetcher:input.fetcher,...(input.pdfText?{pdfText:input.pdfText}:{})}).catch(()=>null),collectAIBellwethers(input.candidateUSSessions,input.fetcher).catch(()=>null)]);
     if(bundle)record(input.audit,bundle.audit,'AI_INTELLIGENCE',input.at,null);
     if(bellwethers)record(input.audit,bellwethers.audit,'AI_INTELLIGENCE',input.at,bellwethers.sessionDate??previous);
-    const composition=composeAIDeepSections({bundle,stocks:bellwethers?.stocks??[],sessionDate:bellwethers?.sessionDate??null});
+    // MOT-121: Anthropic (ANT) is listed but not charted; its close is read only to check what brokers said about it.
+    const reference=bellwethers?.sessionDate?await collectAIBellwethers([bellwethers.sessionDate],input.fetcher,['ANT']).catch(()=>null):null;
+    const composition=composeAIDeepSections({bundle,stocks:bellwethers?.stocks??[],sessionDate:bellwethers?.sessionDate??null,reference:reference?.stocks??[]});
     const sources=[...composition.sources];
     if(composition.sections.some(section=>section.key==='ai-stocks'))for(const url of bellwethers?.urls??[])sources.push({label:'Yahoo Finance AI 대표 종목 일별 종가',url,publisher:'Yahoo Finance'});
     recordListed(input.audit,sources,'AI_INTELLIGENCE',input.at);

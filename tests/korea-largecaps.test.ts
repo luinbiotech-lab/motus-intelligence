@@ -1,6 +1,9 @@
 // 12/22 length review (coordinator: 국내 글 556자 → 2,000자 수준): the large caps' KRX regular closes, as facts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {expandSourceGroup,pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {readFileSync} from 'node:fs';
 import {collectKoreaLargeCaps,KOREA_LARGE_CAPS} from '../src/operations/market-attention.js';
 import {KOREA_LARGE_CAPS as WEEKLY_CAPS} from '../src/operations/weekly-review.js';
@@ -52,7 +55,9 @@ test('the article prints the section after the search-top stocks and before FX',
   assert.ok(at>0,'section missing');
   assert.ok(html.indexOf('data-section="korea-stocks"')<at&&at<html.indexOf('data-section="korea-fx"'));
   assert.ok(html.includes('주요 대형주 3종목 모두 하락'));
-  assert.ok(html.includes('야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)'),'source line missing');
+  // 12/27: the Yahoo regular-close entries share one line; the line expands back to the exact label.
+  const lines=[...html.matchAll(/<li\b[^>]*data-source-group="1"[^>]*>([^<]*)<\/li>/g)].flatMap(m=>expandSourceGroup(m[1]!)??[]);
+  assert.ok(html.includes('야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)')||lines.includes('야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)'),'source line missing');
 });
 
 test('review 50b91e1: flat index, a move equal to the index, all flat, and the tally without zero counts',()=>{

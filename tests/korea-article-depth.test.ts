@@ -4,6 +4,9 @@
 // (12/23 KOSPI 5,223.44 / KOSDAQ 740.53; 12/10 KOSPI 5,351.09 / KOSDAQ 733.78).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {readFileSync} from 'node:fs';
 import {closeInRange,flowCompare,koreaPressText,openGap,openToClose,renderKoreaPressArticle,reportParagraph,reportWhen,sessionRow} from '../src/publishers/press-article.js';
 import {collectKoreaIndexSessions} from '../src/operations/market-attention.js';
