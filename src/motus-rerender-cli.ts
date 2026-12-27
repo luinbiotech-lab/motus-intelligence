@@ -21,6 +21,7 @@ import type {InternalSourceAuditEntry} from './operations/internal-live-daily.js
 import type {KoreaCrossVerificationArtifact} from './operations/korea-official.js';
 import {correctAIView,type AICorrectionResult} from './operations/ai-correction.js';
 import {linkFixProtection} from './operations/link-fix-run.js';
+import {removeRetractedQuotes} from './operations/retracted-quotes.js';
 
 const args=process.argv.slice(2),value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'',name=value('--category')??'',ref=value('--ops-ref')??'origin/ops-data';
@@ -60,16 +61,18 @@ const crossText=category==='KOREA_MARKET'?show('cross-verification.json'):null,c
 // are applied to the stored facts, so a correction does not republish the same false headline. Nothing new is added.
 let correction:AICorrectionResult|null=null;
 if(category==='AI_INTELLIGENCE'){try{correction=correctAIView(published.viewModel as AIIntelligenceDailyViewModel)}catch(error){await stop((error as Error).message)}}
-const view=correction?.view??published.viewModel;
+// 12/27: a broker quote found unsupported after publication is left out of the same post's re-render.
+const retraction=category==='AI_INTELLIGENCE'?removeRetractedQuotes((correction?.view??published.viewModel) as AIIntelligenceDailyViewModel,date):null;
+const view=retraction?.view??correction?.view??published.viewModel;
 const render:DailyMasterRenderResult=category==='AI_INTELLIGENCE'?renderAIEditorialArticle(view as AIIntelligenceDailyViewModel):category==='US_MARKET'?renderUSEditorialArticle(view as USMarketDailyViewModel):renderKoreaEditorialArticle(view as KoreaMarketDailyViewModel);
 // A correction may leave a single AI item: the article is already public, and dropping a false item is the correction
 // itself, so the published unit's readiness is kept (the two-item rule is for new articles only).
 const corrected=correction?{title:view.title,itemCount:(view as AIIntelligenceDailyViewModel).issues.length,sourceCount:new Set(view.sources.map(source=>source.url)).size,viewModel:structuredClone(view)}:{};
-const unit:SplitPublicationUnit={...structuredClone(published),...corrected,render,contentFingerprint:createHash('sha256').update(render.html).digest('hex'),publicationState:'PREVIEW_READY',publicPostUrl:null,draftPostId:null};
+const unit:SplitPublicationUnit={...structuredClone(published),...(retraction?.removed.length?{viewModel:structuredClone(view)}:{}),...corrected,render,contentFingerprint:createHash('sha256').update(render.html).digest('hex'),publicationState:'PREVIEW_READY',publicPostUrl:null,draftPostId:null};
 const verification=buildProductionVerification({schemaVersion:'1.0',session:{state:'COMPLETED',observedDate:unit.observedDate,completedAt:at},unit},'internal',audit.entries??[],at,cross,date,originalVerifiedAt!);
 const writes=[writeFile(join(root,'live-unit.json'),JSON.stringify(unit,null,2)+'\n','utf8'),writeFile(join(root,'live-source-audit.json'),auditText!,'utf8'),writeFile(join(root,'verification.json'),JSON.stringify(verification,null,2)+'\n','utf8')];
 if(crossText)writes.push(writeFile(join(root,'cross-verification.json'),crossText,'utf8'));
 await Promise.all(writes);
-const result={mode:'RERENDER_PUBLISHED',date,observedDate:unit.observedDate,category,state:verification.verification==='VERIFIED'?'LIVE_READY':'HOLD',reasonCode:verification.verification==='VERIFIED'?null:verification.unresolvedConflicts.join('; '),verification:verification.verification,sourceRun:last!.attemptId,sourceCommit:commit,previousFingerprint:last!.fingerprint,fingerprint:'sha256:'+unit.contentFingerprint,...(correction?{correction:{titleBefore:correction.titleBefore,titleAfter:correction.titleAfter,changes:correction.changes}}:{}),publishCallCount:0};
+const result={mode:'RERENDER_PUBLISHED',date,observedDate:unit.observedDate,category,state:verification.verification==='VERIFIED'?'LIVE_READY':'HOLD',reasonCode:verification.verification==='VERIFIED'?null:verification.unresolvedConflicts.join('; '),verification:verification.verification,sourceRun:last!.attemptId,sourceCommit:commit,previousFingerprint:last!.fingerprint,fingerprint:'sha256:'+unit.contentFingerprint,...(correction?{correction:{titleBefore:correction.titleBefore,titleAfter:correction.titleAfter,changes:correction.changes}}:{}),...(retraction?.removed.length?{retractedQuotes:retraction.removed}:{}),publishCallCount:0};
 await writeFile(join(root,'live-collection.json'),JSON.stringify(result,null,2)+'\n','utf8');console.log(JSON.stringify(result));
 if(result.state!=='LIVE_READY')process.exit(1);
