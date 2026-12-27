@@ -1,0 +1,68 @@
+{
+ "tool": "lighthouse@13.9.1",
+ "installed": true,
+ "indexAgent": "PRESENT",
+ "state": "MEASURED",
+ "measured": {
+  "indexed": 1,
+  "notIndexed": 4
+ },
+ "audits": [
+  {
+   "id": "meta-description",
+   "indexedFailRate": 1,
+   "notIndexedFailRate": 1
+  }
+ ],
+ "candidateCauses": [],
+ "shared": [
+  "meta-description"
+ ],
+ "results": [
+  {
+   "group": "indexed",
+   "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html?m=1"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html?m=1"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html?m=1"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html?m=1"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/46-amd-58.html?m=1"
+  }
+ ]
+}
