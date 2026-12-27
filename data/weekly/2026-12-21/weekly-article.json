@@ -2,9 +2,9 @@
   "publicationId": "motus-weekly-2026-12-21",
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-25",
-  "title": "주간 증시 전망(12/28~1/1)｜주요 일정…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
+  "title": "주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
   "subtitle": "12월 28일~1월 1일 이번 주 증시 일정·증권가 전망과 지난주(12월 21~25일) 결산",
-  "lead": "지난주(12월 21~25일) 뉴욕증시는 S&P 500 +1.78%, 나스닥 +1.20%, 다우존스 +1.95%로 마감했다. 국내 증시는 코스피가 주간 +1.86%(5,246.43), 코스닥이 -1.30%(737.23)를 기록했다. 미국 10년물 국채금리는 5.03%로 한 주 사이 5bp 올랐다. 원·달러 환율은 1,336.25원으로 주간 0.19% 내렸다(원화 강세).",
+  "lead": "이번 주(12월 28일~1월 1일)에는 FOMC 의사록이 예정돼 있다. 지난주(12월 21~25일) 뉴욕증시는 S&P 500 +1.78%, 나스닥 +1.20%, 다우존스 +1.95%로 마감했다. 국내 증시는 코스피가 주간 +1.86%(5,246.43), 코스닥이 -1.30%(737.23)를 기록했다. 미국 10년물 국채금리는 5.03%로 한 주 사이 5bp 올랐다. 원·달러 환율은 1,336.25원으로 주간 0.19% 내렸다(원화 강세).",
   "sections": [
     {
       "key": "weekly-calendar",
@@ -16,6 +16,11 @@
           "예상 / 이전"
         ],
         "rows": [
+          [
+            "12/31(목) 04:00",
+            "미국 FOMC 의사록 ★",
+            "-"
+          ],
           [
             "12/31(목)",
             "한국 국내 증시 휴장(연말 휴장)",
@@ -32,7 +37,7 @@
             "-"
           ]
         ],
-        "note": "★는 시장 영향이 큰 일정. 휴장·조기 마감은 NYSE 공식 일정 기준이다. 국내 휴장은 한국거래소 휴장일 기준이다. 일정은 발표 기관 사정에 따라 바뀔 수 있다."
+        "note": "★는 시장 영향이 큰 일정. 예상치는 Forex Factory 집계 기준이다. 휴장·조기 마감은 NYSE 공식 일정 기준이다. 국내 휴장은 한국거래소 휴장일 기준이다. 일정은 발표 기관 사정에 따라 바뀔 수 있다."
       }
     },
     {
@@ -45,6 +50,18 @@
             "label": "키움증권 12/24 Weekly Macro : 연말 금융시장 동향과 주요 경제지표 점검 (12월 24일)",
             "url": "https://stock.pstatic.net/stock-research/economy/39/20261224_economy_299125000.pdf"
           }
+        }
+      ]
+    },
+    {
+      "key": "weekly-pdf",
+      "title": "PDF 리포트: 주간 시장 전략",
+      "intro": "그래프와 표로 한 주를 정리한 A4 3쪽 리포트입니다. 지수 3개월 추이, 업종별 수익률, 대형주 등락, 다음 주 일정을 담았습니다.",
+      "links": [
+        {
+          "label": "MOTUS 주간 시장 전략 (MOTUS_Weekly_2026-12-21_2026-12-25.pdf)",
+          "url": "https://drive.google.com/file/d/1EgZbnXyPe9U6jf5hzi6DA9AfUS0Tgdok/view?usp=drivesdk",
+          "meta": "PDF · Google Drive에서 보기·내려받기"
         }
       ]
     },
@@ -306,6 +323,10 @@
       "url": "https://finance.yahoo.com/markets/"
     },
     {
+      "label": "Forex Factory 경제 캘린더",
+      "url": "https://www.forexfactory.com/calendar"
+    },
+    {
       "label": "NYSE 휴장·조기 마감 일정",
       "url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
     },
@@ -314,8 +335,12 @@
       "url": "https://global.krx.co.kr/contents/GLB/06/0602/0602020204/GLB0602020204T1.jsp"
     }
   ],
-  "readiness": "HOLD",
-  "reasons": [
-    "WEEKLY_CALENDAR_NOT_ON_NEXT_WEEK"
-  ]
+  "readiness": "READY",
+  "reasons": [],
+  "heroImage": {
+    "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/weekly/2026-12-21/hero-df8f62959585.png",
+    "alt": "주간 증시 전망 2026년 12월 28일: 주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
+    "width": 1200,
+    "height": 630
+  }
 }
