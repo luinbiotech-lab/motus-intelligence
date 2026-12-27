@@ -611,17 +611,26 @@ export function renderKoreaPressArticle(view:KoreaMarketDailyViewModel):DailyMas
   const capCell='padding:8px 6px;border-bottom:1px solid #e6e6e6;text-align:right',capHeadCell=`padding:8px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px`;
   const capTable=caps.length>=3?`<table style="width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums"><thead><tr><th style="${capHeadCell};text-align:left">종목</th><th style="${capHeadCell}">종가(원)</th><th style="${capHeadCell}">등락률</th></tr></thead><tbody>${caps.map(r=>{const c=Math.round(r.changePct*100)/100;return `<tr><td style="${capCell};text-align:left">${esc(r.name)}</td><td style="${capCell}">${r.price.toLocaleString('en-US')}</td><td style="${capCell};color:${c>0?UP:c<0?DOWN:MUTED}">${c>0?'+':c<0?'-':''}${pct2(c)}%</td></tr>`}).join('')}</tbody></table><p style="font-size:12.5px;color:#888;margin:0 0 24px">${esc(`${dateLabel} 15시 30분 정규장 종가. 자료: 야후 파이낸스 일별 종가(한국거래소 정규장)`)}</p>`:'';
   if(text.capHead&&text.capParagraph)parts.push(`<section data-section="korea-largecaps">${H2(text.capHead)}${P(esc(text.capParagraph))}${capTable}</section>`);
-  if(text.fxParagraph)parts.push(`<section data-section="korea-fx">${text.fxHead?H2(text.fxHead):''}${P(esc(text.fxParagraph))}</section>`);
+  // 12/27 Korea overlap trial (traffic room, single variable from 12/28): the session table above already prints both
+  // closes, so the index rows are not repeated; the FX row stays only when no FX paragraph states the rate.
+  const sessionCovers=!!(text.sessionHead&&text.sessionParagraph)&&['KOSPI','KOSDAQ'].every(key=>text.sessionRows.some(row=>row.index===key));
+  // Review a00587b: the rate's timing ('기사 작성 시점') and the flows' provisional basis stay printed when the table goes.
+  const flowNote=flowRows.length===1?' 투자자별 매매 금액은 장 마감 직후 잠정치.':'';
+  const fxNote=sessionCovers?`<p style="font-size:12.5px;color:#888;margin:0 0 24px">환율은 기사 작성 시점.${flowNote} 자료: 네이버페이 증권</p>`:'';
+  if(text.fxParagraph)parts.push(`<section data-section="korea-fx">${text.fxHead?H2(text.fxHead):''}${P(esc(text.fxParagraph))}${fxNote}</section>`);
   const rowsHtml=[kospi?['코스피',kospi.level,kospi.change]:null,kosdaq?['코스닥',kosdaq.level,kosdaq.change]:null].filter((row):row is [string,string,number|null]=>Boolean(row)).map(([name,level,change])=>`<tr><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left">${name}</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right">${esc(level)}</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:${change===null?MUTED:change>=0?UP:DOWN}">${change===null?'-':`${change>=0?'▲':'▼'}${pct2(change)}%`}</td></tr>`);
   if(fxv)rowsHtml.push(`<tr><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:left">원·달러 환율</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right">${esc(fxv.level)}원</td><td style="padding:9px 6px;border-bottom:1px solid #e6e6e6;text-align:right;color:${fxv.diff===null?MUTED:fxv.down?DOWN:UP}">${fxv.diff===null?'-':`${fxv.down?'▼':'▲'}${fxv.diff}원`}</td></tr>`);
-  if(rowsHtml.length)parts.push(`<div data-section="korea-indexes"><table style="width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums"><thead><tr><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:left;font-weight:500;color:#666;font-size:13px">지표</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">종가</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">등락</th></tr></thead><tbody>${rowsHtml.join('')}</tbody></table><p style="font-size:12.5px;color:#888;margin:0 0 24px">자료: 네이버페이 증권${fxv?'. 환율은 기사 작성 시점':''}. 투자자별 매매 금액은 장 마감 직후 잠정치.</p></div>`);
+  if(sessionCovers)rowsHtml.splice(0,rowsHtml.length-(fxv?1:0));
+  if(sessionCovers&&text.fxParagraph)rowsHtml.length=0;
+  if(rowsHtml.length)parts.push(`<div data-section="korea-indexes"><table style="width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px;font-variant-numeric:tabular-nums"><thead><tr><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:left;font-weight:500;color:#666;font-size:13px">지표</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">종가</th><th style="padding:9px 6px;border-top:2px solid ${INK};border-bottom:1px solid #e6e6e6;text-align:right;font-weight:500;color:#666;font-size:13px">등락</th></tr></thead><tbody>${rowsHtml.join('')}</tbody></table><p style="font-size:12.5px;color:#888;margin:0 0 24px">자료: 네이버페이 증권${fxv?'. 환율은 기사 작성 시점':''}.${flowRows.length===1?' 투자자별 매매 금액은 장 마감 직후 잠정치.':''}</p></div>`);
   if(text.closing)parts.push(P(esc(text.closing)));
   parts.push(related(view.relatedPosts,'국내증시'));
   // Review 50b91e1: the large-cap source is listed only when its paragraph is printed.
   const capRecord=text.capParagraph?(view.deepSections??[]).find(item=>item.key==='korea-largecaps')?.records?.[0]:undefined;
   const sourceList=capRecord&&!view.sources.some(item=>item.url===capRecord.source.url)?[...view.sources,{label:'야후 파이낸스 주요 대형주 일별 종가(한국거래소 정규장)',url:capRecord.source.url,publisher:'야후 파이낸스'}]:view.sources;
-  parts.push(note(sourceList,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도',sourceBudget(parts)));
-  return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead',...(text.sessionHead&&text.sessionParagraph?['session']:[]),'stocks',...(text.capParagraph?['largecaps']:[]),'fx','indexes','related','sources'],label:'국내증시'};
+  parts.push(note(sourceList,'한국거래소·네이버페이 증권 시세와 증권사 보고서, 언론 보도',sourceBudget(parts),KOREA_SUBSCRIBE_LINE));
+  const indexesShown=parts.some(part=>part.startsWith('<div data-section="korea-indexes">'));
+  return {html:wrap('korea-market',view.title,parts),renderedSections:[...(hero?['hero']:[]),'press-head','lead',...(text.sessionHead&&text.sessionParagraph?['session']:[]),'stocks',...(text.capParagraph?['largecaps']:[]),'fx',...(indexesShown?['indexes']:[]),'related','sources'],label:'국내증시'};
 }
 
 // #196 link budget (12/26): three related posts and the crawlable archive page. The four label hubs live under
@@ -640,6 +649,8 @@ export const TELEGRAM_CHANNEL_URL='https://t.me/motus_briefing';
 export const RSS_FEED_URL='https://motusnova.blogspot.com/feeds/posts/default';
 // 2026-12-11: subscribers were 0 after 3 days with a small grey line; make it a visible box with a button-styled link.
 const TELEGRAM_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><p style="margin:0 0 10px">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style="margin:10px 0 0;font-size:13px;color:#56657a">RSS 리더를 쓴다면 MOTUS RSS 주소(${RSS_FEED_URL.replace(/^https:\/\//,'')})를 추가해 새 기사를 받아 볼 수 있다.</p></div>`;
+// 12/27 Korea overlap trial: the same subscribe box without its two fixed sentences (button and RSS address kept).
+const KOREA_SUBSCRIBE_LINE=`<div data-section="telegram" style="margin:22px 0 0;padding:12px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14px;line-height:1.55;color:#1f2d3d;word-break:keep-all"><a href="${TELEGRAM_CHANNEL_URL}" target="_blank" rel="noopener" style="display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style="margin:8px 0 0;font-size:13px;color:#56657a">RSS ${RSS_FEED_URL.replace(/^https:\/\//,'')}</p></div>`;
 // 2026-12-11 (M6/AI tone): internal source labels such as 'YAHOO_FINANCE KOSPI' or '네이버금융 KOSPI 전일 마감' (on a same-day close)
 // leaked to readers. Rewrite them to the names a newsroom would print; only the visible text changes, URLs stay.
 const KR_FIELD:Record<string,string>={KOSPI:'코스피',KOSDAQ:'코스닥',USD_KRW:'원·달러 환율'};
@@ -657,12 +668,12 @@ function sourceItem(item:NewsletterSourceLink,linked:boolean):string {
   const href=linked?readerSourceUrl(item.url):null;
   return href?`<li style="margin:4px 0"><a href="${attr(href)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#777">${esc(item.label)}</a></li>`:`<li data-source-plain="1" style="margin:4px 0">${esc(item.label)}</li>`;
 }
-function note(values:NewsletterSourceLink[],basis:string,budget:number):string {
+function note(values:NewsletterSourceLink[],basis:string,budget:number,subscribe:string=TELEGRAM_LINE):string {
   const byUrl=[...new Map(values.map(item=>[item.url,{...item,label:readerSourceLabel(item.label)}])).values()];
   // Two raw endpoints for the same series (e.g. two chart periods) become one reader page: the entry is listed once.
   const unique=[...new Map(byUrl.map(item=>[`${readerSourceUrl(item.url)??''}|${item.label}`,item])).values()];
-  const linked=pickLinkedSources(unique,item=>readerSourceUrl(item.url),Math.max(0,budget-countAnchors(TELEGRAM_LINE)));
-  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map((item,index)=>sourceItem(item,linked.has(index))).join('')}</ul></details>`:''}</section>${TELEGRAM_LINE}`;
+  const linked=pickLinkedSources(unique,item=>readerSourceUrl(item.url),Math.max(0,budget-countAnchors(subscribe)));
+  return `<section data-section="sources" style="font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%"><p style="margin:0 0 6px">이 기사는 ${esc(basis)}를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p>${unique.length?`<details><summary style="cursor:pointer;color:#777">출처 ${unique.length}건 보기</summary><ul style="margin:8px 0 0;padding-left:18px">${unique.map((item,index)=>sourceItem(item,linked.has(index))).join('')}</ul></details>`:''}</section>${subscribe}`;
 }
 
 /** Anchors left for the source list once the parts above it (body, related posts) and the subscribe box are placed. */

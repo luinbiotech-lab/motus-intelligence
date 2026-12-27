@@ -49,7 +49,7 @@ test('#196: attribution names, the disclaimer and the source count stay after th
     const section=html.slice(html.indexOf('data-section="sources"'),html.indexOf('data-section="telegram"'));
     const domains=[...section.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match=>linkDomain(match[1]!.replace(/&amp;/g,'&')));
     assert.equal(new Set(domains).size,domains.length,`${item.fixture}: one source link per domain`);
-    assert.match(html,/텔레그램 채널 MOTUS 브리핑 구독하기/);assert.match(visible,/MOTUS RSS 주소/);
+    assert.match(html,/텔레그램 채널 MOTUS 브리핑 구독하기/);assert.match(visible,/motusnova\.blogspot\.com\/feeds\/posts\/default/);
   }
   // Table and paragraph attributions in the body are untouched.
   const korea=text(renderKoreaPressArticle(load<KoreaMarketDailyViewModel>('korea-view-20261222-close')).html);
