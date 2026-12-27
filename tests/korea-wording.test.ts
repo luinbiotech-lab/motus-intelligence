@@ -12,7 +12,7 @@ import type {InternalSourceAuditEntry} from '../src/operations/internal-live-dai
 const qc=await import(new URL('../../scripts/publish-quality-check.mjs',import.meta.url).href) as {plainText:(html:string)=>string;shingles:(text:string)=>Set<string>;jaccard:(a:Set<string>,b:Set<string>)=>number};
 const {plainText,shingles,jaccard}=qc;
 const load=(name:string)=>JSON.parse(readFileSync(new URL(`../../tests/fixtures/${name}.json`,import.meta.url),'utf8')) as KoreaMarketDailyViewModel;
-const FIXTURES=['korea-view-20261222','korea-view-20261222-close'];
+const FIXTURES=['korea-view-20261222','korea-view-20261222-close','korea-view-20261214','korea-view-20261215','korea-view-20261224-close'];
 const numbers=(html:string)=>(plainText(html).match(/\d[\d,.]*/g)??[]).map((value:string)=>value.replace(/[.,]$/,'')).sort();
 // The suite runs in one process (--experimental-test-isolation=none) and other files pin the first wording: restore it.
 const render=(view:KoreaMarketDailyViewModel,wording:0|1|2|null)=>{const previous=pinKoreaWording(wording);try{return renderKoreaPressArticle(view)}finally{pinKoreaWording(previous)}};
@@ -39,6 +39,11 @@ test('every wording prints the same numbers, passes the public-HTML and AI-tone 
       assert.deepEqual(numbers(r.html),numbers(base.html),`${name} wording ${w}: same numbers`);
       assert.deepEqual(r.renderedSections,base.renderedSections,`${name} wording ${w}: same sections`);
       assert.notEqual(plainText(r.html),plainText(base.html),`${name} wording ${w}: the text differs`);
+      // Review ef356c9 (MAJOR): the comparison bases and time bases stay in every wording, the FX line's '전 거래일' included.
+      for(const basis of [/전 거래일/,/정규장/,/잠정/,/(기사 작성|기사를 쓴) 시점/,/15시 30분/])if(basis.test(plainText(base.html)))assert.match(plainText(r.html),basis,`${name} wording ${w}: ${basis}`);
+      const fxLine=(html:string)=>plainText(html.slice(html.indexOf('data-section="korea-fx"'),html.indexOf('</section>',html.indexOf('data-section="korea-fx"'))));
+      if(/전 거래일/.test(fxLine(base.html)))assert.match(fxLine(r.html),/전 거래일/,`${name} wording ${w}: FX comparison basis`);
+      assert.equal((r.html.match(/<li\b/g)??[]).length+[...r.html.matchAll(/<li\b[^>]*data-source-group="1"[^>]*>([^<]*)<\/li>/g)].reduce((n,m)=>n+(expandSourceGroup(m[1]!)?.length??1)-1,0),view.sources.length+(r.html.includes('주요 대형주 일별 종가')&&!view.sources.some(item=>/주요 대형주/.test(item.label))?1:0)-(view.sources.length-new Set(view.sources.map(item=>item.url)).size),`${name} wording ${w}: every source is listed once`);
       // Directions are kept: a falling index is never written as rising, in any wording.
       assert.doesNotMatch(plainText(r.html),/코스피는[^.]*(상승한|올라|오른) 5,173\.41/,`${name} wording ${w}: KOSPI direction`);
     }

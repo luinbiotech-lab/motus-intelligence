@@ -335,7 +335,7 @@ export function openGap(row:Session):{text:string;up:boolean}|null {
 /** One sentence on how the index went from its open to its close; every clause is a comparison of collected prices. */
 export function openToClose(name:'코스피'|'코스닥',row:Session,plain=false):string|null {
   if(row.changePct===0)return null;
-  const gap=openGap(row),up=row.changePct>0,diff=Math.abs(row.close-row.open),pts=pick(row.tradeDate,`pts-${name}`,'a',[`시가보다 ${f2(diff)}포인트 ${row.close>row.open?'높은':'낮은'} ${f2(row.close)}에 마감했다`,`시가 대비 ${f2(diff)}포인트 ${row.close>row.open?'오른':'내린'} ${f2(row.close)}에 장을 마쳤다`,`${f2(row.close)}에 마감해 시가보다 ${f2(diff)}포인트 ${row.close>row.open?'높게':'낮게'} 끝났다`]);
+  const gap=openGap(row),up=row.changePct>0,diff=Math.abs(row.close-row.open),pts=pick(row.tradeDate,`pts-${name}`,'a',[`시가보다 ${f2(diff)}포인트 ${row.close>row.open?'높은':'낮은'} ${f2(row.close)}에 마감했다`,`시가 대비 ${f2(diff)}포인트 ${row.close>row.open?'오른':'내린'} ${f2(row.close)}에 장을 마쳤다`,`시가와 비교해 ${f2(diff)}포인트 ${row.close>row.open?'높은':'낮은'} ${f2(row.close)}에 거래를 마쳤다`]);
   if(!gap)return diff===0?`${josa(name,'은','는')} ${f2(row.open)}에서 출발해 시가와 같은 수준에서 마감했다.`:`${josa(name,'은','는')} ${f2(row.open)}에서 출발해 ${pts}.`;
   const start=`${josa(name,'은','는')} ${gap.text} ${gap.up?'오른':'내린'} ${f2(row.open)}에서 출발`;
   if(gap.up!==up)return `${start}했지만 ${up?'상승':'하락'}으로 돌아서 ${pts}.`;
@@ -360,7 +360,7 @@ export function closeInRange(row:Session,subject='종가는',openShown=false):st
   const clauses:Array<[string,string]>=[];
   if(!skipHigh)clauses.push(dh>0?[`장중 고점보다 ${away(dh,row.high)} 낮`,'']:['장중 고점과 같','']);
   if(!skipLow)clauses.push(dl>0?[`${skipHigh?'장중 ':''}저점보다 ${away(dl,row.low)} 높`,'']:[`${skipHigh?'장중 ':''}저점과 같`,'']);
-  const w=f2(row.high-row.low),width=dh>0&&dl>0&&!skipHigh&&!skipLow?pick(row.tradeDate,'width','b',[` 고점과 저점의 차이는 ${w}포인트였다.`,` 하루 변동 폭은 ${w}포인트였다.`,` 고가와 저가는 ${w}포인트 벌어졌다.`]):'';
+  const w=f2(row.high-row.low),width=dh>0&&dl>0&&!skipHigh&&!skipLow?pick(row.tradeDate,'width','b',[` 고점과 저점의 차이는 ${w}포인트였다.`,` 장중 고가와 저가의 차이는 ${w}포인트였다.`,` 고가와 저가는 ${w}포인트 벌어졌다.`]):'';
   if(!clauses.length)return null;
   return `${subject} ${clauses.map(c=>c[0]).join('고, ')}다.${width}`;
 }
@@ -463,7 +463,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     // printed in the old layout) are stated after the range. A 10-day high already told by 'ten' is not repeated.
     const wk=fiveDay(view,'코스피',kospi.level),pk=ten?null:peakGap(view,'코스피',kospi.level);
     const week=wk&&wk.pct>0?` 최근 5거래일로는 ${pct2(wk.pct)}% ${wk.up?'올랐':'내렸'}${pk?'고':'다.'}`:'';
-    const peak=pk?`${week?', ':' 최근 '}${pick(D,'kp-peak','b',[`10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})보다 ${pct2(pk.gap)}% 낮다.`,`10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})과의 차이는 ${pct2(pk.gap)}%다.`,`10거래일 종가 고점인 ${pk.month}월 ${pk.day}일 ${josa(pk.level,'을','를')} ${pct2(pk.gap)}% 밑돈다.`])}`:'';
+    const peak=pk?`${week?', ':' 최근 '}${pick(D,'kp-peak','b',[`10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})보다 ${pct2(pk.gap)}% 낮다.`,`10거래일 종가 고점(${pk.month}월 ${pk.day}일 ${pk.level})과 비교하면 ${pct2(pk.gap)}% 낮은 수준이다.`,`10거래일 종가 고점인 ${pk.month}월 ${pk.day}일 ${josa(pk.level,'을','를')} ${pct2(pk.gap)}% 밑돈다.`])}`:'';
     const kw=kosdaq?fiveDay(view,'코스닥',kosdaq.level):null,kqWeek=kq&&kw&&kw.pct>0?` 5거래일로는 ${pct2(kw.pct)}% ${kw.up?'올랐다':'내렸다'}.`:'';
     // KOSDAQ gets the same collected facts: the reversal of the previous session (unless the lead already said it) and the day's range.
     const kqFlip=kq&&kosdaq&&!(turned&&kqTurn)&&okDay(kqi,kosdaq.level)?flip(kqi):null,kqBack=kqFlip?` 전 거래일 ${pct2(Math.abs(kqFlip.prevChangePct!))}% ${kqFlip.prevChangePct!>0?'오른':'내린'} 뒤 ${kqFlip.changePct>0?'상승':'하락'} 전환했다.`:'';
@@ -473,7 +473,7 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const kqRow=kq&&kosdaq&&kosdaq.change!==null?sessionRow(view,'KOSDAQ',kosdaq.level):null;
     const kqSame=kqRow&&!kqBack&&kqRow.prevChangePct!==null&&kqRow.prevChangePct!==0&&kqRow.changePct!==0&&Math.sign(kqRow.prevChangePct)===Math.sign(kqRow.changePct)?` 전 거래일(${kqRow.prevChangePct>0?'+':'-'}${pct2(kqRow.prevChangePct)}%)에 이어 ${kqRow.changePct>0?'올랐다':'내렸다'}.`:'';
     const kqLine=kq&&kosdaq?indexFactLine(view,'코스닥',kosdaq.level):'',kqHigh=kqLine&&kosdaq!.change!==null&&kosdaq!.change>0&&/최근 10거래일 종가 가운데 가장 높은 수준이다/.test(kqLine)?(ten&&high?.mark==='높'?' 코스닥도 10거래일 중 가장 높은 종가를 기록했다.':' 최근 10거래일 종가 가운데 가장 높다.'):'';
-    const kqPk=kq&&kosdaq&&!kqHigh?peakGap(view,'코스닥',kosdaq.level):null,kqPeak=kqPk?pick(D,'kq-peak','a',[` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})보다는 ${pct2(kqPk.gap)}% 낮다.`,` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})과는 ${pct2(kqPk.gap)}% 차이가 난다.`,` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})에는 ${pct2(kqPk.gap)}% 못 미친다.`]):'';
+    const kqPk=kq&&kosdaq&&!kqHigh?peakGap(view,'코스닥',kosdaq.level):null,kqPeak=kqPk?pick(D,'kq-peak','a',[` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})보다는 ${pct2(kqPk.gap)}% 낮다.`,` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})과 비교하면 ${pct2(kqPk.gap)}% 낮다.`,` 10거래일 종가 고점(${kqPk.month}월 ${kqPk.day}일 ${kqPk.level})에는 ${pct2(kqPk.gap)}% 못 미친다.`]):'';
     paragraphs.push(`${pick(D,'kp-close','a',[`${day}일 유가증권시장에서 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'오른':'내린'} ${ro(kospi.level)} 마감했다.`,`코스피는 ${day}일 유가증권시장에서 전 거래일 대비 ${pct2(kospi.change)}% ${up?'상승':'하락'}한 ${ro(kospi.level)} 마감했다.`,`${day}일 코스피는 전 거래일보다 ${pct2(kospi.change)}% ${up?'올라':'내려'} ${kospi.level}에 거래를 마쳤다.`])}${extra}${back}${range}${week}${peak}${kq}${kqBack}${kqSame}${kqRange}${kqWeek}${kqHigh}${kqPeak}`);
     if(s&&s.up===up&&s.days>=2)dek.push(`${lead?`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}…`:''}${s.days===2?'이틀':s.days===3?'사흘':s.days===4?'나흘':`${s.days}거래일`}째 ${up?'올라':'내려'}${high&&((high.mark==='높')===up)?` ${high.days}거래일 중 ${up?'최고치':'최저치'}`:''}`);
     else if(lead)dek.push(`${lead.actor} ${eokWonRounded(lead.eok)} ${lead.eok>=0?'순매수':'순매도'}${kosdaq&&kosdaq.change!==null?`…코스닥 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'상승':'하락'}`:''}`);
@@ -565,13 +565,13 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
   let fxHead:string|null=null,fxParagraph:string|null=null;
   if(fxv){
     const D=view.sessionDate??view.issueDate;
-    fxHead=fxv.diff!==null&&!fxv.small?pick(D,'fx-head','a',[`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`,`원·달러 환율, 전 거래일보다 ${fxv.diff}원 ${fxv.down?'하락':'상승'}`,`환율 ${fxv.diff}원 ${fxv.down?'하락':'상승'}, 원화 ${fxv.down?'강세':'약세'}`]):null;
+    fxHead=fxv.diff!==null&&!fxv.small?pick(D,'fx-head','a',[`원·달러 환율 ${fxv.diff}원 ${fxv.down?'내려':'올라'}`,`원·달러 환율, 전 거래일보다 ${fxv.diff}원 ${fxv.down?'하락':'상승'}`,`원·달러 환율 ${fxv.diff}원 ${fxv.down?'하락':'상승'}`]):null;
     const foreign=flow.find(item=>/외국인/.test(item.actor));
     // 12/22 length review: the collected percentage and the foreign-flow pairing (korea-fx-comment) are stated as facts;
     // the comment's 'seems driven by factors outside equity flows' reading is not printed.
     const pair=foreign&&fxv.diff!==null&&fxv.diff>=1&&foreign.eok!==0?` 외국인${foreign.eok<0?' 순매도':' 순매수'}${(foreign.eok<0)===!fxv.down?' 속에 원화도':'에도 원화는'} ${fxv.down?'강세':'약세'}를 보였다.`:'';
     const move=fxv.diff!==null?`${fxv.diff}원${fxv.pct?`(${fxv.pct}%)`:''}`:'';
-    fxParagraph=`${fxv.diff===null?`원·달러 환율은 ${fxv.level}원으로 집계됐다.`:pick(D,'fx-line','b',[`원·달러 환율은 ${fxv.level}원으로 전 거래일보다 ${move} ${fxv.down?'내렸다':'올랐다'}.`,`원·달러 환율은 전 거래일 대비 ${move} ${fxv.down?'내린':'오른'} ${fxv.level}원을 기록했다.`,`원·달러 환율은 ${move} ${fxv.down?'내려':'올라'} ${fxv.level}원이 됐다.`])}${pair}`;
+    fxParagraph=`${fxv.diff===null?`원·달러 환율은 ${fxv.level}원으로 집계됐다.`:pick(D,'fx-line','b',[`원·달러 환율은 ${fxv.level}원으로 전 거래일보다 ${move} ${fxv.down?'내렸다':'올랐다'}.`,`원·달러 환율은 전 거래일 대비 ${move} ${fxv.down?'내린':'오른'} ${fxv.level}원을 기록했다.`,`원·달러 환율은 전 거래일보다 ${move} ${fxv.down?'내려':'올라'} ${fxv.level}원이 됐다.`])}${pair}`;
   }
   const foreign=flow.find(item=>/외국인/.test(item.actor));
   // Benchmark 2026-12-16: '다음 거래일에는 …이 관심이다' fits any day (AI-like filler). The closing is only the dated
@@ -710,9 +710,9 @@ function plainItems(items:NewsletterSourceLink[],linked:Set<number>):{html:strin
   items.forEach((item,index)=>{
     const g=linked.has(index)?null:groupOf(item.label);
     const open=g?out.find(entry=>entry.group===g.group):undefined;
-    if(open&&g){if(!open.parts.includes(g.part))open.parts.push(g.part)}else out.push({group:g?.group??null,parts:[g?g.part:''],index});
+    if(open&&g)open.parts.push(g.part);else out.push({group:g?.group??null,parts:[g?g.part:''],index});
   });
-  // The count printed above the list is the number of names on it (a label repeated inside one line is named once).
+  // The count printed above the list is the number of names on it; two sources with the same name are both listed (review ef356c9).
   return {html:out.map(entry=>entry.group&&entry.parts.length>=2?`<li data-source-plain="1" data-source-group="1" style="margin:4px 0">${esc(`${entry.group.name}: ${entry.parts.join(', ')}`)}</li>`:sourceItem(items[entry.index]!,linked.has(entry.index))).join(''),count:out.reduce((sum,entry)=>sum+(entry.group&&entry.parts.length>=2?entry.parts.length:1),0)};
 }
 function note(values:NewsletterSourceLink[],basis:string,budget:number,subscribe:string=TELEGRAM_LINE,korea?:{date:string}):string {
