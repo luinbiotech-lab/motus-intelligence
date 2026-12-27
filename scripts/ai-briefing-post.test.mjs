@@ -51,3 +51,12 @@ test('AI 인터뷰: 답 자리에 질문이 들어가거나 원본에 없는 문
   assert.equal(checkAnswers({ html: '<div class="a">취재가 빠졌습니다.</div>' }, t), 1);
   assert.throws(() => checkAnswers({ html: '<div class="a">무엇이 빠졌습니까?</div>' }, t), /NOT_IN_TRANSCRIPT/);
 });
+
+import { refreshPosts } from './ai-briefing-post.mjs';
+test('모양 바꾸기: 글자가 같은 글만 고치고, 다르거나 없으면 그대로 둔다', async () => {
+  const mk = (d, h) => ({ date: d, title: '제목 · ' + d, labels: ['AI 화제'], html: h }); const body = '<p>' + '본문 '.repeat(200) + '</p>';
+  const files = [mk('2026.12.20', '<figure><img src="https://x/1.jpg" alt="가"></figure>' + body), mk('2026.12.21', body + '<p>추가</p>'), mk('2026.12.22', body)]; const sent = [];
+  const f = async (u, i = {}) => { if (i.method) { sent.push(u); return { ok: true }; } return { ok: true, json: async () => ({ items: [{ id: '1', title: files[0].title, content: '<style>a{}</style>' + body }, { id: '2', title: files[1].title, content: body }] }) }; };
+  assert.deepEqual(await refreshPosts({}, 'B', files, f), [['2026.12.20', 'UPDATED'], ['2026.12.21', 'SKIP_TEXT_DIFFERS'], ['2026.12.22', 'SKIP_TARGET_0']]);
+  assert.deepEqual(sent, ['B/posts/1']);
+});

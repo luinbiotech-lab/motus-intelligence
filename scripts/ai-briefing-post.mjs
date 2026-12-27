@@ -1,7 +1,7 @@
 // LUIN AI 브리핑 블로그(blogId 5013668238073353776) 자동 게시 — 12/16 루치오 지시 "니가 혼자서 운영".
 // 재료: LUIN AI 글모음 공개 목록(articles.json). 제목·짧은 인용·원문 링크·'왜 화제인지'(사실)만 쓴다. 본문 전재 금지.
 // 사용: MODE=draft|live|preview node scripts/ai-briefing-post.mjs   (preview는 HTML만 만들고 게시 안 함)
-import { writeFile, readFile } from 'node:fs/promises';
+import { writeFile, readFile, readdir } from 'node:fs/promises';
 
 export const BLOG_ID = '5013668238073353776';
 const FEED = process.env.ARTICLES_URL || 'https://luin-media-hub.luinbiotech-cc1.workers.dev/articles/articles.json';
@@ -134,6 +134,23 @@ async function token() {
   return { authorization: 'Bearer ' + r.access_token };
 }
 
+// 이미 낸 브리핑 글의 모양만 바꾼다(12/28 새 테마: 맨 앞 그림, 글 끝으로 옮긴 style). 글자가 지금 공개된 글과 한 글자라도 다르면 그 글은 건드리지 않는다.
+export const textOf = (h) => String(h).replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
+export async function refreshPosts(auth, base, files, f = fetch) {
+  const lr = await f(`${base}/posts?status=live&maxResults=500&fetchBodies=true`, { headers: auth }); const list = await lr.json();
+  if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
+  if (list.nextPageToken) throw new Error('REFRESH_LIST_TOO_LONG');
+  const out = [];
+  for (const o of files) {
+    checkOverride(o); const hit = (list.items || []).filter((p) => p.title === o.title);
+    if (hit.length !== 1) { out.push([o.date, 'SKIP_TARGET_' + hit.length]); continue; }
+    if (hit[0].content === o.html) { out.push([o.date, 'SAME']); continue; }
+    if (textOf(hit[0].content) !== textOf(o.html)) { out.push([o.date, 'SKIP_TEXT_DIFFERS']); continue; }
+    const r = await f(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ content: o.html }) });
+    out.push([o.date, r.ok ? 'UPDATED' : 'FAIL_' + r.status]);
+  }
+  return out;
+}
 async function main() {
   const mode = process.env.MODE || 'preview';
   const nowMs = Date.now();
@@ -150,6 +167,14 @@ async function main() {
     return postInterview(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, o);
   }
   if (mode.startsWith('interview')) throw new Error('INTERVIEW_BAD_MODE');
+  if (mode === 'refresh') {
+    const today = new Date(nowMs + 9 * 3600000).toISOString().slice(0, 10); const names = (await readdir('content/ai-briefing')).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n.slice(0, 10) <= today).sort();
+    const files = await Promise.all(names.map(async (n) => JSON.parse(await readFile('content/ai-briefing/' + n, 'utf8'))));
+    const res = await refreshPosts(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, files);
+    for (const r of res) console.log('REFRESH', ...r);
+    if (res.some(([, x]) => x.startsWith('FAIL'))) process.exitCode = 1;
+    return;
+  }
   if (mode === 'replace') {
     const auth = await token();
     const base = `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`;
