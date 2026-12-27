@@ -3,6 +3,7 @@
  * Every sentence either restates a verified number or quotes a named broker verbatim with its date and report;
  * nothing here invents a cause, a rating or a target.
  */
+import {contradictedMove} from './quote-move-check.js';
 import {josa} from './ai-generic-synthesis.js';
 import {analystLabel,koreanDateLabel,type BrokerBrief,type BrokerDigest,type BrokerReport,type BrokerResearchBundle} from './broker-briefs.js';
 import {displayName,moveWord,signedPct,absPct,US_KOREAN_NAMES,type KoreaSearchStock,type SectorMove,type USAttentionStock} from './market-attention.js';
@@ -379,10 +380,14 @@ export function aiMoveTail(focus:USAttentionStock,stocks:USAttentionStock[]):str
   return along?`${displayName(along)}도 ${shown(along)}`:null;
 }
 /** AI article: the day's AI issue as brokers explained the latest U.S. session, AI bellwether moves and AI research. */
-export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;stocks:USAttentionStock[];sessionDate:string|null}):DeepComposition {
+export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;stocks:USAttentionStock[];sessionDate:string|null;/** Listed companies checked in quotes but not charted (MOT-121). */reference?:USAttentionStock[]}):DeepComposition {
   const sections:DeepSection[]=[],sources:DeepComposition['sources']=[],leadAddition:string[]=[];
+  // MOT-121: a quoted line whose day move contradicts the collected quote is left out, wherever it would have printed.
+  const moves=[...input.stocks,...input.reference??[]].flatMap(stock=>[stock.koreanName??(stock.symbol==='ANT'?'앤트로픽':null),stock.symbol].filter((name):name is string=>Boolean(name)).map(name=>({name,changePct:stock.changePct})));
+  const agrees=(text:string)=>{const claim=contradictedMove(text,moves);if(claim)console.warn(`quote-move-check: dropped '${claim}'`);return !claim};
+  const checked=(input.bundle?.briefs??[]).map(brief=>({...brief,statements:brief.statements.filter(item=>agrees(item.text)),digests:brief.digests.filter(item=>agrees(item.heading)).map(item=>({...item,bullets:item.bullets.filter(agrees)})).filter(item=>item.bullets.length)}));
   // The day's AI issue: broker morning comments on the U.S. session that name AI companies or AI investment.
-  const issueBriefs=(input.bundle?.briefs??[]).map(brief=>({...brief,statements:brief.statements.filter(item=>item.region==='US'&&AI_ISSUE.test(item.text))})).filter(brief=>brief.statements.length);
+  const issueBriefs=checked.map(brief=>({...brief,statements:brief.statements.filter(item=>item.region==='US'&&AI_ISSUE.test(item.text))})).filter(brief=>brief.statements.length);
   const issue=causeParagraphs(issueBriefs,'US');
   let titleFocus:string|null=null,titleTail:string|null=null;
   if(issue.first){
@@ -406,7 +411,7 @@ export function composeAIDeepSections(input:{bundle:BrokerResearchBundle|null;st
       {text:sorted.map(item=>`${displayName(item)} ${signedPct(item.changePct)}`).join(' · ')},
     ]});
   }
-  const briefs=input.bundle?.briefs??[];
+  const briefs=checked;
   const digests=briefs.flatMap(brief=>brief.digests.filter(item=>AI_WORDS.test(item.heading)||item.bullets.some(bullet=>AI_WORDS.test(bullet))).map(item=>({item,brief}))).slice(0,3);
   const companies=[...new Map((input.bundle?.company??[]).filter(item=>AI_WORDS.test(item.title)&&(item.rating||item.targetPrice)).map(item=>[item.stockCode??item.url,item])).values()].slice(0,4);
   // An industry report is cited only with its summary; a title alone ('리포트를 냈다') is not analysis.
