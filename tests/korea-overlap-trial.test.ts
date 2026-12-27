@@ -19,6 +19,9 @@ test('korea: the closes are not repeated in a second table when the session tabl
   assert.match(session,/코스피/);assert.match(session,/코스닥/);
   assert.match(r.html,/data-section="korea-fx"[\s\S]*?원·달러 환율은/);
   assert.doesNotMatch(r.html,/투자자별 매매 금액은 장 마감 직후 잠정치\.<\/p><\/div>/);
+  // Review a00587b: the rate keeps its timing basis once the table is gone, under the FX paragraph.
+  assert.match(r.html,/data-section="korea-fx"[\s\S]*?환율은 기사 작성 시점\. 자료: 네이버페이 증권<\/p><\/section>/);
+  assert.equal((r.html.match(/기사 작성 시점/g)??[]).length,1);
 });
 
 test('korea: without the session section the index table stays, FX row included',()=>{
