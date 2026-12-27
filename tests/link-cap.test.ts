@@ -3,6 +3,9 @@
 // as stored in ops-data (data/weekly/2026-12-14/weekly-article.json).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {expandSourceGroup,pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {readFileSync,mkdtempSync,readFileSync as read} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -41,9 +44,11 @@ test('#196: every category\'s rendered body carries at most 10 anchors', () => {
 test('#196: attribution names, the disclaimer and the source count stay after the anchors are cut', () => {
   for(const item of daily){
     const view=load<{sources:Array<{label:string;url:string}>}>(item.fixture),html=item.render(view as never).html,visible=text(html);
-    for(const source of view.sources)assert.ok(visible.includes(squash(readerSourceLabel(source.label))),`${item.fixture}: source named: ${source.label}`);
+    // 12/27: a grouped line ('네이버페이 증권: 코스피 일별 시세, …') names each of its labels.
+    const grouped=[...html.matchAll(/<li\b[^>]*data-source-group="1"[^>]*>([^<]*)<\/li>/g)].flatMap(m=>expandSourceGroup(m[1]!.replace(/&amp;/g,'&'))??[]);
+    for(const source of view.sources)assert.ok(visible.includes(squash(readerSourceLabel(source.label)))||grouped.includes(readerSourceLabel(source.label)),`${item.fixture}: source named: ${source.label}`);
     assert.match(visible,/투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다/,`${item.fixture}: legal disclaimer`);
-    const listed=(html.slice(html.indexOf('data-section="sources"')).match(/<li\b/g)??[]).length;
+    const listed=(html.slice(html.indexOf('data-section="sources"')).match(/<li\b/g)??[]).length+grouped.length-[...html.matchAll(/data-source-group="1"/g)].length;
     assert.match(html,new RegExp(`출처 ${listed}건 보기`));
     // One link per domain in the source list.
     const section=html.slice(html.indexOf('data-section="sources"'),html.indexOf('data-section="telegram"'));

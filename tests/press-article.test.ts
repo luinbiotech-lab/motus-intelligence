@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {eokWon,eokWonRounded,wonPrice,ro,koreaPressText,renderKoreaPressArticle} from '../src/publishers/press-article.js';
 import type {KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';
 

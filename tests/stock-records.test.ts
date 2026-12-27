@@ -3,6 +3,9 @@
 // record; a won price is shown as a close only when it is the KRX regular-session close.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {collectKoreaSearchTop,krxRegularClose} from '../src/operations/market-attention.js';
 import {composeKoreaDeepSections} from '../src/operations/market-deep-sections.js';
 import {koreaPressText,renderKoreaPressArticle} from '../src/publishers/press-article.js';

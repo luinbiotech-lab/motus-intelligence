@@ -2,6 +2,9 @@
 // (korea-intraday previous-session change and range, korea-fx-comment percentage and foreign-flow pairing) were not printed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {readFileSync} from 'node:fs';
 import {koreaPressText} from '../src/publishers/press-article.js';
 import type {KoreaMarketDailyViewModel} from '../src/intelligence/daily-masters.js';

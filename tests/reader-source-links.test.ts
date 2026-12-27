@@ -1,6 +1,9 @@
 // #196 (indexing, 2026-12-24): the press source list links no raw data endpoint (JSON/CSV/XML).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {expandSourceGroup,pinKoreaWording} from '../src/publishers/press-article.js';
+// 12/27 Korea template variation: these tests check the facts of the first wording (korea-wording.test.ts covers all three).
+pinKoreaWording(0);
 import {readFileSync} from 'node:fs';
 import {readerSourceUrl} from '../src/publishers/source-links.js';
 import {renderKoreaPressArticle,renderUSPressArticle} from '../src/publishers/press-article.js';
@@ -31,7 +34,9 @@ test('Korea and US press articles link no raw data endpoint and keep every sourc
     const links=hrefs(html);
     assert.deepEqual(links.filter(url=>RAW.test(url)),[],'no raw endpoint is linked');
     const sources=html.slice(html.indexOf('data-section="sources"'),html.indexOf('data-section="telegram"'));
-    const entries=(sources.match(/<li\b/g)??[]).length,plain=(sources.match(/data-source-plain="1"/g)??[]).length;
+    // 12/27: a grouped line counts once per label it names.
+    const groupedLabels=[...sources.matchAll(/<li\b[^>]*data-source-group="1"[^>]*>([^<]*)<\/li>/g)].map(m=>(expandSourceGroup(m[1]!.replace(/&amp;/g,'&'))??[]).length);
+    const entries=(sources.match(/<li\b/g)??[]).length+groupedLabels.reduce((a,b)=>a+b-1,0),plain=(sources.match(/data-source-plain="1"/g)??[]).length;
     assert.ok(plain>0,'raw endpoints without a reader page are printed as text');
     assert.match(sources,new RegExp(`출처 ${entries}건 보기`),'the count matches the listed entries');
     const rawCount=view.sources.filter(source=>RAW.test(source.url)).length,before=view.sources.length;
