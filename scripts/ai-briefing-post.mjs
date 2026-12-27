@@ -77,6 +77,31 @@ async function replaceToday(auth, base) {
   console.log(`REPLACED id=${j.id} before="${hit[0].title}" after="${j.title}" url=${j.url}`);
 }
 
+// AI 인터뷰(12/28 루치오): content/ai-briefing/interviews/<회차>.json {no,title,html,labels}. 같은 회차 글이 있으면 고치고, 없으면 새로 낸다.
+// 회차는 제목 끝 ' · AI 인터뷰 N회'로 찾는다. 실제 문답 원본은 같은 폴더 <회차>.transcript.md.
+export function checkInterview(o) {
+  if (!o || !Number.isInteger(o.no) || o.no < 1) throw new Error('INTERVIEW_BAD_NO');
+  if (!String(o.title || '').endsWith(` · AI 인터뷰 ${o.no}회`)) throw new Error('INTERVIEW_TITLE_NEEDS_NO');
+  if (!(o.labels || []).includes('AI 인터뷰')) throw new Error('INTERVIEW_NEEDS_LABEL');
+  if (!o.html || o.html.length < 500) throw new Error('OVERRIDE_HTML_SHORT');
+  if (/<script/i.test(o.html)) throw new Error('OVERRIDE_SCRIPT');
+  return o;
+}
+export async function postInterview(auth, base, o, f = fetch) {
+  checkInterview(o);
+  const lr = await f(`${base}/posts?status=live&labels=${encodeURIComponent('AI 인터뷰')}&maxResults=500&fetchBodies=false`, { headers: auth });
+  const list = await lr.json();
+  if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
+  if (list.nextPageToken) throw new Error('INTERVIEW_LIST_TOO_LONG'); // 못 본 글이 있으면 중복 위험 → 멈춤
+  const hit = (list.items || []).filter((p) => (p.title || '').endsWith(` · AI 인터뷰 ${o.no}회`));
+  if (hit.length > 1) throw new Error('INTERVIEW_TARGET_COUNT ' + hit.length);
+  const r = await f(hit.length ? `${base}/posts/${hit[0].id}` : `${base}/posts?isDraft=false`, { method: hit.length ? 'PATCH' : 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error('INTERVIEW_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
+  console.log(`${hit.length ? 'REPLACED' : 'POSTED live'} id=${j.id} title="${j.title}" url=${j.url}`);
+  return j;
+}
+
 export function render(items, nowMs) {
   const date = kstDate(nowMs);
   const title = `오늘의 AI 화제 TOP ${items.length} · ${date}`;
@@ -108,6 +133,12 @@ async function main() {
     console.log(JSON.stringify({ generated_at: pub.generated_at, picks: pick(pub).map((i) => ({ title: i.title, url: i.url, source: i.source, category: i.category, published: i.published || i.date, also: i.also, summary: i.summary })) }, null, 1));
     return;
   }
+  if (/^interview:\d{2}$/.test(mode)) {
+    const o = JSON.parse(await readFile(`content/ai-briefing/interviews/${mode.slice(10)}.json`, 'utf8'));
+    if (o.no !== Number(mode.slice(10))) throw new Error('INTERVIEW_NO_MISMATCH');
+    return postInterview(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, o);
+  }
+  if (mode.startsWith('interview')) throw new Error('INTERVIEW_BAD_MODE');
   if (mode === 'replace') {
     const auth = await token();
     const base = `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`;

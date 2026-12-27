@@ -27,3 +27,14 @@ test('ai-briefing.yml: 이름에 콜론+공백이 있으면 따옴표로 감싼�
   const bad = y.split('\n').filter((l) => /^\s*(- )?name:\s*[^"'\s].*: /.test(l));
   assert.deepEqual(bad, []);
 });
+
+import { postInterview } from './ai-briefing-post.mjs';
+test('AI 인터뷰: 같은 회차는 고치고, 없으면 새로 내며, 목록을 못 읽으면 멈춘다', async () => {
+  const o = { no: 1, title: '제목 · AI 인터뷰 1회', labels: ['AI 인터뷰'], html: 'x'.repeat(600) };
+  const run = async (list, ok = true) => { const calls = []; const f = async (u, i = {}) => { calls.push([i.method || 'GET', u]); return i.method ? { ok: true, json: async () => ({ id: '9' }) } : { ok, status: 500, json: async () => list }; }; await postInterview({}, 'B', o, f); return calls[1]; };
+  assert.deepEqual(await run({ items: [{ id: '7', title: '옛 제목 · AI 인터뷰 1회' }, { id: '8', title: '다른 글 · AI 인터뷰 11회' }] }), ['PATCH', 'B/posts/7']);
+  assert.equal((await run({}))[0], 'POST');
+  await assert.rejects(run({}, false), /LIST_FAIL/);
+  await assert.rejects(run({ items: [], nextPageToken: 'x' }), /TOO_LONG/);
+  await assert.rejects(postInterview({}, 'B', { ...o, title: '회차 없음' }), /NEEDS_NO/);
+});
