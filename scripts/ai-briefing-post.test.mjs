@@ -38,3 +38,16 @@ test('AI 인터뷰: 같은 회차는 고치고, 없으면 새로 내며, 목록�
   await assert.rejects(run({ items: [], nextPageToken: 'x' }), /TOO_LONG/);
   await assert.rejects(postInterview({}, 'B', { ...o, title: '회차 없음' }), /NEEDS_NO/);
 });
+
+import { checkAnswers } from './ai-briefing-post.mjs';
+test('AI 인터뷰: 답 자리에 질문이 들어가거나 원본에 없는 문장이 있으면 멈춘다', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const dir = new URL('../content/ai-briefing/interviews/', import.meta.url);
+  for (const f of (await readdir(dir)).filter((x) => /^\d{2}\.json$/.test(x))) {
+    const o = JSON.parse(await readFile(new URL(f, dir), 'utf8'));
+    assert.ok(checkAnswers(o, await readFile(new URL(f.replace('.json', '.transcript.md'), dir), 'utf8')) > 0);
+  }
+  const t = '## 질문\n1. 무엇이 빠졌습니까?\n\n## 답변\n1. 취재가 빠졌습니다.';
+  assert.equal(checkAnswers({ html: '<div class="a">취재가 빠졌습니다.</div>' }, t), 1);
+  assert.throws(() => checkAnswers({ html: '<div class="a">무엇이 빠졌습니까?</div>' }, t), /NOT_IN_TRANSCRIPT/);
+});

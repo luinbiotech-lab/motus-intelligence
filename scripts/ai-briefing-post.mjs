@@ -87,6 +87,16 @@ export function checkInterview(o) {
   if (/<script/i.test(o.html)) throw new Error('OVERRIDE_SCRIPT');
   return o;
 }
+// 실은 답의 모든 문장이 문답 원본의 '## 답변' 안에 그대로 있어야 한다(12/28 답 자리에 질문이 들어간 채 나간 오류의 재발 방지)
+export function checkAnswers(o, transcript) {
+  const norm = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const src = norm(String(transcript).split('## 답변')[1] || '');
+  if (!src) throw new Error('INTERVIEW_TRANSCRIPT_NO_ANSWERS');
+  const answers = [...o.html.matchAll(/<div class="a">([\s\S]*?)<\/div>/g)].map((m) => norm(m[1].replace(/<[^>]+>/g, ' ')));
+  if (!answers.length) throw new Error('INTERVIEW_NO_ANSWERS');
+  for (const a of answers) for (const x of a.split(/(?<=[.?!])\s+/)) if (x && !src.includes(x)) throw new Error('INTERVIEW_ANSWER_NOT_IN_TRANSCRIPT ' + x.slice(0, 80));
+  return answers.length;
+}
 export async function postInterview(auth, base, o, f = fetch) {
   checkInterview(o);
   const lr = await f(`${base}/posts?status=live&labels=${encodeURIComponent('AI 인터뷰')}&maxResults=500&fetchBodies=false`, { headers: auth });
@@ -136,6 +146,7 @@ async function main() {
   if (/^interview:\d{2}$/.test(mode)) {
     const o = JSON.parse(await readFile(`content/ai-briefing/interviews/${mode.slice(10)}.json`, 'utf8'));
     if (o.no !== Number(mode.slice(10))) throw new Error('INTERVIEW_NO_MISMATCH');
+    checkAnswers(o, await readFile(`content/ai-briefing/interviews/${mode.slice(10)}.transcript.md`, 'utf8'));
     return postInterview(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, o);
   }
   if (mode.startsWith('interview')) throw new Error('INTERVIEW_BAD_MODE');
