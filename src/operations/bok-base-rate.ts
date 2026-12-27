@@ -56,6 +56,9 @@ export async function fetchBokBaseRateDecision(date:string,fetcher:typeof fetch,
     const count=Array.isArray(rows)?rows.length:0;
     // ECOS answers {RESULT:{CODE:'INFO-200'}} with no rows when the day is not published yet: not used, nothing printed.
     if(!decision)return {decision:null,status:'NOT_USED',recordCount:count,error:'BOK_BASE_RATE_DAY_NOT_PUBLISHED'};
+    // Until it is seen whether ECOS fills the day's row with the old rate before the decision is entered, an unchanged
+    // value cannot be told from a hold, so only a changed rate is used (a pre-filled row must never read as '동결').
+    if(decision.current===decision.previous)return {decision:null,status:'NOT_USED',recordCount:count,error:'BOK_BASE_RATE_UNCHANGED_UNCONFIRMED'};
     return {decision,status:'PASS',recordCount:count,error:null};
   }catch{
     return {decision:null,status:'NOT_USED',recordCount:0,error:'BOK_ECOS_REQUEST_FAILED'};
