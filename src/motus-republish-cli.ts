@@ -14,6 +14,7 @@ import {candidateFromVerification,type ProductionVerificationArtifact} from './p
 import {GoogleBloggerApiAdapter,isPublicBloggerPostUrl,type BloggerPublishingConfig} from './services/blogger.js';
 import {appendPublishLedger,persistedPublicationDecision,publicationIdentity,readPublishLedger} from './production/publication-operation.js';
 import {linkFixProtection} from './operations/link-fix-run.js';
+import {republishPaceReason,republishedTimes} from './operations/republish-pace.js';
 
 const args=process.argv.slice(2);const value=(flag:string)=>{const index=args.indexOf(flag);return index>=0?args[index+1]:undefined};
 const date=value('--date')??'',name=value('--category')??'';
@@ -35,6 +36,9 @@ if('sha256:'+createHash('sha256').update(JSON.stringify(sourceAudit.entries??[])
 const hash=(value:unknown)=>'sha256:'+createHash('sha256').update(JSON.stringify(value)).digest('hex');
 if(verification.crossVerificationFingerprint&&(!existsSync(crossPath)||hash(JSON.parse(await readFile(crossPath,'utf8')))!==verification.crossVerificationFingerprint))await done({state:'HOLD',reason:'cross-verification artifact missing or fingerprint mismatch',patchCallCount:0});
 if(process.env.GITHUB_ACTIONS==='true'&&!existsSync(join(process.cwd(),'data','.ops-data-hydrated')))await done({state:'HOLD',reason:'durable ops-data ledger was not hydrated',patchCallCount:0});
+// MOT-120: the approved pace (one post at least 40 minutes after the previous republish, at most 10 per KST day) is
+// enforced here, not only by the script that dispatches the runs.
+if(execute){const pace=republishPaceReason(await republishedTimes(join(process.cwd(),'data','operations')),new Date().toISOString());if(pace)await done({state:'WAIT',reason:'pace: '+pace,patchCallCount:0});}
 const now=new Date().toISOString(),candidate=candidateFromVerification(unit,verification,now),gate=evaluateAutoPublishGate({...candidate,duplicateUncertainty:false},now);
 if(gate.state!=='AUTO_PUBLISH_READY')await done({state:'HOLD',reason:'gate: '+gate.reasons.join('; '),patchCallCount:0});
 // The target is only ever the post this pipeline itself published for this operation date and category.
