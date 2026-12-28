@@ -2,39 +2,55 @@
  "tool": "lighthouse@13.9.1",
  "installed": true,
  "indexAgent": "PRESENT",
- "state": "NOT_TESTED",
+ "state": "MEASURED",
  "measured": {
-  "indexed": 0,
-  "notIndexed": 0
+  "indexed": 1,
+  "notIndexed": 1
  },
- "audits": [],
+ "audits": [
+  {
+   "id": "meta-description",
+   "indexedFailRate": 1,
+   "notIndexedFailRate": 1
+  }
+ ],
  "candidateCauses": [],
- "shared": [],
+ "shared": [
+  "meta-description"
+ ],
  "results": [
   {
    "group": "indexed",
    "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/11/20-33.html --only-categories=seo --output=json --output-path=/tmp/lh-Bh0P19/r"
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/11/20-33.html?m=1"
   },
   {
    "group": "notIndexed",
    "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html --only-categories=seo --output=json --output-path=/t"
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html?m=1"
   },
   {
    "group": "notIndexed",
    "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html --only-categories=seo --output=json --outpu"
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
   },
   {
    "group": "notIndexed",
    "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html --only-categories=seo --output=json --output-path=/t"
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
   },
   {
    "group": "notIndexed",
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
-   "error": "Command failed: npx --yes lighthouse@13.9.1 https://motusnova.blogspot.com/2026/12/46-amd-58.html --only-categories=seo --output=json --output-path=/tmp/lh-axtv"
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
   }
  ]
 }

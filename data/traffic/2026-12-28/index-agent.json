@@ -2,7 +2,7 @@
  "state": "MEASURED",
  "effect": "FLAT",
  "commonIndexedDelta": 0,
- "views7dDelta": -31,
+ "views7dDelta": -29,
  "republished": {
   "count": 65,
   "crawledAfterRepublish": 1,
@@ -16,12 +16,14 @@
    "count": 65,
    "indexed": 0,
    "crawledAfterFix": 2,
-   "measured": 65,
+   "measured": 61,
    "byCause": {
-    "DISCOVERED_NOT_CRAWLED": 11,
-    "UNKNOWN_TO_GOOGLE": 2,
+    "UNKNOWN_TO_GOOGLE": 3,
+    "INSPECTION_ERROR": 1,
     "CRAWLED_NOT_INDEXED": 28,
-    "STALE_REDIRECT_VERDICT": 24
+    "DISCOVERED_NOT_CRAWLED": 9,
+    "NOT_MEASURED": 3,
+    "STALE_REDIRECT_VERDICT": 21
    }
   },
   "unchanged": {
@@ -30,7 +32,8 @@
    "crawledAfterFix": 1,
    "measured": 18,
    "byCause": {
-    "STALE_REDIRECT_VERDICT": 5,
+    "STALE_REDIRECT_VERDICT": 4,
+    "DISCOVERED_NOT_CRAWLED": 1,
     "INDEXED": 1,
     "CRAWLED_NOT_INDEXED": 12
    }
@@ -46,17 +49,21 @@
  },
  "byCause": {
   "INDEXED": 2,
-  "STALE_REDIRECT_VERDICT": 29,
-  "DISCOVERED_NOT_CRAWLED": 11,
-  "UNKNOWN_TO_GOOGLE": 2,
-  "CRAWLED_NOT_INDEXED": 40
+  "STALE_REDIRECT_VERDICT": 25,
+  "DISCOVERED_NOT_CRAWLED": 10,
+  "UNKNOWN_TO_GOOGLE": 3,
+  "INSPECTION_ERROR": 1,
+  "CRAWLED_NOT_INDEXED": 40,
+  "NOT_MEASURED": 3
  },
  "actions": {
   "INDEXED": "유지",
   "STALE_REDIRECT_VERDICT": "12/11 이전 옛 판정: 재크롤 대기(재발행되면 lastmod로 Bing 재제출)",
   "DISCOVERED_NOT_CRAWLED": "크롤 수요 부족: 내부 링크·외부 링크(네이버 요약) 우선, Bing은 자동 제출됨",
   "UNKNOWN_TO_GOOGLE": "사이트맵 반영 대기: 사이트맵 다운로드 시각 확인",
-  "CRAWLED_NOT_INDEXED": "품질 판정: 기사 방에 본문 보강 대상(반복 문장·얇은 본문·링크 과다) 전달, 재발행되면 Bing 자동 재제출"
+  "INSPECTION_ERROR": "검사 오류: 다음 실행 재시도",
+  "CRAWLED_NOT_INDEXED": "품질 판정: 기사 방에 본문 보강 대상(반복 문장·얇은 본문·링크 과다) 전달, 재발행되면 Bing 자동 재제출",
+  "NOT_MEASURED": "다음 실행에서 측정"
  },
  "tasksForArticleRoom": [
   "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
@@ -140,9 +147,9 @@
   {
    "url": "https://motusnova.blogspot.com/2026/11/3-58.html",
    "source": "fixed",
-   "cause": "STALE_REDIRECT_VERDICT",
-   "coverageState": "리디렉션 오류",
-   "lastCrawlTime": "2026-11-05T14:36:45Z"
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "lastCrawlTime": null
   },
   {
    "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
@@ -154,22 +161,22 @@
   {
    "url": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
    "source": "article",
-   "cause": "DISCOVERED_NOT_CRAWLED",
-   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
-   "lastCrawlTime": null
-  },
-  {
-   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
-   "source": "recent",
    "cause": "UNKNOWN_TO_GOOGLE",
    "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
    "lastCrawlTime": null
   },
   {
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+   "source": "recent",
+   "cause": "INSPECTION_ERROR",
+   "coverageState": null,
+   "lastCrawlTime": null
+  },
+  {
    "url": "https://motusnova.blogspot.com/2026/12/086.html",
    "source": "recent",
-   "cause": "DISCOVERED_NOT_CRAWLED",
-   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "cause": "UNKNOWN_TO_GOOGLE",
+   "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
    "lastCrawlTime": null
   },
   {
@@ -385,8 +392,8 @@
   {
    "url": "https://motusnova.blogspot.com/2026/12/12-11-536-506432-1-59.html",
    "source": "recent",
-   "cause": "UNKNOWN_TO_GOOGLE",
-   "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
+   "cause": "DISCOVERED_NOT_CRAWLED",
+   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
    "lastCrawlTime": null
   },
   {
@@ -483,23 +490,23 @@
   {
    "url": "https://motusnova.blogspot.com/2026/12/12-4-3-24-94.html",
    "source": "recent",
-   "cause": "STALE_REDIRECT_VERDICT",
-   "coverageState": "리디렉션 오류",
-   "lastCrawlTime": "2026-12-07T12:31:04Z"
+   "cause": "NOT_MEASURED",
+   "coverageState": null,
+   "lastCrawlTime": null
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/12-4-501-524155-1-58.html",
    "source": "recent",
-   "cause": "STALE_REDIRECT_VERDICT",
-   "coverageState": "리디렉션 오류",
-   "lastCrawlTime": "2026-12-06T15:53:43Z"
+   "cause": "NOT_MEASURED",
+   "coverageState": null,
+   "lastCrawlTime": null
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/ai_01316040356.html",
    "source": "recent",
-   "cause": "STALE_REDIRECT_VERDICT",
-   "coverageState": "리디렉션 오류",
-   "lastCrawlTime": "2026-12-06T15:53:48Z"
+   "cause": "NOT_MEASURED",
+   "coverageState": null,
+   "lastCrawlTime": null
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/12-3-3-amd-71.html",
@@ -679,8 +686,8 @@
   {
    "url": "https://motusnova.blogspot.com/2026/11/11-19-3-23-amd-77.html",
    "source": "republished",
-   "cause": "DISCOVERED_NOT_CRAWLED",
-   "coverageState": "발견됨 - 현재 색인이 생성되지 않음",
+   "cause": "UNKNOWN_TO_GOOGLE",
+   "coverageState": "Google에는 아직 알려지지 않은 URL입니다.",
    "lastCrawlTime": null
   },
   {
@@ -695,14 +702,14 @@
   {
    "metric": "views7d",
    "base": 226,
-   "day": 195,
-   "delta": -31
+   "day": 197,
+   "delta": -29
   },
   {
    "metric": "views30d",
    "base": 1261,
-   "day": 1152,
-   "delta": -109
+   "day": 1154,
+   "delta": -107
   },
   {
    "metric": "sampleInspected",
@@ -726,10 +733,12 @@
    },
    "day": {
     "제출되고 색인이 생성되었습니다.": 2,
-    "리디렉션 오류": 8,
+    "리디렉션 오류": 4,
     "발견됨 - 현재 색인이 생성되지 않음": 5,
     "Google에는 아직 알려지지 않은 URL입니다.": 2,
-    "크롤링됨 - 현재 색인이 생성되지 않음": 40
+    "HTTP 500: {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"status\": \"INTERNAL\"\n  }\n}\n": 1,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 40,
+    "SKIPPED_TIME_BUDGET": 3
    },
    "delta": null
   },
@@ -753,7 +762,8 @@
    },
    "day": {
     "제출되고 색인이 생성되었습니다.": 2,
-    "리디렉션 오류": 5
+    "리디렉션 오류": 4,
+    "발견됨 - 현재 색인이 생성되지 않음": 1
    },
    "delta": null
   },
@@ -847,8 +857,8 @@
   },
   {
    "metric": "commonUrls",
-   "base": 53,
-   "day": 53,
+   "base": 50,
+   "day": 50,
    "delta": 0
   },
   {
@@ -862,14 +872,14 @@
   {
    "metric": "views7d",
    "base": 205,
-   "day": 195,
-   "delta": -10
+   "day": 197,
+   "delta": -8
   },
   {
    "metric": "views30d",
    "base": 1182,
-   "day": 1152,
-   "delta": -30
+   "day": 1154,
+   "delta": -28
   },
   {
    "metric": "sampleInspected",
@@ -894,10 +904,12 @@
    },
    "day": {
     "제출되고 색인이 생성되었습니다.": 2,
-    "리디렉션 오류": 8,
+    "리디렉션 오류": 4,
     "발견됨 - 현재 색인이 생성되지 않음": 5,
     "Google에는 아직 알려지지 않은 URL입니다.": 2,
-    "크롤링됨 - 현재 색인이 생성되지 않음": 40
+    "HTTP 500: {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"status\": \"INTERNAL\"\n  }\n}\n": 1,
+    "크롤링됨 - 현재 색인이 생성되지 않음": 40,
+    "SKIPPED_TIME_BUDGET": 3
    },
    "delta": null
   },
@@ -921,7 +933,8 @@
    },
    "day": {
     "제출되고 색인이 생성되었습니다.": 2,
-    "리디렉션 오류": 5
+    "리디렉션 오류": 4,
+    "발견됨 - 현재 색인이 생성되지 않음": 1
    },
    "delta": null
   },
@@ -1019,8 +1032,8 @@
   },
   {
    "metric": "commonUrls",
-   "base": 56,
-   "day": 56,
+   "base": 52,
+   "day": 52,
    "delta": 0
   },
   {
