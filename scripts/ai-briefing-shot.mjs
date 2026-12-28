@@ -3,12 +3,13 @@ import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 const H = 'https://luin-ai-briefing.blogspot.com';
 // Blogger는 자동 접속이 잦으면 429를 준다. 한 번에 두 화면만 열고, 429가 나오면 풀려고 하지 않고 바로 멈춘다.
-const pages = (process.env.PAGES || 'post=/2026/12/ai-ai-2.html').split(',').map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]).slice(0, 2);
+const pages = (process.env.PAGES || 'front=/p/luin-media.html,post=/2026/12/ai-ai-2.html').split(',').map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]).slice(0, 2);
 await mkdir('shots', { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 for (const [n, width, height, isMobile] of [['m', 390, 844, true]]) {
   const c = await b.newContext({ viewport: { width, height }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
-  for (const [k, u] of pages) {
+  for (const [i, [k, u]] of pages.entries()) {
+    if (i) await new Promise((r) => setTimeout(r, 60000)); // 연달아 열지 않는다
     const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 80)));
     try {
       const r = await p.goto(H + u, { waitUntil: 'load', timeout: 45000 });
