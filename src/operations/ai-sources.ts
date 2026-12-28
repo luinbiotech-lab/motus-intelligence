@@ -96,7 +96,11 @@ export function isNewsLike(title:string):boolean {return !NON_NEWS.test(title)}
 const ESSAY_HEADLINE=/^\s*(?:\[|why\b|how\b|what\b|survey\b|report\b|study\b|\d+\s+(?:ways|things|lessons|reasons|trends|shifts)\b)|\b(?:survey|interview|editorial|infographic)\b/i;
 const ANNOUNCEMENT_VERB=/\b(?:introduc(?:es?|ed|ing)|announc(?:es?|ed|ing)|launch(?:es|ed|ing)?|unveil(?:s|ed|ing)?|releas(?:es?|ed|ing)|(?:now|generally) available|general availability|acquir(?:es?|ed|ing)|partners? with)\b/i;
 /** For channels that mix announcements with essays: the headline itself has to say something was announced. */
-export function isAnnouncementHeadline(title:string):boolean {return !ESSAY_HEADLINE.test(title)&&ANNOUNCEMENT_VERB.test(title)}
+// A research or report 'release' is not a product, and a headline naming another company's model is a reseller adding it
+// (it would read as '<the channel> 공개'). Both are left out for these sources.
+const RESEARCH_RELEASE=/\b(?:research|report|study|index|survey|findings)\b/i;
+const OTHER_MAKERS_MODEL=/\b(?:claude|anthropic|openai|chatgpt|gpt-?[\w.]*|gemini|gemma|llama)\b/i;
+export function isAnnouncementHeadline(title:string):boolean {return !ESSAY_HEADLINE.test(title)&&!RESEARCH_RELEASE.test(title)&&!OTHER_MAKERS_MODEL.test(title)&&ANNOUNCEMENT_VERB.test(title)}
 
 const PUBLICATION_DATE_TEXT=/\\?"publicationDateText\\?"\s*:\s*\\?"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? \d{1,2}, 20\d{2})/i;
 /** Date-only `publicationDateText` (e.g. "December 21, 2026"), pinned to 12:00 UTC like a printed date line. */

@@ -50,7 +50,7 @@ const DOING:Array<[RegExp,string]>=[
   [/^analy[sz]e data$/i,'데이터 분석'],[/^find papers$/i,'논문 검색'],[/^review code$/i,'코드 검토'],[/^automate workflows$/i,'업무 자동화'],[/^deploy models$/i,'모델 배포'],
 ];
 const MONTH:Record<string,number>={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
-const BRAND=/^(?:NVIDIA|Google|Microsoft|Amazon|AWS|OpenAI|Meta|Anthropic|Apple|Intel|AMD|Qualcomm|Samsung|Mistral|Cloudflare|Salesforce)\s+/;
+const BRAND=/^(?:NVIDIA|Google|Microsoft|Amazon|AWS|OpenAI|Meta|Anthropic|Apple|Intel|AMD|Qualcomm|Samsung)\s+/;
 // A product name: capitalised or numeric tokens, at least one with a digit, an inner capital or two capitals in a row,
 // or two or more tokens ('Agile ONE SN', 'IGX Thor', 'GR00T 2', 'Dataset Curator').
 const DAY_OR_MONTH=/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b/;

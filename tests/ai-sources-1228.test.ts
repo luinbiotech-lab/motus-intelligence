@@ -22,6 +22,7 @@ test('added sources: announcements only, own-domain links, no domain shared with
 test('essays, surveys, interviews and engineering notes are not announcements', () => {
   for(const title of ['[Editorial] The Next Chapter of Mobile AI','[Interview] Designing AI Appliances','[Infographic] Galaxy AI: A Year in Numbers',
     'Why AI crawlers should pay for content','Survey: 73% of Shoppers Trust AI Agents','5 Ways AI Agents Are Changing Local Government',
+    'Salesforce Releases New Research on AI Agents in Retail','Announcing Claude Opus 6 support in AI Gateway',
     'Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation','How we built UDP flood protection for Cloudflare Realtime'])
     assert.equal(isAnnouncementHeadline(title),false,title);
   for(const title of ['Introducing Autonomous WAF: The attack is in the pattern','Salesforce Launches Agentforce 5','Introducing Mistral Large 4'])
@@ -46,4 +47,15 @@ test('company names are not repeated and channels are named', () => {
   assert.equal(channelLabel('https://investor.salesforce.com/news/x/','salesforce'),'뉴스룸');
   assert.equal(channelLabel('https://www.mistral.ai/news/x/','mistral'),'뉴스 페이지');
   assert.equal(channelLabel('https://blog.cloudflare.com/tepd-disaggregation/','cloudflare'),'블로그');
+});
+
+test('a model named after its maker keeps its full name, on its own channel and on AWS', () => {
+  for(const [publisher,sourceId,title,link] of [
+    ['Amazon AWS','aws-whats-new','Mistral Large 4 is now available on Amazon Bedrock','https://aws.amazon.com/about-aws/whats-new/2026/12/mistral-large-4/'],
+    ['Mistral AI','mistral','Introducing Mistral Large 4','https://mistral.ai/news/mistral-large-4/'],
+  ] as const){
+    const event=synthesizeEvidenceBoundAIEvent({topicId:'t',publisher,sourceId,title,link,publishedAt:'2026-12-28T00:00:00.000Z',
+      evidence:'Mistral Large 4 is now available. Mistral Large 4 is an open model that developers can use to build and run AI applications.',basis:'OFFICIAL_PAGE'});
+    assert.ok(event?.headline.includes('Mistral Large 4'),`${publisher}: ${event?.headline}`);
+  }
 });
