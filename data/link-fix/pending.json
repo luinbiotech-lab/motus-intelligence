@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T14:09:19.111Z",
+  "updatedAt": "2026-12-28T14:40:22.633Z",
   "item": {
-    "postId": "3544100085694172601",
-    "url": "https://motusnova.blogspot.com/2026/11/11-16-359-510050-1-sk-70.html",
-    "title": "11월 16일 코스피 마감, 3.59% 급락해 5,100.50…검색 1위 SK하이닉스 7.0% 급락",
+    "postId": "6853334885200587930",
+    "url": "https://motusnova.blogspot.com/2026/11/amd-88-ai.html",
+    "title": "AMD 8.8% 급락…증권가가 짚은 AI 투자 쟁점",
     "labels": [
-      "국내증시"
+      "AI 인텔리전스"
     ],
-    "originalSha256": "sha256:2a2431b80ac4df2f0845449803c6b4afd159ace7d55987100a58c38e8b62c67d",
-    "proposedSha256": "sha256:c2b1b57a3dce8a4e8f2615aedeb28023a3b4142b11a4670bf5074511326b9fa7",
-    "plannedAt": "2026-12-28T14:09:19.109Z",
-    "plannedAttemptId": "52311846125/1",
-    "rawBefore": 14,
-    "mapped": 2,
-    "plain": 12,
-    "hangul": 1556,
+    "originalSha256": "sha256:604c44ef5e7daef92222e868c932eb8743d5a2cada1aaaadf4538e1263bbd3aa",
+    "proposedSha256": "sha256:c55c40a87f30ea60dfd98a1583dbe2449495086c16fd74a7547842a578168054",
+    "plannedAt": "2026-12-28T14:40:22.632Z",
+    "plannedAttemptId": "52317413245/1",
+    "rawBefore": 1,
+    "mapped": 0,
+    "plain": 1,
+    "hangul": 1562,
     "images": 2
   }
 }
