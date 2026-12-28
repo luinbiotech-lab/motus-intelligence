@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T07:29:17.618Z",
+  "updatedAt": "2026-12-28T10:31:24.613Z",
   "item": {
-    "postId": "8722532247879975061",
-    "url": "https://motusnova.blogspot.com/2026/11/gemini_0912487108.html",
-    "title": "구글이 공개한 Gemini 신규 기능, 마이크로소프트 움직임까지 읽기",
+    "postId": "5467503684314322340",
+    "url": "https://motusnova.blogspot.com/2026/11/11-18-3-amd-53.html",
+    "title": "11월 18일 뉴욕증시 마감, 3대 지수 혼조…AMD 5.3% 급등",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:7f9ef85dec408d5f26e23d2554a1fea78a6f5c602cb95b5fff91c5da489aac76",
-    "proposedSha256": "sha256:df05878833a42abfb674998a477074c503eb94d58eb80737fd53bac8d054aeb7",
-    "plannedAt": "2026-12-27T07:29:17.617Z",
-    "plannedAttemptId": "52075209337/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 2260,
+    "originalSha256": "sha256:8d26e1f8daac161b842e16de8a5eb1c4c74e2228b45459b233e20b0f0d134d39",
+    "proposedSha256": "sha256:d32671bb1b09789e7ae62c34a8886b777650f2e1377934bdf9d4062b07213cbb",
+    "plannedAt": "2026-12-28T10:31:24.612Z",
+    "plannedAttemptId": "52276357807/1",
+    "rawBefore": 12,
+    "mapped": 7,
+    "plain": 5,
+    "hangul": 2328,
     "images": 1
   }
 }
