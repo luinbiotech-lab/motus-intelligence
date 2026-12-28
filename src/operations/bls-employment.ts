@@ -26,17 +26,22 @@ export function blsReferenceMonth(sessionDate:string):string|null {return BLS_EM
 type BlsPoint={year?:unknown;period?:unknown;value?:unknown};
 /** BLS timeseries JSON → monthly points (M01..M12) of the one series, as 'YYYY-MM' → value. M13 (annual) and '-' are dropped. */
 export function blsMonthly(body:unknown,seriesId:string):Map<string,number> {
-  const out=new Map<string,number>();
+  const out=new Map<string,number>(),conflicted=new Set<string>();
   const series=(body as {Results?:{series?:Array<{seriesID?:unknown;data?:BlsPoint[]}>}})?.Results?.series;
   if(!Array.isArray(series))return out;
   for(const item of series){
     if(item.seriesID!==seriesId||!Array.isArray(item.data))continue;
     for(const point of item.data){
-      const year=String(point.year??''),period=String(point.period??''),value=Number(String(point.value??'').replaceAll(',','').trim());
-      if(!/^\d{4}$/.test(year)||!/^M(0[1-9]|1[0-2])$/.test(period)||!Number.isFinite(value))continue;
-      out.set(`${year}-${period.slice(1)}`,value);
+      const year=String(point.year??''),period=String(point.period??''),raw=typeof point.value==='string'||typeof point.value==='number'?String(point.value).replaceAll(',','').trim():'';
+      // LUIN 12/28 review: Number('') and Number(null) are 0, so blank, null or non-numeric values must be refused explicitly.
+      if(!/^\d{4}$/.test(year)||!/^M(0[1-9]|1[0-2])$/.test(period)||!/^-?\d+(?:\.\d+)?$/.test(raw))continue;
+      const month=`${year}-${period.slice(1)}`,value=Number(raw);
+      // Two different values for one month: neither is trusted.
+      if(out.has(month)&&out.get(month)!==value)conflicted.add(month);
+      out.set(month,value);
     }
   }
+  for(const month of conflicted)out.delete(month);
   return out;
 }
 
@@ -51,8 +56,11 @@ export function parseBlsEmployment(payrolls:unknown,unemployment:unknown,release
   const jobs=blsMonthly(payrolls,PAYROLLS),rate=blsMonthly(unemployment,UNEMPLOYMENT),before=previousMonth(reference);
   const now=jobs.get(reference),prior=jobs.get(before),current=rate.get(reference);
   if(now===undefined||prior===undefined||current===undefined)return null;
-  if(now<100000||prior<100000||current<=0||current>=30)return null;
-  return {releaseDate:releaseDate.slice(0,10),referenceMonth:reference,payrollChangeThousands:Math.round(now-prior),unemploymentRate:current,previousUnemploymentRate:rate.get(before)??null};
+  const validRate=(value:number|undefined)=>value!==undefined&&value>0&&value<30;
+  if(now<100000||prior<100000||!validRate(current))return null;
+  // A missing or out-of-range previous rate drops only the comparison, never prints '전월(0.0%)'.
+  const previous=rate.get(before);
+  return {releaseDate:releaseDate.slice(0,10),referenceMonth:reference,payrollChangeThousands:Math.round(now-prior),unemploymentRate:current,previousUnemploymentRate:validRate(previous)?previous!:null};
 }
 
 /** 64 → '6만4천', 119 → '11만9천', 250 → '25만', 7 → '7천' (thousands of people). */
