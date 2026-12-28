@@ -15,6 +15,8 @@ export interface OfficialAISource {
   /** true when the channel also publishes non-AI news and items must pass the AI relevance filter */
   aiFilter:boolean;
   kind:'rss'|'anthropic-index';
+  /** true: an item is taken only when its headline announces something (isAnnouncementHeadline) */
+  announcementsOnly?:boolean;
 }
 
 export const OFFICIAL_AI_SOURCES:OfficialAISource[]=[
@@ -29,6 +31,12 @@ export const OFFICIAL_AI_SOURCES:OfficialAISource[]=[
   {id:'aws-whats-new',publisher:'Amazon AWS',url:'https://aws.amazon.com/about-aws/whats-new/recent/feed/',domains:['aws.amazon.com'],aiFilter:true,kind:'rss'},
   {id:'meta',publisher:'Meta',url:'https://about.fb.com/news/feed/',domains:['about.fb.com'],aiFilter:true,kind:'rss'},
   {id:'anthropic',publisher:'Anthropic',url:'https://www.anthropic.com/news',domains:['anthropic.com'],aiFilter:false,kind:'anthropic-index'},
+  // 12/28: with eight companies, 12/27 (SKIP) and 12/28 (HOLD) had fewer than two publishers with a new announcement.
+  // These feeds were read that day; mistral.ai serves its RSS as text/plain. The two-provider rule is unchanged.
+  // They also carry essays, surveys and engineering notes, so only headlines that announce something are taken.
+  {id:'mistral',publisher:'Mistral AI',url:'https://mistral.ai/news/rss',domains:['mistral.ai'],aiFilter:false,kind:'rss',announcementsOnly:true},
+  {id:'cloudflare',publisher:'Cloudflare',url:'https://blog.cloudflare.com/rss/',domains:['blog.cloudflare.com','cloudflare.com'],aiFilter:true,kind:'rss',announcementsOnly:true},
+  {id:'salesforce',publisher:'Salesforce',url:'https://www.salesforce.com/news/feed/',domains:['salesforce.com'],aiFilter:true,kind:'rss',announcementsOnly:true},
 ];
 
 export interface FeedItem {title:string;link:string;publishedAt:string;summary:string;fullText:string}
@@ -70,7 +78,7 @@ const NON_NEWS=/\b(?:how to|hands-on|step[- ]by[- ]step|tutorial|walkthrough|bes
  * Gemini 4 post were dropped as NOT_AI_RELEVANT. A publisher whose every post is about its AI work counts as relevant,
  * DeepMind's own model names count as AI terms, and the article's own URL slug is read with the title.
  */
-const AI_NATIVE_PUBLISHERS=new Set(['Google DeepMind','OpenAI','Anthropic']);
+const AI_NATIVE_PUBLISHERS=new Set(['Google DeepMind','OpenAI','Anthropic','Mistral AI']);
 const AI_MODEL_NAMES=/\b(?:alphafold|alphaevolve|alphageometry|alphaproteo|alphagenome|alphaearth|alphago|alphazero|alphadev|gemini|gemma|veo|imagen|genie|lyria|weathernext|graphcast)\b/i;
 export function urlSlugWords(link:string):string {
   try{const last=new URL(link).pathname.split('/').filter(Boolean).at(-1)??'';return decodeURIComponent(last).replace(/\.[a-z]+$/i,'').replace(/[-_]+/g,' ')}catch{return ''}
@@ -81,10 +89,18 @@ export function isAIRelevant(title:string,text:string,context:{publisher?:string
   return AI_TERMS.test(head)||AI_MODEL_NAMES.test(head)||(text.match(new RegExp(AI_TERMS.source,'gi'))??[]).length>=3;
 }
 /** Mixed-topic channels (newsroom, corporate blog, product updates) must name AI in the headline itself. */
-const AI_HEADLINE=/\b(?:ai|a\.i\.|artificial intelligence|machine learning|generative|genai|llms?|large language models?|foundation models?|frontier models?|ai agents?|agentic|copilot|gemini|gemma|claude|chatgpt|gpt-?\d|llama|bedrock|sagemaker|amazon nova|amazon q|trainium|inferentia|gpus?|supercomput\w*|ai factor(?:y|ies)|deep learning|reasoning models?|multimodal|blackwell|vera rubin|dgx|omniverse)\b/i;
+const AI_HEADLINE=/\b(?:agentforce|workers ai|le chat|ai|a\.i\.|artificial intelligence|machine learning|generative|genai|llms?|large language models?|foundation models?|frontier models?|ai agents?|agentic|copilot|gemini|gemma|claude|chatgpt|gpt-?\d|llama|bedrock|sagemaker|amazon nova|amazon q|trainium|inferentia|gpus?|supercomput\w*|ai factor(?:y|ies)|deep learning|reasoning models?|multimodal|blackwell|vera rubin|dgx|omniverse)\b/i;
 /** Mixed-topic channels (newsroom, corporate blog, product updates) must name AI explicitly in the headline. */
 export function isAIHeadline(title:string):boolean {return AI_HEADLINE.test(title)}
 export function isNewsLike(title:string):boolean {return !NON_NEWS.test(title)}
+const ESSAY_HEADLINE=/^\s*(?:\[|why\b|how\b|what\b|survey\b|report\b|study\b|\d+\s+(?:ways|things|lessons|reasons|trends|shifts)\b)|\b(?:survey|interview|editorial|infographic)\b/i;
+const ANNOUNCEMENT_VERB=/\b(?:introduc(?:es?|ed|ing)|announc(?:es?|ed|ing)|launch(?:es|ed|ing)?|unveil(?:s|ed|ing)?|releas(?:es?|ed|ing)|(?:now|generally) available|general availability|acquir(?:es?|ed|ing)|partners? with)\b/i;
+/** For channels that mix announcements with essays: the headline itself has to say something was announced. */
+// A research or report 'release' is not a product, and a headline naming another company's model is a reseller adding it
+// (it would read as '<the channel> 공개'). Both are left out for these sources.
+const RESEARCH_RELEASE=/\b(?:research|report|study|index|survey|findings)\b/i;
+const OTHER_MAKERS_MODEL=/\b(?:claude|anthropic|openai|chatgpt|gpt-?[\w.]*|gemini|gemma|llama)\b/i;
+export function isAnnouncementHeadline(title:string):boolean {return !ESSAY_HEADLINE.test(title)&&!RESEARCH_RELEASE.test(title)&&!OTHER_MAKERS_MODEL.test(title)&&ANNOUNCEMENT_VERB.test(title)}
 
 const PUBLICATION_DATE_TEXT=/\\?"publicationDateText\\?"\s*:\s*\\?"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? \d{1,2}, 20\d{2})/i;
 /** Date-only `publicationDateText` (e.g. "December 21, 2026"), pinned to 12:00 UTC like a printed date line. */

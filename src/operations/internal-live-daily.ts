@@ -25,7 +25,7 @@ import {KOREA_BREADTH_SOURCES,breadthTitle,fetchMarketBreadth,marketBreadthSente
 import {BOK_BASE_RATE_SOURCE,bokRateDecisionSentence,fetchBokBaseRateDecision} from './bok-base-rate.js';
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
-import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
+import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isAnnouncementHeadline,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
 import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -165,7 +165,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     if(alreadyCovered.has(link)){note(publisher,'ALREADY_PUBLISHED');return false}
     if(seenLinks.has(link)){note(publisher,'DUPLICATE_LINK');return false}
     seenLinks.add(link);
-    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){note(publisher,'NOT_NEWS_LIKE');return false}if(source.aiFilter&&!isAIHeadline(item.title)){note(publisher,'NOT_AI_HEADLINE');return false}seenTitles.add(key)}
+    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){note(publisher,'NOT_NEWS_LIKE');return false}if(source.announcementsOnly&&!isAnnouncementHeadline(item.title)){note(publisher,'NOT_ANNOUNCEMENT');return false}if(source.aiFilter&&!isAIHeadline(item.title)){note(publisher,'NOT_AI_HEADLINE');return false}seenTitles.add(key)}
     if(item.publishedAt&&!withinWindow(item.publishedAt)){note(publisher,'OUTSIDE_WINDOW');return false}
     note(publisher,'KEPT');return true;
    }).sort((a,b)=>(Date.parse(b.item.publishedAt)||0)-(Date.parse(a.item.publishedAt)||0));
@@ -204,7 +204,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
      evidence=fallback.text;basis=fallback.basis;
      audit.push({sourceId:'ai:rss-evidence:'+(index+1),category:'AI_INTELLIGENCE',url:item.link,status:'PASS',recordCount:1,collectedAt:at,error:null,observedDate:publishedAt.slice(0,10),sourceTimestamp:publishedAt,dateField:'rss.pubDate'});
     }
-    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':!isAIRelevant(title,evidence,{publisher:source.publisher,link:item.link})?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':null;
+    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':!isAIRelevant(title,evidence,{publisher:source.publisher,link:item.link})?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':source.announcementsOnly&&!isAnnouncementHeadline(title)?'NOT_ANNOUNCEMENT':null;
     if(drop){candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:drop,...(title?{title}:{}),evidenceChars:evidence.length});continue}
     const topicId=`ai:${index}`,legacy=synthesizeKoreanAIEvent({topicId,publisher:source.publisher,title,pageEvidence:evidence,link:item.link,publishedAt});
     const event=legacy?{...legacy,basis,eventType:'launch' as const,evidenceBound:false,richness:2}:evidence.length>=evidenceBoundMinimumChars(basis)?synthesizeEvidenceBoundAIEvent({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis,...(basis==='OFFICIAL_PAGE'||basis==='OFFICIAL_PAGE_SUMMARY'?{}:{fallbackReason})}):null;
@@ -463,7 +463,7 @@ export function metaDescriptions(html:string):string[] {
   return [...new Set(out)];
 }
 export function extractPageEvidence(html:string):string {const descriptions=metaDescriptions(html),paragraphs=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(match=>clean(match[1]!)).filter(value=>value.length>=60);return [...descriptions,...paragraphs].find(value=>value.length>=80)?.slice(0,700)??''}
-function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글',NVIDIA:'엔비디아',Microsoft:'마이크로소프트'} as Record<string,string>)[value]??value}
+function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글',NVIDIA:'엔비디아',Microsoft:'마이크로소프트','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스'} as Record<string,string>)[value]??value}
 function canonical(value:string){try{const url=new URL(value);url.hash='';for(const key of [...url.searchParams.keys()])if(/^utm_/i.test(key))url.searchParams.delete(key);return url.toString()}catch{return value.trim().toLowerCase()}}
 function message(error:unknown){return error instanceof Error?error.message:String(error)}
 
@@ -485,7 +485,7 @@ function recordKoreaDate(audit:InternalSourceAuditEntry[],sourceId:string,dateFi
 // AI_MAX_PAGE_FETCHES is the normal budget. 12/14 (Monday HOLD, 3 of the last 5 Mondays): 16 candidates passed the
 // screen but only 10 pages were fetched, 7 of them rejected (date mismatch, off-domain, outside window), so 6 kept
 // candidates were never read. When fewer than two publishers have produced an event, fetching continues up to the cap.
-const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=10,AI_MAX_PAGE_FETCHES_CAP=20,AI_MAX_ISSUES=3;
+const AI_WINDOW_MS=96*3600000,AI_MAX_PAGE_FETCHES=12,AI_MAX_PAGE_FETCHES_CAP=20,AI_MAX_ISSUES=3;
 const AI_TYPE_WEIGHT:Record<AIEventType,number>={infrastructure:3,launch:3,partnership:3,manufacturing:2,investment:3,adoption:2,policy:2,security:2,education:1,research:1};
 type SelectableAIEvent={topicId:string;publisher:string;publishedAt:string;basis:AIEvidenceBasis;eventType:AIEventType;richness?:number};
 /** Lead must rest on full first-party text; RSS-summary items may only support. One item per publisher first, then fill. */
