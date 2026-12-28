@@ -1,0 +1,975 @@
+{
+ "publicationId": "motus-live-2026-12-29:korea",
+ "issueDate": "2026-12-28",
+ "issueNumber": 20261228,
+ "operationDate": "2026-12-28",
+ "sessionDate": "2026-12-28",
+ "edition": "SAME_DAY_CLOSE",
+ "fxBasis": "CURRENT_AT_COLLECTION",
+ "title": "12월 28일 코스피 마감, 2.05% 급락 5,139.09…삼성전자 2.7% 하락",
+ "subtitle": "증권사 리포트와 투자자 검색 순위로 읽는 오늘 국내증시",
+ "category": "KOREA_MARKET",
+ "canonicalLabel": "Korea Market",
+ "displayLabel": "국내증시 (Korea Market)",
+ "marketSummary": "28일 코스피는 5,139.09, 코스닥은 737.7에 장을 마쳤다.",
+ "deepSections": [
+  {
+   "key": "korea-causes",
+   "placement": "early",
+   "role": "news",
+   "title": "상승·하락 요인",
+   "intro": "",
+   "paragraphs": [
+    {
+     "text": "연합뉴스는 “미 대중 반도체 수출통제 강화 발효 유력에 투심 위축”이라고 전했다.",
+     "source": {
+      "label": "연합뉴스 「미중 반도체 전운에 코스피 2%↓…美수출통제 강화·中보복 우려(종합)」 (12월 28일)",
+      "url": "https://www.yna.co.kr/view/AKR20261228119651008",
+      "kind": "article"
+     }
+    },
+    {
+     "text": "연합인포맥스는 “특히 장중 순매도세를 유지하던 외국인은 오후 3시께 매수 우위로 돌아섰다”고 전했다.",
+     "source": {
+      "label": "연합인포맥스 「[증시-마감] 코스피, 美 반도체 규제에 2% 하락」 (12월 28일)",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451519",
+      "kind": "article"
+     }
+    }
+   ]
+  },
+  {
+   "key": "korea-stocks",
+   "placement": "early",
+   "role": "data",
+   "bars": [
+    {
+     "label": "삼성전자",
+     "value": -2.72
+    },
+    {
+     "label": "SK하이닉스",
+     "value": -3.74
+    },
+    {
+     "label": "안랩",
+     "value": 14.53
+    },
+    {
+     "label": "현대차",
+     "value": -4.75
+    },
+    {
+     "label": "삼성전기",
+     "value": -2.45
+    },
+    {
+     "label": "흥구석유",
+     "value": 3.17
+    }
+   ],
+   "records": [
+    {
+     "name": "삼성전자",
+     "code": "005930",
+     "rank": 1,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 178700,
+     "changePct": -2.72,
+     "observedAt": "2026-12-28T17:21:34+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "SK하이닉스",
+     "code": "000660",
+     "rank": 2,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 1134000,
+     "changePct": -3.74,
+     "observedAt": "2026-12-28T17:21:34+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "안랩",
+     "code": "053800",
+     "rank": 3,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 410000,
+     "changePct": 14.53,
+     "observedAt": "2026-12-28T17:21:35+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/053800.KQ?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "현대차",
+     "code": "005380",
+     "rank": 4,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 311000,
+     "changePct": -4.75,
+     "observedAt": "2026-12-28T17:21:35+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "삼성전기",
+     "code": "009150",
+     "rank": 5,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 917000,
+     "changePct": -2.45,
+     "observedAt": "2026-12-28T17:21:35+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/009150.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "흥구석유",
+     "code": "024060",
+     "rank": 6,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 9750,
+     "changePct": 3.17,
+     "observedAt": "2026-12-28T17:21:35+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/024060.KQ?range=5d&interval=1d"
+     }
+    }
+   ],
+   "title": "업종과 종목: 투자자 검색 상위",
+   "intro": "네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.",
+   "paragraphs": [
+    {
+     "text": "MOTUS 정리: 투자자 검색 상위 6종목 가운데 2종목이 오르고 4종목이 내렸다. 안랩이 +14.53%로 가장 많이 올랐고, 현대차는 -4.75%로 가장 많이 내렸다. 코스피(-2.05%)보다 나은 흐름을 보인 종목은 안랩·흥구석유였다."
+    },
+    {
+     "text": "검색 1위 삼성전자는 178,700원으로 2.72% 하락했다(코스피 대비 -0.67%p). iM증권은 12월 28일 「타이밍보다는 밸류에이션으로 접근」 리포트에서 투자의견 Buy, 목표주가 290,000원을 제시했다.",
+     "source": {
+      "label": "iM증권 타이밍보다는 밸류에이션으로 접근 (12월 28일)",
+      "url": "https://stock.pstatic.net/stock-research/company/61/20261228_company_915608000.pdf"
+     },
+     "report": {
+      "company": "삼성전자",
+      "broker": "iM증권",
+      "analysts": "",
+      "date": "2026-12-28",
+      "title": "타이밍보다는 밸류에이션으로 접근",
+      "rating": "Buy",
+      "target": "290,000"
+     }
+    },
+    {
+     "text": "검색 2위 SK하이닉스는 1,134,000원으로 3.74% 하락했다(코스피 대비 -1.69%p). 하나증권은 12월 28일 「무난한 실적. 미중 갈등 예의주시 필요」 리포트에서 투자의견 Buy, 목표주가 2,800,000원을 제시했다.",
+     "source": {
+      "label": "하나증권 무난한 실적. 미중 갈등 예의주시 필요 (12월 28일)",
+      "url": "https://stock.pstatic.net/stock-research/company/57/20261228_company_900961000.pdf"
+     },
+     "report": {
+      "company": "SK하이닉스",
+      "broker": "하나증권",
+      "analysts": "",
+      "date": "2026-12-28",
+      "title": "무난한 실적. 미중 갈등 예의주시 필요",
+      "rating": "Buy",
+      "target": "2,800,000"
+     }
+    },
+    {
+     "text": "검색 4위 현대차는 311,000원으로 4.75% 하락했다(코스피 대비 -2.70%p). 한화투자증권은 12월 28일 「실적보단 밸류에이션 매력도 부각이 중요할 27년」 리포트에서 투자의견 Buy, 목표주가 490,000원을 제시했다.",
+     "source": {
+      "label": "한화투자증권 실적보단 밸류에이션 매력도 부각이 중요할 27년 (12월 28일)",
+      "url": "https://stock.pstatic.net/stock-research/company/16/20261228_company_893369000.pdf"
+     },
+     "report": {
+      "company": "현대차",
+      "broker": "한화투자증권",
+      "analysts": "",
+      "date": "2026-12-28",
+      "title": "실적보단 밸류에이션 매력도 부각이 중요할 27년",
+      "rating": "Buy",
+      "target": "490,000"
+     }
+    },
+    {
+     "text": "나머지 검색 상위 종목은 안랩 410,000원(+14.53%), 삼성전기 917,000원(-2.45%), 흥구석유 9,750원(+3.17%)에 거래를 마쳤다."
+    }
+   ],
+   "image": {
+    "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-29/korea/chart-c210e16e2200.png",
+    "alt": "국내증시 2026년 12월 28일 업종과 종목: 투자자 검색 상위: 삼성전자 −2.72%, SK하이닉스 −3.74%, 안랩 +14.53%, 현대차 −4.75%, 삼성전기 −2.45%, 흥구석유 +3.17%",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "key": "korea-risks",
+   "placement": "risks",
+   "role": "watch",
+   "title": "위험 요인과 다음 확인 지표",
+   "paragraphs": [
+    {
+     "text": "다음 거래일에는 외국인과 기관의 매매가 이어질지, 원·달러 환율과 이날 강했던 업종의 흐름이 관심사다.",
+     "basis": "watch"
+    },
+    {
+     "basis": "watch",
+     "text": "직전 거래일 검색 상위 가운데 5% 넘게 움직인 안랩(+14.53%)은 다음 거래일에도 큰 폭의 등락이 이어질 수 있어 지켜볼 만하다."
+    }
+   ]
+  },
+  {
+   "key": "korea-fx-comment",
+   "placement": "early",
+   "role": "analysis",
+   "title": "환율 해설",
+   "paragraphs": [
+    {
+     "text": "원·달러 환율은 기사 작성 시점 1,339.4원으로 전날과 비슷한 수준을 유지했다(-0.6원)."
+    },
+    {
+     "basis": "watch",
+     "text": "다음 거래일에는 환율이 1,340원을 넘어서는지, 1,330원 아래로 내려가는지가 관심사다."
+    }
+   ]
+  },
+  {
+   "key": "korea-flow-comment",
+   "placement": "early",
+   "role": "analysis",
+   "title": "수급 해설",
+   "paragraphs": [
+    {
+     "text": "유가증권시장에서 개인이 2조1천654억원어치를 순매도했고, 기관과 외국인은 각각 1조7천9억원, 5천210억원어치를 순매수했다."
+    },
+    {
+     "basis": "inference",
+     "text": "외국인이 순매수했는데도 코스피는 2.05% 내려, 지수는 다른 투자자들의 매매 영향을 더 크게 받은 것으로 보인다."
+    }
+   ]
+  },
+  {
+   "key": "korea-intraday",
+   "placement": "early",
+   "role": "data",
+   "title": "장중 흐름",
+   "intraday": [
+    {
+     "index": "KOSPI",
+     "tradeDate": "2026-12-28",
+     "open": 5173.2,
+     "high": 5234.55,
+     "low": 5125.49,
+     "close": 5139.09,
+     "changePct": -2.05,
+     "prevChangePct": 0.44,
+     "prevClose": 5246.43,
+     "source": {
+      "name": "네이버페이 증권 코스피 일별 시세",
+      "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1"
+     }
+    },
+    {
+     "index": "KOSDAQ",
+     "tradeDate": "2026-12-28",
+     "open": 730.41,
+     "high": 745.32,
+     "low": 725.46,
+     "close": 737.7,
+     "changePct": 0.06,
+     "prevChangePct": -0.45,
+     "prevClose": 737.23,
+     "source": {
+      "name": "네이버페이 증권 코스닥 일별 시세",
+      "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=3&page=1"
+     }
+    }
+   ],
+   "paragraphs": [
+    {
+     "text": "코스피는 장중 5,125.49~5,234.55 사이에서 움직였고 5,139.09로 마감했다.",
+     "source": {
+      "label": "네이버페이 증권 코스피 일별 시세",
+      "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=3&page=1"
+     }
+    }
+   ]
+  },
+  {
+   "key": "korea-largecaps",
+   "placement": "early",
+   "role": "data",
+   "title": "주요 대형주",
+   "records": [
+    {
+     "name": "삼성전자",
+     "code": "005930",
+     "rank": 1,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 178700,
+     "changePct": -2.72,
+     "observedAt": "2026-12-28T17:21:41+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "SK하이닉스",
+     "code": "000660",
+     "rank": 2,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 1134000,
+     "changePct": -3.74,
+     "observedAt": "2026-12-28T17:21:41+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "LG에너지솔루션",
+     "code": "373220",
+     "rank": 3,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 342000,
+     "changePct": 1.03,
+     "observedAt": "2026-12-28T17:21:41+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/373220.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "삼성바이오로직스",
+     "code": "207940",
+     "rank": 4,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 1464000,
+     "changePct": 2.66,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/207940.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "현대차",
+     "code": "005380",
+     "rank": 5,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 311000,
+     "changePct": -4.75,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "기아",
+     "code": "000270",
+     "rank": 6,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 108900,
+     "changePct": -2.33,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000270.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "한화에어로스페이스",
+     "code": "012450",
+     "rank": 7,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 735000,
+     "changePct": -0.27,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/012450.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "KB금융",
+     "code": "105560",
+     "rank": 8,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 143500,
+     "changePct": 0,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/105560.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "NAVER",
+     "code": "035420",
+     "rank": 9,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 154600,
+     "changePct": -2.46,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/035420.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "HD현대중공업",
+     "code": "329180",
+     "rank": 10,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 271500,
+     "changePct": -2.51,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/329180.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "셀트리온",
+     "code": "068270",
+     "rank": 11,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 222000,
+     "changePct": 4.72,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/068270.KS?range=5d&interval=1d"
+     }
+    },
+    {
+     "name": "두산에너빌리티",
+     "code": "034020",
+     "rank": 12,
+     "tradeDate": "2026-12-28",
+     "exchange": "KRX",
+     "basis": "KRX_REGULAR_CLOSE",
+     "price": 53300,
+     "changePct": -2.91,
+     "observedAt": "2026-12-28T17:21:42+09:00",
+     "source": {
+      "name": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/034020.KS?range=5d&interval=1d"
+     }
+    }
+   ],
+   "paragraphs": [
+    {
+     "text": "주요 대형주 12종목의 정규장 종가는 삼성전자 178,700원(-2.72%), SK하이닉스 1,134,000원(-3.74%), LG에너지솔루션 342,000원(+1.03%), 삼성바이오로직스 1,464,000원(+2.66%), 현대차 311,000원(-4.75%), 기아 108,900원(-2.33%), 한화에어로스페이스 735,000원(-0.27%), KB금융 143,500원(0.00%), NAVER 154,600원(-2.46%), HD현대중공업 271,500원(-2.51%), 셀트리온 222,000원(+4.72%), 두산에너빌리티 53,300원(-2.91%)이다.",
+     "source": {
+      "label": "야후 파이낸스 일별 종가(한국거래소 정규장)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d"
+     }
+    }
+   ]
+  }
+ ],
+ "indexMetrics": [
+  {
+   "factId": "index:KOSPI",
+   "group": "INDEX",
+   "label": "KOSPI",
+   "displayValue": "5,139.09",
+   "direction": "DOWN",
+   "source": {
+    "label": "Yahoo Finance 독립 비교값",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1798243200&period2=1798675200&interval=1d"
+   }
+  },
+  {
+   "factId": "index:KOSDAQ",
+   "group": "INDEX",
+   "label": "KOSDAQ",
+   "displayValue": "737.7",
+   "direction": "UP",
+   "source": {
+    "label": "Yahoo Finance 독립 비교값",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1798243200&period2=1798675200&interval=1d"
+   }
+  }
+ ],
+ "fxAndSupporting": [
+  {
+   "factId": "fx:usd-krw",
+   "group": "FX",
+   "label": "원·달러 환율(기사 작성 시점)",
+   "displayValue": "1,339.4",
+   "direction": "DOWN",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW"
+   }
+  }
+ ],
+ "investorFlows": [
+  {
+   "factId": "flow:0",
+   "group": "FLOW",
+   "label": "개인",
+   "displayValue": "-21,654억원",
+   "direction": "DOWN",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSPI/trend"
+   }
+  },
+  {
+   "factId": "flow:1",
+   "group": "FLOW",
+   "label": "외국인",
+   "displayValue": "+5,210억원",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSPI/trend"
+   }
+  },
+  {
+   "factId": "flow:2",
+   "group": "FLOW",
+   "label": "기관",
+   "displayValue": "+17,009억원",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSPI/trend"
+   }
+  }
+ ],
+ "kosdaqFlows": [
+  {
+   "factId": "flow:0",
+   "group": "FLOW",
+   "label": "개인",
+   "displayValue": "-3,482억원",
+   "direction": "DOWN",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSDAQ/trend"
+   }
+  },
+  {
+   "factId": "flow:1",
+   "group": "FLOW",
+   "label": "외국인",
+   "displayValue": "+1,877억원",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSDAQ/trend"
+   }
+  },
+  {
+   "factId": "flow:2",
+   "group": "FLOW",
+   "label": "기관",
+   "displayValue": "+1,745억원",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/index/KOSDAQ/trend"
+   }
+  }
+ ],
+ "sectors": [],
+ "movers": [
+  {
+   "factId": "mover:0",
+   "group": "MOVER",
+   "label": "유니온머티리얼",
+   "displayValue": "+29.92",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20"
+   }
+  },
+  {
+   "factId": "mover:2",
+   "group": "MOVER",
+   "label": "LS에코에너지",
+   "displayValue": "+19.78",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20"
+   }
+  },
+  {
+   "factId": "mover:1",
+   "group": "MOVER",
+   "label": "유니온",
+   "displayValue": "+19.54",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20"
+   }
+  },
+  {
+   "factId": "mover:3",
+   "group": "MOVER",
+   "label": "현대비앤지스틸",
+   "displayValue": "+18.63",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20"
+   }
+  },
+  {
+   "factId": "mover:4",
+   "group": "MOVER",
+   "label": "오리엔트바이오",
+   "displayValue": "+17.19",
+   "direction": "UP",
+   "source": {
+    "label": "네이버금융",
+    "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20"
+   }
+  }
+ ],
+ "research": [
+  {
+   "researchId": "kb-broker:2026-12-15:0",
+   "publisher": "KB증권 리서치",
+   "analyst": null,
+   "headline": "KB Core View · 시장의 반전 드라마는 ‘인플레’에서 시작될 것",
+   "summary": "KB증권 공식 사이트에 공개된 리포트 제목과 발행일이 확인됐다. 본문 분석이나 투자 의견은 수집되지 않았다.",
+   "institutionView": "공식 공개 요약: 글로벌 자산배분: 장기는 안전자산 선호, 중기는 위험자산의 가격 매력, 단기는 혼조 / 경제: 연초 더 커질 경기 우려, 달러화 강세는 제한적으로만 되돌려질 전망",
+   "evidence": [
+    "글로벌 자산배분: 장기는 안전자산 선호, 중기는 위험자산의 가격 매력, 단기는 혼조",
+    "경제: 연초 더 커질 경기 우려, 달러화 강세는 제한적으로만 되돌려질 전망"
+   ],
+   "interests": [],
+   "investmentStrategy": [],
+   "riskFactors": [],
+   "targetPriceLabel": null,
+   "ratingLabel": null,
+   "aiInterpretation": null,
+   "sources": [
+    {
+     "label": "KB증권 리서치",
+     "url": "https://rc.kbsec.com/detailView.able?documentid=20261215103320957K",
+     "publisher": "KB증권 리서치"
+    }
+   ]
+  }
+ ],
+ "marketResearch": [
+  {
+   "publisher": "KB증권 리서치",
+   "headline": "KB Core View · 시장의 반전 드라마는 ‘인플레’에서 시작될 것",
+   "url": "https://rc.kbsec.com/detailView.able?documentid=20261215103320957K",
+   "publishedAt": "2026-12-15T00:00:00.000Z",
+   "kind": "BROKER_RESEARCH",
+   "sourceFeed": "https://rc.kbsec.com/today/index.able",
+   "evidence": [
+    "글로벌 자산배분: 장기는 안전자산 선호, 중기는 위험자산의 가격 매력, 단기는 혼조",
+    "경제: 연초 더 커질 경기 우려, 달러화 강세는 제한적으로만 되돌려질 전망"
+   ]
+  },
+  {
+   "publisher": "한국경제 증권",
+   "headline": "\"정치 테마주가 보안 대장주로\"…안랩, 사상 첫 시총 100위 진입",
+   "url": "https://www.hankyung.com/article/202612286164i",
+   "publishedAt": "2026-12-28T07:31:40.000Z",
+   "kind": "FINANCIAL_MEDIA",
+   "sourceFeed": "https://www.hankyung.com/feed/finance"
+  },
+  {
+   "publisher": "한국경제 증권",
+   "headline": "코스피 '1월 효과' 통할까…외국인 복귀 3대 조건은 'SOX·환율·VKOSPI'",
+   "url": "https://www.hankyung.com/article/202612286013i",
+   "publishedAt": "2026-12-28T07:26:12.000Z",
+   "kind": "FINANCIAL_MEDIA",
+   "sourceFeed": "https://www.hankyung.com/feed/finance"
+  },
+  {
+   "publisher": "매일경제 증권",
+   "headline": "주가조작 패가망신, 손해본 개미는요?…3344억에 이자까지 챙겨준 이 나라 [2027 신년기획]",
+   "url": "https://www.mk.co.kr/news/stock/12244223",
+   "publishedAt": "2026-12-28T07:06:34.000Z",
+   "kind": "FINANCIAL_MEDIA",
+   "sourceFeed": "https://www.mk.co.kr/rss/50200011/"
+  },
+  {
+   "publisher": "매일경제 증권",
+   "headline": "기관 1.9조 샀지만 삼전닉스 때문에…코스피, 5200선 내줘",
+   "url": "https://www.mk.co.kr/news/stock/12244208",
+   "publishedAt": "2026-12-28T06:57:46.000Z",
+   "kind": "FINANCIAL_MEDIA",
+   "sourceFeed": "https://www.mk.co.kr/rss/50200011/"
+  }
+ ],
+ "marketCommentary": [
+  "오늘 국내증시의 지수 종가는 네이버금융 마감값을 Yahoo Finance의 독립 비교값과 대조해 확인했다. 원·달러 환율은 기사 작성 시점 값이다.",
+  "투자자 수급과 업종·종목 흐름은 같은 거래일 자료다."
+ ],
+ "checkpoints": [
+  {
+   "headline": "다음 거래일 체크포인트",
+   "watchFor": "외국인 수급과 원·달러 환율, 직전 주도 업종의 연속성을 확인",
+   "validityHorizon": "NEXT_SESSION"
+  }
+ ],
+ "sources": [
+  {
+   "label": "네이버금융 KOSPI 전일 마감",
+   "url": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "네이버금융 KOSDAQ 전일 마감",
+   "url": "https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "네이버금융 USD/KRW 현재가",
+   "url": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "네이버금융 투자자 수급",
+   "url": "https://m.stock.naver.com/api/index/KOSPI/trend",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "네이버금융 코스닥 투자자 수급",
+   "url": "https://m.stock.naver.com/api/index/KOSDAQ/trend",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "네이버금융 상승종목",
+   "url": "https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20",
+   "publisher": "네이버금융"
+  },
+  {
+   "label": "YAHOO_FINANCE KOSPI",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1798243200&period2=1798675200&interval=1d",
+   "publisher": "Yahoo Finance"
+  },
+  {
+   "label": "YAHOO_FINANCE KOSDAQ",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKQ11?period1=1798243200&period2=1798675200&interval=1d",
+   "publisher": "Yahoo Finance"
+  },
+  {
+   "label": "연합뉴스 「미중 반도체 전운에 코스피 2%↓…美수출통제 강화·中보복 우려(종합)」 (2026-12-28)",
+   "url": "https://www.yna.co.kr/view/AKR20261228119651008",
+   "publisher": "연합뉴스",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "연합인포맥스 「[증시-마감] 코스피, 美 반도체 규제에 2% 하락」 (2026-12-28)",
+   "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451519",
+   "publisher": "연합인포맥스",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "한화투자증권 「실적보단 밸류에이션 매력도 부각이 중요할 27년」 (2026-12-28)",
+   "url": "https://stock.pstatic.net/stock-research/company/16/20261228_company_893369000.pdf",
+   "publisher": "한화투자증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "하나증권 「무난한 실적. 미중 갈등 예의주시 필요」 (2026-12-28)",
+   "url": "https://stock.pstatic.net/stock-research/company/57/20261228_company_900961000.pdf",
+   "publisher": "하나증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "iM증권 「타이밍보다는 밸류에이션으로 접근」 (2026-12-28)",
+   "url": "https://stock.pstatic.net/stock-research/company/61/20261228_company_915608000.pdf",
+   "publisher": "iM증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "네이버페이 증권 검색 상위 종목",
+   "url": "https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 삼성전자 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 SK하이닉스 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/000660.KS?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 안랩 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/053800.KQ?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 현대차 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005380.KS?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 삼성전기 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/009150.KS?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "야후 파이낸스 흥구석유 일별 종가(한국거래소 정규장)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/024060.KQ?range=5d&interval=1d",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "KB증권 리서치 공개 시장기사 (2026-12-15)",
+   "url": "https://rc.kbsec.com/detailView.able?documentid=20261215103320957K",
+   "publisher": "KB증권 리서치"
+  },
+  {
+   "label": "한국경제 증권 공개 시장기사 (2026-12-28)",
+   "url": "https://www.hankyung.com/article/202612286164i",
+   "publisher": "한국경제 증권"
+  },
+  {
+   "label": "한국경제 증권 공개 시장기사 (2026-12-28)",
+   "url": "https://www.hankyung.com/article/202612286013i",
+   "publisher": "한국경제 증권"
+  },
+  {
+   "label": "매일경제 증권 공개 시장기사 (2026-12-28)",
+   "url": "https://www.mk.co.kr/news/stock/12244223",
+   "publisher": "매일경제 증권"
+  },
+  {
+   "label": "매일경제 증권 공개 시장기사 (2026-12-28)",
+   "url": "https://www.mk.co.kr/news/stock/12244208",
+   "publisher": "매일경제 증권"
+  },
+  {
+   "label": "네이버페이 증권 코스피 등락 종목 수",
+   "url": "https://m.stock.naver.com/api/index/KOSPI/integration",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  },
+  {
+   "label": "네이버페이 증권 코스닥 등락 종목 수",
+   "url": "https://m.stock.naver.com/api/index/KOSDAQ/integration",
+   "publisher": "네이버페이 증권",
+   "role": "SUPPLEMENTARY"
+  }
+ ],
+ "narrative": {
+  "facts": [
+   "코스피는 5,139.09로 마감해 전 거래일보다 2.05% 하락했다. 최근 5거래일 기준으로는 0.22% 하락했다. 최근 10거래일 종가 고점(5,290.34, 2026-12-21)보다 2.86% 낮다.",
+   "코스닥은 737.70으로 마감해 전 거래일보다 0.06% 상승했다. 최근 5거래일 기준으로는 1.23% 하락했다. 최근 10거래일 종가 고점(759.19, 2026-12-21)보다 2.83% 낮다."
+  ],
+  "analysis": [
+   "코스피는 2.05% 내리며 5,139.09로 마감했다. 코스닥은 반대로 0.06% 올라 두 시장의 방향이 엇갈렸다.",
+   "개인이 2조1천654억원어치를 순매도했고, 기관과 외국인은 각각 1조7천9억원, 5천210억원어치를 순매수했다. 이날 하락은 개인 매도세가 이끈 것으로 풀이된다.",
+   "다음 거래일에는 외국인 매수가 이어지는지가 관건이다."
+  ]
+ },
+ "relatedPosts": [
+  {
+   "title": "주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
+   "label": "주간 증시",
+   "published": "2026-12-27"
+  },
+  {
+   "title": "오픈AI의 캐나다 사무소 개설, 현지 고객 확보로 이어질까",
+   "url": "https://motusnova.blogspot.com/2026/12/ai-ai-ai_02036429602.html",
+   "label": "AI 인텔리전스",
+   "published": "2026-12-25"
+  },
+  {
+   "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+   "url": "https://motusnova.blogspot.com/2026/12/086.html",
+   "label": "미국증시",
+   "published": "2026-12-25"
+  },
+  {
+   "title": "12월 24일 코스피 마감, 0.44% 올라 5,246.43…삼성전자 1.6% 상승",
+   "url": "https://motusnova.blogspot.com/2026/12/12-24-044-524643-16.html",
+   "label": "국내증시",
+   "published": "2026-12-24"
+  },
+  {
+   "title": "11월 27일 코스피 마감, 4.34% 급등 4,915.68…검색 1위 삼성전자 4.3% 상승",
+   "url": "https://motusnova.blogspot.com/2026/11/11-27-434-491568-1-43.html",
+   "label": "국내증시",
+   "published": "2026-11-27"
+  },
+  {
+   "title": "12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등",
+   "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+   "label": "미국증시",
+   "published": "2026-12-12"
+  }
+ ],
+ "marketBreadthNotice": "종목 수도 지수와 같은 방향이었다. 유가증권시장에서 내린 종목은 620개로 오른 종목 244개보다 많았다(보합 45개, 상한가 1개). 코스닥은 지수가 올랐지만 내린 종목이 1061개로 오른 종목 603개보다 많았다(보합 83개, 상한가 5개).",
+ "heroImage": {
+  "url": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-29/korea/hero-799b95e6f4fb.png",
+  "alt": "국내증시 2026년 12월 28일: 12월 28일 코스피 마감, 2.05% 급락 5,139.09…삼성전자 2.7% 하락",
+  "width": 1200,
+  "height": 630
+ }
+}
