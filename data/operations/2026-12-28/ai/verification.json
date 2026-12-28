@@ -19,8 +19,8 @@
   "duplicateUncertainty": true,
   "articleFingerprint": "sha256:d48509a32fd715aa84431bdc464c54cd83b794b4749ad10c3c58e37f5d3526bd",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-28T03:30:59.512Z",
-  "expiresAt": "2026-12-28T05:00:59.512Z",
+  "verifiedAt": "2026-12-28T03:33:57.359Z",
+  "expiresAt": "2026-12-28T05:03:57.359Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:2",
@@ -55,7 +55,7 @@
     "nvidia-newsroom",
     "openai"
   ],
-  "sourceAuditFingerprint": "sha256:992a3f4ae4135d041ceb04a14e70ef327f426a297d11c06fce1da1d5bf42a5fd",
+  "sourceAuditFingerprint": "sha256:8b6cc07ba3df1e72a20286bcc868380edb521c410950b7dec6455a290ca43f1c",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
