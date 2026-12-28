@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-28T08:12:06.723Z",
+  "collectedAt": "2026-12-28T08:21:22.975Z",
   "signalDate": null,
   "provider": null,
   "freshness": "NO_SEARCH_SIGNAL",
@@ -11,10 +11,10 @@
     "index:KOSPI",
     "index:KOSDAQ",
     "mover:0",
-    "mover:1",
     "mover:2",
-    "mover:4",
+    "mover:1",
     "mover:3",
+    "mover:4",
     "mover:5",
     "mover:6",
     "mover:7"
