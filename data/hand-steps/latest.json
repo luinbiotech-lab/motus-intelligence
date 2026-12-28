@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T06:19:41.408Z",
-  "loaderFile": "OLD",
+  "at": "2026-12-28T22:24:06.463Z",
+  "loaderFile": "WITH_NEW_POST_FALLBACK",
   "blogs": {
     "briefing": {
       "home": "OK",
@@ -11,11 +11,11 @@
       "bing": "WAITING_FOR_TAG"
     },
     "motus": {
-      "home": "OK",
-      "themeLoader": "NOT_SEEN",
-      "naver-site-verification": "IN_PAGE",
-      "msvalidate.01": "NOT_SEEN",
-      "google-site-verification": "NOT_SEEN",
+      "home": "HTTP_429",
+      "themeLoader": "NOT_TESTED",
+      "naver-site-verification": "NOT_TESTED",
+      "msvalidate.01": "NOT_TESTED",
+      "google-site-verification": "NOT_TESTED",
       "bing": "VERIFIED"
     },
     "spec": {
