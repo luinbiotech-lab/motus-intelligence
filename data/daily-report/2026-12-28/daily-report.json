@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "at": "2026-12-28T20:41:53.766Z",
+  "state": "PDF_ONLY",
+  "title": "[데일리 리포트] 2026년 12월 28일 국내 증시 핵심 정리",
+  "pdf": "https://drive.google.com/file/d/1iHZPeFdRB8O4LBkEO9iqplbbPD-z_vKX/view?usp=drivesdk",
+  "fileName": "MOTUS_Daily_Report_2026-12-28.pdf",
+  "pages": 2,
+  "missing": [
+    "ai"
+  ],
+  "noData": [],
+  "verification": {
+    "korea": "VERIFIED_SNAPSHOT"
+  },
+  "publishCallCount": 0
+}

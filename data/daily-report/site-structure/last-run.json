@@ -1,15 +1,16 @@
 {
- "at": "2026-12-26T00:33:43.082Z",
+ "at": "2026-12-28T20:41:54.955Z",
  "execute": true,
  "settings": {
   "revertReportPosts": true,
-  "archivePage": true
+  "archivePage": true,
+  "weeklyHubPage": true
  },
  "robotsTxt": {
   "status": 404,
   "text": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width"
  },
- "livePostsBefore": 142,
+ "livePostsBefore": 145,
  "consolidation": {
   "candidates": 0,
   "reverted": 0,
@@ -17,15 +18,21 @@
  },
  "linkCleanup": {
   "targets": 27,
-  "scanned": 142,
-  "patched": 5,
+  "scanned": 145,
+  "patched": 6,
   "skippedNoArticle": [],
   "errors": []
  },
  "archivePage": {
   "pageId": "6312074423314396165",
   "url": "https://motusnova.blogspot.com/p/motus-archive.html",
-  "articles": 142,
+  "articles": 145,
+  "changed": true
+ },
+ "weeklyHubPage": {
+  "pageId": "4634806515044421168",
+  "url": "https://motusnova.blogspot.com/p/motus-weekly-outlook.html",
+  "weekly": 9,
   "changed": true
  },
  "state": "DONE"
