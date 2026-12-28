@@ -30,9 +30,18 @@ export function compareGroups(results){
   candidateCauses:state==='MEASURED'?audits.filter(a=>a.notIndexedFailRate===1&&a.indexedFailRate===0).map(a=>a.id):[],
   shared:audits.filter(a=>a.notIndexedFailRate>0&&a.indexedFailRate>0).map(a=>a.id)};
 }
+// The CI failures carried only the command line, so the reason was lost. Keep the exit code and Lighthouse's own last
+// error lines (for example a 429 from Blogger towards the runner).
+export function describeError(e){
+ const lines=String(e.stderr??'').split('\n').map(l=>l.trim()).filter(Boolean);
+ const telling=lines.filter(l=>/error|status code|timed? ?out|refused/i.test(l));
+ const tail=(telling.length?telling:lines).slice(-2).join(' | ');
+ const code=e.status??e.signal??e.code??'?';
+ return `exit ${code}: ${tail||String(e.message??e).split('\n')[0]}`.slice(0,300);
+}
 function audit(url){
  const out=join(mkdtempSync(join(tmpdir(),'lh-')),'r.json');
- execFileSync('npx',['--yes',LIGHTHOUSE,url,'--only-categories=seo','--output=json',`--output-path=${out}`,'--quiet','--blocked-url-patterns=*://www.blogger.com/*','--blocked-url-patterns=*://*.blogger.com/*','--blocked-url-patterns=*://www.google-analytics.com/*','--blocked-url-patterns=*://www.googletagmanager.com/*',`--chrome-flags=--headless=new --no-sandbox ${process.env.LH_CHROME_FLAGS??''}`.trim()],{stdio:'ignore',timeout:50_000});
+ execFileSync('npx',['--yes',LIGHTHOUSE,url,'--only-categories=seo','--output=json',`--output-path=${out}`,'--quiet','--blocked-url-patterns=*://www.blogger.com/*','--blocked-url-patterns=*://*.blogger.com/*','--blocked-url-patterns=*://www.google-analytics.com/*','--blocked-url-patterns=*://www.googletagmanager.com/*',`--chrome-flags=--headless=new --no-sandbox ${process.env.LH_CHROME_FLAGS??''}`.trim()],{stdio:['ignore','ignore','pipe'],maxBuffer:16*1024*1024,timeout:50_000});
  const r=JSON.parse(readFileSync(out,'utf8'));
  return {score:r.categories.seo.score,failures:failures(r),finalUrl:r.finalDisplayedUrl};
 }
@@ -45,7 +54,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  let installed=true;try{execFileSync('npx',['--yes',LIGHTHOUSE,'--version'],{stdio:'ignore',timeout:150_000})}catch{installed=false}
  const results=[];
  for(const [group,urls] of Object.entries(groups))for(const url of urls){
-  try{results.push({group,url,...audit(url)})}catch(e){results.push({group,url,error:String(e.message??e).split('\n')[0].slice(0,160)})}
+  try{results.push({group,url,...audit(url)})}catch(e){results.push({group,url,error:describeError(e)})}
  }
  const r={tool:LIGHTHOUSE,installed,indexAgent:agent?'PRESENT':'MISSING',...compareGroups(results),results};
  writeFileSync(`${dir}/${date}/seo-audit.json`,JSON.stringify(r,null,1)+'\n');
