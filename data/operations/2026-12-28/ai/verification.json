@@ -17,16 +17,17 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:d48509a32fd715aa84431bdc464c54cd83b794b4749ad10c3c58e37f5d3526bd",
+  "articleFingerprint": "sha256:a73bdb35f3aa64f48d91701308022e138c5be56210e88783b2449842f61d6ea4",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-28T06:36:00.643Z",
-  "expiresAt": "2026-12-28T08:06:00.643Z",
+  "verifiedAt": "2026-12-28T12:05:49.180Z",
+  "expiresAt": "2026-12-28T13:35:49.180Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:2",
     "anthropic",
     "aws-news",
     "aws-whats-new",
+    "cloudflare",
     "deep:consensus:list:company",
     "deep:consensus:list:economy",
     "deep:consensus:list:industry",
@@ -51,11 +52,13 @@
     "meta",
     "microsoft",
     "microsoft-source",
+    "mistral",
     "nvidia",
     "nvidia-newsroom",
-    "openai"
+    "openai",
+    "salesforce"
   ],
-  "sourceAuditFingerprint": "sha256:7b57f0cebf5dd3a43d30f98f43baeacbd6ac03105d39a511eb8dc3c281e4bc71",
+  "sourceAuditFingerprint": "sha256:d01ab882dbcd5b2d391839376401a666cfb3969f90baca60d3456276275a811a",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
