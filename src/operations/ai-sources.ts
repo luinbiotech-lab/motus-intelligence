@@ -29,6 +29,12 @@ export const OFFICIAL_AI_SOURCES:OfficialAISource[]=[
   {id:'aws-whats-new',publisher:'Amazon AWS',url:'https://aws.amazon.com/about-aws/whats-new/recent/feed/',domains:['aws.amazon.com'],aiFilter:true,kind:'rss'},
   {id:'meta',publisher:'Meta',url:'https://about.fb.com/news/feed/',domains:['about.fb.com'],aiFilter:true,kind:'rss'},
   {id:'anthropic',publisher:'Anthropic',url:'https://www.anthropic.com/news',domains:['anthropic.com'],aiFilter:false,kind:'anthropic-index'},
+  // 12/28: with eight companies, 12/27 (SKIP) and 12/28 (HOLD) had fewer than two publishers with a new announcement.
+  // These feeds were read that day; mistral.ai serves its RSS as text/plain. The two-provider rule is unchanged.
+  {id:'mistral',publisher:'Mistral AI',url:'https://mistral.ai/news/rss',domains:['mistral.ai'],aiFilter:false,kind:'rss'},
+  {id:'cloudflare',publisher:'Cloudflare',url:'https://blog.cloudflare.com/rss/',domains:['blog.cloudflare.com','cloudflare.com'],aiFilter:true,kind:'rss'},
+  {id:'salesforce',publisher:'Salesforce',url:'https://www.salesforce.com/news/feed/',domains:['salesforce.com'],aiFilter:true,kind:'rss'},
+  {id:'samsung',publisher:'Samsung',url:'https://news.samsung.com/global/feed',domains:['news.samsung.com','samsung.com'],aiFilter:true,kind:'rss'},
 ];
 
 export interface FeedItem {title:string;link:string;publishedAt:string;summary:string;fullText:string}
@@ -70,7 +76,7 @@ const NON_NEWS=/\b(?:how to|hands-on|step[- ]by[- ]step|tutorial|walkthrough|bes
  * Gemini 4 post were dropped as NOT_AI_RELEVANT. A publisher whose every post is about its AI work counts as relevant,
  * DeepMind's own model names count as AI terms, and the article's own URL slug is read with the title.
  */
-const AI_NATIVE_PUBLISHERS=new Set(['Google DeepMind','OpenAI','Anthropic']);
+const AI_NATIVE_PUBLISHERS=new Set(['Google DeepMind','OpenAI','Anthropic','Mistral AI']);
 const AI_MODEL_NAMES=/\b(?:alphafold|alphaevolve|alphageometry|alphaproteo|alphagenome|alphaearth|alphago|alphazero|alphadev|gemini|gemma|veo|imagen|genie|lyria|weathernext|graphcast)\b/i;
 export function urlSlugWords(link:string):string {
   try{const last=new URL(link).pathname.split('/').filter(Boolean).at(-1)??'';return decodeURIComponent(last).replace(/\.[a-z]+$/i,'').replace(/[-_]+/g,' ')}catch{return ''}

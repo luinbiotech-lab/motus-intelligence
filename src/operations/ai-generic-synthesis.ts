@@ -352,14 +352,14 @@ function findAll(text:string,table:Array<[RegExp,string]>,exclude:string[]=[]):s
 }
 
 export function companyKorean(publisher:string):string {
-  return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타'} as Record<string,string>)[publisher]??publisher;
+  return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스',Samsung:'삼성전자'} as Record<string,string>)[publisher]??publisher;
 }
 
 /** The channel is named from the article URL itself, since one feed can carry posts from several of the publisher's sites. */
 export function channelLabel(link:string,sourceId:string):string {
   let host='',path='';try{const url=new URL(link);host=url.hostname.toLowerCase();path=url.pathname}catch{}
   if(host==='aws.amazon.com')return path.startsWith('/about-aws/whats-new/')?'What’s New 공지':'블로그';
-  if(/^(?:news\.microsoft\.com|nvidianews\.nvidia\.com|about\.fb\.com)$/.test(host))return '뉴스룸';
+  if(/^(?:news\.microsoft\.com|nvidianews\.nvidia\.com|about\.fb\.com|news\.samsung\.com|www\.salesforce\.com|salesforce\.com|mistral\.ai)$/.test(host))return host.endsWith('mistral.ai')?'뉴스 페이지':host.includes('salesforce.com')&&!path.startsWith('/news')?'블로그':'뉴스룸';
   if(host.endsWith('anthropic.com'))return '뉴스 페이지';
   if(host)return '블로그';
   return ({'aws-whats-new':'What’s New 공지','nvidia-newsroom':'뉴스룸','microsoft-source':'뉴스룸',meta:'뉴스룸',anthropic:'뉴스 페이지'} as Record<string,string>)[sourceId]??'블로그';
