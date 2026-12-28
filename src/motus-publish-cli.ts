@@ -16,7 +16,10 @@ const root=join(process.cwd(),'data','operations',date,name),unitPath=join(root,
 if(!existsSync(unitPath)||!existsSync(verificationPath)){await finish({state:'HOLD',reason:'verified live unit or verification artifact missing',publishCallCount:0});}
 const rawUnit=JSON.parse(await readFile(unitPath,'utf8')) as SplitPublicationUnit&{status?:string;reasonCode?:string;readinessReasons?:string[]};if(!rawUnit.render||!rawUnit.viewModel||rawUnit.readiness!=='READY'){const reasons=[rawUnit.reasonCode,...(rawUnit.readinessReasons??[])].filter((item):item is string=>Boolean(item));await finish({state:rawUnit.status==='SKIP'?'SKIP':'HOLD',reasonCode:reasons[0]??'LIVE_UNIT_NOT_PUBLICATION_READY',reasonCodes:reasons.length?reasons:['LIVE_UNIT_NOT_PUBLICATION_READY'],reason:reasons.join('; ')||'live unit is not publication-ready',insertCallCount:0,publishCallCount:0});}const unit=rawUnit;
 // #196 follow-up (12/26): links ≤10 and same-label similarity ≤0.30, report mode only; written beside auto-publish.json, never blocks.
-await writeQualityReport({html:unit.render.html,label:unit.render.label??unit.label,outPath:join(root,'quality-check.json'),selfUrl:unit.publicPostUrl??null});
+// A later run for an already published edition must not rewrite its report: the fresh unit has no URL yet, so the post
+// would be compared with itself (12/28 Korea: 0.204 at publication, 0.876 after the 19:17 SKIP run).
+if(persistedPublicationDecision(await readPublishLedger(root),date,unit.category).state!=='SKIP'&&!await findPublishedSameSession(join(process.cwd(),'data','operations'),name,unit.category,unit.observedDate))
+  await writeQualityReport({html:unit.render.html,label:unit.render.label??unit.label,outPath:join(root,'quality-check.json'),selfUrl:unit.publicPostUrl??null});
 const verification=JSON.parse(await readFile(verificationPath,'utf8')) as ProductionVerificationArtifact;
 if(verification.operationDate!==date)await finish({state:'HOLD',reason:'verification operationDate does not match requested operation',publishCallCount:0});
 if(!existsSync(sourceAuditPath))await finish({state:'HOLD',reason:'source audit artifact missing',publishCallCount:0});
