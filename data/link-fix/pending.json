@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T13:06:16.062Z",
+  "updatedAt": "2026-12-28T13:37:15.887Z",
   "item": {
-    "postId": "7208265745906784144",
-    "url": "https://motusnova.blogspot.com/2026/11/41-ai.html",
-    "title": "엔비디아 4.1% 하락…증권가가 짚은 AI 투자 쟁점",
+    "postId": "7058260686444730115",
+    "url": "https://motusnova.blogspot.com/2026/11/11-16-3-25-tsmc-63.html",
+    "title": "11월 16일 뉴욕증시 마감, 3대 지수 하락·나스닥 2.5% 하락…TSMC 6.3% 급락",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:fcd429b756ab0a49da0cc7c1a22ae92c37b561a93725e3abf36bda7a4e6584de",
-    "proposedSha256": "sha256:10976481074df4c39e148ac8b0f039219fb2c69023cd43cf4f780efe314a0a8b",
-    "plannedAt": "2026-12-28T13:06:16.061Z",
-    "plannedAttemptId": "52301126268/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 2204,
+    "originalSha256": "sha256:ec1efcab591b95e1b840a2328006fc45a64096a0127216446cb627cc21f66d70",
+    "proposedSha256": "sha256:4c36be54e3b016f2e1bdc447df35d65ddade86dd6e9599c608215bed8e752a12",
+    "plannedAt": "2026-12-28T13:37:15.885Z",
+    "plannedAttemptId": "52306392344/1",
+    "rawBefore": 12,
+    "mapped": 7,
+    "plain": 5,
+    "hangul": 1785,
     "images": 2
   }
 }

@@ -1,0 +1,112 @@
+{
+  "postId": "7058260686444730115",
+  "url": "https://motusnova.blogspot.com/2026/11/11-16-3-25-tsmc-63.html",
+  "plannedAt": "2026-12-28T13:37:15.885Z",
+  "attemptId": "52306392344/1",
+  "originalSha256": "sha256:ec1efcab591b95e1b840a2328006fc45a64096a0127216446cb627cc21f66d70",
+  "proposedSha256": "sha256:4c36be54e3b016f2e1bdc447df35d65ddade86dd6e9599c608215bed8e752a12",
+  "rawBefore": 12,
+  "rawAfter": 0,
+  "mapped": 7,
+  "plain": 5,
+  "hangul": 1785,
+  "images": 2,
+  "edits": [
+    {
+      "kind": "href",
+      "start": 43588,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1769038958&period2=1794958958&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EGSPC/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1769038958&amp;period2=1794958958&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    },
+    {
+      "kind": "href",
+      "start": 43928,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1769038958&period2=1794958958&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EIXIC/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1769038958&amp;period2=1794958958&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EIXIC/history/"
+    },
+    {
+      "kind": "href",
+      "start": 44268,
+      "from": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-03-28",
+      "to": "https://fred.stlouisfed.org/series/DJIA",
+      "before": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-03-28",
+      "after": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "kind": "href",
+      "start": 58449,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1769038958&period2=1794958958&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EGSPC/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1769038958&amp;period2=1794958958&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    },
+    {
+      "kind": "href",
+      "start": 58798,
+      "from": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1769038958&period2=1794958958&interval=1d",
+      "to": "https://finance.yahoo.com/quote/%5EIXIC/history/",
+      "before": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1769038958&amp;period2=1794958958&amp;interval=1d",
+      "after": "https://finance.yahoo.com/quote/%5EIXIC/history/"
+    },
+    {
+      "kind": "href",
+      "start": 59142,
+      "from": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2019-03-28",
+      "to": "https://fred.stlouisfed.org/series/DJIA",
+      "before": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&amp;cosd=2019-03-28",
+      "after": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "kind": "href",
+      "start": 59440,
+      "from": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "to": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "before": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026",
+      "after": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026"
+    },
+    {
+      "kind": "plain-li",
+      "start": 61071,
+      "from": "https://query1.finance.yahoo.com/v1/finance/trending/US?count=20",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v1/finance/trending/US?count=20\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 검색 상위 종목</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance 검색 상위 종목</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 61366,
+      "from": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NFLX,INTC,GDHG,RCAT,DIS,INFQ,JPM,ASTS,ACM,TSN,CGON,TSM,NVDA,SPCX,NU,NOK,CRWV,VALE,AMZN,AAPL&range=5d&interval=1d",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NFLX,INTC,GDHG,RCAT,DIS,INFQ,JPM,ASTS,ACM,TSN,CGON,TSM,NVDA,SPCX,NU,NOK,CRWV,VALE,AMZN,AAPL&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 종목 일별 종가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance 종목 일별 종가</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 61775,
+      "from": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=KDP&range=5d&interval=1d",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=KDP&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 종목 일별 종가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance 종목 일별 종가</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 62096,
+      "from": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&range=5d&interval=1d",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=NVDA,MSFT,GOOGL,AMZN,META,AVGO,AMD,TSM,ORCL,AAPL,TSLA&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance 미국 시가총액 상위 종목 일별 종가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance 미국 시가총액 상위 종목 일별 종가</li>"
+    },
+    {
+      "kind": "plain-li",
+      "start": 62478,
+      "from": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&range=5d&interval=1d",
+      "to": null,
+      "before": "<li style=\"margin:5px 0\"><a href=\"https://query1.finance.yahoo.com/v7/finance/spark?symbols=XLK,XLC,XLY,XLF,XLV,XLI,XLE,XLB,XLP,XLU,XLRE&amp;range=5d&amp;interval=1d\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#0759a6;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere\">Yahoo Finance SPDR 업종 ETF 일별 종가</a></li>",
+      "after": "<li data-source-plain=\"1\" style=\"margin:5px 0\">Yahoo Finance SPDR 업종 ETF 일별 종가</li>"
+    }
+  ]
+}
