@@ -66,6 +66,8 @@ export interface USMarketDailyViewModel extends DailyMasterBase {
   checkpoints:NewsletterWatchItem[];
   /** Facts computed from verified closes and separately rendered rule-based analysis. */
   narrative?:{facts:string[];analysis:string[]};
+  /** BLS jobs-report headline on the release day (operations/bls-employment.ts, MO-55). */
+  employmentNotice?:string;
 }
 export interface KoreaMarketDailyViewModel extends DailyMasterBase {
   marketResearch?:{publisher:string;headline:string;url:string;publishedAt:string;kind:'FINANCIAL_MEDIA'|'BROKER_RESEARCH';evidence?:string[]}[];
