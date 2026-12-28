@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T11:02:18.507Z",
+  "updatedAt": "2026-12-28T11:33:19.492Z",
   "item": {
-    "postId": "333479123807087408",
-    "url": "https://motusnova.blogspot.com/2026/11/11-18-199-506744-1-27.html",
-    "title": "11월 18일 코스피 마감, 1.99% 올라 5,067.44…검색 1위 삼성전자 2.7% 상승",
+    "postId": "2139366550341554860",
+    "url": "https://motusnova.blogspot.com/2026/11/copilot.html",
+    "title": "마이크로소프트가 공개한 Copilot 신규 기능, 엔비디아 움직임까지 읽기",
     "labels": [
-      "국내증시"
+      "AI 인텔리전스"
     ],
-    "originalSha256": "sha256:6397d861833648166c7672327108fcb45500b99f307e3499854fc97eefdbd78a",
-    "proposedSha256": "sha256:e3bb8a25cac7fe9b2a24caca08f04665504c3aecaca3adf9082acab52bfac724",
-    "plannedAt": "2026-12-28T11:02:18.505Z",
-    "plannedAttemptId": "52281197429/1",
-    "rawBefore": 14,
-    "mapped": 2,
-    "plain": 12,
-    "hangul": 1860,
+    "originalSha256": "sha256:c102410b04b821def8c69771f7ca4b04a56c6590b258984989608d5ababf3b1d",
+    "proposedSha256": "sha256:d01171c51442022e006201f47f17ddcbe8287866a3d75f2df06e2e713efd367f",
+    "plannedAt": "2026-12-28T11:33:19.491Z",
+    "plannedAttemptId": "52286229176/1",
+    "rawBefore": 1,
+    "mapped": 0,
+    "plain": 1,
+    "hangul": 1960,
     "images": 1
   }
 }
