@@ -6,7 +6,11 @@ export interface VerifiedAIEventInput {topicId:string;publisher:string;title:str
 export interface KoreanAIEvent {topicId:string;publisher:string;company:string;topic:string;headline:string;facts:string[];interpretation:string;watch:string;link:string;publishedAt:string;evidenceBound?:boolean;announced?:{sources:string[]}}
 export interface AIEditorialDecision {ordered:KoreanAIEvent[];title:string;lead:string;depthByTopic:Record<string,number>;searchEffects:Array<'TITLE'|'LEAD'|'ORDERING'|'DEPTH'>}
 
+// The fixed sentences below were written for these publishers' posts. Other channels (resellers, gateways, vendors) use
+// the same words about someone else's model or region, so their items go to the evidence-bound path only.
+const TEMPLATE_PUBLISHERS=new Set(['OpenAI','Google AI','Google DeepMind','NVIDIA','Microsoft','Anthropic','Amazon AWS','Meta']);
 export function synthesizeKoreanAIEvent(input:VerifiedAIEventInput):KoreanAIEvent|null {
+  if(!TEMPLATE_PUBLISHERS.has(input.publisher))return null;
   const company=koreanCompany(input.publisher),source=`${input.title} ${input.pageEvidence}`,lower=source.toLowerCase(),facts:string[]=[];
   let topic:string|null=null;
   if(/cities?/.test(lower)&&/public services/.test(lower)&&/partners?/.test(lower)){topic='도시 운영에 적용되는 AI 에이전트';facts.push(`${company}는 공식 발표에서 유럽 지역의 소프트웨어·인프라·통합 파트너들이 도시 운영과 공공서비스 개선을 위한 AI 에이전트 응용 프로그램을 구축하고 있다고 밝혔다.`)}
@@ -46,7 +50,7 @@ export function twoItemTitle(major:{company:string;topic:string;headline:string}
   return title.length>60||latin>korean*1.2?null:title;
 }
 function productName(value:string,pattern:RegExp,fallback:string){return value.match(pattern)?.[0]?.replace(/\s+/g,' ').trim()??fallback}
-function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스',Samsung:'삼성전자'} as Record<string,string>)[value]??value}
+function koreanCompany(value:string):string {return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스'} as Record<string,string>)[value]??value}
 
 
 // The headline follows what kind of event it is, so a launch, a partnership and an infrastructure deal do not all read the same.
@@ -79,7 +83,7 @@ export function aiLeadSubject(event:{company:string;topic:string}):string {
 }
 // 2026-12-22 AI title "오픈AI가 공개한 OpenAI Voyager, …": a product whose official name starts with the publisher's own brand
 // already says who made it, so '<회사>가 공개한' repeats the company. The name is kept as written; only the subject is dropped.
-const BRANDS:Record<string,RegExp>={'오픈AI':/^OpenAI\s/,'구글':/^Google\s/,'구글 딥마인드':/^(?:Google DeepMind|Google|DeepMind)\s/,'엔비디아':/^NVIDIA\s/i,'마이크로소프트':/^Microsoft\s/,'앤트로픽':/^Anthropic\s/,'아마존웹서비스(AWS)':/^(?:AWS|Amazon)\s/,'메타':/^Meta\s/};
+const BRANDS:Record<string,RegExp>={'오픈AI':/^OpenAI\s/,'구글':/^Google\s/,'구글 딥마인드':/^(?:Google DeepMind|Google|DeepMind)\s/,'엔비디아':/^NVIDIA\s/i,'마이크로소프트':/^Microsoft\s/,'앤트로픽':/^Anthropic\s/,'아마존웹서비스(AWS)':/^(?:AWS|Amazon)\s/,'메타':/^Meta\s/,'미스트랄':/^Mistral\s/,'클라우드플레어':/^Cloudflare\s/,'세일즈포스':/^Salesforce\s/};
 export function selfBranded(event:{company:string;topic:string}):boolean {return Boolean(BRANDS[event.company]?.test(event.topic))}
 /** '<topic> 공개, <tail>' for a self-branded name, unless dropping the Korean subject leaves the title Latin-heavy (the
  *  publication gate rejects Latin > 1.5 x Hangul; 1.2 keeps a margin, as twoItemTitle does). */

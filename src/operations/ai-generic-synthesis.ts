@@ -64,7 +64,7 @@ const COMPANIES:Array<[RegExp,string]>=[
   [/\bMeta\b/,'메타'],[/\bOpenAI\b/,'오픈AI'],[/\bAnthropic\b/,'앤트로픽'],[/\bApple\b/,'애플'],[/\bOracle\b/,'오라클'],[/\bIBM\b/,'IBM'],[/\bIntel\b/,'인텔'],[/\bAMD\b/,'AMD'],
   [/\bQualcomm\b/,'퀄컴'],[/\bSamsung\b/,'삼성'],[/\bSK hynix\b/i,'SK하이닉스'],[/\bTSMC\b/,'TSMC'],[/\bDell\b/,'델'],[/\bHPE\b|Hewlett Packard Enterprise/,'HPE'],[/\bCisco\b/,'시스코'],
   [/\bSalesforce\b/,'세일즈포스'],[/\bSAP\b/,'SAP'],[/\bServiceNow\b/,'서비스나우'],[/\bAdobe\b/,'어도비'],[/\bVolkswagen\b/,'폭스바겐'],[/\bToyota\b/,'도요타'],[/\bSiemens\b/,'지멘스'],
-  [/\bMercedes-Benz\b/,'메르세데스-벤츠'],[/\bBMW\b/,'BMW'],[/\bAccenture\b/,'액센츄어'],[/\bDeloitte\b/,'딜로이트'],[/\bHugging Face\b/,'허깅페이스'],[/\bMistral\b/,'미스트랄'],[/\bxAI\b/,'xAI'],
+  [/\bMercedes-Benz\b/,'메르세데스-벤츠'],[/\bBMW\b/,'BMW'],[/\bAccenture\b/,'액센츄어'],[/\bDeloitte\b/,'딜로이트'],[/\bHugging Face\b/,'허깅페이스'],[/\bMistral\b/,'미스트랄'],[/\bCloudflare\b/,'클라우드플레어'],[/\bxAI\b/,'xAI'],
   [/\bDatabricks\b/,'데이터브릭스'],[/\bSnowflake\b/,'스노우플레이크'],[/\bCoreWeave\b/,'코어위브'],[/\bFoxconn\b/,'폭스콘'],[/\bArm\b/,'Arm'],[/\bBroadcom\b/,'브로드컴'],[/\bMicron\b/,'마이크론'],
   [/\bSupermicro\b/,'슈퍼마이크로'],[/\bLenovo\b/,'레노버'],[/\bNokia\b/,'노키아'],[/\bEricsson\b/,'에릭슨'],[/\bHyundai\b/,'현대자동차'],[/\bSoftBank\b/,'소프트뱅크'],[/\bLG\b/,'LG'],[/\bNaver\b/,'네이버'],
   [/\bKakao\b/,'카카오'],[/\bTesla\b/,'테슬라'],[/\bUber\b/,'우버'],[/\bNetflix\b/,'넷플릭스'],[/\bPfizer\b/,'화이자'],[/\bNovartis\b/,'노바티스'],[/\bMayo Clinic\b/,'메이요 클리닉'],[/\bWalmart\b/,'월마트'],
@@ -80,7 +80,7 @@ const PLACES:Array<[RegExp,string]>=[
   [/\bSoutheast Asia\b/,'동남아시아'],[/\bEurope(?:an Union)?\b|\bEU\b/,'유럽'],[/\bMiddle East\b/,'중동'],[/\bAfrica\b/,'아프리카'],[/\bLatin America\b/,'중남미'],
 ];
 
-const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku|Fable|Mythos)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|OpenAI Voyager|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Connect(?: Customer)?|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
+const PRODUCT=/\b(?:Vera Rubin|Vera(?: CPU)?(?= )|(?:Google )?Antigravity|Blackwell(?: Ultra)?|Rubin|DGX(?: [A-Z0-9]+)?|NIM|Omniverse|Cosmos|Isaac|Jetson(?: [A-Z][a-z]+)?|CUDA|Gemini(?: (?:Enterprise|Pro|Flash|Ultra|Nano|Omni|\d[\w.]*))*|Gemma(?: \d[\w.]*)?|Veo(?: \d[\w.]*)?|Imagen(?: \d[\w.]*)?|NotebookLM|Microsoft 365 Copilot|GitHub Copilot|Copilot(?: Studio)?|Azure AI Foundry|Microsoft Foundry|Azure|Claude(?: (?:Opus|Sonnet|Haiku|Fable|Mythos)(?: \d[\w.]*)?| Code)?|ChatGPT(?: (?:Enterprise|Edu|Pro|Atlas))?|GPT-\d[\w.]*|OpenAI Voyager|Le Chat|Agentforce(?: \d[\w.]*)?|Workers AI|Codex|Sora(?: \d)?|Llama(?: \d[\w.]*)?|Meta AI|Amazon Connect(?: Customer)?|Amazon Bedrock(?: AgentCore)?|Bedrock(?: AgentCore)?|SageMaker(?: AI)?|Amazon Nova(?: [A-Z][a-z]+)?|Amazon Q|Trainium\d?|Inferentia\d?|Kiro|SynthID(?: Detector)?)\b/;
 
 const COUNT_NOUNS:Array<[RegExp,string,string]>=[
   [/GPUs?/i,'GPU','개'],[/chips?/i,'칩','개'],[/countries/i,'국가','개국'],[/languages/i,'언어','개'],[/customers/i,'고객','곳'],[/users/i,'이용자','명'],[/developers/i,'개발자','명'],
@@ -209,7 +209,7 @@ export function productTitleFallback(input:{title:string;publisher:string;link:s
 
 const PRODUCT_OWNER:Array<[RegExp,string]>=[
   [/^(?:Azure|Microsoft|GitHub Copilot|Copilot)/,'마이크로소프트'],[/^(?:Google |Gemini|Gemma|Veo|Imagen|NotebookLM|Antigravity)/,'구글'],
-  [/^Claude/,'앤트로픽'],[/^(?:ChatGPT|GPT-|Codex|Sora)/,'오픈AI'],[/^(?:Llama|Meta AI)/,'메타'],
+  [/^Claude/,'앤트로픽'],[/^(?:ChatGPT|GPT-|Codex|Sora)/,'오픈AI'],[/^(?:Llama|Meta AI)/,'메타'],[/^Le Chat/,'미스트랄'],[/^Agentforce/,'세일즈포스'],[/^Workers AI/,'클라우드플레어'],
   [/^(?:Amazon|Bedrock|SageMaker|Trainium|Inferentia|Kiro)/,'아마존웹서비스(AWS)'],[/^(?:Vera|Blackwell|Rubin|DGX|NIM|Omniverse|Cosmos|Isaac|Jetson|CUDA)/,'엔비디아'],
 ];
 function productOwner(product:string):string|null {return PRODUCT_OWNER.find(([pattern])=>pattern.test(product))?.[1]??null}
@@ -352,14 +352,14 @@ function findAll(text:string,table:Array<[RegExp,string]>,exclude:string[]=[]):s
 }
 
 export function companyKorean(publisher:string):string {
-  return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스',Samsung:'삼성전자'} as Record<string,string>)[publisher]??publisher;
+  return ({OpenAI:'오픈AI','Google AI':'구글','Google DeepMind':'구글 딥마인드',NVIDIA:'엔비디아',Microsoft:'마이크로소프트',Anthropic:'앤트로픽','Amazon AWS':'아마존웹서비스(AWS)',Meta:'메타','Mistral AI':'미스트랄',Cloudflare:'클라우드플레어',Salesforce:'세일즈포스'} as Record<string,string>)[publisher]??publisher;
 }
 
 /** The channel is named from the article URL itself, since one feed can carry posts from several of the publisher's sites. */
 export function channelLabel(link:string,sourceId:string):string {
   let host='',path='';try{const url=new URL(link);host=url.hostname.toLowerCase();path=url.pathname}catch{}
   if(host==='aws.amazon.com')return path.startsWith('/about-aws/whats-new/')?'What’s New 공지':'블로그';
-  if(/^(?:news\.microsoft\.com|nvidianews\.nvidia\.com|about\.fb\.com|news\.samsung\.com|www\.salesforce\.com|salesforce\.com|mistral\.ai)$/.test(host))return host.endsWith('mistral.ai')?'뉴스 페이지':host.includes('salesforce.com')&&!path.startsWith('/news')?'블로그':'뉴스룸';
+  if(/^(?:news\.microsoft\.com|nvidianews\.nvidia\.com|about\.fb\.com|(?:www\.|investor\.)?salesforce\.com|(?:www\.)?mistral\.ai)$/.test(host))return host.endsWith('mistral.ai')?'뉴스 페이지':host.endsWith('salesforce.com')&&!/(?:^|\/)news\//.test(path)?'블로그':'뉴스룸';
   if(host.endsWith('anthropic.com'))return '뉴스 페이지';
   if(host)return '블로그';
   return ({'aws-whats-new':'What’s New 공지','nvidia-newsroom':'뉴스룸','microsoft-source':'뉴스룸',meta:'뉴스룸',anthropic:'뉴스 페이지'} as Record<string,string>)[sourceId]??'블로그';
