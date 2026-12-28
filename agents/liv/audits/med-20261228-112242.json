@@ -1,0 +1,106 @@
+{
+ "agent": "MED",
+ "version": "1.0",
+ "started": "2026-12-28T11:22:42.825067+09:00",
+ "plan_only": false,
+ "observe": {
+  "youtube": {
+   "gaps": [
+    [
+     "briefing",
+     "12/28 21:00",
+     "2026-12-28T12:00:00+00:00"
+    ]
+   ],
+   "ready": 2
+  },
+  "buffer": {
+   "scheduled": 20,
+   "error": null
+  },
+  "site": {
+   "/articles/": {
+    "status": 200,
+    "bytes": 13652
+   },
+   "/articles/all/": {
+    "status": 200,
+    "bytes": 8835,
+    "parse_fail": true
+   },
+   "/challenge/": {
+    "status": 200,
+    "bytes": 10551
+   }
+  },
+  "fb_story": "페북 스토리 이번 주 0/8, 오늘 0/2, 마지막 후 15.3시간, 후보 39, 페북 예약 10/10 → 예약 칸 꽉 참(이때는 바로 올리기도 거절됨, 12/26 13:31 기록)",
+  "reels_scheduled_days": [
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02"
+  ]
+ },
+ "candidates": [
+  {
+   "pri": 2,
+   "task": "site_parse_fail",
+   "why": "AI 글모음 수집 시각·출처 줄을 못 읽음(화면 문구 변경 또는 고장)",
+   "auto": false
+  },
+  {
+   "pri": 4,
+   "task": "yt_briefing_short",
+   "why": "브리핑 채널 12/28 21:00 빈 칸(36시간 안) → AI 브리핑 쇼츠 제작(신선도 검사 포함)",
+   "auto": true,
+   "slot": "12/28 21:00"
+  }
+ ],
+ "pick": {
+  "pri": 4,
+  "task": "yt_briefing_short",
+  "why": "브리핑 채널 12/28 21:00 빈 칸(36시간 안) → AI 브리핑 쇼츠 제작(신선도 검사 포함)",
+  "auto": true,
+  "slot": "12/28 21:00"
+ },
+ "steps": [
+  {
+   "yt_gaps": 1,
+   "yt_ready": 2,
+   "buffer_scheduled": 20,
+   "site": {
+    "/articles/": 200,
+    "/articles/all/": 200,
+    "/challenge/": 200
+   },
+   "name": "관측",
+   "at": "11:23:32"
+  },
+  {
+   "pick": {
+    "pri": 4,
+    "task": "yt_briefing_short",
+    "why": "브리핑 채널 12/28 21:00 빈 칸(36시간 안) → AI 브리핑 쇼츠 제작(신선도 검사 포함)",
+    "auto": true,
+    "slot": "12/28 21:00"
+   },
+   "manual_flags": [
+    "AI 글모음 수집 시각·출처 줄을 못 읽음(화면 문구 변경 또는 고장)"
+   ],
+   "name": "고르기",
+   "at": "11:23:34"
+  },
+  {
+   "child": "auto_run.py",
+   "verdict": "FAIL",
+   "log": "runs/20261228-112334.json",
+   "name": "실행",
+   "at": "11:24:31"
+  }
+ ],
+ "verdict": "FAIL",
+ "why": "auto_run FAIL",
+ "ended": "2026-12-28T11:24:31.629779+09:00"
+}

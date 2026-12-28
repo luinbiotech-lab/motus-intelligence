@@ -1,0 +1,56 @@
+{
+ "agent": "MED",
+ "task": "정보 쇼츠 1편 무인 제작·예약",
+ "started": "2026-12-28T11:23:34.767062+09:00",
+ "dry": false,
+ "steps": [
+  {
+   "briefing_gaps": [
+    "12/28 21:00",
+    "01/01 08:30",
+    "01/03 08:30",
+    "01/03 21:00",
+    "01/04 08:30",
+    "01/04 21:00",
+    "01/05 08:30",
+    "01/05 21:00",
+    "01/06 08:30",
+    "01/06 21:00",
+    "01/07 08:30",
+    "01/07 21:00"
+   ],
+   "queued": 2,
+   "name": "빈 칸",
+   "at": "11:24:21"
+  },
+  {
+   "date": "2026-12-28",
+   "ref": "origin/claude/project-thread-e2f9sh",
+   "name": "주제",
+   "at": "11:24:24"
+  },
+  {
+   "lines": 5,
+   "title": "새해 AI, 이렇게 달라진다 ② 법·규제 달력 #Shorts",
+   "name": "원고",
+   "at": "11:24:25"
+  },
+  {
+   "tool": "hyperframes",
+   "ok": false,
+   "err": "/mnt/project-files/luin-media/blog-shorts/tool/hf/make.sh: line 15: /tmp/claude-0/ttsvenv/bin/python: No such file or directory\n",
+   "name": "제작",
+   "at": "11:24:30"
+  },
+  {
+   "tool": "fallback(자가 복구)",
+   "ok": false,
+   "err": "/mnt/project-files/luin-media/idioms/template/fallback/make.sh: line 5: /tmp/claude-0/ttsvenv/bin/python: No such file or directory\n",
+   "name": "제작",
+   "at": "11:24:31"
+  }
+ ],
+ "verdict": "FAIL",
+ "topic": "AI 브리핑 2026-12-28",
+ "ended": "2026-12-28T11:24:31.371184+09:00"
+}
