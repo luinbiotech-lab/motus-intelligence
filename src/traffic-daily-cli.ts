@@ -130,7 +130,7 @@ try{
   // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
   // whether Google recrawled each one after its republish time. Up to 30, with their own 3-minute budget.
   const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();let sitemapState='PASS';
-  // 2026-12-28 root-cause check (루치오 "원인을 규명해서 해결"): every URL indexed so far was last crawled by 11/02, and the
+  // 2026-12-28 root-cause check (루치오 "원인을 규명해서 해결"): the first indexed posts were first crawled on 11/01-11/03, and the
   // October posts have not been inspected since mid-November, so whether they are still indexed is unknown.
   const EARLY_PATH=/\/2026\/10\/[^/]+\.html$/,earlyPosts:string[]=[];
   try{const get=async(u:string)=>{const r=await fetch(u,{signal:timeout(20000)});if(!r.ok)throw new Error(`SITEMAP_HTTP_${r.status}`);return r.text()};
@@ -158,8 +158,8 @@ try{
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }catch(error){repInspections.push({url,source:'republished',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
-  // Kept apart from 'inspections' like the republished rows, with its own 2-minute budget.
-  const earlyInspections:Array<Record<string,unknown>>=[],earlyDeadline=Date.now()+2*60000;
+  // Kept apart from 'inspections' like the republished rows, with its own 3-minute budget.
+  const earlyInspections:Array<Record<string,unknown>>=[],earlyDeadline=Date.now()+3*60000;
   for(const url of earlyPosts.filter(url=>!urls.includes(url)&&!republished.includes(url))){try{
     if(Date.now()>earlyDeadline){earlyInspections.push({url,source:'early',error:'SKIPPED_TIME_BUDGET'});continue}
     const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),earlyDeadline);
