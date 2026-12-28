@@ -234,8 +234,10 @@ export function koreaSentimentTitleCause(headline:string,change:number|null,prin
   const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감',move=down?'↓|하락|급락|약세':'↑|상승|급등|강세';
   const clause=printedPhrase.replace(/(?:투자\s?심리|투심|매수\s?심리).*$/,'').replace(/\s+/g,'');
   const text=headline.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
-  // '·中보복' shares the noun with the topic; it is dropped before the other-market check, and never printed.
-  const plain=text.replace(/·[^…·,]{1,8}(?= (?:우려|경계감|부담|공포|불안|악재|기대감|훈풍|호재|안도감)$)/,'');
+  // Only the known '·中보복' is dropped before the other-market check, and never printed. Review of 1f1a1453: dropping any
+  // '·…' part also dropped words that turn the cause around ('금리인하·부양책 지연 우려', '美관세·수출규제 완화 기대감').
+  const plain=text.replace(/·(?:中 ?|중국 ?)보복(?= (?:우려|경계감|부담|공포|불안|악재)$)/,'');
+  if(/지연|유예|연기|보류|무산|철회/.test(`${plain} ${printedPhrase}`))return null;
   if(KOREA_CAUSE_REJECT.test(plain))return null;
   for(const [topic,label] of KOREA_CAUSE_TOPICS){
     if(!clause.includes(label.replace(/\s+/g,'')))continue;

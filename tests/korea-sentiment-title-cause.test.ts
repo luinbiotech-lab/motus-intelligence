@@ -49,3 +49,14 @@ test('no cause when the headline or the phrase does not carry the evidence', () 
   assert.equal(koreaSentimentTitleCause(HEADLINE,-2.05,'반도체 수출통제 완화에도 투심 위축'),null);
   assert.equal(koreaSentimentTitleCause(HEADLINE,-2.05,'중동 확전 우려에 투심 위축'),null);
 });
+
+test('review of 1f1a1453: a coordinated part that turns the cause around is never dropped', () => {
+  for(const [headline,change,phrase] of [
+    ['코스피 2%↓…금리인하·부양책 지연 우려',-2.05,'미국 기준 금리 인하 지연 소식에 투심 위축'],
+    ['코스피 2%↓…금리 인하·부양책 후퇴 우려',-2.05,'금리 인하 기대 축소에 투심 위축'],
+    ['코스피 2%↓…금리 인하 우려',-2.05,'미국 기준 금리 인하 지연 소식에 투심 위축'],
+    ['코스피 2%↑…美관세·수출규제 완화 기대감',2.05,'미국 관세 협상 진전에 투심 개선'],
+    ['코스피 2%↑…美관세·규제 해소 기대감',2.05,'미국 관세 협상 진전에 투심 개선'],
+    ['코스피 2%↑…美관세 유예 기대감',2.05,'미국 관세 유예에 투심 개선'],
+  ] as Array<[string,number,string]>)assert.equal(koreaSentimentTitleCause(headline,change,phrase),null,headline);
+});
