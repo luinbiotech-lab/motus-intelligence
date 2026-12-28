@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {providerDomain} from '../production/verification-artifact.js';
 import type {AIIntelligenceDailyViewModel,DailyMasterRenderResult,KoreaMarketDailyViewModel,USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {attachChartImages,heroMoves,prepareHeroImage} from '../publishers/hero-card.js';
 import {parseRelatedFeed,pickRelatedPosts,RELATED_FEED_URL,type RelatedPost} from '../publishers/related-posts.js';
@@ -178,7 +179,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Diagnostics (Clark M10 12/24, #196): the page-date choice and the first date candidates of every fetched page; logged, never gated on.
    const pageDateLog:Array<Record<string,unknown>>=[];let snapshotTaken=false;
    for(const [index,{source,item}] of order.entries()){
-    if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>event.publisher)).size>=2)break;
+    if(index>=AI_MAX_PAGE_FETCHES&&new Set(events.map(event=>providerDomain(event.link))).size>=2)break;
     const pageId='ai:page:'+(index+1);let title=item.title,publishedAt=item.publishedAt,evidence='',basis:AIEvidenceBasis|null=null,fallbackReason:'PAGE_BLOCKED'|'PAGE_TEXT_INSUFFICIENT'='PAGE_BLOCKED';
     try{const html=await this.text(item.link,'AI_INTELLIGENCE',pageId,at,audit,source.domains),pageDateDetail=pagePublishedDateDetail(html),pageDate=pageDateDetail?.iso??null,entry=[...audit].reverse().find(value=>value.sourceId===pageId);
      if(!title)title=pageTitle(html);
