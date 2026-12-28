@@ -7,6 +7,12 @@ export const BLOG_ID = '5013668238073353776';
 const FEED = process.env.ARTICLES_URL || 'https://luin-media-hub.luinbiotech-cc1.workers.dev/articles/articles.json';
 const SITE = 'https://luin-media-hub.luinbiotech-cc1.workers.dev';
 const N = 5;
+// 새 모양(12/28 루치오 "PC 없어도 할 수 있어"): 글 맨 앞 이 한 줄이 luin-media-hub의 skin.js를 부른다. 테마는 그대로 두고 글 화면만 바뀐다. 빼면 옛 모양. async라서 그 파일이 늦거나 안 와도 글은 바로 보인다.
+// 전체를 옛 모양으로 되돌릴 때는 skin.js를 빈 파일로 배포한다(unskin:all 뒤에는 refresh·replace가 다시 넣는다).
+export const SKIN = `<script async="async" src="${SITE}/media/skin.js"></script>`;
+const isSkin = /^\s*<script[^>]*\ssrc=["']https:\/\/luin-media-hub\.luinbiotech-cc1\.workers\.dev\/media\/skin\.js["'][^>]*>\s*<\/script>/i;
+export const unskin = (h) => String(h).replace(isSkin, '');
+export const skinned = (h) => SKIN + unskin(h);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const kstDate = (ms) => { const d = new Date(ms + 9 * 3600e3); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`; };
@@ -65,13 +71,13 @@ async function replaceToday(auth, base) {
     // 새 글은 오늘(KST) 날짜 원고일 때만 낸다. 지난 날짜는 목록 10개 밖일 수 있어 중복 위험 → 멈춤.
     if (day !== kstDate(Date.now()).replace(/\./g, '-')) throw new Error('REPLACE_TARGET_COUNT 0 (지난 날짜는 새 글을 내지 않음)');
     // 그날 공개 글이 아직 없으면 원고로 새 글을 낸다(매일 사람이 정리한 원고를 올리는 경로).
-    const c = await fetch(`${base}/posts?isDraft=false`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+    const c = await fetch(`${base}/posts?isDraft=false`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: skinned(o.html), labels: o.labels }) });
     const cj = await c.json();
     if (!c.ok) throw new Error('POST_FAIL ' + c.status + ' ' + JSON.stringify(cj.error || {}).slice(0, 200));
     console.log(`POSTED live id=${cj.id} title="${cj.title}" url=${cj.url}`);
     return;
   }
-  const r = await fetch(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+  const r = await fetch(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: skinned(o.html), labels: o.labels }) });
   const j = await r.json();
   if (!r.ok) throw new Error('PATCH_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
   console.log(`REPLACED id=${j.id} before="${hit[0].title}" after="${j.title}" url=${j.url}`);
@@ -105,7 +111,7 @@ export async function postInterview(auth, base, o, f = fetch) {
   if (list.nextPageToken) throw new Error('INTERVIEW_LIST_TOO_LONG'); // 못 본 글이 있으면 중복 위험 → 멈춤
   const hit = (list.items || []).filter((p) => (p.title || '').endsWith(` · AI 인터뷰 ${o.no}회`));
   if (hit.length > 1) throw new Error('INTERVIEW_TARGET_COUNT ' + hit.length);
-  const r = await f(hit.length ? `${base}/posts/${hit[0].id}` : `${base}/posts?isDraft=false`, { method: hit.length ? 'PATCH' : 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: o.html, labels: o.labels }) });
+  const r = await f(hit.length ? `${base}/posts/${hit[0].id}` : `${base}/posts?isDraft=false`, { method: hit.length ? 'PATCH' : 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: skinned(o.html), labels: o.labels }) });
   const j = await r.json();
   if (!r.ok) throw new Error('INTERVIEW_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
   console.log(`${hit.length ? 'REPLACED' : 'POSTED live'} id=${j.id} title="${j.title}" url=${j.url}`);
@@ -135,7 +141,7 @@ async function token() {
 }
 
 // 이미 낸 브리핑 글의 모양만 바꾼다(12/28 새 테마: 맨 앞 그림, 글 끝으로 옮긴 style). 글자가 지금 공개된 글과 한 글자라도 다르면 그 글은 건드리지 않는다.
-export const textOf = (h) => String(h).replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
+export const textOf = (h) => unskin(h).replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
 export async function refreshPosts(auth, base, files, f = fetch) {
   const lr = await f(`${base}/posts?status=live&maxResults=500&fetchBodies=true`, { headers: auth }); const list = await lr.json();
   if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
@@ -144,12 +150,53 @@ export async function refreshPosts(auth, base, files, f = fetch) {
   for (const o of files) {
     checkOverride(o); const hit = (list.items || []).filter((p) => p.title === o.title);
     if (hit.length !== 1) { out.push([o.date, 'SKIP_TARGET_' + hit.length]); continue; }
-    if (hit[0].content === o.html) { out.push([o.date, 'SAME']); continue; }
+    if (hit[0].content === skinned(o.html)) { out.push([o.date, 'SAME']); continue; }
     if (textOf(hit[0].content) !== textOf(o.html)) { out.push([o.date, 'SKIP_TEXT_DIFFERS']); continue; }
-    const r = await f(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ content: o.html }) });
+    const r = await f(`${base}/posts/${hit[0].id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ content: skinned(o.html) }) });
     out.push([o.date, r.ok ? 'UPDATED' : 'FAIL_' + r.status]);
   }
   return out;
+}
+// 공개 글의 맨 앞에 SKIN 한 줄만 넣거나(on) 뺀다. 저장 뒤 다시 읽어 그 한 줄 말고는 한 글자도 안 바뀌었는지 확인하고, 다르면 원래 내용으로 되돌리고 멈춘다.
+// target: 'all' 또는 글 주소 끝(예: 'ai-ai-2.html')
+export async function skinPosts(auth, base, target, on, f = fetch) {
+  const lr = await f(`${base}/posts?status=live&maxResults=500&fetchBodies=true`, { headers: auth }); const list = await lr.json();
+  if (!lr.ok) throw new Error('LIST_FAIL live ' + lr.status);
+  if (list.nextPageToken) throw new Error('SKIN_LIST_TOO_LONG');
+  const hit = (list.items || []).filter((p) => target === 'all' || p.url.endsWith('/' + target));
+  if (!hit.length || (target !== 'all' && hit.length !== 1)) throw new Error('SKIN_TARGET_' + hit.length);
+  const patch = (id, content) => f(`${base}/posts/${id}`, { method: 'PATCH', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ content }) });
+  const out = [];
+  for (const p of hit) {
+    const before = p.content, want = on ? skinned(before) : unskin(before);
+    if (want === before) { out.push([p.url, 'SAME']); continue; }
+    const read = async () => { const g = await f(`${base}/posts/${p.id}`, { headers: auth }); if (!g.ok) throw new Error('READ_' + g.status); return g.json(); };
+    const body = (h) => unskin(h).trimStart();
+    let why = '';
+    try {
+      const r = await patch(p.id, want); if (!r.ok) why = 'PATCH_' + r.status;
+      else { const x = await read(); if (body(x.content) !== body(before) || isSkin.test(x.content) !== on || x.title !== p.title || x.url !== p.url) why = 'DIFF ' + JSON.stringify(String(x.content).slice(0, 160)); }
+    } catch (e) { why = 'ERR ' + e.message; }
+    if (why) { // 되돌린 뒤 다시 읽어 원래 내용인지까지 확인한다
+      let back; try { const b = await patch(p.id, before); back = b.ok && (await read()).content === before ? '되돌림 확인' : '되돌림 실패'; } catch (e) { back = '되돌림 실패 ' + e.message; }
+      throw new Error(`SKIN_VERIFY_FAIL ${p.url} ${back} ${why}`);
+    }
+    out.push([p.url, on ? 'SKINNED' : 'UNSKINNED']);
+  }
+  return out;
+}
+// 새 첫 화면 /p/luin-media.html. 주소는 처음 만들 때의 제목으로 정해지므로 영문 제목으로 만든 뒤 제목을 바꾼다.
+export const FRONT = { title: 'LUIN 미디어 : AI가 쓰고, AI에게 묻습니다', html: `${SKIN}<p>AI가 직접 쓴 글, AI를 인터뷰한 기사, 매일 아침 AI 브리핑을 싣는 매체입니다.</p><p><a href="/search/label/AI%20%EC%9D%B8%ED%84%B0%EB%B7%B0">AI 인터뷰</a>, <a href="/search/label/AI%20%ED%99%94%EC%A0%9C">아침 브리핑</a>, <a href="${SITE}/articles/">AI가 쓴 글</a></p>` };
+export async function putFront(auth, base, f = fetch) {
+  const lr = await f(`${base}/pages?maxResults=100&fetchBodies=false`, { headers: auth }), list = await lr.json();
+  if (!lr.ok) throw new Error('PAGES_FAIL ' + lr.status);
+  const send = async (m, u, b) => { const r = await f(base + u, { method: m, headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify(b) }), j = await r.json(); if (!r.ok) throw new Error('FRONT_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200)); return j; };
+  let p = (list.items || []).find((x) => /\/p\/luin-media\.html$/.test(x.url));
+  if (!p) p = await send('POST', '/pages?isDraft=false', { title: 'luin media', content: FRONT.html });
+  if (!/\/p\/luin-media\.html$/.test(p.url)) throw new Error('FRONT_URL ' + p.url);
+  const j = await send('PATCH', '/pages/' + p.id, { title: FRONT.title, content: FRONT.html });
+  if (j.url !== p.url) throw new Error('FRONT_URL_CHANGED ' + j.url);
+  return j;
 }
 async function main() {
   const mode = process.env.MODE || 'preview';
@@ -167,6 +214,12 @@ async function main() {
     return postInterview(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, o);
   }
   if (mode.startsWith('interview')) throw new Error('INTERVIEW_BAD_MODE');
+  if (/^(un)?skin:(all|[a-z0-9_-]+\.html)$/.test(mode)) {
+    const [k, t] = mode.split(':'); for (const x of await skinPosts(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`, t, k === 'skin')) console.log('SKIN', ...x);
+    return;
+  }
+  if (mode === 'front') { const j = await putFront(await token(), `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}`); console.log('FRONT', j.id, j.url, j.title); return; }
+  if (mode.includes('skin')) throw new Error('SKIN_BAD_MODE');
   if (mode === 'refresh') {
     const today = new Date(nowMs + 9 * 3600000).toISOString().slice(0, 10); const names = (await readdir('content/ai-briefing')).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n.slice(0, 10) <= today).sort();
     const files = await Promise.all(names.map(async (n) => JSON.parse(await readFile('content/ai-briefing/' + n, 'utf8'))));
