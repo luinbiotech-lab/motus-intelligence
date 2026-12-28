@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T12:04:22.992Z",
+  "updatedAt": "2026-12-28T12:35:24.601Z",
   "item": {
-    "postId": "2129532309641873143",
-    "url": "https://motusnova.blogspot.com/2026/11/11-17-3-16-tsmc-37.html",
-    "title": "11월 17일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…TSMC 3.7% 하락",
+    "postId": "153943772032324043",
+    "url": "https://motusnova.blogspot.com/2026/11/11-17-259-496848-1-30.html",
+    "title": "11월 17일 코스피 마감, 2.59% 급락 4,968.48…검색 1위 삼성전자 3.0% 하락",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:c3c056037da2eb9e902d0d48a3b91f8fac90cbfc831d7b4c20997a74b91c912b",
-    "proposedSha256": "sha256:0d75e71e62fcb98c94ea35454954d7f69122bcf3170f90e1b745eaf420fcdc45",
-    "plannedAt": "2026-12-28T12:04:22.989Z",
-    "plannedAttemptId": "52291009787/1",
-    "rawBefore": 11,
-    "mapped": 7,
-    "plain": 4,
-    "hangul": 1776,
+    "originalSha256": "sha256:5e73c18cbd2267754177a699a4f518695e05ceff0235bd0d22ef93402ae03608",
+    "proposedSha256": "sha256:085865bd4f67762513a3ef2c0bf0f07bac0dfa4203d56ba0f3e985cb9bed64c5",
+    "plannedAt": "2026-12-28T12:35:24.600Z",
+    "plannedAttemptId": "52296093209/1",
+    "rawBefore": 14,
+    "mapped": 2,
+    "plain": 12,
+    "hangul": 1630,
     "images": 2
   }
 }
