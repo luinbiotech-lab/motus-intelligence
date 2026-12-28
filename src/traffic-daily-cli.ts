@@ -130,13 +130,16 @@ try{
   // 2026-12-25: posts the MOTUS room republishes after #315 (sitemap lastmod after FIX_AT) are inspected too, so we see
   // whether Google recrawled each one after its republish time. Up to 30, with their own 3-minute budget.
   const FIX_AT='2026-12-24T07:14:00Z';const lastmodOf=new Map<string,string>();let sitemapState='PASS';
+  // 2026-12-28 root-cause check (루치오 "원인을 규명해서 해결"): every URL indexed so far was last crawled by 11/02, and the
+  // October posts have not been inspected since mid-November, so whether they are still indexed is unknown.
+  const EARLY_PATH=/\/2026\/10\/[^/]+\.html$/,earlyPosts:string[]=[];
   try{const get=async(u:string)=>{const r=await fetch(u,{signal:timeout(20000)});if(!r.ok)throw new Error(`SITEMAP_HTTP_${r.status}`);return r.text()};
     const root=await get(`${BLOG}/sitemap.xml`);
     // A Blogger root sitemap becomes an index of ?page=N children once the blog grows; read the children then.
     const pages=[...root.matchAll(/<sitemap>\s*<loc>\s*([^<\s]+)/g)].map(m=>(m[1]??'').replace(/&amp;/g,'&')).filter(u=>u.startsWith(BLOG)).slice(0,20);
     for(const xml of pages.length?(await Promise.allSettled(pages.map(get))).flatMap(r=>r.status==='fulfilled'?[r.value]:(sitemapState='SITEMAP_PAGE_FAILED',[])):[root])for(const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
       const loc=/<loc>\s*([^<\s]+)/.exec(m[1]??'')?.[1],lastmod=/<lastmod>\s*([^<\s]+)/.exec(m[1]??'')?.[1];
-      if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch(error){sitemapState=error instanceof Error?error.message.slice(0,80):'ERROR'}
+      if(loc&&EARLY_PATH.test(loc))earlyPosts.push(loc);if(loc&&lastmod&&Date.parse(lastmod)>Date.parse(FIX_AT))lastmodOf.set(loc,lastmod)}}catch(error){sitemapState=error instanceof Error?error.message.slice(0,80):'ERROR'}
   if(sitemapState!=='PASS')console.log(`::warning::republished tracking: sitemap ${sitemapState}`);
   // 'Republished' = updated on Blogger after FIX_AT (lastmod is the last update, so a later edit moves it forward; the field
   // below therefore means "Google crawled the current version"). Sample URLs are excluded first, then the 30 OLDEST updates
@@ -155,6 +158,16 @@ try{
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }catch(error){repInspections.push({url,source:'republished',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
+  // Kept apart from 'inspections' like the republished rows, with its own 2-minute budget.
+  const earlyInspections:Array<Record<string,unknown>>=[],earlyDeadline=Date.now()+2*60000;
+  for(const url of earlyPosts.filter(url=>!urls.includes(url)&&!republished.includes(url))){try{
+    if(Date.now()>earlyDeadline){earlyInspections.push({url,source:'early',error:'SKIPPED_TIME_BUDGET'});continue}
+    const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),earlyDeadline);
+    if(response instanceof Error){earlyInspections.push({url,source:'early',attempts,error:response.message.slice(0,160)});continue}
+    if(!response.ok){earlyInspections.push({url,source:'early',attempts,error:`HTTP ${response.status}: ${(await response.text()).slice(0,160)}`});continue}
+    const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
+    earlyInspections.push({url,source:'early',attempts,verdict:index.verdict,coverageState:index.coverageState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical});
+  }catch(error){earlyInspections.push({url,source:'early',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
   // Sample URLs updated after FIX_AT are reported from their sample inspection; only non-sample ones are inspected above.
   const republishedSet=new Set([...urls.filter(url=>lastmodOf.has(url)&&/\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url)),...republished]);
   const indexed=inspections.filter(item=>'verdict' in item&&item.verdict==='PASS').length;
@@ -190,7 +203,7 @@ try{
       return {sitemapState,updatedAfterFix:lastmodOf.size,count:rows.length,crawledAfterRepublish:rows.filter(row=>row.crawledAfterRepublish).length,indexed:rows.filter(row=>row.verdict==='PASS').length,rows}})()};
   console.log(`republished posts crawled after republish: ${recrawlSinceFix.republished.crawledAfterRepublish}/${recrawlSinceFix.republished.count}`);
   console.log(`recrawl since fix ${FIX_AT}: ${since.length}/${inspections.length}`);
-  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
+  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,earlyCohort:{month:'2026-10',inSitemap:earlyPosts.length,inspections:earlyInspections},carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
 }catch(error){result.indexStatus={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 4) Naver DataLab interest (relative, last 14 days) for each article's keywords.
