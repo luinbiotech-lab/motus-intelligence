@@ -3,7 +3,7 @@ import type {DailyCategory} from './daily-orchestrator.js';
 import {collectBrokerResearch,type BrokerAudit,type PdfTextReader} from './broker-briefs.js';
 import {collectAIBellwethers,collectKoreaIndexSessions,collectKoreaLargeCaps,collectKoreaSearchTop,collectUSAttention,moveWord,US_MEGACAPS,US_KOREAN_NAMES,NAVER_SEARCH_TOP,YAHOO_TRENDING,type AttentionAudit} from './market-attention.js';
 import {collectWireCloses,collectWireEvents} from './market-wire.js';
-import {KR_SHARP,koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedUSQuotes} from '../publishers/press-article.js';
+import {KR_SHARP,koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedKoreaSentimentQuote,printedUSQuotes} from '../publishers/press-article.js';
 import type {USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
@@ -147,7 +147,11 @@ export async function collectKoreaDeep(input:{sessionDate:string;operationDate:s
     const key=(text:string)=>text.replace(/[\s“”"'.]/g,'');
     const day=Number((input.sessionDate??'').slice(8,10));
     const report=printed?(wire?.reports??[]).find(item=>item.sentence&&key(item.sentence.replace(new RegExp(`(^|(?<!월)\\s)${day}일 `),'$1')).includes(key(printed).slice(0,30))):undefined;
-    const cause=koreaTitleCause([printed??'',report?.title??''],input.kospiChangePct,printed);
+    // Order #354 (12/28): the printed lead quote may be a sentiment phrase ('…수출통제 강화 발효 유력에 투심 위축') that never
+    // names the index; then the same report's own headline has to state the index move and the cause.
+    const mood=!printed&&input.sessionDate?printedKoreaSentimentQuote(composition.sections,input.sessionDate,input.kospiChangePct):null;
+    const moodReport=mood?(wire?.reports??[]).find(item=>item.url===mood.url):undefined;
+    const cause=koreaTitleCause([printed??'',report?.title??''],input.kospiChangePct,printed)??koreaSentimentTitleCause(moodReport?.title??'',input.kospiChangePct,mood?.body??null);
     return {composition,title:head&&composition.titleFocus?koreaTitle(sessionDatePrefix(input.sessionDate),head,cause,composition.titleFocus):null,sources,driver};
   }catch{return empty}
 }
@@ -216,6 +220,30 @@ export function koreaTitleCause(lines:string[],change:number|null,printedQuote:s
       if(size?!koreaPctFits(size,change):Math.abs(change)<1&&KR_SHARP.test(g.move!))continue;
       return `${label} ${g.noun}`;
     }
+  }
+  return null;
+}
+/**
+ * Order #354 (12/28, KOSPI -2.05%): all of Naver's top three '코스피 마감' posts gave the chip export-control cause in their
+ * opening; our title had none, because the quote the article prints first was a sentiment phrase without the index. On a
+ * 1%+ day the cause is taken when BOTH hold: the printed phrase names a known topic before '투심 위축', and that same
+ * report's headline has the shape '[…에 ]코스피 N%↓…<topic>[·other] <noun>' with the day's direction and a size that fits.
+ */
+export function koreaSentimentTitleCause(headline:string,change:number|null,printedPhrase:string|null):string|null {
+  if(change===null||Math.abs(change)<1||!printedPhrase||KOREA_CAUSE_REJECT.test(printedPhrase))return null;
+  const down=change<0,noun=down?'우려|경계감|부담|공포|불안|악재':'기대감|훈풍|호재|안도감',move=down?'↓|하락|급락|약세':'↑|상승|급등|강세';
+  const clause=printedPhrase.replace(/(?:투자\s?심리|투심|매수\s?심리).*$/,'').replace(/\s+/g,'');
+  const text=headline.replace(/^\s*\[[^\]]{1,10}\]\s*/,'').replace(/\s*\((?:종합|\d+보)[^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+  // '·中보복' shares the noun with the topic; it is dropped before the other-market check, and never printed.
+  const plain=text.replace(/·[^…·,]{1,8}(?= (?:우려|경계감|부담|공포|불안|악재|기대감|훈풍|호재|안도감)$)/,'');
+  if(KOREA_CAUSE_REJECT.test(plain))return null;
+  for(const [topic,label] of KOREA_CAUSE_TOPICS){
+    if(!clause.includes(label.replace(/\s+/g,'')))continue;
+    const g=plain.match(new RegExp(String.raw`^(?:[^…,]{1,20}에 )?코스피,? (?<pct>[\d.]+%(?:대)?) ?(?<move>${move})(?: 마감)?…(?:美 ?|미국의? )?(?:${topic})${KOREA_CAUSE_LINK} (?<noun>${noun})$`))?.groups;
+    if(!g||!koreaPctFits(g.pct!,change))continue;
+    // The printed phrase may name the same topic more fully ('반도체 수출통제' for the headline's '수출통제').
+    const full=KOREA_CAUSE_TOPICS.find(([,item])=>item.endsWith(label)&&clause.includes(item.replace(/\s+/g,'')))?.[1]??label;
+    return `${full} ${g.noun}`;
   }
   return null;
 }

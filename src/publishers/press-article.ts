@@ -135,6 +135,12 @@ export function printedKoreaCauseQuote(deepSections:ArticleDeepSection[],session
   // only the 1%+ lead placement (leadCause) keeps the size gate.
   return koreaCauseShape(same,change)?same:null;
 }
+/** The first printed quote when it is a same-direction sentiment phrase that leads a 1%+ day ('…에 투심 위축'), or null. */
+export function printedKoreaSentimentQuote(deepSections:ArticleDeepSection[],sessionDate:string,change:number|null):{body:string;url?:string}|null {
+  if(change===null)return null;
+  const lead=quote({deepSections,sessionDate,issueDate:sessionDate} as unknown as KoreaMarketDailyViewModel,change);
+  return lead&&sentimentPhrase(lead.body)&&leadCause(lead.body,change)?{body:lead.body,...(lead.url?{url:lead.url}:{})}:null;
+}
 function quote(view:KoreaMarketDailyViewModel,change:number|null):{publisher:string;body:string;url?:string}|null {
   const all=quotes(view),day=Number((view.sessionDate??view.issueDate).slice(8,10));
   return (change!==null?all.find(item=>leadCause(sameDayBody(item.body,day),change)):undefined)??all.find(item=>/다$/.test(item.body))??null;
@@ -444,7 +450,11 @@ export function koreaPressText(view:KoreaMarketDailyViewModel):{dek:string[];par
     const turned=reversed??(ki&&Math.abs(ki.close-num(kospi.level))<0.005?(up&&(ki.high-ki.close)/ki.close>=0.01?`${runWord||`${word} `}올랐지만 장중 ${f2(ki.high)}에서 ${ro(f2(ki.close))} 밀렸`:!up&&(ki.close-ki.low)/ki.close>=0.01?`${runWord||`${word} `}내렸지만 장중 ${f2(ki.low)}에서 ${ro(f2(ki.close))} 낙폭을 줄였`:null):null);
     const kqTurn=kqi&&kqi.prevChangePct!==null&&kqi.prevChangePct!==0&&kqi.changePct!==0&&Math.sign(kqi.changePct)!==Math.sign(kqi.prevChangePct)?`코스닥은 ${kqi.changePct<0?'하락':'상승'} 전환했다`:kosdaq&&kosdaq.change!==null&&(kosdaq.change>=0)!==up?`코스닥은 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'올랐다':'내렸다'}`:null;
     leadOpen=!!reversed;leadTurn=!!turned&&!reversed;
-    paragraphs.push(turned?`${who}코스피가 ${turned}${kqTurn?`고, ${kqTurn}`:'다'}.`:`${who}코스피가 ${word} ${up?'올라':'내려'} ${band}에서 장을 마쳤다.`);
+    // Order #354: the top posts give the cause in their first lines. The cause the title already carries (evidence checked in
+    // collectKoreaDeep) is repeated in the first sentence, only when the quote that backs it is printed right after it.
+    const titled=view.title?.match(/코스피 마감, (\S[^…]*? (?:우려|경계감|부담|공포|불안|악재|기대감|훈풍|호재|안도감))에 [\d.]+% /)?.[1];
+    const cause=titled&&q&&leadCause(sameDayBody(q.body,day),kospi.change)?`${titled}에 `:'';
+    paragraphs.push(turned?`${who}코스피가 ${turned}${kqTurn?`고, ${kqTurn}`:'다'}.`:`${who}코스피가 ${cause}${word} ${up?'올라':'내려'} ${band}에서 장을 마쳤다.`);
     const run=s&&s.up===up&&s.days>=2?`${s.days}거래일 연속 ${s.up?'상승':'하락'}`:'',ten=high&&((high.mark==='높')===up)?`최근 ${high.days}거래일 종가 가운데 가장 ${high.mark}다`:'';
     const extra=run&&ten?` ${run}으로, ${ten}.`:run?` ${run}이다.`:ten?` ${ten}.`:'';
     const kq=kosdaq&&kosdaq.change!==null?pick(D,'kq-close','b',[` 코스닥지수는 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'오른':'내린'} ${ro(kosdaq.level)} 거래를 마쳤다.`,` 코스닥은 ${kosdaq.level}에 마감해 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'상승':'하락'}했다.`,` 코스닥지수는 ${pct2(kosdaq.change)}% ${kosdaq.change>=0?'올라':'내려'} ${kosdaq.level}에 장을 마쳤다.`]):'';
