@@ -1,14 +1,14 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-15",
   "observedDate": "2026-12-14",
   "category": "US_MARKET",
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "sourceRun": "49421740042",
+  "sourceCommit": "c4c99c71bb80bd8642a30a1d98bbe3a78349c009",
+  "previousFingerprint": "sha256:d408319eb90c1829aaa94e9e20fb801180d628e6ffa43bc5a5bd1abceb19e22e",
+  "fingerprint": "sha256:ae178c8970f1f60ea6af429c0ea4552f6a61de59786693b3334cd68f6c25078e",
+  "publishCallCount": 0
 }
