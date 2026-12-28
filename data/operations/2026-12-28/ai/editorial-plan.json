@@ -1,0 +1,11 @@
+{
+  "category": "AI_INTELLIGENCE",
+  "operationDate": "2026-12-28",
+  "observedDate": "2026-12-28",
+  "state": "HOLD",
+  "searchDemandMayOverride": false,
+  "articleFingerprint": "sha256:d48509a32fd715aa84431bdc464c54cd83b794b4749ad10c3c58e37f5d3526bd",
+  "commerce": {
+    "enabled": false
+  }
+}

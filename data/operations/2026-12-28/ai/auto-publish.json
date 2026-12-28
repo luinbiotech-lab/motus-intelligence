@@ -1,0 +1,21 @@
+{
+  "state": "HOLD",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "provenance validation failed"
+    ],
+    "approval": null,
+    "checkedAt": "2026-12-28T03:31:13.722Z"
+  },
+  "reasonCodes": [
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "provenance validation failed"
+  ],
+  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed",
+  "insertCallCount": 0,
+  "publishCallCount": 0
+}
