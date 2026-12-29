@@ -4,7 +4,7 @@
   "observedDate": "2026-12-29",
   "title": "구글 딥마인드의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
   "label": "AI 인텔리전스",
-  "sourceCount": 7,
+  "sourceCount": 8,
   "itemCount": 1,
   "readiness": "READY",
   "readinessReasons": [],
@@ -18,9 +18,9 @@
   "draftPostId": null,
   "publicPostUrl": null,
   "duplicateCount": 0,
-  "contentFingerprint": "6544bb810887e788e527154eb7e21fdbb93bf8d10453a95f656eaf1d733b0a8d",
+  "contentFingerprint": "a13bc27f72201a9578f04058a785552a7e1e4ea99a34e610bc97476f44d4286c",
   "render": {
-    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>구글 딥마인드의 Gemini 관련 AI 보안, 기준이 달라지는 지점</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 7개 하락…오라클 1.94%·메타 1.06% 약세</p><p style=\"margin:0\">구글 딥마인드, Gemini 관련 AI 보안</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.29</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 7개가 내렸다. 오라클이 1.94%, 메타가 1.06% 내렸고 브로드컴은 1.44% 올랐다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;미국의 쿠바 군사시설 타격과 대중 반도체 수출 규제 법안 통과가 겹친 하루, 위험회피 심리에 4대지수가 소폭 밀렸지만 안전자산 역할을 하던 금(-1.10%)마저 동반 하락하며 달러만 홀로 강세(+0.35%)를 보인 장이었습니다&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">SK증권은 보고서에서 &quot;쿠바 공습과 대중 반도체 규제 우려에 하락 마감&quot;이라고 진단했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-29/ai/chart-98618ceaccf3.png\" alt=\"AI 인텔리전스 2026년 12월 29일 AI 대표 종목의 주가 흐름: 브로드컴 AVGO +1.44%, AMD AMD +0.63%, 엔비디아 NVDA +0.01%, TSMC TSM -0.02%, 아마존 AMZN -0.06%, 마이크로소프트 MSFT -0.62%, 팔란티어 PLTR -0.64%, 알파벳 GOOGL -0.94%, 메타 META -1.06%, 오라클 ORCL -1.94%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">구글 딥마인드 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글 딥마인드는 27일(한국 시간) 공식 블로그에 「Dedicated cryptanalysis safeguards for Gemini」 제목의 글을 올렸다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-28-3-00.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%</a><a href=\"https://motusnova.blogspot.com/2026/12/2026-12-302027-1-4-10.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">2026 증시 폐장일 12월 30일…2027년 첫 거래일 1월 4일 오전 10시 개장</a><a href=\"https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 7건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 딥마인드 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/18/20261229_market_996586000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.29)」 (2026-12-29)</a></li><li data-source-plain=\"1\" style=\"margin:4px 0\">SK증권 「SK증권 아침에 슥_2026.12.29」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">유진투자증권 「Eugene Daily Snapshot - 조용한 연말은 없다, 쿠바와 배당락」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">삼성증권 「동해 AIDC, 일회성 수주를 넘어 포트폴리오 전환의 계기」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">삼성증권 「AI 인프라, 확보된 성장과 추가 수주 기대감」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">야후 파이낸스 AI 대표 종목 일별 종가</li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style=\"margin:10px 0 0;font-size:13px;color:#56657a\">RSS 리더를 쓴다면 MOTUS RSS 주소(motusnova.blogspot.com/feeds/posts/default)를 추가해 새 기사를 받아 볼 수 있다.</p></div></article></body></html>",
+    "html": "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>구글 딥마인드의 Gemini 관련 AI 보안, 기준이 달라지는 지점</title></head><body><article data-product=\"motus-ai-intelligence\" data-layout=\"press-article-1\" style=\"font-family:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,sans-serif;color:#1a1a1a;width:100%;max-width:680px;box-sizing:border-box;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere\"><header data-section=\"press-head\" style=\"margin:0 0 20px\"><div data-section=\"dek\" style=\"border-left:3px solid #c9ced6;padding:2px 0 2px 12px;margin:0 0 14px;font-size:16px;line-height:1.6;color:#444;word-break:keep-all\"><p style=\"margin:0\">AI 대표 종목 10개 중 7개 하락…오라클 1.94%·메타 1.06% 약세</p><p style=\"margin:0\">구글 딥마인드, Gemini 관련 AI 보안</p></div><div data-section=\"byline\" style=\"display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#777;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:9px 0\"><b style=\"color:#333;font-weight:500\">MOTUS 마켓데스크</b><span>2026.12.29</span></div></header>\n<p data-section=\"editorial-lead\" style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">미국 증시에서 AI 대표 종목 10개 가운데 7개가 내렸다. 오라클이 1.94%, 메타가 1.06% 내렸고 브로드컴은 1.44% 올랐다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">KB증권은 보고서에서 &quot;미 증시는 미국의 쿠바 공습과 대중 첨단 반도체 수출통제법 발효 우려, 오픈AI 매출 성장 둔화 부담에 3대 지수 모두 하락 마감. 다만 확전 우려가 완화되며 낙폭은 제한적&quot;이라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">유안타증권은 보고서에서 &quot;미국의 쿠바 군사시설 타격과 대중 반도체 수출 규제 법안 통과가 겹친 하루, 위험회피 심리에 4대지수가 소폭 밀렸지만 안전자산 역할을 하던 금(-1.10%)마저 동반 하락하며 달러만 홀로 강세(+0.35%)를 보인 장이었습니다&quot;라고 진단했다.</p>\n<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">SK증권은 보고서에서 &quot;쿠바 공습과 대중 반도체 규제 우려에 하락 마감&quot;이라고 진단했다.</p>\n<figure data-section=\"ai-stocks-figure\" style=\"margin:6px 0 26px\"><img src=\"https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/operations/2026-12-29/ai/chart-98618ceaccf3.png\" alt=\"AI 인텔리전스 2026년 12월 29일 AI 대표 종목의 주가 흐름: 브로드컴 AVGO +1.44%, AMD AMD +0.63%, 엔비디아 NVDA +0.01%, TSMC TSM -0.02%, 아마존 AMZN -0.06%, 마이크로소프트 MSFT -0.62%, 팔란티어 PLTR -0.64%, 알파벳 GOOGL -0.94%, 메타 META -1.06%, 오라클 ORCL -1.94%\" width=\"1200\" height=\"630\" style=\"display:block;width:100%;height:auto;border:0\"><figcaption style=\"font-size:13px;color:#777;line-height:1.5;margin-top:8px\">미국 상장 AI 대표 종목 10개의 직전 정규장 등락률. 자료: 야후 파이낸스</figcaption></figure>\n<section data-section=\"ai-news\"><h2 style=\"font-size:18px;line-height:1.45;margin:1.8em 0 .7em;font-weight:700;letter-spacing:-.3px;color:#1a1a1a\">구글 딥마인드 발표</h2><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글 딥마인드는 27일(한국 시간) 공식 블로그에 「Dedicated cryptanalysis safeguards for Gemini」 제목의 글을 올렸다.</p></section>\n<div data-section=\"related\" style=\"border-top:2px solid #1a1a1a;margin-top:34px;padding-top:12px\"><h3 style=\"font-size:15px;margin:0 0 6px;color:#1a1a1a\">관련 기사</h3><a href=\"https://motusnova.blogspot.com/2026/12/12-29-193-523844-13.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 29일 코스피 마감, 1.93% 올라 5,238.44…삼성전자 1.3% 상승</a><a href=\"https://motusnova.blogspot.com/2026/12/12-28-3-00.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%</a><a href=\"https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html\" style=\"display:block;color:#1a1a1a;text-decoration:none;font-size:15.5px;line-height:1.5;padding:10px 0;border-bottom:1px solid #eee\">주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승</a><p data-section=\"category-hubs\" style=\"margin:10px 0 0;font-size:13.5px;color:#555\"><a href=\"https://motusnova.blogspot.com/p/motus-archive.html\" style=\"color:#555;text-decoration:underline;text-underline-offset:2px\">전체 기사 모음</a></p></div>\n<section data-section=\"sources\" style=\"font-size:12.5px;color:#888;line-height:1.65;margin-top:22px;max-width:100%\"><p style=\"margin:0 0 6px\">이 기사는 기업 공식 발표 원문과 증권사 보고서, 야후 파이낸스 시세를 바탕으로 작성했다. 투자 권유가 아니며 투자 판단과 책임은 투자자 본인에게 있다.</p><details><summary style=\"cursor:pointer;color:#777\">출처 8건 보기</summary><ul style=\"margin:8px 0 0;padding-left:18px\"><li style=\"margin:4px 0\"><a href=\"https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">구글 딥마인드 공식 발표</a></li><li style=\"margin:4px 0\"><a href=\"https://stock.pstatic.net/stock-research/market/58/20261229_market_253889000.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" style=\"color:#777\">KB증권 「12/29 KB 리서치 장마감코멘트」 (2026-12-29)</a></li><li data-source-plain=\"1\" style=\"margin:4px 0\">유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.29)」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">SK증권 「SK증권 아침에 슥_2026.12.29」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">유진투자증권 「Eugene Daily Snapshot - 조용한 연말은 없다, 쿠바와 배당락」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">삼성증권 「동해 AIDC, 일회성 수주를 넘어 포트폴리오 전환의 계기」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">삼성증권 「AI 인프라, 확보된 성장과 추가 수주 기대감」 (2026-12-29)</li><li data-source-plain=\"1\" style=\"margin:4px 0\">야후 파이낸스 AI 대표 종목 일별 종가</li></ul></details></section><div data-section=\"telegram\" style=\"margin:22px 0 0;padding:14px 16px;border:1px solid #cfe3f3;background:#f3f9fe;border-radius:10px;font-size:14.5px;line-height:1.55;color:#1f2d3d;word-break:keep-all\"><p style=\"margin:0 0 10px\">새 기사가 올라오면 텔레그램으로 제목과 링크를 보내 드린다. 무료이며 언제든 끊을 수 있다.</p><a href=\"https://t.me/motus_briefing\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#229ed9;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px\">텔레그램 채널 MOTUS 브리핑 구독하기</a><p style=\"margin:10px 0 0;font-size:13px;color:#56657a\">RSS 리더를 쓴다면 MOTUS RSS 주소(motusnova.blogspot.com/feeds/posts/default)를 추가해 새 기사를 받아 볼 수 있다.</p></div></article></body></html>",
     "renderedSections": [
       "press-head",
       "lead",
@@ -76,7 +76,14 @@
         "intro": "직전 미국 정규장에서 AI 관련 기업의 주가를 움직인 사안을 증권사 아침 리포트 원문으로 정리했다.",
         "paragraphs": [
           {
-            "text": "MOTUS 정리: 증권사 4곳의 리포트를 대조하면 반도체(유안타증권·SK증권·KB증권)가 공통으로 꼽힌 배경이다. 신한투자증권은 AI 투자를 따로 짚었다."
+            "text": "MOTUS 정리: 증권사 4곳의 리포트를 대조하면 반도체(신한투자증권·KB증권·유안타증권·SK증권), AI 투자(신한투자증권·KB증권)가 공통으로 꼽힌 배경이다."
+          },
+          {
+            "text": "KB증권은 「12/29 KB 리서치 장마감코멘트」에서 “미 증시는 미국의 쿠바 공습과 대중 첨단 반도체 수출통제법 발효 우려, 오픈AI 매출 성장 둔화 부담에 3대 지수 모두 하락 마감. 다만 확전 우려가 완화되며 낙폭은 제한적”이라고 진단했다.",
+            "source": {
+              "label": "KB증권 12/29 KB 리서치 장마감코멘트 (12월 29일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261229_market_253889000.pdf"
+            }
           },
           {
             "text": "유안타증권은 「유안타 AI 미국 주식시장 마감 시황 (26.12.29)」에서 “미국의 쿠바 군사시설 타격과 대중 반도체 수출 규제 법안 통과가 겹친 하루, 위험회피 심리에 4대지수가 소폭 밀렸지만 안전자산 역할을 하던 금(-1.10%)마저 동반 하락하며 달러만 홀로 강세(+0.35%)를 보인 장이었습니다”라고 진단했다.",
@@ -164,6 +171,13 @@
         "intro": "국내 증권사가 최근 공개한 리포트 가운데 AI 수요를 직접 다룬 분석의 문장과 투자의견을 그대로 옮겼다.",
         "paragraphs": [
           {
+            "text": "KB증권은 「반도체 장비주 강세에 필라델피아 반도체지수는 0.84% 반등」에서 “국내 증시는 쿠바 사태의 확전 우려 완화와 전일 낙폭 과대에 따른 저가 매수세 유입에”라고 밝혔다.",
+            "source": {
+              "label": "KB증권 12/29 KB 리서치 장마감코멘트 (12월 29일)",
+              "url": "https://stock.pstatic.net/stock-research/market/58/20261229_market_253889000.pdf"
+            }
+          },
+          {
             "text": "유진투자증권은 「쿠바 공습에 빅테크 약세 & 에너지·필수소비재 강세」에서 “뉴욕증시 3대 지수는 쿠바 공습 & 대중 반도체 수출통제법 발효 확정에 빅테크 중심 소폭 하락(다우 -0.1%, S&P500 -0.2%, 나스닥 -0.4%). 필라델피아 반도체지수는 +0.8%. S&P500 섹터는 에너지·필수소비재·소재 상승, 통신서비스·정보기술 하락”, “트럼프 대통령은 쿠바 드론·미사일 프로그램을 겨냥해 아바나 항구의 해군 시설과 군 조선소를 정밀 타격했다고 발표. 쿠바는 잔여 외교 관계 단절 & 미국 외교관 추방으로 대응. 카리브해 여행 차질 우려에 크루즈·항공주장 초반 급락(노르웨이지안 크루즈 장중 -5%). 아메리칸항공은 쿠바 노선 전면 취소”, “트럼프 대통령은 일요일 수출통제법을 서명 없이 발효를 허용하겠다고 발표. 반도체는 프리마켓 급락 후 장중 반전, 필 반도체는 -1.7% 출발 뒤 +0.8% 마감. 램리서치(+3.8%) 상승 전환, 엔비디아(+0.0%) 보합. 중국은 희토류·기업 제재 등 보복 카드를 검토 중인 것으로 전해짐”이라고 밝혔다.",
             "source": {
               "label": "유진투자증권 Eugene Daily Snapshot - 조용한 연말은 없다, 쿠바와 배당락 (12월 29일)",
@@ -222,6 +236,12 @@
         "publisher": "Google DeepMind"
       },
       {
+        "label": "KB증권 「12/29 KB 리서치 장마감코멘트」 (2026-12-29)",
+        "url": "https://stock.pstatic.net/stock-research/market/58/20261229_market_253889000.pdf",
+        "publisher": "KB증권",
+        "role": "SUPPLEMENTARY"
+      },
+      {
         "label": "유안타증권 「유안타 AI 미국 주식시장 마감 시황 (26.12.29)」 (2026-12-29)",
         "url": "https://stock.pstatic.net/stock-research/market/18/20261229_market_996586000.pdf",
         "publisher": "유안타증권",
@@ -260,16 +280,16 @@
     ],
     "relatedPosts": [
       {
+        "title": "12월 29일 코스피 마감, 1.93% 올라 5,238.44…삼성전자 1.3% 상승",
+        "url": "https://motusnova.blogspot.com/2026/12/12-29-193-523844-13.html",
+        "label": "국내증시",
+        "published": "2026-12-29"
+      },
+      {
         "title": "12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%",
         "url": "https://motusnova.blogspot.com/2026/12/12-28-3-00.html",
         "label": "미국증시",
         "published": "2026-12-29"
-      },
-      {
-        "title": "2026 증시 폐장일 12월 30일…2027년 첫 거래일 1월 4일 오전 10시 개장",
-        "url": "https://motusnova.blogspot.com/2026/12/2026-12-302027-1-4-10.html",
-        "label": "",
-        "published": "2026-12-28"
       },
       {
         "title": "주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
@@ -284,16 +304,16 @@
         "published": "2026-12-25"
       },
       {
-        "title": "엔비디아 3.1% 하락…증권가가 짚은 AI 투자 쟁점",
-        "url": "https://motusnova.blogspot.com/2026/12/31-ai.html",
-        "label": "AI 인텔리전스",
-        "published": "2026-12-15"
+        "title": "12월 11일 뉴욕증시 마감, 3대 지수 혼조…브로드컴 8.7% 급등",
+        "url": "https://motusnova.blogspot.com/2026/12/12-11-3-87.html",
+        "label": "미국증시",
+        "published": "2026-12-12"
       },
       {
-        "title": "브로드컴 3.8% 상승…증권가가 짚은 AI 투자 쟁점",
-        "url": "https://motusnova.blogspot.com/2026/12/38-ai.html",
+        "title": "오픈AI의 AI 연구 성과 공개, 제품으로 이어질 시점",
+        "url": "https://motusnova.blogspot.com/2026/11/ai-ai.html",
         "label": "AI 인텔리전스",
-        "published": "2026-12-01"
+        "published": "2026-11-26"
       }
     ],
     "heroImage": {

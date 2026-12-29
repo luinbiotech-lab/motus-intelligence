@@ -5,15 +5,17 @@
     "reasons": [
       "verification is not VERIFIED",
       "unresolved verification conflict",
-      "duplicate state uncertain",
       "provenance validation failed"
     ],
     "approval": null,
-    "checkedAt": "2026-12-29T06:46:47.391Z"
+    "checkedAt": "2026-12-29T10:20:12.585Z"
   },
-  "publishCallCount": 0,
-  "execution": "SIMULATED",
-  "commerce": {
-    "enabled": false
-  }
+  "reasonCodes": [
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "provenance validation failed"
+  ],
+  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed",
+  "insertCallCount": 0,
+  "publishCallCount": 0
 }
