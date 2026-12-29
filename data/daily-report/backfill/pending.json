@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-26T00:34:39.919Z",
+  "updatedAt": "2026-12-29T03:12:46.375Z",
   "items": [
     {
-      "postId": "2527253349463750893",
-      "url": "https://motusnova.blogspot.com/2026/12/086.html",
-      "title": "다우존스 0.86% 상승, 나스닥과 함께 보는 미국증시",
+      "postId": "3238721939767110743",
+      "url": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
+      "title": "주간 증시 전망(12/28~1/1)｜FOMC 의사록 주목…지난주 다우존스 1.9% 상승·코스피 1.9% 상승",
       "labels": [
-        "미국증시"
+        "주간 증시"
       ],
-      "originalSha256": "sha256:0d84736b88bedf0b63f69f240d64934ec15204c967d357b372df74ac26580f20",
-      "proposedSha256": "sha256:8d2856e4b2d536e5655a3b62f192792aa47af03400c6b67e6a2b333b48db06d8",
-      "image": "https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/ops-data/data/daily-report/backfill/img/hero-88129ab1bd88.png",
-      "relatedCount": 0
+      "originalSha256": "sha256:9770458085c405b530678a4a8fe2f71a2afe90aee14a1b8d6cda1462df6ce6a9",
+      "proposedSha256": "sha256:19a8a351a7c78118be30ab480cfc1a050247c37e90ca44d29c1e1863353cc84a",
+      "image": null,
+      "relatedCount": 6
     }
   ]
 }
