@@ -17,10 +17,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:09307cfa10b68920c1fd6c1a7c126d2204dc60d2da091e6b5f42ff2a5796cf48",
+  "articleFingerprint": "sha256:6544bb810887e788e527154eb7e21fdbb93bf8d10453a95f656eaf1d733b0a8d",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-29T04:03:16.972Z",
-  "expiresAt": "2026-12-29T05:33:16.972Z",
+  "verifiedAt": "2026-12-29T06:35:21.293Z",
+  "expiresAt": "2026-12-29T08:05:21.293Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:2",
@@ -46,6 +46,8 @@
     "deep:naver-research:market:38643",
     "deep:naver-research:market:38644",
     "deep:naver-research:market:38645",
+    "deep:research:listed:stock.pstatic.net/stock-research/company/78/20261229_company_366583000.pdf",
+    "deep:research:listed:stock.pstatic.net/stock-research/company/78/20261229_company_931888000.pdf",
     "deep:yahoo:spark:ai-bellwethers",
     "google-ai",
     "google-deepmind",
@@ -58,7 +60,7 @@
     "openai",
     "salesforce"
   ],
-  "sourceAuditFingerprint": "sha256:1de62a0a4cea48781d0dc396bfa4f788f0076c79b5b600ddfeb22ea53385ae2a",
+  "sourceAuditFingerprint": "sha256:6a5aaa3cea1d50435c22ffd8efe740eb437a4977c93a5f62a73ce531045cb15f",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

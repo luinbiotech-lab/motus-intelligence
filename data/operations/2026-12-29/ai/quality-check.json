@@ -8,23 +8,23 @@
  },
  "links": 7,
  "internalLinks": 4,
- "chars": 1167,
- "maxSimilarity": 0.299,
+ "chars": 1266,
+ "maxSimilarity": 0.287,
  "closest": [
   {
    "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
    "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
-   "similarity": 0.299
+   "similarity": 0.287
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
    "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
-   "similarity": 0.236
+   "similarity": 0.227
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/gemini-ai.html",
    "title": "구글의 Gemini 관련 AI 보안, 기준이 달라지는 지점",
-   "similarity": 0.233
+   "similarity": 0.225
   }
  ],
  "compared": 10,
