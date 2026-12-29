@@ -1,0 +1,52 @@
+{
+ "tool": "lighthouse@13.9.1",
+ "installed": true,
+ "indexAgent": "PRESENT",
+ "state": "NOT_TESTED",
+ "measured": {
+  "indexed": 0,
+  "notIndexed": 2
+ },
+ "audits": [
+  {
+   "id": "meta-description",
+   "indexedFailRate": null,
+   "notIndexedFailRate": 0.5
+  }
+ ],
+ "candidateCauses": [],
+ "shared": [],
+ "results": [
+  {
+   "group": "indexed",
+   "url": "https://motusnova.blogspot.com/2026/11/20-33.html",
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/2026-12-302027-1-4-10.html",
+   "score": 0.92,
+   "failures": [
+    "meta-description"
+   ],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/2026-12-302027-1-4-10.html?m=1"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-28-205-513909-27.html",
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/12-28-3-00.html",
+   "error": "exit 1: Runtime error encountered: Lighthouse was unable to reliably load the page you requested. The server appears to have blocked the request due to bot protection, a firewall (WAF), or rate limiting. (Status code: 429)"
+  },
+  {
+   "group": "notIndexed",
+   "url": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
+   "score": 1,
+   "failures": [],
+   "finalUrl": "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html?m=1"
+  }
+ ]
+}
