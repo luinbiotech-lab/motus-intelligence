@@ -160,13 +160,16 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    // Diagnostics (MOT-057): per-publisher counts of why feed items were screened out before any page fetch; logged, never gated on.
    const screenLog:Record<string,Record<string,number>>={},note=(publisher:string,reason:string)=>{const row=screenLog[publisher]??={};row[reason]=(row[reason]??0)+1};
    for(const source of OFFICIAL_AI_SOURCES)screenLog[source.publisher]??={};
+   // 12/28-29 one-publisher HOLDs: the counts cannot show whether a headline rule dropped a real announcement, so the
+   // in-window headlines those rules rejected are listed by name. Logged, never gated on.
+   const headlineRejected:Array<{publisher:string;reason:string;title:string}>=[],reject=(publisher:string,reason:string,item:FeedItem)=>{note(publisher,reason);if(item.publishedAt&&withinWindow(item.publishedAt))headlineRejected.push({publisher,reason,title:item.title.slice(0,160)})};
    const seenTitles=new Set<string>(),seenLinks=new Set<string>(),screened=pool.filter(({source,item})=>{
     const link=canonical(item.link),publisher=source.publisher;
     if(!isOfficialLink(item.link,source.domains)){note(publisher,'OFF_DOMAIN');return false}
     if(alreadyCovered.has(link)){note(publisher,'ALREADY_PUBLISHED');return false}
     if(seenLinks.has(link)){note(publisher,'DUPLICATE_LINK');return false}
     seenLinks.add(link);
-    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){note(publisher,'NOT_NEWS_LIKE');return false}if(source.announcementsOnly&&!isAnnouncementHeadline(item.title)){note(publisher,'NOT_ANNOUNCEMENT');return false}if(source.aiFilter&&!isAIHeadline(item.title)){note(publisher,'NOT_AI_HEADLINE');return false}seenTitles.add(key)}
+    if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){reject(publisher,'NOT_NEWS_LIKE',item);return false}if(source.announcementsOnly&&!isAnnouncementHeadline(item.title)){reject(publisher,'NOT_ANNOUNCEMENT',item);return false}if(source.aiFilter&&!isAIHeadline(item.title)){reject(publisher,'NOT_AI_HEADLINE',item);return false}seenTitles.add(key)}
     if(item.publishedAt&&!withinWindow(item.publishedAt)){note(publisher,'OUTSIDE_WINDOW');return false}
     note(publisher,'KEPT');return true;
    }).sort((a,b)=>(Date.parse(b.item.publishedAt)||0)-(Date.parse(a.item.publishedAt)||0));
@@ -213,6 +216,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:event?`EVENT:${event.eventType}`:'SYNTHESIS_NULL',title,evidenceChars:evidence.length,classified:classifyAIEvent(title,evidence,item.link)?.type??null,...(event?{}:{nullReason:evidenceBoundNullReason({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis})})});
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
+   console.error('AI_HEADLINE_REJECTED '+JSON.stringify(headlineRejected.slice(0,60)));
    console.error('AI_CANDIDATES '+JSON.stringify(candidateLog));
    console.error('AI_PAGE_DATES '+JSON.stringify(pageDateLog));
    const synthesized=selectAIEvents(events,Date.parse(at));if(!synthesized.length)throw new Error('AI_VERIFIED_EVENTS_INSUFFICIENT');
