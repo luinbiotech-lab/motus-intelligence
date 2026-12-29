@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:bc84cf4cd7255cbe500ea91b73c406a5e4efb22283a85b12b648717fd58107ed",
+  "articleFingerprint": "sha256:773384963866bbe40619edcafa14cc13207c7d031c4fbb2a739f99fddc5b35eb",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-28T23:41:39.312Z",
-  "expiresAt": "2026-12-29T01:11:39.312Z",
+  "verifiedAt": "2026-12-29T01:06:44.770Z",
+  "expiresAt": "2026-12-29T02:36:44.770Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",

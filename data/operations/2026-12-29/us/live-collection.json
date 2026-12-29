@@ -1,14 +1,18 @@
 {
-  "mode": "LIVE",
-  "sourceMode": "internal",
+  "mode": "RERENDER_PUBLISHED",
   "date": "2026-12-29",
   "observedDate": "2026-12-28",
   "category": "US_MARKET",
   "state": "LIVE_READY",
   "reasonCode": null,
   "verification": "VERIFIED",
-  "publishCallCount": 0,
-  "commerce": {
-    "enabled": false
-  }
+  "sourceRun": "52410325961",
+  "sourceCommit": "7cbecea11ffac1fe8826dba704464fabd8a18b56",
+  "previousFingerprint": "sha256:bc84cf4cd7255cbe500ea91b73c406a5e4efb22283a85b12b648717fd58107ed",
+  "fingerprint": "sha256:773384963866bbe40619edcafa14cc13207c7d031c4fbb2a739f99fddc5b35eb",
+  "correction": {
+    "titleBefore": "12월 28일 뉴욕증시 마감, 3대 지수 하락…엔비디아 0.0% 상승",
+    "titleAfter": "12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%"
+  },
+  "publishCallCount": 0
 }
