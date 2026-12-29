@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-29T00:52:22.796Z",
+  "updatedAt": "2026-12-29T01:23:19.790Z",
   "item": {
-    "postId": "1803308632810236016",
-    "url": "https://motusnova.blogspot.com/2026/11/amd-59-ai.html",
-    "title": "AMD 5.9% 급등…증권가가 짚은 AI 투자 쟁점",
+    "postId": "7520950662925870967",
+    "url": "https://motusnova.blogspot.com/2026/11/11-12-3-amd-59.html",
+    "title": "11월 12일 뉴욕증시 마감, 3대 지수 하락…AMD 5.9% 급등",
     "labels": [
-      "AI 인텔리전스"
+      "미국증시"
     ],
-    "originalSha256": "sha256:882aadd4133a0e5c14af516b844fd41bdeeaedfb7a37082e6fba58afaa649673",
-    "proposedSha256": "sha256:084e78c8fc2fca91942a666dbc40b723733657169ce9c1de8e3bb20298494daa",
-    "plannedAt": "2026-12-29T00:52:22.795Z",
-    "plannedAttemptId": "52420366692/1",
-    "rawBefore": 1,
-    "mapped": 0,
-    "plain": 1,
-    "hangul": 1625,
+    "originalSha256": "sha256:af428ee649bcd4006d79fc4755a989f06ab1e97c40ce71520e5861f5b4fa7e58",
+    "proposedSha256": "sha256:4a667e4cb6d689184a405d837bef45ecaa12aca1741dac93d3122ea2e47a9415",
+    "plannedAt": "2026-12-29T01:23:19.788Z",
+    "plannedAttemptId": "52424644228/1",
+    "rawBefore": 12,
+    "mapped": 7,
+    "plain": 5,
+    "hangul": 1869,
     "images": 2
   }
 }
