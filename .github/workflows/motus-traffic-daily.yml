@@ -138,12 +138,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: node scripts/index-agent.mjs data/traffic "$RUN_DATE"
-      - name: SEO audit — Lighthouse SEO on indexed vs crawled-not-indexed posts (read-only)
-        # 2026-12-26: scripts/seo-audit.mjs (lighthouse pinned) writes seo-audit.json; a failure only on not-indexed posts is a
-        # candidate cause. Never fails the run.
-        continue-on-error: true
-        timeout-minutes: 10
-        run: node scripts/seo-audit.mjs data/traffic "$RUN_DATE" 4
+      # 2026-12-29: the daily Lighthouse SEO audit step was removed. It answered its question on 12/26 (indexed and
+      # not-indexed posts failed the same audits), and from GitHub runners Blogger blocks Lighthouse page loads as bot
+      # traffic. Run scripts/seo-audit.mjs by hand when a theme change needs checking.
       - uses: actions/upload-artifact@v4
         with:
           name: motus-traffic-${{ github.run_id }}
