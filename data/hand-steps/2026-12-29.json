@@ -1,14 +1,14 @@
 {
-  "at": "2026-12-28T22:24:06.463Z",
+  "at": "2026-12-29T07:00:13.268Z",
   "loaderFile": "WITH_NEW_POST_FALLBACK",
   "blogs": {
     "briefing": {
       "home": "OK",
-      "themeLoader": "NOT_SEEN",
+      "themeLoader": "DONE",
       "naver-site-verification": "NOT_SEEN",
-      "msvalidate.01": "NOT_SEEN",
+      "msvalidate.01": "IN_PAGE",
       "google-site-verification": "NOT_SEEN",
-      "bing": "WAITING_FOR_TAG"
+      "bing": "VERIFIED"
     },
     "motus": {
       "home": "HTTP_429",
@@ -20,7 +20,7 @@
     },
     "spec": {
       "home": "OK",
-      "themeLoader": "NOT_SEEN",
+      "themeLoader": "DONE",
       "naver-site-verification": "NOT_SEEN",
       "msvalidate.01": "NOT_SEEN",
       "google-site-verification": "NOT_SEEN",
