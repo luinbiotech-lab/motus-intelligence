@@ -262,3 +262,18 @@ test('12/14 Monday HOLD: when the first ten pages yield fewer than two publisher
   assert.ok(kzEntry,'the 11th kept candidate is fetched');assert.equal(kzEntry!.page,'ai:page:11');assert.match(kzEntry!.result,/^EVENT:/);
   assert.ok(result!.audit.some(entry=>entry.sourceId==='ai:page:11'));
 });
+
+test('headlines the rules reject inside the window are logged by name; older ones are only counted',async()=>{
+  const original=console.error,lines:string[]=[];
+  const fetcher=(async(input:RequestInfo|URL)=>String(input).includes('news.microsoft.com/source/feed/')
+    ?new Response(`<rss>${item('A quiet week at the office','https://news.microsoft.com/source/2026/10/quiet-week/',new Date(Date.parse(at)-3600000).toUTCString(),'x')}${item('An older quiet week','https://news.microsoft.com/source/2026/09/old-week/','Tue, 01 Sep 2026 00:00:00 +0000','x')}</rss>`)
+    :new Response('<rss></rss>')) as typeof fetch;
+  try{
+    console.error=(...args:unknown[])=>{lines.push(args.map(String).join(' '))};
+    await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
+  }finally{console.error=original}
+  const line=lines.find(value=>value.startsWith('AI_HEADLINE_REJECTED '));assert.ok(line);
+  const rejected=JSON.parse(line!.slice('AI_HEADLINE_REJECTED '.length)) as Array<{title:string;reason:string}>;
+  assert.deepEqual(rejected.map(entry=>entry.title),['A quiet week at the office']);
+  assert.equal(rejected[0]!.reason,'NOT_AI_HEADLINE');
+});
