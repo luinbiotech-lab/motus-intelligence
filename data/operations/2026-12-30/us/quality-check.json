@@ -1,0 +1,35 @@
+{
+ "state": "WARN",
+ "mode": "report",
+ "limits": {
+  "maxLinks": 10,
+  "maxSimilarity": 0.3,
+  "compareWith": 10
+ },
+ "links": 10,
+ "internalLinks": 4,
+ "chars": 3024,
+ "maxSimilarity": 0.555,
+ "closest": [
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-28-3-00.html",
+   "title": "12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%",
+   "similarity": 0.555
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html",
+   "title": "12월 23일 뉴욕증시 마감, 3대 지수 상승…AMD 3.4% 하락",
+   "similarity": 0.472
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html",
+   "title": "12월 22일 뉴욕증시 마감, 3대 지수 하락·나스닥 1.1% 하락…AMD 5.8% 급락",
+   "similarity": 0.432
+  }
+ ],
+ "compared": 10,
+ "problems": [
+  "SIMILARITY_0.555_OVER_0.3"
+ ],
+ "label": "미국증시"
+}
