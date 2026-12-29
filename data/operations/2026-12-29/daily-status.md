@@ -1,10 +1,10 @@
 # MOTUS 일일 상태 2026-12-29
 
-갱신: 2026-12-29T03:42:31.406Z
+갱신: 2026-12-29T04:02:39.265Z
 
 | 카테고리 | 상태 | 사유 | 글 | 실행 수 | 발행 실행 |
 | --- | --- | --- | --- | --- | --- |
-| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/12-28-3-00.html) | 2 | 수동 08:41 시작 |
+| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/12-28-3-00.html) | 3 | 수동 08:41 시작 |
 | AI 인텔리전스 | HOLD | verification is not VERIFIED; unresolved verification conflict; provenance validation failed |  | 1 |  |
 | 국내증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2026/12/12-28-205-513909-27.html) | 6 | 수동 17:11 시작 |
 
