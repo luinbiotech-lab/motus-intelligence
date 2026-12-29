@@ -1,0 +1,11 @@
+{
+  "category": "KOREA_MARKET",
+  "operationDate": "2026-12-30",
+  "observedDate": "2026-12-29",
+  "state": "AUTO_POLICY_CANDIDATE",
+  "searchDemandMayOverride": false,
+  "articleFingerprint": "sha256:f0c8ca0f39c8fead7f692a52a424bb408ab1a4af89748e763e2c2e37559c6f9e",
+  "commerce": {
+    "enabled": false
+  }
+}

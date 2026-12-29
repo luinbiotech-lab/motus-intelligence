@@ -1,0 +1,33 @@
+{
+ "state": "PASS",
+ "mode": "report",
+ "limits": {
+  "maxLinks": 10,
+  "maxSimilarity": 0.3,
+  "compareWith": 10
+ },
+ "links": 10,
+ "internalLinks": 4,
+ "chars": 3721,
+ "maxSimilarity": 0.243,
+ "closest": [
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-23-097-522344-11.html",
+   "title": "12월 23일 코스피 마감, 0.97% 올라 5,223.44…삼성전자 1.1% 상승",
+   "similarity": 0.243
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-28-205-513909-27.html",
+   "title": "12월 28일 코스피 마감, 2.05% 급락 5,139.09…삼성전자 2.7% 하락",
+   "similarity": 0.23
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-17-226-515366-29.html",
+   "title": "12월 17일 코스피 마감, 2.26% 급등 5,153.66…삼성전자 2.9% 상승",
+   "similarity": 0.228
+  }
+ ],
+ "compared": 10,
+ "problems": [],
+ "label": "국내증시"
+}
