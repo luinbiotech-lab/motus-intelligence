@@ -13,6 +13,8 @@ import {pressEok,pressFlow,quotative} from './market-narrative.js';
 
 import type {ArticleDeepParagraph,ArticleDeepSection,ArticleReportCard,StockQuoteRecord} from '../intelligence/daily-masters.js';
 export type DeepParagraph=ArticleDeepParagraph;
+/** A stock move below this prints as '0.0%' in a headline. */
+const TITLE_MIN_MOVE=0.05;
 export type DeepSection=ArticleDeepSection;
 /** The card fields of a report, exactly as the broker published them. */
 export const reportCard=(report:BrokerReport):ArticleReportCard=>({company:report.company,broker:report.broker,analysts:report.analysts,date:report.date,title:report.title,rating:report.rating,target:report.targetPrice});
@@ -229,7 +231,8 @@ export function composeUSDeepSections(input:{bundle:BrokerResearchBundle|null;st
     }
     // Titles use Korean company names only (the headline policy holds English names in titles).
     // The headline names the day's biggest megacap move when there is one, else the first searched name that moved 3%+.
-    const named=ranked.filter(stock=>stock.koreanName),focus=[...named].filter(stock=>stock.bigMover||stock.inNews).sort((a,b)=>Math.abs(b.changePct)-Math.abs(a.changePct))[0]??named.find(stock=>Math.abs(stock.changePct)>=3)??named[0];
+    // 12/29 ('엔비디아 0.0% 상승'): a move that prints as 0.0% at the title's one decimal never leads the headline.
+    const named=ranked.filter(stock=>stock.koreanName&&Math.abs(stock.changePct)>=TITLE_MIN_MOVE),focus=[...named].filter(stock=>stock.bigMover||stock.inNews).sort((a,b)=>Math.abs(b.changePct)-Math.abs(a.changePct))[0]??named.find(stock=>Math.abs(stock.changePct)>=3)??named[0];
     if(focus)titleFocus=`${displayName(focus)} ${Math.abs(focus.changePct).toFixed(Math.abs(focus.changePct)>=10?0:1)}% ${moveWord(focus.changePct)}`;
   }
   if(market.length)sections.push({key:'us-sectors-stocks',placement:'early',role:'data',...(input.sectors.length>=6?{bars:input.sectors.map(item=>({label:item.label,value:item.changePct}))}:{}),title:'업종과 종목',intro:'등락률은 이날 종가 기준이다.',paragraphs:market});
@@ -310,7 +313,7 @@ export function composeKoreaDeepSections(input:{bundle:BrokerResearchBundle|null
     sections.push({key:'korea-stocks',placement:'early',role:'data',bars:input.searchTop.map(item=>({label:item.name,value:item.changePct})),...(records.length===input.searchTop.length?{records}:{}),title:'업종과 종목: 투자자 검색 상위',intro:'네이버페이 증권에서 투자자들이 많이 찾은 종목(ETF·ETN 제외)의 주가와 최근 증권사 리포트다.',paragraphs});
     const top=input.searchTop[0]!;
     // #152 independent review (MAJOR): the headline has no room for a price time, so a Nextrade-inclusive figure stays out of it.
-    if(top.basis!=='INTEGRATED_DAILY')titleFocus=`${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
+    if(top.basis!=='INTEGRATED_DAILY')titleFocus=Math.abs(top.changePct)<TITLE_MIN_MOVE?`${top.name} 보합`:`${top.name} ${Math.abs(top.changePct).toFixed(1)}% ${moveWord(top.changePct)}`;
   }
   const shown=new Set(input.searchTop.map(item=>item.code));
   const reviewDigests=digests.filter(({item})=>/Review|Preview|실적|목표주가|리뷰/.test(item.heading)&&!input.searchTop.some(stock=>item.heading.replace(/\s+/g,'').includes(stock.name.replace(/\s+/g,'')))).slice(0,3);
