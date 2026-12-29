@@ -328,6 +328,8 @@ jobs:
       - name: Rebuild the published article with the current renderer (owner-requested correction)
         if: env.RERENDER == 'true'
         run: npm run motus:rerender -- --date "$RUN_DATE" --category "$CATEGORY"
+        env:
+          MOTUS_HERO_IMAGE: 'on'
       - name: Evaluate gate without live publication
         if: env.MOTUS_LIVE_PUBLISH_ENABLED != 'true'
         run: npm run motus:publish -- --date "$RUN_DATE" --category "$CATEGORY"
