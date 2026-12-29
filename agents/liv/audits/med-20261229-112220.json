@@ -1,0 +1,114 @@
+{
+ "agent": "MED",
+ "version": "1.0",
+ "started": "2026-12-29T11:22:20.166602+09:00",
+ "plan_only": false,
+ "observe": {
+  "youtube": {
+   "gaps": [],
+   "ready": 2
+  },
+  "buffer": {
+   "scheduled": 16,
+   "error": null
+  },
+  "site": {
+   "/articles/": {
+    "status": 200,
+    "bytes": 13747
+   },
+   "/articles/all/": {
+    "status": 200,
+    "bytes": 12213
+   },
+   "/challenge/": {
+    "status": 200,
+    "bytes": 10551
+   },
+   "collect": {
+    "status": 200,
+    "collected_h": 6.7,
+    "ok": true,
+    "bad": [],
+    "n": 9
+   }
+  },
+  "reels_scheduled_days": [
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02"
+  ]
+ },
+ "candidates": [
+  {
+   "pri": 6,
+   "task": "fb_story",
+   "why": "페북 스토리 이번 주 2/8, 오늘 0/2, 마지막 후 15.3시간, 후보 39, 페북 예약 8/10 → 지금 1건",
+   "auto": true,
+   "post": "01-hamheung"
+  }
+ ],
+ "pick": {
+  "pri": 6,
+  "task": "fb_story",
+  "why": "페북 스토리 이번 주 2/8, 오늘 0/2, 마지막 후 15.3시간, 후보 39, 페북 예약 8/10 → 지금 1건",
+  "auto": true,
+  "post": "01-hamheung"
+ },
+ "steps": [
+  {
+   "yt_gaps": 0,
+   "yt_ready": 2,
+   "buffer_scheduled": 16,
+   "site": {
+    "/articles/": 200,
+    "/articles/all/": 200,
+    "/challenge/": 200,
+    "collect": 200
+   },
+   "name": "관측",
+   "at": "11:22:49"
+  },
+  {
+   "pick": {
+    "pri": 6,
+    "task": "fb_story",
+    "why": "페북 스토리 이번 주 2/8, 오늘 0/2, 마지막 후 15.3시간, 후보 39, 페북 예약 8/10 → 지금 1건",
+    "auto": true,
+    "post": "01-hamheung"
+   },
+   "manual_flags": [],
+   "name": "고르기",
+   "at": "11:22:50"
+  },
+  {
+   "file": "/mnt/project-files/luin-media/instagram/posts/01-hamheung/reel.mp4",
+   "sec": 24.2,
+   "name": "사전 검사",
+   "at": "11:22:50"
+  },
+  {
+   "rc": 0,
+   "out": "upload 201 6b33197bb9f28b2a71448e2b\n{\"data\":{\"createPost\":{\"post\":{\"id\":\"6b33197c6e77178542098ad1\",\"status\":\"sending\",\"dueAt\":\"2026-12-29T02:22:52.182Z\"}}}}\n",
+   "name": "실행",
+   "at": "11:23:02"
+  },
+  {
+   "post": "6b33197c6e77178542098ad1",
+   "status": "sending",
+   "found_in_buffer": false,
+   "type": null,
+   "name": "검사",
+   "at": "11:23:02"
+  }
+ ],
+ "verdict": "FAIL",
+ "result": {
+  "buffer_post": "6b33197c6e77178542098ad1",
+  "status": "sending"
+ },
+ "why": "페북 스토리 01-hamheung → 6b33197c6e77178542098ad1",
+ "ended": "2026-12-29T11:23:02.871113+09:00"
+}
