@@ -30,6 +30,8 @@ export interface KoreaFlows {date:string;foreign:number;institution:number;indiv
 export interface WeeklyEvidence {window:WeekWindow;quotes:WeeklyQuote[];broker:WeeklyBrokerQuote[];calendar:CalendarEvent[];calendarCoversNextWeek:boolean;posts:MotusWeekPost[];audit:WeeklyAudit[];collectedAt:string;
   /** MO-95 shadow rows from a second calendar, collected only while Forex Factory is not on next week. Never printed. */
   calendarShadow?:CalendarShadow[];
+  /** MO-99 trace of the broker-research lists as this run saw them. Never printed. */
+  researchTrace?:ResearchTrace;
   /** Three months of daily closes for the PDF charts, by symbol (exchange dates, up to the week's end). */
   charts?:Record<string,Array<{date:string;close:number}>>;
   /** KOSPI investor net buying (100 million won) on the week's last Korean session. */
@@ -217,11 +219,28 @@ async function pdfOutlook(url:string,fetcher:typeof fetch,readPdf:PdfTextReader,
   }catch(error){audit.push({sourceId,url,status:'FAILED',count:0,error:errText(error)});return null}
 }
 
-export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[],limit=8,readPdf:PdfTextReader=pdftotextPages):Promise<WeeklyBrokerQuote[]> {
+/**
+ * MO-99 (12/14·12/21·12/28 weekly posts had no Korean outlook): what the lists held when the run read them. The 12/28
+ * Naver lists show 키움 Kiwoom Weekly, 신한 Weekly Guide Book and 유진 주간 증시 브리핑 dated Monday (12/21, 12/28), after the
+ * Sunday post; whether they were posted after the Monday 07:33 refresh could not be told afterwards. The newest item of each
+ * list and every weekly-titled note in the window, with what became of it, are kept so the next week answers that.
+ */
+export type ResearchVerdict='USED'|'EXCLUDED_TOPIC'|'SAME_SERIES'|'NO_SENTENCE'|'DETAIL_FAILED'|'NOT_REACHED';
+export interface ResearchTrace {
+  window:{from:string;to:string};
+  lists:Array<{category:NaverResearchCategory;count:number;newestWriteDate:string|null;newestResearchId:number|null}>;
+  candidates:Array<{category:NaverResearchCategory;researchId:number;writeDate:string;broker:string;title:string;verdict:ResearchVerdict}>;
+}
+export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fetch,audit:WeeklyAudit[],limit=8,readPdf:PdfTextReader=pdftotextPages,trace?:ResearchTrace):Promise<WeeklyBrokerQuote[]> {
   const from=addDays(window.weekEnd,-2),to=window.runDate,found:Array<{item:NaverResearchItem;category:NaverResearchCategory}>=[];
+  if(trace){trace.window={from,to};trace.lists=[];trace.candidates=[]}
+  const mark=(category:NaverResearchCategory,item:NaverResearchItem,verdict:ResearchVerdict)=>{if(!trace)return;const row=trace.candidates.find(value=>value.category===category&&value.researchId===item.researchId);if(row)row.verdict=verdict;else trace.candidates.push({category,researchId:item.researchId,writeDate:item.writeDate,broker:item.brokerName,title:item.title,verdict})};
   for(const category of ['market','invest','economy'] as const){
     try{const items=await listNaverResearch(fetcher,category,100);audit.push({sourceId:'naver-research:'+category,url:`https://m.stock.naver.com/api/research/${category}`,status:'PASS',count:items.length,error:null});
-      for(const item of items)if(item.writeDate>=from&&item.writeDate<=to&&isWeeklyMarketReport(item))found.push({item,category})}
+      if(trace){const newest=[...items].sort((a,b)=>b.writeDate.localeCompare(a.writeDate)||b.researchId-a.researchId)[0];trace.lists.push({category,count:items.length,newestWriteDate:newest?.writeDate??null,newestResearchId:newest?.researchId??null})}
+      for(const item of items){if(item.writeDate<from||item.writeDate>to)continue;
+        if(isWeeklyMarketReport(item)){found.push({item,category});mark(category,item,'NOT_REACHED')}
+        else if(WEEKLY_TITLE.test(item.title))mark(category,item,'EXCLUDED_TOPIC')}}
     catch(error){audit.push({sourceId:'naver-research:'+category,url:`https://m.stock.naver.com/api/research/${category}`,status:'FAILED',count:0,error:errText(error)})}
   }
   found.sort((a,b)=>b.item.writeDate.localeCompare(a.item.writeDate)||b.item.researchId-a.item.researchId);
@@ -229,17 +248,17 @@ export async function collectWeeklyResearch(window:WeekWindow,fetcher:typeof fet
   for(const {item,category} of found){
     if(quotes.filter(q=>q.kind==='review').length+quotes.filter(q=>q.kind==='outlook').length>=limit*2)break;
     // One note per broker and series keeps a single house from filling the section.
-    const series=item.brokerName+'|'+item.title.replace(/[\d().\s\-_/]+/g,'').slice(0,8);if(brokers.has(series))continue;
+    const series=item.brokerName+'|'+item.title.replace(/[\d().\s\-_/]+/g,'').slice(0,8);if(brokers.has(series)){mark(category,item,'SAME_SERIES');continue}
     try{const detail=await naverResearchDetail(fetcher,category,item.researchId);audit.push({sourceId:'naver-research:'+category+':'+item.researchId,url:naverResearchPageUrl(category,item.researchId),status:'PASS',count:1,error:null});
       const pick=pickBrokerSentences(summarySentences(detail.content));
       // MO-84: no week-ahead line in the summary → the note's own PDF (its first pages) may carry it.
       const pdfUrl=detail.attachUrl&&/\.pdf(?:$|\?)/i.test(detail.attachUrl)?detail.attachUrl:null;
       const outlook=pick.outlook??(pdfUrl?await pdfOutlook(pdfUrl,fetcher,readPdf,audit,'naver-research-pdf:'+category+':'+item.researchId):null);
-      if(!pick.review&&!outlook)continue;brokers.add(series);
+      if(!pick.review&&!outlook){mark(category,item,'NO_SENTENCE');continue}brokers.add(series);mark(category,item,'USED');
       const base={broker:item.brokerName,title:item.title,date:item.writeDate,url:detail.attachUrl??naverResearchPageUrl(category,item.researchId)};
       if(pick.review)quotes.push({...base,sentence:pick.review,kind:'review'});
       if(outlook)quotes.push({...base,sentence:outlook,kind:'outlook'});
-    }catch(error){audit.push({sourceId:'naver-research:'+category+':'+item.researchId,url:naverResearchPageUrl(category,item.researchId),status:'FAILED',count:0,error:errText(error)})}
+    }catch(error){mark(category,item,'DETAIL_FAILED');audit.push({sourceId:'naver-research:'+category+':'+item.researchId,url:naverResearchPageUrl(category,item.researchId),status:'FAILED',count:0,error:errText(error)})}
   }
   return quotes;
 }
@@ -490,11 +509,11 @@ export async function collectEarnings(window:WeekWindow,fetcher:typeof fetch,aud
 }
 
 export async function collectWeeklyEvidence(runDate:string,fetcher:typeof fetch=fetch,collectedAt=new Date().toISOString()):Promise<WeeklyEvidence> {
-  const window=weekWindow(runDate),audit:WeeklyAudit[]=[];
-  const [quotes,broker,calendar,posts,charts,earnings]=await Promise.all([collectWeeklyQuotes(window,fetcher,audit),collectWeeklyResearch(window,fetcher,audit),collectCalendar(window,fetcher,audit),collectMotusPosts(window,fetcher,audit),collectWeeklyCharts(window,fetcher,audit),collectEarnings(window,fetcher,audit)]);
+  const window=weekWindow(runDate),audit:WeeklyAudit[]=[],researchTrace:ResearchTrace={window:{from:'',to:''},lists:[],candidates:[]};
+  const [quotes,broker,calendar,posts,charts,earnings]=await Promise.all([collectWeeklyQuotes(window,fetcher,audit),collectWeeklyResearch(window,fetcher,audit,8,pdftotextPages,researchTrace),collectCalendar(window,fetcher,audit),collectMotusPosts(window,fetcher,audit),collectWeeklyCharts(window,fetcher,audit),collectEarnings(window,fetcher,audit)]);
   const kospi=quotes.find(item=>item.symbol==='^KS11'),flows=await collectKoreaFlows(window,fetcher,audit,kospi?.weekCloseDate??null);
   const calendarShadow=calendar.coversNextWeek?undefined:await collectCalendarShadow(window,fetcher);
-  return {...(calendarShadow?{calendarShadow}:{}),window,quotes,broker,calendar:withOfficialSchedule(calendar.events,window,audit),calendarCoversNextWeek:calendar.coversNextWeek,posts,audit,collectedAt,charts,flows,earnings};
+  return {...(calendarShadow?{calendarShadow}:{}),researchTrace,window,quotes,broker,calendar:withOfficialSchedule(calendar.events,window,audit),calendarCoversNextWeek:calendar.coversNextWeek,posts,audit,collectedAt,charts,flows,earnings};
 }
 
 /* ---------------- Article ---------------- */
