@@ -4,10 +4,10 @@
   "bundleHash": "1995af4220dbea17",
   "status": "VALID",
   "reason": null,
-  "attempts": 2,
+  "attempts": 1,
   "errors": [],
   "model": "claude-sonnet-5-5",
-  "durationMs": 40148,
+  "durationMs": 23646,
   "editorialQuality": {
     "pass": true,
     "reasons": []
