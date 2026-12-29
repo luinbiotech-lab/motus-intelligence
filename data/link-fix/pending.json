@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-29T02:15:19.495Z",
+  "updatedAt": "2026-12-29T02:46:59.903Z",
   "item": {
-    "postId": "4543273287303963286",
-    "url": "https://motusnova.blogspot.com/2026/11/11-12-061-534273-1-10.html",
-    "title": "11월 12일 코스피 마감, 0.61% 하락 5,342.73…검색 1위 삼성전자 1.0% 상승",
+    "postId": "1294543689284378330",
+    "url": "https://motusnova.blogspot.com/2026/11/gemini.html",
+    "title": "구글이 공개한 Gemini 신규 기능, 마이크로소프트 움직임까지 읽기",
     "labels": [
-      "국내증시"
+      "AI 인텔리전스"
     ],
-    "originalSha256": "sha256:42a8e67a6d743cd4cb2f4bbc11f13e13ad6432837654238ccd91b888d38e5753",
-    "proposedSha256": "sha256:49fa6c6555dc2479e9a3ac2192d3f09d266749d5bd57ac2402f1dadc2002ec5f",
-    "plannedAt": "2026-12-29T02:15:19.494Z",
-    "plannedAttemptId": "52429037722/1",
-    "rawBefore": 14,
-    "mapped": 2,
-    "plain": 12,
-    "hangul": 1552,
+    "originalSha256": "sha256:f2cf56d8ceef6bd0f10ee3be04b2a36b1f65c3a36038b9894db2878ba1d723f8",
+    "proposedSha256": "sha256:facd32d35fe19f587ac72ce9d38f4cd807323ede025073921b2f935be2de3226",
+    "plannedAt": "2026-12-29T02:46:59.902Z",
+    "plannedAttemptId": "52435718392/1",
+    "rawBefore": 1,
+    "mapped": 0,
+    "plain": 1,
+    "hangul": 1688,
     "images": 2
   }
 }
