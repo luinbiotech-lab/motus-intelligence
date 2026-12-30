@@ -19,8 +19,8 @@
   "duplicateUncertainty": true,
   "articleFingerprint": "sha256:8c5e873681644aad959d867bc88c173439c23ccb0055a412f062e6389d41e552",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-30T03:30:49.852Z",
-  "expiresAt": "2026-12-30T05:00:49.852Z",
+  "verifiedAt": "2026-12-30T03:33:44.166Z",
+  "expiresAt": "2026-12-30T05:03:44.166Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:2",
@@ -61,7 +61,7 @@
     "openai",
     "salesforce"
   ],
-  "sourceAuditFingerprint": "sha256:cc83d05c8563a59d582756dc8fc75a7e6b7e7d4a6de9de75c3ca336889aeca6d",
+  "sourceAuditFingerprint": "sha256:5ea4cba57473e9a42cf7e876e5f25ce3b7e0b7e6aabc5d0b6f5602eb096542ce",
   "crossVerificationFingerprint": null,
   "crossVerification": null,
   "editorialWarnings": [
