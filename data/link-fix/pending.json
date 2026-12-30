@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-30T04:07:19.211Z",
+  "updatedAt": "2026-12-30T04:39:15.052Z",
   "item": {
-    "postId": "552722882715737758",
-    "url": "https://motusnova.blogspot.com/2026/11/3-amd-17.html",
-    "title": "뉴욕증시 마감, 3대 지수 하락…AMD 17% 급락",
+    "postId": "2321957514814716736",
+    "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
+    "title": "뉴욕증시 3대 지수 상승…마이크론 7.0% 급락",
     "labels": [
       "미국증시"
     ],
-    "originalSha256": "sha256:93cf39e2fa5e5bf0317ad38b9f23c938d339a6955ec08a7c4a35380265dfc424",
-    "proposedSha256": "sha256:49e658fd5364ec0d439f2cf8705e592f548497615232bd9db92f6e4cfea4ad8b",
-    "plannedAt": "2026-12-30T04:07:19.209Z",
-    "plannedAttemptId": "52676329109/1",
-    "rawBefore": 12,
+    "originalSha256": "sha256:1061b8a9924decb20ad09dd22595545e8d157958a8c37f849d6f2013c90677b3",
+    "proposedSha256": "sha256:0597111614ff488ac9bb2e91642eaaef0697f20c0cbb335b7e16242157dd26e4",
+    "plannedAt": "2026-12-30T04:39:15.049Z",
+    "plannedAttemptId": "52680550250/1",
+    "rawBefore": 13,
     "mapped": 7,
-    "plain": 5,
-    "hangul": 1694,
+    "plain": 6,
+    "hangul": 1929,
     "images": 0
   }
 }
