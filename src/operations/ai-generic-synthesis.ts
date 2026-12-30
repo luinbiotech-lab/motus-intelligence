@@ -340,6 +340,9 @@ export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventT
   if(/^[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* and (?:the )?[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* [a-z]+s\b/.test(title)&&!/\b(?:data ?cent|supercomput|compute)\w*/i.test(title))return {type:'partnership',fromTitle:true};
   if(/\/research\//i.test(link)&&!/\b(?:launch|available|introduc\w*|announc\w*)\b/i.test(title))return {type:'research',fromTitle:false};
   for(const rule of TYPE_RULES)if(rule.pattern.test(title))return {type:rule.type,fromTitle:true};
+  // MOT-167: 'Microsoft researchers test …' is a research post. Only a title that opens with the researchers as the
+  // actor counts; 'for / helping / lets researchers' names an audience.
+  if(/^(?:(?:Microsoft|Google|Google DeepMind|OpenAI|Anthropic|NVIDIA|Meta|AWS|Amazon)(?: Research| AI)? )?researchers (?:test|find|show|study|develop|build|demonstrate|explore|investigate|examine|discover|propose)s?\b/i.test(title))return {type:'research',fromTitle:true};
   let best:{type:AIEventType;hits:number}|null=null;
   for(const rule of TYPE_RULES){const hits=(text.match(new RegExp(rule.pattern.source,'gi'))??[]).length;if(hits>=2&&(!best||hits>best.hits))best={type:rule.type,hits}}
   return best?{type:best.type,fromTitle:false}:null;
