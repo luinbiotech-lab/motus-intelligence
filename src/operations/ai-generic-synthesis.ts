@@ -30,7 +30,7 @@ const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'adoption',pattern:/\b(?:deploy(?:s|ed|ing|ment)? (?:across|to|at)|adopt(?:s|ed|ion)?|putting [\w\s]+ to work|selects?|chooses?|case study)\b/i},
   // PR #198: a supplier / manufacturing post ('American Manufacturing Needs You, NVIDIA’s Suppliers Say') is not an investment announcement; checked after the investment, launch and adoption rules so 'invests in …' or 'Introducing … for manufacturing' keep their type.
   {type:'manufacturing',pattern:/\b(?:manufactur\w*|suppliers?|supply[- ]chains?|reindustriali[sz]\w*|reshoring|onshoring|fabs?\b|foundr(?:y|ies))/i},
-  {type:'research',pattern:/\b(?:research|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
+  {type:'research',pattern:/\b(?:research(?:ers?)?|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
   {type:'policy',pattern:/\b(?:government|public sector|policy|regulat\w*|nation(?:al|s)?|sovereignty|ministry)\b/i},
 ];
 
