@@ -1,0 +1,291 @@
+{
+ "state": "MEASURED",
+ "at": "2026-12-30T04:55:43.274Z",
+ "site": "https://motusnova.blogspot.com/",
+ "aiPerformance": {
+  "state": "BLOCKED",
+  "reason": "NO_API_ENDPOINT"
+ },
+ "errors": [],
+ "crawl": [
+  {
+   "date": "2026-12-15",
+   "InIndex": 16,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 16,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-16",
+   "InIndex": 16,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 17,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-17",
+   "InIndex": 17,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 18,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-18",
+   "InIndex": 18,
+   "CrawledPages": 11,
+   "CrawlErrors": 1,
+   "InLinks": 0,
+   "Code2xx": 19,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 1,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-19",
+   "InIndex": 19,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 20,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-20",
+   "InIndex": 19,
+   "CrawledPages": 0,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 20,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-21",
+   "InIndex": 20,
+   "CrawledPages": 1,
+   "CrawlErrors": 1,
+   "InLinks": 0,
+   "Code2xx": 21,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 1,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-22",
+   "InIndex": 20,
+   "CrawledPages": 0,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 21,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-23",
+   "InIndex": 20,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 21,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-24",
+   "InIndex": 20,
+   "CrawledPages": 2,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 21,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-25",
+   "InIndex": 21,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 22,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-26",
+   "InIndex": 23,
+   "CrawledPages": 2,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 24,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-27",
+   "InIndex": 23,
+   "CrawledPages": 1,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 24,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  },
+  {
+   "date": "2026-12-28",
+   "InIndex": 23,
+   "CrawledPages": 2,
+   "CrawlErrors": 0,
+   "InLinks": 0,
+   "Code2xx": 25,
+   "Code301": 0,
+   "Code302": 0,
+   "Code4xx": 0,
+   "Code5xx": 0,
+   "BlockedByRobotsTxt": 0
+  }
+ ],
+ "traffic": [
+  {
+   "date": "2026-12-15",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-16",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-17",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-18",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-19",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-20",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-21",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-22",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-23",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-24",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-25",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-26",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-27",
+   "Clicks": 0,
+   "Impressions": 0
+  },
+  {
+   "date": "2026-12-28",
+   "Clicks": 0,
+   "Impressions": 0
+  }
+ ],
+ "userSites": [
+  {
+   "url": "https://luin-ai-briefing.blogspot.com/",
+   "verified": true
+  },
+  {
+   "url": "https://motusnova.blogspot.com/",
+   "verified": true
+  },
+  {
+   "url": "https://spec-insight.blogspot.com/",
+   "verified": true
+  },
+  {
+   "url": "https://staging.d1r5xg43ond622.amplifyapp.com/",
+   "verified": true
+  }
+ ],
+ "summary": {
+  "inIndex": 23,
+  "crawledPages": 2,
+  "crawlDate": "2026-12-28",
+  "clicks7d": 0,
+  "impressions7d": 0
+ }
+}
