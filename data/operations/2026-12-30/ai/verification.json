@@ -17,10 +17,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:8c5e873681644aad959d867bc88c173439c23ccb0055a412f062e6389d41e552",
+  "articleFingerprint": "sha256:5334a5cd1227e83e11540c85cbf8818e7d21fbff6995e148a42c7b3e06c79e64",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-30T06:35:33.993Z",
-  "expiresAt": "2026-12-30T08:05:33.993Z",
+  "verifiedAt": "2026-12-30T11:04:52.953Z",
+  "expiresAt": "2026-12-30T12:34:52.953Z",
   "sourceAuditIds": [
     "ai:page:1",
     "ai:page:2",
@@ -61,7 +61,7 @@
     "openai",
     "salesforce"
   ],
-  "sourceAuditFingerprint": "sha256:164dbd9dd46b38eb3d7eac5bbcb638d617bbb7475ba9a9f58aeb59aa19f5053f",
+  "sourceAuditFingerprint": "sha256:1fa3d4ba9bfb5e9bc7d69711aaf23c8bccdf5fc9e7e9c9d4dbc24077c63cf49f",
   "crossVerificationFingerprint": null,
   "crossVerification": null,
   "editorialWarnings": [
