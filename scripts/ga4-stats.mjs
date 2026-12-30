@@ -49,7 +49,13 @@ async function token(env,fetch,now=new Date()){
 }
 async function api(url,access,fetch,body){
   const r=await fetch(url,{method:body?'POST':'GET',signal:AbortSignal.timeout(20000),headers:{authorization:`Bearer ${access}`,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
-  if(!r.ok)throw Object.assign(Error(`GA4_${r.status}`),{code:`GA4_${r.status}`});
+  if(!r.ok){
+    // MO-4 (12/30): 12/29~ every run ended 'GA4_403' with no reason, so whether the service account lacks property access
+    // or the Data API is off in its Cloud project could not be told. Google's error body (status, reason, first 200
+    // characters of the message) is kept; nothing that looks like a token or key is written.
+    let detail=null;try{const e=(await r.json())?.error;if(e)detail={status:e.status??null,reason:(e.details??[]).map(d=>d?.reason).find(Boolean)??(e.errors??[])[0]?.reason??null,message:String(e.message??'').replace(/(?:ya29\.|AIza)[\w-]+/g,'[redacted]').slice(0,200)}}catch{}
+    throw Object.assign(Error(`GA4_${r.status}`),{code:`GA4_${r.status}`,detail,api:new URL(url).host.split('.')[0]});
+  }
   return r.json();
 }
 export function channelRows(report){
@@ -77,12 +83,12 @@ export async function collect({env=process.env,fetch=globalThis.fetch,now=new Da
     const run=range=>api(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`,auth.access,fetch,{dateRanges:[range],dimensions:[{name:'sessionDefaultChannelGroup'}],metrics:[{name:'sessions'},{name:'totalUsers'}]});
     const sources=async()=>channelRows(await api(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`,auth.access,fetch,{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],dimensions:[{name:'sessionSource'}],metrics:[{name:'sessions'},{name:'totalUsers'}],limit:15}));
     out.api={state:'MEASURED',source:auth.source,yesterday:channelRows(await run({startDate:'yesterday',endDate:'yesterday'})),last7d:channelRows(await run({startDate:'7daysAgo',endDate:'yesterday'})),sources7d:await sources()};
-  }catch(e){out.api={state:'FAILED',source:auth.source,error:String(e.code??e.name??'ERROR')}}
+  }catch(e){out.api={state:'FAILED',source:auth.source,error:String(e.code??e.name??'ERROR'),...(e.api?{call:e.api}:{}),...(e.detail?{detail:e.detail}:{})}}
   return out;
 }
 if(import.meta.url===`file://${process.argv[1]}`){
   const [dir]=process.argv.slice(2);
   try{const r=await collect();mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/ga4.json`,JSON.stringify(r,null,1)+'\n');
-    console.log(`ga4: tag ${r.tag.state} (home ${r.tag.home?.present} post ${r.tag.postPage?.present}) api ${r.api.state}${r.api.error?' '+r.api.error:''}`);
+    console.log(`ga4: tag ${r.tag.state} (home ${r.tag.home?.present} post ${r.tag.postPage?.present}) api ${r.api.state}${r.api.error?' '+r.api.error:''}${r.api.detail?` ${r.api.call} ${r.api.detail.status} ${r.api.detail.reason??''} ${r.api.detail.message}`:''}`);
   }catch(e){console.log(`::warning title=GA4 check failed::${e.code??e.name??'ERROR'}`)}
 }
