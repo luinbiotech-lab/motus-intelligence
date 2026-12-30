@@ -1,0 +1,33 @@
+{
+ "state": "PASS",
+ "mode": "report",
+ "limits": {
+  "maxLinks": 10,
+  "maxSimilarity": 0.3,
+  "compareWith": 10
+ },
+ "links": 8,
+ "internalLinks": 4,
+ "chars": 1716,
+ "maxSimilarity": 0.286,
+ "closest": [
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
+   "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
+   "similarity": 0.286
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
+   "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
+   "similarity": 0.275
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/ai_0243523395.html",
+   "title": "메타가 공개한 신규 AI 제품·기능, 구글 움직임까지 읽기",
+   "similarity": 0.23
+  }
+ ],
+ "compared": 10,
+ "problems": [],
+ "label": "AI 인텔리전스"
+}
