@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:885b7f94788015f9686802c9ad71826209414f2ecb92ef8f6c65d6de5a81c83c",
+  "articleFingerprint": "sha256:388379c54b7e98859da1ccc4332d300bcd76248bc9ade92de62f47b9a3379748",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-30T02:16:20.192Z",
-  "expiresAt": "2026-12-30T03:46:20.192Z",
+  "verifiedAt": "2026-12-30T03:44:47.605Z",
+  "expiresAt": "2026-12-30T05:14:47.605Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -54,16 +54,17 @@
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-29/latest-oil-market-news-and-analysis-for-dec-30",
-    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates",
+    "market-research:article:https://www.bloomberg.com/news/articles/2026-12-30/hong-kong-tech-stocks-tumble-as-year-old-ipo-lockups-expire",
     "market-research:article:https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
     "treasury:10y:2026",
+    "yahoo-us:dxy",
     "yahoo-us:nasdaq",
     "yahoo-us:russell-2000",
     "yahoo-us:sox",
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:955b4593c2ffa247bbf0f45151cc59b0b0deb1c2c7459900ce44504bc8888eea",
+  "sourceAuditFingerprint": "sha256:d85b917ba0acd9033fdb3675e82a7193f8b59a04d2c03f859e62b1fcc056b147",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
