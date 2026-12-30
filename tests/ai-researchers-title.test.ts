@@ -12,3 +12,10 @@ test('the particle after the publisher follows its final consonant',()=>{
   assert.ok(event);
   assert.ok(event.facts[0]!.startsWith('구글은 '),event.facts[0]);
 });
+
+test('researchers as an audience or in the body do not make a research post',()=>{
+  assert.equal(classifyAIEvent('Claude for researchers','')?.type==='research',false);
+  assert.equal(classifyAIEvent('New ways for researchers to build with ChatGPT',''),null);
+  assert.equal(classifyAIEvent('Help researchers find papers faster','')?.type,undefined);
+  assert.equal(classifyAIEvent('A better way to start the year','Researchers use Copilot daily. Many researchers asked for it.'),null);
+});

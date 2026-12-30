@@ -30,7 +30,7 @@ const TYPE_RULES:Array<{type:AIEventType;pattern:RegExp}>=[
   {type:'adoption',pattern:/\b(?:deploy(?:s|ed|ing|ment)? (?:across|to|at)|adopt(?:s|ed|ion)?|putting [\w\s]+ to work|selects?|chooses?|case study)\b/i},
   // PR #198: a supplier / manufacturing post ('American Manufacturing Needs You, NVIDIA’s Suppliers Say') is not an investment announcement; checked after the investment, launch and adoption rules so 'invests in …' or 'Introducing … for manufacturing' keep their type.
   {type:'manufacturing',pattern:/\b(?:manufactur\w*|suppliers?|supply[- ]chains?|reindustriali[sz]\w*|reshoring|onshoring|fabs?\b|foundr(?:y|ies))/i},
-  {type:'research',pattern:/\b(?:research(?:ers?)?|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
+  {type:'research',pattern:/\b(?:research|paper|study|benchmark|scientists?|discover(?:y|ies)|breakthrough|mapping)\b/i},
   {type:'policy',pattern:/\b(?:government|public sector|policy|regulat\w*|nation(?:al|s)?|sovereignty|ministry)\b/i},
 ];
 
@@ -340,6 +340,9 @@ export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventT
   if(/^[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* and (?:the )?[A-Z][\w.&-]*(?: [A-Z][\w.&-]*)* [a-z]+s\b/.test(title)&&!/\b(?:data ?cent|supercomput|compute)\w*/i.test(title))return {type:'partnership',fromTitle:true};
   if(/\/research\//i.test(link)&&!/\b(?:launch|available|introduc\w*|announc\w*)\b/i.test(title))return {type:'research',fromTitle:false};
   for(const rule of TYPE_RULES)if(rule.pattern.test(title))return {type:rule.type,fromTitle:true};
+  // MOT-167: 'Microsoft researchers test …' is a research post. Only a title where researchers are the actor counts;
+  // 'for researchers' names an audience, and body mentions are left to the research rule above.
+  if(/(?<!\b(?:for|to|help|helps|with) )\bresearchers (?:test|find|show|study|develop|build|demonstrate|explore|investigate|examine|discover|propose)s?\b/i.test(title))return {type:'research',fromTitle:true};
   let best:{type:AIEventType;hits:number}|null=null;
   for(const rule of TYPE_RULES){const hits=(text.match(new RegExp(rule.pattern.source,'gi'))??[]).length;if(hits>=2&&(!best||hits>best.hits))best={type:rule.type,hits}}
   return best?{type:best.type,fromTitle:false}:null;
