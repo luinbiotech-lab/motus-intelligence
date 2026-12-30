@@ -1,0 +1,35 @@
+{
+ "state": "WARN",
+ "mode": "report",
+ "limits": {
+  "maxLinks": 10,
+  "maxSimilarity": 0.3,
+  "compareWith": 10
+ },
+ "links": 10,
+ "internalLinks": 4,
+ "chars": 2969,
+ "maxSimilarity": 0.487,
+ "closest": [
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-29-3-45.html",
+   "title": "12월 29일 뉴욕증시 마감, 3대 지수 하락…마이크론 4.5% 하락",
+   "similarity": 0.487
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-28-3-00.html",
+   "title": "12월 28일 뉴욕증시 마감, 3대 지수 하락…나스닥 0.38%",
+   "similarity": 0.482
+  },
+  {
+   "url": "https://motusnova.blogspot.com/2026/12/12-15-3-16-99.html",
+   "title": "12월 15일 뉴욕증시 마감, 3대 지수 하락·다우 1.6% 하락…오라클 9.9% 급등",
+   "similarity": 0.466
+  }
+ ],
+ "compared": 10,
+ "problems": [
+  "SIMILARITY_0.487_OVER_0.3"
+ ],
+ "label": "미국증시"
+}
