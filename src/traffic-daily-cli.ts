@@ -158,9 +158,13 @@ try{
     const index=(await response.json() as {inspectionResult?:{indexStatusResult?:Record<string,unknown>}}).inspectionResult?.indexStatusResult??{};
     repInspections.push({url,source:'republished',attempts,verdict:index.verdict,coverageState:index.coverageState,robotsTxtState:index.robotsTxtState,indexingState:index.indexingState,pageFetchState:index.pageFetchState,lastCrawlTime:index.lastCrawlTime,googleCanonical:index.googleCanonical,userCanonical:index.userCanonical,sitemap:index.sitemap,referringUrls:index.referringUrls});
   }catch(error){repInspections.push({url,source:'republished',error:error instanceof Error?error.message.slice(0,160):'ERROR'})}}
+  // 2026-12-30 post-format test T4 (judged 1/13): 3 test posts written without the usual template and the 2 regular posts of
+  // the same day (the regular AI post was on HOLD). Inspected first so the time budget cannot skip them; they may leave the sample.
+  const T4={test:['2026/12/12-5500-501019','2026/12/12-28-15-3','2026/12/12-ai_0562419936'],regular:['2026/12/12-29-3-45','2026/12/12-30-116-517780-2']};
+  const t4Urls=[...T4.test,...T4.regular].map(path=>`https://motusnova.blogspot.com/${path}.html`);
   // Kept apart from 'inspections' like the republished rows, with its own 3-minute budget.
   const earlyInspections:Array<Record<string,unknown>>=[],earlyDeadline=Date.now()+3*60000;
-  for(const url of earlyPosts.filter(url=>!urls.includes(url)&&!republished.includes(url))){try{
+  for(const url of [...new Set([...t4Urls,...earlyPosts])].filter(url=>!urls.includes(url)&&!republished.includes(url))){try{
     if(Date.now()>earlyDeadline){earlyInspections.push({url,source:'early',error:'SKIPPED_TIME_BUDGET'});continue}
     const {result:response,attempts}=await inspectWithRetry(()=>fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{...auth,'content-type':'application/json'},body:JSON.stringify({inspectionUrl:url,siteUrl:property,languageCode:'ko'}),signal:timeout(30000)}).catch((error:unknown)=>error instanceof Error?error:new Error(String(error))),earlyDeadline);
     if(response instanceof Error){earlyInspections.push({url,source:'early',attempts,error:response.message.slice(0,160)});continue}
@@ -203,7 +207,7 @@ try{
       return {sitemapState,updatedAfterFix:lastmodOf.size,count:rows.length,crawledAfterRepublish:rows.filter(row=>row.crawledAfterRepublish).length,indexed:rows.filter(row=>row.verdict==='PASS').length,rows}})()};
   console.log(`republished posts crawled after republish: ${recrawlSinceFix.republished.crawledAfterRepublish}/${recrawlSinceFix.republished.count}`);
   console.log(`recrawl since fix ${FIX_AT}: ${since.length}/${inspections.length}`);
-  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,earlyCohort:{month:'2026-10',inSitemap:earlyPosts.length,inspections:earlyInspections},carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
+  result.indexStatus={state:'PASS',sitemaps,sitemapFreshness:freshness,inspected:inspections.length,indexed,inspectionSummary,recrawlSinceFix,earlyCohort:{month:'2026-10',inSitemap:earlyPosts.length,inspections:earlyInspections.filter(item=>earlyPosts.includes(String(item.url)))},t4Cohort:t4Urls.map((url,i)=>({group:i<T4.test.length?'test':'regular',...([...inspections,...repInspections,...earlyInspections].find(item=>String(item.url)===url)??{url,error:'NOT_INSPECTED'})})),carriedIndexed:{count:carried.length,inspected:order.filter(item=>item.source==='carried').length,urls:carried},inspections,fixedSample:{paths:INDEX_FIXED_SAMPLE,chains,chainSummary:chainSummary(chains)}};
 }catch(error){result.indexStatus={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 4) Naver DataLab interest (relative, last 14 days) for each article's keywords.
