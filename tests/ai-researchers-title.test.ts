@@ -19,3 +19,8 @@ test('researchers as an audience or in the body do not make a research post',()=
   assert.equal(classifyAIEvent('Help researchers find papers faster','')?.type,undefined);
   assert.equal(classifyAIEvent('A better way to start the year','Researchers use Copilot daily. Many researchers asked for it.'),null);
 });
+
+test('helping-researchers titles stay what they were',()=>{
+  for(const title of ['How ChatGPT is helping researchers find answers faster','How Gemini lets researchers explore large archives','How Copilot helps medical researchers find documents','Helping researchers find answers in Canada'])
+    assert.equal(classifyAIEvent(title,''),null,title);
+});
