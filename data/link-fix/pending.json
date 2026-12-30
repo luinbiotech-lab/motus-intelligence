@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-30T00:23:45.274Z",
+  "updatedAt": "2026-12-30T00:55:42.138Z",
   "item": {
-    "postId": "8467080375443415412",
-    "url": "https://motusnova.blogspot.com/2026/11/ai_01456032107.html",
-    "title": "엔비디아가 공개한 지멘스와의 AI 협력, 마이크로소프트 움직임까지 읽기",
+    "postId": "175765805035756276",
+    "url": "https://motusnova.blogspot.com/2026/11/11-9-081-501885-1-09.html",
+    "title": "11월 9일 코스피 마감, 0.81% 내려 5,018.85…검색 1위 삼성전자 0.9% 하락",
     "labels": [
-      "AI 인텔리전스"
+      "국내증시"
     ],
-    "originalSha256": "sha256:c57c8972a54ad37d5c6392647e1182cae52561858157ad58df6c8b75a8c88a9f",
-    "proposedSha256": "sha256:1e55d5847d375900bd10107d99aee7ace97073664bebce4a753a7decdc939d4c",
-    "plannedAt": "2026-12-30T00:23:45.273Z",
-    "plannedAttemptId": "52645267257/1",
-    "rawBefore": 1,
+    "originalSha256": "sha256:8cf70d2f636c3eead1191faefba5417b9c707a14b48d47f32563981fc21b730d",
+    "proposedSha256": "sha256:851f02f2981a707d28634759ea36a651ad0a308372f86819d57494e5c59db255",
+    "plannedAt": "2026-12-30T00:55:42.137Z",
+    "plannedAttemptId": "52650016946/1",
+    "rawBefore": 10,
     "mapped": 0,
-    "plain": 1,
-    "hangul": 1731,
+    "plain": 10,
+    "hangul": 1834,
     "images": 1
   }
 }
