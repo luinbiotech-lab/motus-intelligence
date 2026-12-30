@@ -146,7 +146,8 @@
   "https://motusnova.blogspot.com/2026/12/12-28-205-513909-27.html",
   "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html",
   "https://motusnova.blogspot.com/2026/12/12-28-3-00.html",
-  "https://motusnova.blogspot.com/2026/12/12-29-193-523844-13.html"
+  "https://motusnova.blogspot.com/2026/12/12-29-193-523844-13.html",
+  "https://motusnova.blogspot.com/2026/12/12-29-3-45.html"
  ],
  "runs": [
   {
@@ -317,6 +318,18 @@
    "resubmitted": 4,
    "quota": 91,
    "submitted": 5
+  },
+  {
+   "state": "SUBMITTED",
+   "site": "https://motusnova.blogspot.com/",
+   "status": 200,
+   "at": "2026-12-30T01:34:44.445Z",
+   "posts": 148,
+   "pending": 0,
+   "changed": 5,
+   "resubmitted": 5,
+   "quota": 100,
+   "submitted": 6
   }
  ],
  "sentAt": {
@@ -362,7 +375,7 @@
   "https://motusnova.blogspot.com/2026/11/ai-ai.html": "2026-12-26T00:34:34.984Z",
   "https://motusnova.blogspot.com/2026/12/2026-12-302027-1-4-10.html": "2026-12-28T20:42:38.111Z",
   "https://motusnova.blogspot.com/2026/12/12-28-205-513909-27.html": "2026-12-28T20:42:38.111Z",
-  "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html": "2026-12-28T20:42:38.111Z",
+  "https://motusnova.blogspot.com/2026/12/122811fomc-19-19.html": "2026-12-30T01:34:44.445Z",
   "https://motusnova.blogspot.com/2026/12/12-23-3-amd-34.html": "2026-12-28T20:42:38.111Z",
   "https://motusnova.blogspot.com/2026/12/12-22-3-11-amd-58.html": "2026-12-28T20:42:38.111Z",
   "https://motusnova.blogspot.com/2026/12/12-18-3-19-46.html": "2026-12-28T20:42:38.111Z",
@@ -410,6 +423,11 @@
   "https://motusnova.blogspot.com/2026/11/gemini.html": "2026-12-29T20:42:04.893Z",
   "https://motusnova.blogspot.com/2026/11/11-11-260-537536-1-46.html": "2026-12-29T20:42:04.893Z",
   "https://motusnova.blogspot.com/2026/11/11-11-3-16-88.html": "2026-12-29T20:42:04.893Z",
-  "https://motusnova.blogspot.com/2026/11/55-ai.html": "2026-12-29T20:42:04.893Z"
+  "https://motusnova.blogspot.com/2026/11/55-ai.html": "2026-12-29T20:42:04.893Z",
+  "https://motusnova.blogspot.com/2026/12/12-29-3-45.html": "2026-12-30T01:34:44.445Z",
+  "https://motusnova.blogspot.com/2026/11/11-10-3-55.html": "2026-12-30T01:34:44.445Z",
+  "https://motusnova.blogspot.com/2026/11/11-10-439-523913-1-50.html": "2026-12-30T01:34:44.445Z",
+  "https://motusnova.blogspot.com/2026/11/ai_01456032107.html": "2026-12-30T01:34:44.445Z",
+  "https://motusnova.blogspot.com/2026/11/11-9-081-501885-1-09.html": "2026-12-30T01:34:44.445Z"
  }
 }
