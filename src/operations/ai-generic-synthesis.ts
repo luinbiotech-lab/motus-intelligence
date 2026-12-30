@@ -334,6 +334,29 @@ export function officeOpeningText(place:string):{interpretation:string;watch:str
   return {interpretation:`MOTUS 분석: ${place} 사무소 개설은 기업·공공 고객 영업과 정책 대응을 직접 맡겠다는 신호다. 현지 고객 계약과 채용 규모가 확인될 때 의미가 커진다.`,
     watch:`${place} 현지 고객 계약과 채용 규모, 현지 데이터 보관·규제 대응 계획이 공개되는지 확인할 필요가 있다.`};
 }
+/**
+ * MO-101 (2026-12-22): 「Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future」 (12/19) has no type
+ * word in its title, so the body's 'launched/introduced' made it '메타, 신규 AI 제품·기능 공개' — the lead of the 12/21 AI
+ * article. 「Google’s 2026 year in review: Research breakthroughs …」 became 'AI 연구 성과 공개'. A title that puts a year
+ * right next to 'highlights / year in review / in review / recap / wrapped' (or 'looking back on <year>') is a year-end
+ * recap of things already announced, not an announcement. The items are only the Title Case names the title lists after
+ * its colon ('Muse', 'AI Glasses'); a phrase with lowercase words ('Building a Positive AI Future', 'Research breakthroughs
+ * for …') or a generic word is not an item. Nothing is translated. Null when the title is not a recap.
+ */
+const YEAR_REVIEW=/\b(20\d{2})(?:['’]s)?\s+(?:year\s+in\s+review|in\s+review|highlights|recap|wrapped|year[- ]end\s+(?:review|recap))\b|\b(?:year\s+in\s+review|look(?:ing)?\s+back)\s+(?:on|at)\s+(?:the\s+year\s+)?(20\d{2})\b/i;
+export function yearReviewTitle(title:string):{year:string;items:string[]}|null {
+  const text=asciiDashes(title),match=YEAR_REVIEW.exec(text);
+  if(!match)return null;
+  const colon=text.indexOf(':',match.index+match[0].length-1),list=colon>=0?text.slice(colon+1):'';
+  const items=list.split(/\s*,\s*(?:and\s+|&\s+)?|\s+and\s+|\s*&\s*/).map(item=>item.trim().replace(/[.!?]$/,'')).filter(item=>{
+    const words=item.split(/\s+/).filter(Boolean);
+    if(!words.length||words.length>3)return false;
+    if(!words.every(word=>/^[A-Z0-9]/.test(word)))return false;
+    if(/ing$/i.test(words[0]!)||(words.length===1&&/^(?:AI|Our|The|More|New)$/i.test(words[0]!)))return false;
+    return !words.some(word=>GENERIC_TITLE_WORD.test(word.replace(/[^A-Za-z]/g,''))||/^(?:breakthroughs?|moments?|stories|highlights|year)$/i.test(word));
+  });
+  return {year:(match[1]??match[2])!,items:items.slice(0,3)};
+}
 export function researchTask(title:string):string|null {return RESEARCH_TASKS.find(([pattern])=>pattern.test(title))?.[1]??null}
 
 export function classifyAIEvent(title:string,text:string,link=''):{type:AIEventType;fromTitle:boolean}|null {
@@ -457,6 +480,22 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   // Short product-update notices (e.g. AWS What's New) rank below announcements from blogs and newsrooms.
   // MO-53: a body-only infrastructure/policy reading ranks below items whose title states the type, so it does not lead.
   const priority=(input.sourceId==='aws-whats-new'?-2:0)+(bodyOnly?-1:0);
+  // MO-101: a year-end recap is written as '<year>년 결산', with the items its title names, never as a launch or a result
+  // '공개'. It recaps things already announced, so it ranks one step below an announcement of the same richness.
+  const review=yearReviewTitle(input.title);
+  if(review){
+    const label=review.items.length?review.items.join('·'):type.short,reviewTopic=`${review.year}년 결산: ${label}`;
+    const notes=facts.slice(detail.length?2:1);
+    const reviewFacts=[facts[0]!,`원문은 ${company}의 ${review.year}년 한 해를 정리한 결산 글로, 새 제품·서비스 발표가 아니다.${review.items.length?` 제목에서 앞세운 항목은 ${josa(review.items.join(', '),'이다','다')}.`:''}`,...notes];
+    const reviewBase=(review.items.length?1:0)+(place?1:0)+(org?1:0)+Math.min(figures.length,2);
+    // Same gate as below: a recap with nothing beyond its title is not an article item.
+    if(reviewBase===0&&!summarizeAnnouncement({title:input.title,evidence:input.evidence}))return null;
+    const reviewRichness=reviewBase-1+priority;
+    return {topicId:input.topicId,publisher:input.publisher,company,topic:reviewTopic,headline:`${company}, ${reviewTopic}`,facts:reviewFacts,
+      interpretation:`MOTUS 분석: 연말 결산 글은 한 해 동안 이미 공개한 제품과 성과를 정리한 것으로, 새 발표와는 성격이 다르다.${review.items.length?` 결산에서 앞세운 ${review.items.join('·')}의 이용 지표와 다음 해 계획이 구체적으로 나오는지가 판단 기준이 된다.`:' 결산에서 강조한 분야가 다음 해 제품 계획과 투자로 이어지는지가 판단 기준이 된다.'}`,
+      watch:'결산에서 언급된 제품의 이용 지표와 다음 해 출시·투자 일정이 공식 발표로 확인되는지 볼 필요가 있다.',
+      link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:reviewRichness};
+  }
   // Too little first-party detail to state anything beyond the headline: not an article item.
   const announced=summarizeAnnouncement({title:input.title,evidence:input.evidence});
   if(richness===0&&!announced)return null;
