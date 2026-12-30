@@ -1,0 +1,74 @@
+{
+ "agent": "MED",
+ "version": "1.0",
+ "started": "2026-12-30T11:22:36.983961+09:00",
+ "plan_only": false,
+ "observe": {
+  "youtube": {
+   "gaps": [],
+   "ready": 2
+  },
+  "buffer": {
+   "scheduled": 20,
+   "error": null
+  },
+  "site": {
+   "/articles/": {
+    "status": 200,
+    "bytes": 13915
+   },
+   "/articles/all/": {
+    "status": 200,
+    "bytes": 15349
+   },
+   "/challenge/": {
+    "status": 200,
+    "bytes": 10551
+   },
+   "collect": {
+    "status": 200,
+    "collected_h": 6.7,
+    "ok": true,
+    "bad": [],
+    "n": 9
+   }
+  },
+  "fb_story": "페북 스토리 이번 주 6/8, 오늘 0/2, 마지막 후 15.3시간, 후보 4, 페북 예약 10/10 → 예약 칸 꽉 참(이때는 바로 올리기도 거절됨, 12/26 13:31 기록)",
+  "reels_scheduled_days": [
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06"
+  ]
+ },
+ "candidates": [],
+ "pick": null,
+ "steps": [
+  {
+   "yt_gaps": 0,
+   "yt_ready": 2,
+   "buffer_scheduled": 20,
+   "site": {
+    "/articles/": 200,
+    "/articles/all/": 200,
+    "/challenge/": 200,
+    "collect": 200
+   },
+   "name": "관측",
+   "at": "11:23:07"
+  },
+  {
+   "pick": null,
+   "manual_flags": [],
+   "name": "고르기",
+   "at": "11:23:08"
+  }
+ ],
+ "verdict": "NO_WORK",
+ "why": "자동으로 할 수 있는 급한 일 없음",
+ "ended": "2026-12-30T11:23:08.868949+09:00"
+}
