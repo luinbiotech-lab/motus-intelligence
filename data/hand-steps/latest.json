@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:29:57.718Z",
+  "at": "2026-12-31T23:32:48.428Z",
   "loaderFile": "WITH_NEW_POST_FALLBACK",
   "blogs": {
     "briefing": {
@@ -11,19 +11,19 @@
       "bing": "VERIFIED"
     },
     "motus": {
-      "home": "OK",
-      "themeLoader": "DONE",
-      "naver-site-verification": "IN_PAGE",
-      "msvalidate.01": "NOT_SEEN",
-      "google-site-verification": "NOT_SEEN",
-      "bing": "VERIFIED"
-    },
-    "spec": {
       "home": "HTTP_429",
       "themeLoader": "NOT_TESTED",
       "naver-site-verification": "NOT_TESTED",
       "msvalidate.01": "NOT_TESTED",
       "google-site-verification": "NOT_TESTED",
+      "bing": "VERIFIED"
+    },
+    "spec": {
+      "home": "OK",
+      "themeLoader": "DONE",
+      "naver-site-verification": "NOT_SEEN",
+      "msvalidate.01": "NOT_SEEN",
+      "google-site-verification": "NOT_SEEN",
       "bing": "VERIFIED"
     }
   }
