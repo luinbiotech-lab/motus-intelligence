@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-30T04:39:15.052Z",
+  "updatedAt": "2026-12-31T00:06:02.574Z",
   "item": {
-    "postId": "2321957514814716736",
-    "url": "https://motusnova.blogspot.com/2026/11/3-70.html",
-    "title": "뉴욕증시 3대 지수 상승…마이크론 7.0% 급락",
+    "postId": "1679539622803046746",
+    "url": "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html",
+    "title": "코스피 0.62% 올라 5,683…검색 1위 삼성전자 0.9% 상승",
     "labels": [
-      "미국증시"
+      "국내증시"
     ],
-    "originalSha256": "sha256:1061b8a9924decb20ad09dd22595545e8d157958a8c37f849d6f2013c90677b3",
-    "proposedSha256": "sha256:0597111614ff488ac9bb2e91642eaaef0697f20c0cbb335b7e16242157dd26e4",
-    "plannedAt": "2026-12-30T04:39:15.049Z",
-    "plannedAttemptId": "52680550250/1",
-    "rawBefore": 13,
-    "mapped": 7,
-    "plain": 6,
-    "hangul": 1929,
+    "originalSha256": "sha256:061b689dfbd61d84773cad386b45c92c6f5f5bab3b7de5df2b0709d91143dc25",
+    "proposedSha256": "sha256:470a063f49ec91eb2f4d96a9b35502d562c3b51c489fef2326b53f9aecd2451b",
+    "plannedAt": "2026-12-31T00:06:02.572Z",
+    "plannedAttemptId": "52867446262/1",
+    "rawBefore": 10,
+    "mapped": 0,
+    "plain": 10,
+    "hangul": 1838,
     "images": 0
   }
 }
