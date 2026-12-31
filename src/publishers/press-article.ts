@@ -768,6 +768,9 @@ function usIndexes(view:USMarketDailyViewModel):UsIndex[] {
   return ['dow-jones','sp500','nasdaq','russell-2000'].map(key=>view.marketHistory.series.find(item=>item.key===key)).filter((item):item is NonNullable<typeof item>=>Boolean(item)&&Number.isFinite(item!.latestClose)&&Number.isFinite(item!.latestChangePct)).map(item=>({key:item.key,...US_NAMES[item.key]!,close:item.latestClose,change:Math.round(item.latestChangePct*100)/100}));
 }
 function usSessionDate(view:USMarketDailyViewModel):string {return view.marketHistory.series.find(item=>item.key==='sp500')?.dates.at(-1)??view.marketHistory.asOf.slice(0,10)}
+// 12/30 session ('크라우드스트라이크 3.4% 상승' in the title only): a searched name is printed from 5%, so the one the
+// headline names is printed whatever its move.
+function usTitleStock(view:USMarketDailyViewModel):string|null {return view.title.match(/…([^…]+?) [\d.]+% (?:급등|상승|하락|급락)$/)?.[1]??null}
 function usMovers(view:USMarketDailyViewModel):UsMover[] {
   const section=(view.deepSections??[]).find(item=>item.key==='us-sectors-stocks');
   return (section?.paragraphs??[]).map(p=>p.text.match(/^(.+?)\(([A-Z.\-]+)\)(?:은|는) ([\d,.]+)달러로 ([\d.]+)% (급등|상승|하락|급락)했다(?:\((.+?)\))?\.?(?:\s+(.+))?$/)).filter((m):m is RegExpMatchArray=>Boolean(m)).map(m=>({name:m[1]!,ticker:m[2]!,price:m[3]!,change:(/하락|급락/.test(m[5]!)?-1:1)*Number(m[4]),tags:m[6]??'',note:m[7]??''}))
@@ -1164,7 +1167,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
     sectorParagraphs.push(usSectorSentence(sectors,upCount));
     if(movers.length){
       const said=(item:UsMover)=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${usUpDown(item.change,'오른')} ${item.price}달러`;
-      const large=movers.filter(item=>/시가총액 상위/.test(item.tags)),others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)>=5);
+      const large=movers.filter(item=>/시가총액 상위/.test(item.tags)),others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&(Math.abs(item.change)>=5||item.name===usTitleStock(view)&&!/리포트·기사 언급/.test(item.tags)));
       const losers=large.filter(item=>item.change<0).sort((a,b)=>a.change-b.change),gainers=large.filter(item=>item.change>0).sort((a,b)=>b.change-a.change);
       const lines:string[]=[];
       const first=losers.length&&(!gainers.length||Math.abs(losers[0]!.change)>=gainers[0]!.change)?losers:gainers,second=first===losers?gainers:losers;
@@ -1174,7 +1177,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       // before 12/7 and then dropped when it was neither a large cap nor a 5% mover. Its close is carried, at most two.
       const mentioned=movers.filter(item=>/리포트·기사 언급/.test(item.tags)&&!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)<5).slice(0,2);
       if(mentioned.length)lines.push(`보고서·기사에 언급된 종목 가운데 ${mentioned.map((item,i)=>`${said(item)}${i<mentioned.length-1?'에,':'에 마감했다.'}`).join(' ')}`);
-      if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${item.change>=0?'급등했다':'급락했다'}`).join('. ')}.`);
+      if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${Math.abs(item.change)>=5?(item.change>=0?'급등했다':'급락했다'):item.change>=0?'올랐다':'내렸다'}`).join('. ')}.`);
       // Clark M6 (12/8): a mover's attributed reason is printed with it (a complete quote only, max 2).
       const shown=[...first,...second,...mentioned,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
       for(const item of shown.slice(0,2))lines.push(item.note.replace(/“([^”]+)”/g,'"$1"'));
@@ -1271,7 +1274,7 @@ function usProviders(view:USMarketDailyViewModel):string[] {
 export function usStockRows(view:USMarketDailyViewModel):Array<{name:string;level:string;change:string;up:boolean|null}> {
   const movers=usMovers(view);
   const large=movers.filter(item=>/시가총액 상위/.test(item.tags)).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
-  const others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)>=5).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
+  const others=movers.filter(item=>!/시가총액 상위/.test(item.tags)&&(Math.abs(item.change)>=5||item.name===usTitleStock(view))).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
   const rows=[...large,...others].slice(0,8).map(item=>({name:item.name===item.ticker?item.name:`${item.name} (${item.ticker})`,level:`${item.price}달러`,change:`${item.change>=0?'▲':'▼'}${usPct(item.change)}%`,up:item.change>=0 as boolean|null}));
   return rows.length>=2?rows:[];
 }
@@ -1288,7 +1291,7 @@ export function renderUSPressArticle(view:USMarketDailyViewModel):DailyMasterRen
   }
   if(text.sectorHead&&text.sectorParagraphs.length)parts.push(`<section data-section="us-sectors">${H2(text.sectorHead)}${text.sectorParagraphs.map(p=>P(esc(p))).join('')}</section>`);
   const stockRows=text.sectorHead&&text.sectorParagraphs.length?usStockRows(view):[];
-  if(stockRows.length)parts.push(table(stockRows,`자료: 야후 파이낸스. ${dateLabel}(현지시간) 종가. 시가총액 상위 종목과 검색 상위 종목(5% 이상 등락).`,'us-stocks-table','종목'));
+  if(stockRows.length)parts.push(table(stockRows,`자료: 야후 파이낸스. ${dateLabel}(현지시간) 종가. 시가총액 상위 종목과 검색 상위 종목(5% 이상 등락과 제목 종목).`,'us-stocks-table','종목'));
   // MOT-102: the dollar index/VIX closes and the broker's US calendar follow the 10-year yield in the same section.
   // Review cdc86de (6): they are printed only under the rates heading, never in a headless section.
   const rateBlock=text.rateParagraph&&text.rateHead?[text.rateParagraph,text.fxParagraph,text.scheduleParagraph].filter((item):item is string=>Boolean(item)):[];
