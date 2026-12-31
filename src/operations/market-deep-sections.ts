@@ -454,7 +454,7 @@ const RATE_WORDS=/(국채|금리|10년물|연준|FOMC|Fed|파월|인플레|물�
 const RATE_QUOTE=/(국채|금리|10년물|2년물|채권\s*수익률)/;
 const INDEX_MOVE=/(S&P\s*500|NASDAQ|나스닥|Nasdaq|Dow|다우|SOX|러셀)\s*\(?[+\-−]?\d/gi;
 // 12/30 session: '달러인덱스, … 금리 인상 가능성이 확인되며 상승' is about the dollar, not the yield.
-const OTHER_SUBJECT=/^\s*(?:달러(?:인덱스|화)?|원[\/·]?달러|환율|국제 ?유가|유가|WTI|금값|비트코인)\s*[,은는이가]/;
+const OTHER_SUBJECT=/^\s*(?:미\s*)?(?:(?:원[\/·]?달러|달러[\/·]원)(?:\s*환율)?|달러(?:인덱스|화)?|환율|국제 ?유가|유가|WTI|금값|비트코인)(?:\s*,|[은는이가](?=\s))/;
 export const rateQuote=(text:string)=>RATE_QUOTE.test(text)&&!OTHER_SUBJECT.test(text)&&(text.match(INDEX_MOVE)??[]).length<2;
 const bp=(value:number)=>Math.round(value*100);
 const signedBp=(value:number)=>`${bp(value)>0?'+':''}${bp(value)}bp`;
