@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-type Out={tag:{state:string;home?:{present:boolean};postPage?:{present:boolean}};api:{state:string;error?:string;yesterday?:{channel:string;sessions:number}[]}};
+type Out={tag:{state:string;home?:{present:boolean};postPage?:{present:boolean}};api:{state:string;error?:string;call?:string;detail?:{status:string|null;reason:string|null;message:string};yesterday?:{channel:string;sessions:number}[]}};
 const load=async()=>{const path='../../scripts/ga4-stats.mjs';return await import(path) as {collect:(a:{env:Record<string,string>;fetch:typeof fetch;wait?:(ms:number)=>Promise<void>})=>Promise<Out>;tagState:(h:string,id:string)=>{present:boolean}}};
 const TAG='<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNMG66LK3L"></script><script>gtag(\'config\', \'G-YNMG66LK3L\');</script>';
 const HOME=`<html>${TAG}<a href="https://motusnova.blogspot.com/2026/12/12-22-221-517341-11.html">x</a></html>`;
@@ -81,4 +81,21 @@ test('ga4: a 429 from Blogger is retried before the page counts as unread',async
   assert.equal(calls,3);assert.equal(r.tag.state,'PASS');
   const never=(async()=>new Response('slow',{status:429})) as unknown as typeof fetch;
   assert.equal((await collect({env:{},fetch:never,wait:async()=>{}})).tag.state,'NOT_TESTED');
+});
+
+// MO-4 (12/30): 12/29·12/30 runs ended 'GA4_403' without Google's reason. The two usual 403 bodies are kept so the fix is known.
+test('ga4: a 403 keeps Google\'s status, reason and message (property access vs API disabled), no token',async()=>{
+  const {collect}=await load();
+  const env={GA4_CLIENT_ID:'c',GA4_CLIENT_SECRET:'s',GA4_REFRESH_TOKEN:'r',GA4_PROPERTY_ID:'123'};
+  const oauth=(url:string)=>url.includes('oauth2')?Response.json({access_token:'t',scope:'https://www.googleapis.com/auth/analytics.readonly'}):null;
+  const noAccess={error:{code:403,status:'PERMISSION_DENIED',message:'User does not have sufficient permissions for this property. To learn more about Property ID, see https://developers.google.com/analytics/devguides/reporting/data/v1/property-id.'}};
+  let r=await collect({env,fetch:site(`<html>${TAG}</html>`,url=>oauth(url)??(url.includes(':runReport')?Response.json(noAccess,{status:403}):null))});
+  assert.equal(r.api.state,'FAILED');assert.equal(r.api.error,'GA4_403');assert.equal(r.api.call,'analyticsdata');
+  assert.equal(r.api.detail?.status,'PERMISSION_DENIED');assert.match(r.api.detail!.message,/sufficient permissions/);
+  const disabled={error:{code:403,status:'PERMISSION_DENIED',message:'Google Analytics Data API has not been used in project 123456 before or it is disabled. key AIzaSyFAKE-key_1',details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'SERVICE_DISABLED'}]}};
+  r=await collect({env,fetch:site(`<html>${TAG}</html>`,url=>oauth(url)??(url.includes(':runReport')?Response.json(disabled,{status:403}):null))});
+  assert.equal(r.api.detail?.reason,'SERVICE_DISABLED');assert.ok(!/AIza/.test(r.api.detail!.message),r.api.detail!.message);
+  // A body that is not JSON still gives the code, without detail.
+  r=await collect({env,fetch:site(`<html>${TAG}</html>`,url=>oauth(url)??(url.includes(':runReport')?new Response('denied',{status:403}):null))});
+  assert.equal(r.api.error,'GA4_403');assert.equal(r.api.detail,undefined);
 });
