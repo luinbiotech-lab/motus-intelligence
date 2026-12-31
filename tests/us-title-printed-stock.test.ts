@@ -14,4 +14,5 @@ test('the stock the headline names is printed even under 5%',()=>{
 test('a sentence about the dollar is not quoted as a rates reading',()=>{
   assert.equal(rateQuote('달러인덱스, FOMC 의사록에서 추가 금리 인상 가능성이 확인되며 상승'),false);
   assert.equal(rateQuote('미 국채 10년물 금리는 FOMC 의사록 공개 뒤 상승'),true);
+  for(const text of ['유가 하락에 미 국채 10년물 금리 하락','유가 급등에 국채금리 5% 돌파','달러 강세 속 미 국채 10년물 금리 상승'])assert.equal(rateQuote(text),true,text);
 });
