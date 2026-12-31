@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:500fa3e984bebae4f0b7ca66beb36060d5761e26692c68427fcb88c1e9805c10",
+  "articleFingerprint": "sha256:cc493d8d9e6cd60d34afe6cadd63bdea78585caef16bafbce4c1698247e4f7ab",
   "commerceEnabled": false,
-  "verifiedAt": "2026-12-31T01:59:04.980Z",
-  "expiresAt": "2026-12-31T03:29:04.980Z",
+  "verifiedAt": "2026-12-31T03:53:01.359Z",
+  "expiresAt": "2026-12-31T05:23:01.359Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -57,12 +57,13 @@
     "market-research:article:https://www.bloomberg.com/news/articles/2026-12-30/stock-market-today-dow-s-p-live-updates",
     "market-research:article:https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
     "treasury:10y:2026",
+    "yahoo-us:dxy",
     "yahoo-us:nasdaq",
     "yahoo-us:russell-2000",
     "yahoo-us:sox",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:9572851d3c5eecabb4a2ce51295faec8e7c165be40f9d698a77ce640f610d4a2",
+  "sourceAuditFingerprint": "sha256:fdefe47c424e84cc2de2ce746b75fac487bf96ac1a80b74a6fbba5d334011b3e",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
