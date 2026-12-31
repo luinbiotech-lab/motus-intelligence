@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "cd115759a3236537",
+  "bundleHash": "ac94327608f290cf",
   "operationDate": "2026-12-31",
   "sessionDate": null,
   "facts": [
@@ -99,6 +99,20 @@
       "text": "SK증권은 「SK증권 아침에 슥_2026.12.31」 보고서에서 “AI 업계 경쟁 심화와 매파적 FOMC 의사록에 하락”이라고 진단했다.",
       "publisher": "SK증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261231_market_815695000.pdf"
+    },
+    {
+      "id": "F18",
+      "kind": "broker",
+      "text": "SK증권 SK증권 리서치센터는 「wake up! 아침에 슼」 보고서에서 “AI 업계 경쟁 심화와 매파적 FOMC 의사록에 하락”이라고 진단했다.",
+      "publisher": "SK증권",
+      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=655211"
+    },
+    {
+      "id": "F19",
+      "kind": "broker",
+      "text": "현대차증권은 12월 31일 「B2C AI AGENT의 시작, 플랫폼의 종말?」 산업 리포트에서 “B2C AI AGENT는 AI 챗봇 이후 두번째로 B2C 플랫폼 생태계를 뒤흔들고 있다”, “메타 뮤즈가 9월 출시된 이후 국내 서비스 출시에는 불과 3개월이 소요됐으며, 그사이 피클이 10/14 출시되며 출시 2개월만 와이즈앱 조사 기준 DAU 150만명(vs 뮤즈 50만명)을 기록하며 시장의 파란을 일으키고 있다”고 분석했다.",
+      "publisher": "현대차증권",
+      "sourceUrl": "https://stock.pstatic.net/stock-research/industry/38/20261231_industry_624398000.pdf"
     }
   ]
 }
