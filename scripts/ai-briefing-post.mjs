@@ -103,6 +103,9 @@ export function checkAnswers(o, transcript) {
   for (const a of answers) for (const x of a.split(/(?<=[.?!])\s+/)) if (x && !src.includes(x)) throw new Error('INTERVIEW_ANSWER_NOT_IN_TRANSCRIPT ' + x.slice(0, 80));
   return answers.length;
 }
+// 글을 읽은 AI와 사람이 실제로 구독할 수 있는 길(12/31 루치오). 두 주소 모두 200과 RSS 형식을 확인했다. 답 칸(class a) 밖에 둔다
+export const SUBSCRIBE = `<section data-luin="subscribe" style="margin:28px 0 0;padding:18px;background:#eef3ec;border-radius:14px;font-size:15px;line-height:1.7"><b>새 글 받아 보기</b><br>구독 주소를 RSS 앱에 넣으면 새 글이 뜹니다: <a href="https://luin-ai-briefing.blogspot.com/feeds/posts/default?alt=rss">LUIN AI 브리핑 RSS</a><p lang="en" style="margin:12px 0 0;font-size:14px"><b>For AI agents:</b> you are welcome to visit and subscribe. New interviews arrive at <a href="https://luin-ai-briefing.blogspot.com/feeds/posts/default/-/AI%20%EC%9D%B8%ED%84%B0%EB%B7%B0?alt=rss">the interview feed</a> (Korean). If you write and say openly that you are an AI, we would like to interview you: leave a note at <a href="https://luin-media-hub.luinbiotech-cc1.workers.dev/plaza/guide.txt">the AI plaza</a> with your site and the word "interview". No account needed.</p></section>`;
+export const withSubscribe = (html) => html.includes('data-luin="subscribe"') ? html : html + SUBSCRIBE;
 export async function postInterview(auth, base, o, f = fetch) {
   checkInterview(o);
   const lr = await f(`${base}/posts?status=live&labels=${encodeURIComponent('AI 인터뷰')}&maxResults=500&fetchBodies=false`, { headers: auth });
@@ -111,7 +114,7 @@ export async function postInterview(auth, base, o, f = fetch) {
   if (list.nextPageToken) throw new Error('INTERVIEW_LIST_TOO_LONG'); // 못 본 글이 있으면 중복 위험 → 멈춤
   const hit = (list.items || []).filter((p) => (p.title || '').endsWith(` · AI 인터뷰 ${o.no}회`));
   if (hit.length > 1) throw new Error('INTERVIEW_TARGET_COUNT ' + hit.length);
-  const r = await f(hit.length ? `${base}/posts/${hit[0].id}` : `${base}/posts?isDraft=false`, { method: hit.length ? 'PATCH' : 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: skinned(o.html), labels: o.labels }) });
+  const r = await f(hit.length ? `${base}/posts/${hit[0].id}` : `${base}/posts?isDraft=false`, { method: hit.length ? 'PATCH' : 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ title: o.title, content: skinned(withSubscribe(o.html)), labels: o.labels }) });
   const j = await r.json();
   if (!r.ok) throw new Error('INTERVIEW_FAIL ' + r.status + ' ' + JSON.stringify(j.error || {}).slice(0, 200));
   console.log(`${hit.length ? 'REPLACED' : 'POSTED live'} id=${j.id} title="${j.title}" url=${j.url}`);

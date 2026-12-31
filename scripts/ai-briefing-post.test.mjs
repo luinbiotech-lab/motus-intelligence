@@ -81,10 +81,17 @@ test('새 모양: 줄바꿈으로 시작하는 글도 넣고 뺄 수 있고, 인
   const b = blog([{ id: '1', title: 'ㄱ', url: 'http://b/a.html', content: '\n<p>원문</p>' }]); await skinPosts({}, 'B', 'all', true, b.f); await skinPosts({}, 'B', 'all', false, b.f); assert.equal(b.st.get('1').content, '\n<p>원문</p>');
   const html = '<p>' + '본문 '.repeat(200) + '</p>', sent = []; const f = async (u, i = {}) => { if (i.method) { sent.push(JSON.parse(i.body).content); return { ok: true, json: async () => ({}) }; } return { ok: true, json: async () => ({ items: [{ id: '1', title: '제목 · 2026.12.20', content: html }] }) }; };
   await refreshPosts({}, 'B', [{ date: '2026.12.20', title: '제목 · 2026.12.20', html }], f); await postInterview({}, 'B', { no: 3, title: '제목 · AI 인터뷰 3회', labels: ['AI 인터뷰'], html }, f);
-  assert.deepEqual(sent, [SKIN + html, SKIN + html]);
+  assert.deepEqual(sent, [SKIN + html, SKIN + withSubscribe(html)]); // 인터뷰에는 구독 안내가 함께 붙는다(12/31)
 });
 test('새 첫 화면: 주소가 다르게 나오면 멈춘다', async () => {
   const mk = (url) => async (u, i = {}) => ({ ok: true, json: async () => (i.method ? { id: '5', url, title: JSON.parse(i.body).title } : {}) });
   assert.equal((await putFront({}, 'B', mk('http://b/p/luin-media.html'))).title, FRONT.title);
   await assert.rejects(putFront({}, 'B', mk('http://b/p/blog-page.html')), /FRONT_URL/);
+});
+
+import { withSubscribe, SUBSCRIBE } from './ai-briefing-post.mjs';
+test('AI 인터뷰: 글 끝에 구독 안내를 한 번만 붙인다', () => {
+  const once = withSubscribe('<div class="a">답</div>');
+  assert.ok(once.endsWith(SUBSCRIBE)); assert.equal(withSubscribe(once), once);
+  assert.ok(!/class="a"/.test(SUBSCRIBE));
 });
