@@ -1,0 +1,1 @@
+{"runId":"53008728453","attempt":"1","event":"schedule","schedule":"40 9 * * 1-5","category":"korea","operationDate":"2027-01-01","scheduledKst":"18:40","startedAt":"2026-12-31T17:30:28Z","delayMinutes":470,"arrivedAt":"2026-12-31T17:30:12Z","state":"SKIP","reason":"KOREA_OPERATION_DATE_HOLIDAY","publicPostUrl":null}
