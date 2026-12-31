@@ -1,6 +1,6 @@
 {
   "schema": "motus.ai-facts/1",
-  "bundleHash": "531c2ff6860687cf",
+  "bundleHash": "cd115759a3236537",
   "operationDate": "2026-12-31",
   "sessionDate": null,
   "facts": [
@@ -99,13 +99,6 @@
       "text": "SK증권은 「SK증권 아침에 슥_2026.12.31」 보고서에서 “AI 업계 경쟁 심화와 매파적 FOMC 의사록에 하락”이라고 진단했다.",
       "publisher": "SK증권",
       "sourceUrl": "https://stock.pstatic.net/stock-research/market/64/20261231_market_815695000.pdf"
-    },
-    {
-      "id": "F18",
-      "kind": "broker",
-      "text": "SK증권 SK증권 리서치센터는 「wake up! 아침에 슼」 보고서에서 “AI 업계 경쟁 심화와 매파적 FOMC 의사록에 하락”이라고 진단했다.",
-      "publisher": "SK증권",
-      "sourceUrl": "https://consensus.hankyung.com/analysis/downpdf?report_idx=655211"
     }
   ]
 }

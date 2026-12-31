@@ -6,25 +6,25 @@
   "maxSimilarity": 0.3,
   "compareWith": 10
  },
- "links": 9,
+ "links": 8,
  "internalLinks": 4,
- "chars": 1419,
- "maxSimilarity": 0.251,
+ "chars": 1384,
+ "maxSimilarity": 0.254,
  "closest": [
   {
    "url": "https://motusnova.blogspot.com/2026/12/aws-claude-fable-52mythos-52.html",
    "title": "아마존웹서비스(AWS), 앤트로픽 Claude Fable 5.2·Mythos 5.2 이용 확대",
-   "similarity": 0.251
+   "similarity": 0.254
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/46-amd-58.html",
    "title": "엔비디아 4.6% 하락…AMD도 5.8% 급락",
-   "similarity": 0.218
+   "similarity": 0.22
   },
   {
    "url": "https://motusnova.blogspot.com/2026/12/ai-ai_0379599583.html",
    "title": "구글의 Farm Bureau와의 AI 협력, AI 시장 구도를 바꿀까",
-   "similarity": 0.211
+   "similarity": 0.213
   }
  ],
  "compared": 10,
