@@ -16,8 +16,8 @@
   "duplicateUncertainty": true,
   "articleFingerprint": "sha256:4c989bff090348a117092cc66a582a17a75ec8d9638a78f0d1ed4eb29bec1cbb",
   "commerceEnabled": false,
-  "verifiedAt": "2027-01-01T21:47:21.538Z",
-  "expiresAt": "2027-01-01T23:17:21.538Z",
+  "verifiedAt": "2027-01-01T22:34:37.923Z",
+  "expiresAt": "2027-01-02T00:04:37.923Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "cboe:vix",
@@ -40,7 +40,7 @@
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "deep:yahoo:trending:excluded-non-equity:VFIAX=MUTUALFUND,FXAIX=MUTUALFUND,VYM=ETF",
+    "deep:yahoo:trending:excluded-non-equity:VFIAX=MUTUALFUND,VTSAX=MUTUALFUND,FXAIX=MUTUALFUND,SCHD=ETF,VYM=ETF,SPYI=ETF",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -57,7 +57,7 @@
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:f5e59a7c7cfc6afe93329daa35c703ba82e3b9c68e276edafb43e5a8138798f7",
+  "sourceAuditFingerprint": "sha256:958339d35d91a72d851f41c438129dd504a9b62aa05a4baf13bf353fc10f7507",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
