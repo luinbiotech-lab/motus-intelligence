@@ -16,7 +16,7 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {anchorOf,closerToSchedule,type Capture,canonicalHref,articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,datalabWithRetry,type DatalabFailure,type DatalabReply,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
+import {anchorOf,closerToSchedule,type Capture,canonicalHref,articleKeywordFallbacks,articleKeywords,chainMeasurement,chainSummary,contentFeatures,isGoogleBotCheck,fillEmptyDatalabSeries,inspectWithRetry,normalizeBlogUrl,datalabWithRetry,datalabRunState,type DatalabFailure,type DatalabReply,searchConsolePages,summarizeInspections,type ChainMeasurement,type ContentFeatures,type DatalabSeries} from './operations/traffic.js';
 import {sitemapFreshness} from './production/run-record.js';
 import {carriedIndexedUrls,inspectionUrlOrder,type PriorCapture} from './operations/index-sample.js';
 
@@ -226,7 +226,7 @@ try{
     // An empty series means too little volume for that phrase: retry with shorter fallbacks (MOT-045, ledger MO-7).
     article.datalab=Array.isArray(first)?await fillEmptyDatalabSeries(first,articleKeywordFallbacks(article.title,article.labels),async next=>{const reply=await datalab(next);return Array.isArray(reply)?reply:[]}):first;
   }
-  result.datalab={state:'PASS'};
+  result.datalab=datalabRunState(ours.filter(article=>article.keywords.length).map(article=>article.datalab));
 }catch(error){result.datalab={state:'UNAVAILABLE',reason:error instanceof Error?error.message:String(error)}}
 
 // 5) Naver blog search: top posts per keyword, with the same content features for the first five.

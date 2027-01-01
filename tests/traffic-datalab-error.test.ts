@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {datalabErrorDetail,datalabWithRetry,type DatalabReply} from '../src/operations/traffic.js';
+import {datalabErrorDetail,datalabRunState,datalabWithRetry,type DatalabReply} from '../src/operations/traffic.js';
 
 const noWait=async()=>{};
 
@@ -35,4 +35,10 @@ test('DataLab error detail: 200 characters, whitespace collapsed, empty body is 
   assert.equal(datalabErrorDetail('x'.repeat(500),[])!.length,200);
   // Short or empty secret strings are not used as masks (would shred ordinary text).
   assert.equal(datalabErrorDetail('abc error',['','ab']),'abc error');
+});
+
+test('DataLab run state is PARTIAL when any article reply is an error (MO-110, MOT-153)', () => {
+  assert.deepEqual(datalabRunState([[{keyword:'코스피',series:[]}],[]]),{state:'PASS',failed:0});
+  assert.deepEqual(datalabRunState([[],{error:'HTTP 400',status:400,detail:null,attempts:2},{error:'HTTP 400'}]),{state:'PARTIAL',failed:2});
+  assert.deepEqual(datalabRunState([]),{state:'PASS',failed:0});
 });

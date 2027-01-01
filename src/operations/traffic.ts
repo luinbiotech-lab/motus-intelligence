@@ -76,6 +76,11 @@ export function datalabErrorDetail(body:string,secrets:string[]):string|null {
   text=text.replace(/\s+/g,' ').trim();
   return text?text.slice(0,200):null;
 }
+/** MO-110: the run-level DataLab state is PARTIAL when any article's reply is an error, so the summary line shows it. */
+export function datalabRunState(replies:unknown[]):{state:'PASS'|'PARTIAL';failed:number} {
+  const failed=replies.filter(reply=>!!reply&&!Array.isArray(reply)&&typeof (reply as {error?:unknown}).error==='string').length;
+  return {state:failed?'PARTIAL':'PASS',failed};
+}
 export async function datalabWithRetry(call:()=>Promise<DatalabReply>,secrets:string[],wait:()=>Promise<void>=async()=>{await new Promise(resolve=>setTimeout(resolve,2000))}):Promise<DatalabSeries[]|DatalabFailure> {
   let last:{status:number;body:string}={status:0,body:''};
   for(let attempt=1;attempt<=2;attempt++){
