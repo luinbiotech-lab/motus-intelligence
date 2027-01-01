@@ -396,6 +396,76 @@ test('MO-84: an unreadable PDF adds no outlook and is audited as FAILED, the rev
   }
 });
 
+// MO-99: the 12/27 post (refreshed 12/28 07:34 KST) quoted only 키움 Weekly Macro; the Korean weeklies are listed on Monday.
+test('MO-99: collectWeeklyResearch traces each list\'s newest item and what became of every weekly-titled note in the window', async () => {
+  const lists:Record<string,unknown[]>={
+    market:[{researchId:38634,title:'마켓레이더 - 반도체 피해 가는 산타(12월 28일)',brokerName:'신한투자증권',writeDate:'2026-12-24'},
+      {researchId:38571,title:'주간 증시 브리핑',brokerName:'유진투자증권',writeDate:'2026-12-21'}],
+    invest:[{researchId:41250,title:'[Hana China Weekly] 화웨이와 CXMT 공급 확대가 더 시급해진 상황',brokerName:'하나증권',writeDate:'2026-12-24'},
+      {researchId:41202,title:'12/21, Kiwoom Weekly_연말 한산함 속에서 수익률 따라잡기',brokerName:'키움증권',writeDate:'2026-12-21'}],
+    economy:[{researchId:14165,title:'12/24 Weekly Macro : 연말 금융시장 동향과 주요 경제지표 점검',brokerName:'키움증권',writeDate:'2026-12-24'},
+      {researchId:14160,title:'12/23 Weekly Credit : 연말 크레딧',brokerName:'키움증권',writeDate:'2026-12-23'}],
+  };
+  const fetcher=(async (input:string|URL|Request)=>{
+    const url=String(input),body=(value:unknown)=>new Response(JSON.stringify(value),{status:200,headers:{'content-type':'application/json'}});
+    const list=url.match(/^https:\/\/m\.stock\.naver\.com\/api\/research\/(market|invest|economy)\?/);if(list)return body(lists[list[1]!]);
+    if(url.startsWith('https://m.stock.naver.com/api/research/economy/14165'))return body({researchContent:{attachUrl:null,content:'<p>- 다음 주는 미국 FOMC 의사록을 통해 2027년 연준의 추가 긴축 가능성을 점검하는 한 주가 될 전망이다.</p><p>- 이번 주 미국 증시는 연말 한산한 거래 속에 S&P 500이 1.2% 상승 마감했다.</p>'}});
+    throw new Error('unexpected '+url);
+  }) as typeof fetch;
+  const audit:Parameters<typeof collectWeeklyResearch>[2]=[];
+  const trace={window:{from:'',to:''},lists:[],candidates:[]} as NonNullable<Parameters<typeof collectWeeklyResearch>[5]>;
+  const quotes=await collectWeeklyResearch(weekWindow('2026-12-28'),fetcher,audit,8,async()=>'',trace);
+  assert.deepEqual(trace.window,{from:'2026-12-23',to:'2026-12-28'});
+  assert.deepEqual(trace.lists,[{category:'market',count:2,newestWriteDate:'2026-12-24',newestResearchId:38634},{category:'invest',count:2,newestWriteDate:'2026-12-24',newestResearchId:41250},{category:'economy',count:2,newestWriteDate:'2026-12-24',newestResearchId:14165}]);
+  assert.deepEqual(trace.candidates.map(row=>[row.researchId,row.verdict]),[[41250,'EXCLUDED_TOPIC'],[14165,'USED'],[14160,'EXCLUDED_TOPIC']],'daily notes and notes before the window are not listed');
+  assert.ok(quotes.every(item=>item.broker==='키움증권'));
+  // Without a trace the result is the same (the trace changes nothing the article uses).
+  assert.deepEqual(await collectWeeklyResearch(weekWindow('2026-12-28'),fetcher,[],8,async()=>''),quotes);
+});
+
+// LUIN review MOTUS-392: the other verdicts, a failed or empty list, and nothing of the trace in the post.
+test('MO-99: trace verdicts SAME_SERIES, NO_SENTENCE, DETAIL_FAILED, NOT_REACHED; a failed list is left out of lists', async () => {
+  const good='<p>- 다음 주는 미국 FOMC 의사록을 통해 2027년 연준의 추가 긴축 가능성을 점검하는 한 주가 될 전망이다.</p><p>- 이번 주 미국 증시는 연말 한산한 거래 속에 S&P 500이 1.2% 상승 마감했다.</p>';
+  const lists:Record<string,unknown[]|null>={
+    market:null,
+    invest:[{researchId:5,title:'Kiwoom Weekly_연말 공방전',brokerName:'키움증권',writeDate:'2026-12-28'},
+      {researchId:4,title:'Kiwoom Weekly_연말 한산함',brokerName:'키움증권',writeDate:'2026-12-24'},
+      {researchId:3,title:'주간 증시 브리핑',brokerName:'유진투자증권',writeDate:'2026-12-24'},
+      {researchId:2,title:'Weekly Guide Book(2026/12/24)',brokerName:'신한투자증권',writeDate:'2026-12-23'},
+      {researchId:1,title:'주간 시장 점검',brokerName:'하나증권',writeDate:'2026-12-23'}],
+    economy:[],
+  };
+  const fetcher=(async (input:string|URL|Request)=>{
+    const url=String(input),body=(value:unknown)=>new Response(JSON.stringify(value),{status:200,headers:{'content-type':'application/json'}});
+    const list=url.match(/^https:\/\/m\.stock\.naver\.com\/api\/research\/(market|invest|economy)\?/);
+    if(list){const rows=lists[list[1]!];return rows?body(rows):new Response('no',{status:403})}
+    const id=Number(url.match(/\/invest\/(\d+)$/)?.[1]);
+    if(id===5)return body({researchContent:{attachUrl:null,content:good}});
+    if(id===3)return body({researchContent:{attachUrl:null,content:'<p>본 자료는 투자 판단의 참고용입니다.</p>'}});
+    if(id===2)return new Response('gone',{status:500});
+    throw new Error('unexpected '+url);
+  }) as typeof fetch;
+  const trace={window:{from:'',to:''},lists:[],candidates:[]} as NonNullable<Parameters<typeof collectWeeklyResearch>[5]>;
+  // limit 1: once one note gives a review and an outlook, the rest are not reached.
+  const audit:Parameters<typeof collectWeeklyResearch>[2]=[];
+  await collectWeeklyResearch(weekWindow('2026-12-28'),fetcher,audit,1,async()=>'',trace);
+  assert.deepEqual(trace.lists.map(row=>[row.category,row.count]),[['invest',5],['economy',0]],'the failed market list has no row; its FAILED stays in audit');
+  assert.equal(audit.find(item=>item.sourceId==='naver-research:market')?.status,'FAILED');
+  assert.deepEqual(trace.lists[1],{category:'economy',count:0,newestWriteDate:null,newestResearchId:null});
+  assert.deepEqual(trace.candidates.map(row=>[row.researchId,row.verdict]),[[5,'USED'],[4,'NOT_REACHED'],[3,'NOT_REACHED'],[2,'NOT_REACHED'],[1,'NOT_REACHED']]);
+  // A larger limit reaches every note.
+  await collectWeeklyResearch(weekWindow('2026-12-28'),fetcher,[],8,async()=>'',trace);
+  assert.deepEqual(trace.candidates.map(row=>[row.researchId,row.verdict]),[[5,'USED'],[4,'SAME_SERIES'],[3,'NO_SENTENCE'],[2,'DETAIL_FAILED'],[1,'DETAIL_FAILED']]);
+});
+
+test('MO-99: the research trace never reaches the weekly post', () => {
+  const marker='TRACE-ONLY-주간 노트 제목';
+  const base=evidence(),traced={...base,researchTrace:{window:{from:'2026-10-28',to:'2026-11-01'},lists:[{category:'invest' as const,count:1,newestWriteDate:'2026-10-30',newestResearchId:9}],candidates:[{category:'invest' as const,researchId:9,writeDate:'2026-10-30',broker:'테스트증권',title:marker,verdict:'EXCLUDED_TOPIC' as const}]}};
+  const plain=renderWeeklyEditorialArticle(buildWeeklyArticle(base)).html,withTrace=renderWeeklyEditorialArticle(buildWeeklyArticle(traced)).html;
+  assert.ok(!withTrace.includes(marker));
+  assert.equal(withTrace,plain);
+});
+
 // MO-98: the 12/21~25 weekly table showed the NYSE 12/25 holiday only; KRX was closed that day too (and 12/31·1/1 next).
 test('MO-98: KRX holidays come from the market calendar list into the weekly table, named only where certain', () => {
   assert.deepEqual(officialSchedule('2026-12-21','2026-12-25').items.filter(item=>item.kind==='KRX_HOLIDAY').map(item=>[item.date,item.koreanTitle]),[['2026-12-25','국내 증시 휴장(성탄절)']]);
