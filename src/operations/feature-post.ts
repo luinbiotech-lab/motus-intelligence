@@ -55,3 +55,9 @@ export function withRevisionNote(html:string,note:string):string {
   if(!html.includes('</figure>'))throw new Error('revision note needs the article figure');
   return html.replace('</figure>',`</figure>\n<p data-revision-note="true" style="font-size:14px;line-height:1.7;color:#555;background:#f5f6f8;padding:10px 12px;margin:0 0 1.4em;word-break:keep-all">${text}</p>`);
 }
+
+/** The list call can leave a live post's status out (readPost asks for the ADMIN view), so each non-draft match is read back. */
+export async function findLivePost<T extends {postId:string;status:string;url:string|null}>(matches:T[],read:(postId:string)=>Promise<T>):Promise<T|null> {
+  for(const item of matches){if(item.status==='DRAFT')continue;const post=await read(item.postId);if(post.status==='PUBLISHED'&&post.url)return post}
+  return null;
+}
