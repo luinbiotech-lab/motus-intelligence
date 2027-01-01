@@ -63,6 +63,30 @@ export function articleKeywordFallbacks(title:string,labels:string[]):string[] {
 }
 export interface DatalabSeries {keyword:string;series:Array<[string,number]>;fallbackFor?:string;emptyFallback?:string|null}
 /**
+ * MO-110 (12/24, 12/31): DataLab sometimes answers HTTP 400 for keywords that worked minutes earlier, and the
+ * collector kept only "HTTP 400", so the cause stayed unknown. A failed reply now keeps the status, the first 200
+ * characters of the response body (credential values masked, whitespace collapsed) and how many attempts were made.
+ * The request is tried once more after a short wait; a second failure is reported, never turned into a series.
+ */
+export interface DatalabFailure {error:string;status:number;detail:string|null;attempts:number}
+export type DatalabReply={ok:true;results:DatalabSeries[]}|{ok:false;status:number;body:string};
+export function datalabErrorDetail(body:string,secrets:string[]):string|null {
+  let text=String(body??'');
+  for(const secret of secrets)if(secret&&secret.length>=4)text=text.split(secret).join('***');
+  text=text.replace(/\s+/g,' ').trim();
+  return text?text.slice(0,200):null;
+}
+export async function datalabWithRetry(call:()=>Promise<DatalabReply>,secrets:string[],wait:()=>Promise<void>=async()=>{await new Promise(resolve=>setTimeout(resolve,2000))}):Promise<DatalabSeries[]|DatalabFailure> {
+  let last:{status:number;body:string}={status:0,body:''};
+  for(let attempt=1;attempt<=2;attempt++){
+    const reply=await call();
+    if(reply.ok)return reply.results;
+    last=reply;
+    if(attempt===1)await wait();
+  }
+  return {error:`HTTP ${last.status}`,status:last.status,detail:datalabErrorDetail(last.body,secrets),attempts:2};
+}
+/**
  * Replace empty DataLab series with fallback keywords. `query` gets the replacement keywords in one call (≤5 groups).
  * Empty entries stay in the result (so the report can say which keyword had no signal) and name their replacement.
  */
