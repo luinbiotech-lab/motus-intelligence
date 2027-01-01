@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:3c959cefa70e6bad5a09bbf516659dccbcfb985bf14e0e3d29dce424f1dcf6da",
+  "articleFingerprint": "sha256:7c63f0885b16d47273d43c5e654e9101e91c73d0c13d31bfe9580e5655662802",
   "commerceEnabled": false,
-  "verifiedAt": "2027-01-01T02:11:34.770Z",
-  "expiresAt": "2027-01-01T03:41:34.770Z",
+  "verifiedAt": "2027-01-01T04:01:59.528Z",
+  "expiresAt": "2027-01-01T05:31:59.528Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -57,7 +57,7 @@
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:def21fb28a16c34d360bdc997a327752b31bd0d095f40fb9610ea1c8bb4f0770",
+  "sourceAuditFingerprint": "sha256:b10f68f0aed272812f76a3dde8255be7a9ea629ecc7581f90317fe638bdb8262",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

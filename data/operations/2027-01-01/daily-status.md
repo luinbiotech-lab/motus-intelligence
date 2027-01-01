@@ -1,10 +1,10 @@
 # MOTUS 일일 상태 2027-01-01
 
-갱신: 2027-01-01T03:53:15.985Z
+갱신: 2027-01-01T04:02:42.694Z
 
 | 카테고리 | 상태 | 사유 | 글 | 실행 수 | 발행 실행 |
 | --- | --- | --- | --- | --- | --- |
-| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2027/01/12-31-3-06.html) | 5 | 수동 10:51 시작 |
+| 미국증시 | 발행 |  | [링크](https://motusnova.blogspot.com/2027/01/12-31-3-06.html) | 6 | 수동 10:51 시작 |
 | AI 인텔리전스 | 발행 |  | [링크](https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html) | 2 | 예약 06:47 · 267분 지연 · 발행 창 대기 76분 |
 | 국내증시 | SKIP | KOREA_OPERATION_DATE_HOLIDAY |  | 3 | 미발행 · 첫 예약 18:40 470분 지연 |
 
