@@ -12,7 +12,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -21,7 +21,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -30,7 +30,7 @@
       "url": "https://deepmind.google/blog/rss.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "url": "https://blogs.nvidia.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://nvidianews.nvidia.com/releases.xml",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -57,7 +57,7 @@
       "url": "https://blogs.microsoft.com/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -66,7 +66,7 @@
       "url": "https://news.microsoft.com/source/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://aws.amazon.com/blogs/aws/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -84,7 +84,7 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -93,7 +93,7 @@
       "url": "https://about.fb.com/news/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "url": "https://www.anthropic.com/news",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://mistral.ai/news/rss",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://blog.cloudflare.com/rss/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://www.salesforce.com/news/feed/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://commandline.microsoft.com/software-factory-experiment-learning-loop-vs-conversation-loop/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null,
       "observedDate": "2026-12-28",
       "sourceTimestamp": "2026-12-28T17:36:16.000Z",
@@ -150,7 +150,7 @@
       "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null,
       "observedDate": "Mon, 28 De",
       "sourceTimestamp": "Mon, 28 Dec 2026 16:00:00 +0000",
@@ -162,7 +162,7 @@
       "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "status": "PASS",
       "recordCount": 1,
-      "collectedAt": "2027-01-01T03:36:29.454Z",
+      "collectedAt": "2027-01-01T11:38:26.966Z",
       "error": null,
       "observedDate": "2026-12-21",
       "sourceTimestamp": "2026-12-21T00:00:00.000Z",
