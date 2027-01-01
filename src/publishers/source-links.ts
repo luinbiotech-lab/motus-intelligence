@@ -34,6 +34,7 @@ export function readerSourceUrl(url:string):string|null {
     if(year&&/^\d{4}$/.test(year))return `${TREASURY_VIEW}?type=daily_treasury_yield_curve&field_tdr_date_value=${year}`;
     return null;
   }
+  if(/^cdn\.cboe\.com$/i.test(host)&&/\/VIX_History\.csv$/i.test(path))return 'https://www.cboe.com/tradable-products/vix';
   if(/\.(?:json|csv|xml)$/i.test(path))return null;
   return url;
 }
