@@ -13,7 +13,7 @@ import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {FEATURE_LABEL,FEATURE_ROOT,featureProblems,loadFeature,withRevisionNote} from './operations/feature-post.js';
+import {FEATURE_LABEL,FEATURE_ROOT,featureProblems,loadFeature,withRevisionNote,findLivePost} from './operations/feature-post.js';
 import {buildFeatureHtml} from './operations/feature-builders.js';
 import {lastSessionOfYear,SCORECARD_2026} from './operations/annual-scorecard.js';
 import {mkdir} from 'node:fs/promises';
@@ -62,9 +62,9 @@ const config={...raw.blogger,blogId:(process.env.BLOGGER_BLOG_ID??'').trim(),cre
 const google=new GoogleBloggerApiAdapter();
 try{
   const same=await google.findMatchingPosts({title:post.title,label:FEATURE_LABEL},config);
-  const live=same.find(item=>item.status==='PUBLISHED'&&item.url);
+  const live=await findLivePost(same,postId=>google.readPost(postId,config));
   if(revise){
-    if(!live)done({state:'HOLD',reasons:['NO_LIVE_POST_TO_REVISE'],publishCallCount:0},1);
+    if(!live)done({state:'HOLD',reasons:['NO_LIVE_POST_TO_REVISE'],matches:same.map(item=>item.status),publishCallCount:0},1);
     const before=await google.readPost(live!.postId,config);
     if(before.status!=='PUBLISHED'||!before.content.includes(`data-feature="${post.slug}"`))throw new Error('live post is not this feature');
     const dir=join('data','features',slug);await mkdir(dir,{recursive:true});await writeFile(join(dir,'previous.html'),before.content,'utf8');
