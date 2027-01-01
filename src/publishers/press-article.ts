@@ -841,8 +841,8 @@ export function usWireQuote(view:USMarketDailyViewModel):string|null {
 // 악재까지 겹쳤다'), so the article printed none. Such a sentence is carried only from a New York close report, only when all
 // three indexes fell, and only when it ends in one of the listed cause forms. Review 2c5d4b2: a loose cause-word+verb test
 // also took good news, oil, Asian markets, single companies and intraday moves, so each of those is refused. Down days only.
-const CLOSE_CAUSE_END=/(?:(?:물가|경기|침체|인플레이션) ?(?:우려|부담)(?:을|를) 키웠다|악재까지 겹쳤다|(?:투자 ?심리|증시|지수)(?:을|를) ?(?:끌어내렸다|위축시켰다|짓눌렀다|눌렀다|덮쳤다))$/;
-const CLOSE_CAUSE_REJECT=/^\S+(?:은|는)\s|주가|종목|실적|유가|원유|금리|국채|비트코인|가상|금값|금 ?가격|달러|환율|아시아|도쿄|일본|중국|홍콩|장 ?초반|장중|개장|한때|지난|전날|지만|기대|유예|완화/;
+const CLOSE_CAUSE_END=/(?:(?:물가|경기|침체|인플레이션) ?(?:우려|부담)(?:을|를) (?:키웠다|키웠고 .*악재까지 겹쳤다)|(?:투자 ?심리|증시|(?<!반도체 ?|변동성 ?)지수)(?:을|를) ?(?:끌어내렸다|위축시켰다|짓눌렀다|눌렀다|덮쳤다))$/;
+const CLOSE_CAUSE_REJECT=/^\S+(?:은|는)\s|주가|종목|실적|유가|원유|금리|국채|비트코인|가상|금값|금 ?가격|달러|환율|아시아|도쿄|일본|중국|홍콩|장 ?초반|장중|개장|한때|지난|전날|전 ?거래일|으나\s|지만|기대|유예|완화/;
 function wireCloseCause(view:USMarketDailyViewModel,body:string,label:string|undefined):boolean {
   if(!label||!/\[뉴욕\s*증시|뉴욕\s*증시…/.test(label)||CLOSE_CAUSE_REJECT.test(body)||!CLOSE_CAUSE_END.test(body))return false;
   const main=usIndexes(view).filter(item=>item.key!=='russell-2000');
