@@ -223,7 +223,7 @@ export class GoogleBloggerApiAdapter implements BloggerAdapter {
     const accessToken=await this.resolveAccessToken(config);const matches:BloggerPostReadback[]=[];
     for(const requestedStatus of ['draft','live'] as const){let pageToken:string|undefined;do{
       const endpoint=new URL(`https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(blogId)}/posts`);
-      endpoint.searchParams.set('status',requestedStatus);endpoint.searchParams.set('fetchBodies','true');endpoint.searchParams.set('maxResults','50');if(pageToken)endpoint.searchParams.set('pageToken',pageToken);
+      endpoint.searchParams.set('status',requestedStatus);endpoint.searchParams.set('fetchBodies','true');endpoint.searchParams.set('view','ADMIN');endpoint.searchParams.set('maxResults','50');if(pageToken)endpoint.searchParams.set('pageToken',pageToken);
       const response=await this.fetcher(endpoint,{headers:{authorization:`Bearer ${accessToken}`}});if(!response.ok)throw new Error(`Blogger remote duplicate lookup ${response.status}: ${safeGoogleApiError(await response.text())}`);
       const page=await response.json() as GoogleBloggerPostList&{items?:GoogleBloggerPost[]};
       for(const post of page.items??[]){if(!post.id||!post.title||!(post.labels??[]).includes(input.label)||!identityMatches(post,input))continue;const status=post.status==='DRAFT'?'DRAFT':post.status==='LIVE'?'PUBLISHED':'UNKNOWN';matches.push({postId:post.id,title:post.title,content:post.content??'',status,url:status==='PUBLISHED'&&isPublicBloggerPostUrl(post.url)?post.url!:null,labels:post.labels??[],...(post.published?{publishedAt:post.published}:{}),...(post.updated?{updatedAt:post.updated}:{})});}
