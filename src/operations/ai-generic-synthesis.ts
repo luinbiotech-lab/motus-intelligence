@@ -407,9 +407,25 @@ export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisN
   return partnerNotInTitle(input,classified)?'PARTNER_NOT_IN_TITLE':'NO_DETAIL';
 }
 
+/**
+ * MO-101 / MOT-183: a year-end or monthly recap lists things already announced. The 12/21 article led with Meta's
+ * '2026 Highlights' and the 1/1 article with Google's '60 of our biggest announcements in 2026', both as new features.
+ * A recap is not a new event, so it never becomes an article item and never counts toward the two-publisher gate.
+ */
+const MONTH='(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+const RECAP_TITLES:RegExp[]=[
+  /\b20\d{2}(?:['’]s)?\s+(?:year\s+in\s+review|in\s+review|highlights|recap|wrapped|year[- ]end\s+(?:review|recap))\b/i,
+  /\b20\d{2}\s*[:,—–-]\s*(?:(?:a|the|our)\s+)?year\s+in\s+review\b|\byear\s+in\s+review\s+20\d{2}\b/i,
+  /\b(?:year\s+in\s+review|look(?:ing)?\s+back)\s+(?:on|at)\s+(?:the\s+year\s+)?20\d{2}\b/i,
+  /\b(?:biggest|top|best|favou?rite)\b[^:]*\b(?:announcements|launches|moments|stories|updates|breakthroughs)\b[^:]*\b(?:in|of|from)\s+20\d{2}\b/i,
+  new RegExp(`\\b(?:news|updates|announcements)\\s+(?:that\\s+)?we\\s+(?:announced|shared|launched|made)\\s+in\\s+${MONTH}\\b`,'i'),
+];
+export function isRecapTitle(title:string):boolean {return RECAP_TITLES.some(pattern=>pattern.test(asciiDashes(title)))}
+
 export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
   // 12/12: 'GPT‑6.3' (U+2011) did not match 'GPT-\d', so a body product (Gemini 4) stood in for OpenAI's own model.
   const input={...original,title:asciiDashes(original.title),evidence:asciiDashes(original.evidence)};
+  if(isRecapTitle(input.title))return null;
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
