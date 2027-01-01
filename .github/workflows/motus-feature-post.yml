@@ -17,6 +17,11 @@ on:
         required: false
         type: boolean
         default: false
+      revise:
+        description: Correct the live article of this slug in place (same address); needs post.json revisionNote
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,6 +50,7 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           EXECUTE: ${{ inputs.execute }}
+          REVISE: ${{ inputs.revise }}
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
@@ -56,6 +62,7 @@ jobs:
           [[ "$SLUG" =~ ^[a-z0-9-]{3,60}$ ]] || { echo '::error::slug must be lowercase letters, digits and dashes'; exit 1; }
           flags=(--slug "$SLUG")
           if [[ "$EXECUTE" == "true" ]]; then export MOTUS_LIVE_PUBLISH_ENABLED=true; flags+=(--execute); else export MOTUS_LIVE_PUBLISH_ENABLED=false; fi
+          if [[ "$REVISE" == "true" ]]; then flags+=(--revise); fi
           node dist/src/motus-feature-cli.js "${flags[@]}"
       - name: Upload built feature body
         if: always()
