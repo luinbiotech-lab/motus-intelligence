@@ -496,5 +496,20 @@ export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(K
   const neutral=partnerBlocked?blockedPartnerText(product??company):null;
   return {topicId:input.topicId,publisher:input.publisher,company,topic,headline:`${company}, ${topic}${classified.type==='launch'?' 공개':''}`,facts,interpretation:neutral?.interpretation??interpretation,watch:neutral?.watch??type.watch,link:input.link,publishedAt:input.publishedAt,basis:input.basis,eventType:classified.type,evidenceBound:true,richness:richness+priority};
 }
+/**
+ * MO-104 (2026-12-31): the 12/22 AI article led with 「Introducing OpenAI Voyager」 but said only its title — no what/who/when —
+ * and its title asked '실제 도입으로 이어질까' with no answer in the body. That happens exactly when an event takes the
+ * non-announced path (summarizeAnnouncement found no announcement sentence; the title then uses the question form, see
+ * ai-editorial-synthesis buildAIEditorialDecision). The page text was not kept, so whether the official opening held the
+ * facts could not be checked. For such events the run log now keeps the opening of the official text (public first-party
+ * text only, whitespace collapsed, at most 300 characters). Diagnostics only: it never changes an event, a gate or a title.
+ */
+export const AI_EVIDENCE_HEAD_CHARS=300;
+export function candidateEvidenceDiagnostic(event:{announced?:{sources:string[]}|undefined;evidenceBound?:boolean|undefined}|null,evidence:string):{announced:boolean;evidenceHead?:string} {
+  const announced=Boolean(event?.announced);
+  if(!event||announced||!event.evidenceBound)return {announced};
+  const head=evidence.replace(/\s+/g,' ').trim().slice(0,AI_EVIDENCE_HEAD_CHARS);
+  return head?{announced,evidenceHead:head}:{announced};
+}
 /** Read-only view of the per-type templates, so the press renderer's hedging can be tested against every reading. */
 export const AI_EVENT_TEMPLATES:Readonly<typeof TYPE_KO>=TYPE_KO;

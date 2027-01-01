@@ -27,7 +27,7 @@ import {BOK_BASE_RATE_SOURCE,bokRateDecisionSentence,fetchBokBaseRateDecision} f
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
 import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isAnnouncementHeadline,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
-import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
+import {candidateEvidenceDiagnostic,classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {findPublishedTitle} from '../production/publication-operation.js';
@@ -213,7 +213,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     const topicId=`ai:${index}`,legacy=synthesizeKoreanAIEvent({topicId,publisher:source.publisher,title,pageEvidence:evidence,link:item.link,publishedAt});
     const event=legacy?{...legacy,basis,eventType:'launch' as const,evidenceBound:false,richness:2}:evidence.length>=evidenceBoundMinimumChars(basis)?synthesizeEvidenceBoundAIEvent({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis,...(basis==='OFFICIAL_PAGE'||basis==='OFFICIAL_PAGE_SUMMARY'?{}:{fallbackReason})}):null;
     if(event)events.push(event);
-    candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:event?`EVENT:${event.eventType}`:'SYNTHESIS_NULL',title,evidenceChars:evidence.length,classified:classifyAIEvent(title,evidence,item.link)?.type??null,...(event?{}:{nullReason:evidenceBoundNullReason({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis})})});
+    candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:event?`EVENT:${event.eventType}`:'SYNTHESIS_NULL',title,evidenceChars:evidence.length,classified:classifyAIEvent(title,evidence,item.link)?.type??null,...(event?candidateEvidenceDiagnostic(event,evidence):{nullReason:evidenceBoundNullReason({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis})})});
    }
    console.error('AI_SCREEN '+JSON.stringify(screenLog));
    console.error('AI_HEADLINE_REJECTED '+JSON.stringify(headlineRejected.slice(0,60)));
