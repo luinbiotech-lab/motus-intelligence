@@ -824,14 +824,25 @@ export function usWireQuote(view:USMarketDailyViewModel):string|null {
     // A wire lead starts with its dateline and byline ('(뉴욕=연합뉴스) 김연숙 특파원 = '); the quote is the sentence after it.
     const body=m[2]!.replace(/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/,'').replace(/\.$/,'').trim();
     if(body.length<20||body.length>200||/\.\.|…/.test(body)||truncatedClause(body)||!/다$/.test(body))continue;
-    if(US_WIRE_REJECT.test(body)||!/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body))continue;
+    const namesMarket=/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body);
+    if(US_WIRE_REJECT.test(body)||!(namesMarket||wireCloseCause(view,body,p.source?.label)))continue;
     const dated=body.match(/(\d{1,2})일\s*\(현지\s*시[각간]\)/);if(dated&&Number(dated[1])!==day)continue;
     // Review fe7d36e: a recap of an earlier session ('전날 미국 증시는…', '지난주…') or an opening ('하락 출발') is not this close.
     if(/^(?:전날|전일|지난주|지난\s|어제)|출발했다$|출발하/.test(body))continue;
-    if(!usWireDirectionAgrees(view,body))continue;
+    if(namesMarket&&!usWireDirectionAgrees(view,body))continue;
     return `${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
   }
   return null;
+}
+// MOT-180 (1/1): the close reports gave the reasons without naming the index ('이란 긴장과 구리 관세가 물가 우려를 키웠고 …
+// 악재까지 겹쳤다'), so the article printed none. Such a sentence is carried only from a New York close report, only when all
+// three indexes moved one way, and only when it ends in a cause verb with a cause word of that direction.
+function wireCloseCause(view:USMarketDailyViewModel,body:string,label:string|undefined):boolean {
+  if(!label||!/\[뉴욕\s*증시|뉴욕\s*증시…/.test(label)||/주가|종목|실적/.test(body))return false;
+  const main=usIndexes(view).filter(item=>item.key!=='russell-2000');if(main.length!==3)return false;
+  if(main.every(item=>item.change<0))return /악재|우려|긴장|부담|공포|경계/.test(body)&&/(?:겹쳤다|키웠다|덮쳤다|눌렀다|짓눌렀다|끌어내렸다|위축시켰다)$/.test(body);
+  if(main.every(item=>item.change>0))return /기대|훈풍|안도/.test(body)&&/(?:키웠다|끌어올렸다|밀어올렸다|되살렸다)$/.test(body);
+  return false;
 }
 // Review fe7d36e: the wire line's final move must match the measured indexes. '혼조' needs a mixed day, '일제히'/'3대 지수' needs
 // all three the same way, and an up (down) close needs at least one index up (down). No measured indexes means no line.

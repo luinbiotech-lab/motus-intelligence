@@ -71,3 +71,19 @@ test('12/21 follow-up: 밀렸 is a down close; 꺾였·벗어났 depend on what 
     assert.equal(at(text,idx(1,1.5,0.5)),null,text);assert.equal(at(text,idx(-1,-1.5,-0.5)),null,text);
   }
 });
+
+// MOT-180: the 2027-01-01 article had two wire reasons collected and printed neither, because neither sentence named the index.
+test('MOT-180: a cause sentence from a New York close report is carried when all three indexes moved its way', () => {
+  const label='연합인포맥스 「[뉴욕증시] 트럼프 머리에 들어간 이란 공격…3대 지수 나흘째↓」 (1월 1일)';
+  const text='연합인포맥스는 “이란 긴장과 구리 관세가 물가 우려를 키웠고 인공지능(AI) 악재까지 겹쳤다”고 전했다.';
+  const at=(moves:number[],line=text,source:string|undefined=label)=>{const v=withCauses([line]);
+    const keys=['sp500','nasdaq','dow-jones'];
+    return usWireQuote({...v,deepSections:v.deepSections!.map(s=>s.key==='us-causes'?{...s,paragraphs:[{text:line,...(source?{source:{label:source}}:{})}]}:s),
+      marketHistory:{...v.marketHistory,series:v.marketHistory.series.map(item=>keys.includes(item.key)?{...item,latestChangePct:moves[keys.indexOf(item.key)]!}:item)}} as USMarketDailyViewModel)};
+  assert.equal(at([-0.9,-0.96,-0.88]),'연합인포맥스는 "이란 긴장과 구리 관세가 물가 우려를 키웠고 인공지능(AI) 악재까지 겹쳤다"고 전했다.');
+  assert.equal(at([0.9,0.96,0.88]),null);
+  assert.equal(at([-0.9,0.96,-0.88]),null);
+  assert.equal(at([-0.9,-0.96,-0.88],text,'연합뉴스 「테슬라 리콜」 (1월 1일)'),null);
+  assert.equal(at([-0.9,-0.96,-0.88],text,''),null);
+  assert.equal(at([-0.9,-0.96,-0.88],'연합인포맥스는 “반도체주를 비롯한 기술주에 강한 반발 매수세가 유입되면서 매도세는 일단 진정됐다”고 전했다.'),null);
+});
