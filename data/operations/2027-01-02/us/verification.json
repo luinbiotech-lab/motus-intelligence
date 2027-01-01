@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:4c989bff090348a117092cc66a582a17a75ec8d9638a78f0d1ed4eb29bec1cbb",
+  "articleFingerprint": "sha256:097c6c8578571485eea7c75621dd734322ed2ca3d0059238f92d6d5d77624be6",
   "commerceEnabled": false,
-  "verifiedAt": "2027-01-01T22:34:37.923Z",
-  "expiresAt": "2027-01-02T00:04:37.923Z",
+  "verifiedAt": "2027-01-01T23:41:50.671Z",
+  "expiresAt": "2027-01-02T01:11:50.671Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "cboe:vix",
@@ -40,7 +40,7 @@
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "deep:yahoo:trending:excluded-non-equity:VFIAX=MUTUALFUND,VTSAX=MUTUALFUND,FXAIX=MUTUALFUND,SCHD=ETF,VYM=ETF,SPYI=ETF",
+    "deep:yahoo:trending:excluded-non-equity:VFIAX=MUTUALFUND,XLV=ETF,SGOV=ETF,SCHD=ETF,VYM=ETF",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -50,14 +50,13 @@
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
     "market-research:article:https://www.bloomberg.com/news/articles/2027-01-01/wall-street-2027-risks-span-ai-oil-debt-bonds-trump",
-    "market-research:article:https://www.bloomberg.com/news/videos/2026-12-31/how-the-stock-market-crash-in-87-led-to-a-marriage-proposal",
     "treasury:10y:2026",
     "yahoo-us:dxy",
     "yahoo-us:russell-2000",
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:958339d35d91a72d851f41c438129dd504a9b62aa05a4baf13bf353fc10f7507",
+  "sourceAuditFingerprint": "sha256:0503c3147e9514f5fbac3ef9a845ceee4349d29106b06b58095ed9302b2fcf1f",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

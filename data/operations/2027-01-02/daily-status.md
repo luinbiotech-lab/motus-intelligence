@@ -1,10 +1,10 @@
 # MOTUS 일일 상태 2027-01-02
 
-갱신: 2027-01-01T22:35:12.681Z
+갱신: 2027-01-01T23:42:25.432Z
 
 | 카테고리 | 상태 | 사유 | 글 | 실행 수 | 발행 실행 |
 | --- | --- | --- | --- | --- | --- |
-| 미국증시 | SKIP | ALREADY_PUBLISHED_SAME_SESSION |  | 2 |  |
+| 미국증시 | SKIP | ALREADY_PUBLISHED_SAME_SESSION |  | 3 |  |
 | AI 인텔리전스 | 미실행 |  |  | 0 |  |
 | 국내증시 | SKIP | KOREA_OPERATION_DATE_HOLIDAY |  | 1 | 미발행 · 첫 예약 18:40 483분 지연 |
 
