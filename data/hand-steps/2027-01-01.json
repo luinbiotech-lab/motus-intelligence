@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-31T23:32:48.428Z",
+  "at": "2027-01-01T06:47:45.806Z",
   "loaderFile": "WITH_NEW_POST_FALLBACK",
   "blogs": {
     "briefing": {
-      "home": "OK",
-      "themeLoader": "DONE",
-      "naver-site-verification": "NOT_SEEN",
-      "msvalidate.01": "IN_PAGE",
-      "google-site-verification": "NOT_SEEN",
+      "home": "HTTP_429",
+      "themeLoader": "NOT_TESTED",
+      "naver-site-verification": "NOT_TESTED",
+      "msvalidate.01": "NOT_TESTED",
+      "google-site-verification": "NOT_TESTED",
       "bing": "VERIFIED"
     },
     "motus": {
@@ -19,11 +19,11 @@
       "bing": "VERIFIED"
     },
     "spec": {
-      "home": "OK",
-      "themeLoader": "DONE",
-      "naver-site-verification": "NOT_SEEN",
-      "msvalidate.01": "NOT_SEEN",
-      "google-site-verification": "NOT_SEEN",
+      "home": "HTTP_429",
+      "themeLoader": "NOT_TESTED",
+      "naver-site-verification": "NOT_TESTED",
+      "msvalidate.01": "NOT_TESTED",
+      "google-site-verification": "NOT_TESTED",
       "bing": "VERIFIED"
     }
   }
