@@ -82,14 +82,19 @@ export function datalabRunState(replies:unknown[]):{state:'PASS'|'PARTIAL';faile
   return {state:failed?'PARTIAL':'PASS',failed};
 }
 export async function datalabWithRetry(call:()=>Promise<DatalabReply>,secrets:string[],wait:()=>Promise<void>=async()=>{await new Promise(resolve=>setTimeout(resolve,2000))}):Promise<DatalabSeries[]|DatalabFailure> {
-  let last:{status:number;body:string}={status:0,body:''};
+  // A thrown call (timeout, network, bad JSON) is a failure of that attempt, never an abort of the whole collection.
+  // When an HTTP error was seen, it is the one reported; a throw alone reports status 0 with its message.
+  let http:{status:number;body:string}|null=null;let thrown:string|null=null;
   for(let attempt=1;attempt<=2;attempt++){
-    const reply=await call();
-    if(reply.ok)return reply.results;
-    last=reply;
+    try{
+      const reply=await call();
+      if(reply.ok)return reply.results;
+      http=reply;
+    }catch(error){thrown=error instanceof Error?`${error.name}: ${error.message}`:String(error)}
     if(attempt===1)await wait();
   }
-  return {error:`HTTP ${last.status}`,status:last.status,detail:datalabErrorDetail(last.body,secrets),attempts:2};
+  if(http)return {error:`HTTP ${http.status}`,status:http.status,detail:datalabErrorDetail(http.body,secrets),attempts:2};
+  return {error:'REQUEST_FAILED',status:0,detail:datalabErrorDetail(thrown??'',secrets),attempts:2};
 }
 /**
  * Replace empty DataLab series with fallback keywords. `query` gets the replacement keywords in one call (≤5 groups).
