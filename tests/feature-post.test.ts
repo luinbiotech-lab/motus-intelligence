@@ -44,7 +44,7 @@ test('a revision note sits under the representative image and is escaped', () =>
 test('the annual scorecard carries its revision note', async () => {assert.match((await loadFeature('2026-annual-market-scorecard')).revisionNote??'',/12월 31일/)});
 
 test('a live post whose list entry has no status is found by reading it back; drafts are not', async () => {
-  const reads:string[]=[],read=async(postId:string)=>{reads.push(postId);return {postId,status:'PUBLISHED',url:'https://motusnova.blogspot.com/2026/12/x.html'}};
+  const reads:string[]=[],read=async(postId:string):Promise<{postId:string;status:string;url:string|null}>=>{reads.push(postId);return {postId,status:'PUBLISHED',url:'https://motusnova.blogspot.com/2026/12/x.html'}};
   const live=await findLivePost([{postId:'1',status:'DRAFT',url:null},{postId:'2',status:'UNKNOWN',url:null}],read);
   assert.equal(live?.postId,'2');assert.deepEqual(reads,['2']);
   assert.equal(await findLivePost([{postId:'1',status:'DRAFT',url:null}],read),null);
