@@ -4,6 +4,6 @@
   "operationDate": "2027-01-01",
   "status": "HOLD",
   "observedDate": null,
-  "reasonCode": "BROKER_MARKET_COMMENTARY_UNAVAILABLE",
+  "reasonCode": "YAHOO_US_HTTP_429",
   "unit": null
 }

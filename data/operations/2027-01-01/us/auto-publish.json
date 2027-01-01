@@ -1,10 +1,10 @@
 {
   "state": "HOLD",
-  "reasonCode": "BROKER_MARKET_COMMENTARY_UNAVAILABLE",
+  "reasonCode": "YAHOO_US_HTTP_429",
   "reasonCodes": [
-    "BROKER_MARKET_COMMENTARY_UNAVAILABLE"
+    "YAHOO_US_HTTP_429"
   ],
-  "reason": "BROKER_MARKET_COMMENTARY_UNAVAILABLE",
+  "reason": "YAHOO_US_HTTP_429",
   "insertCallCount": 0,
   "publishCallCount": 0
 }
