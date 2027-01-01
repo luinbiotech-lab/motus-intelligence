@@ -1273,7 +1273,7 @@ export function usMixedSplit(main:Array<{key:string;short:string;change:number}>
 }
 /** SOX metric from the session (collector only adds it when its date equals the session date). */
 function usSox(view:USMarketDailyViewModel):{change:number;level:string}|null {const metric=view.supportingMetrics.find(item=>/^SOX\b/.test(item.label.trim()));const change=Number(String(metric?.change??'').replace(/[%+\s]/g,'').replace('−','-'));return metric&&Number.isFinite(change)&&/\d/.test(String(metric.change))?{change,level:metric.value}:null}
-const PROVIDER:Record<string,string>={'Yahoo Finance':'야후 파이낸스','Federal Reserve Bank of St. Louis':'세인트루이스 연방준비은행(FRED)','FRED':'세인트루이스 연방준비은행(FRED)','U.S. Department of the Treasury':'미국 재무부','U.S. Treasury':'미국 재무부','Daum Finance':'다음 금융','Twelve Data':'Twelve Data'};
+const PROVIDER:Record<string,string>={'Cboe Global Markets':'시카고옵션거래소(Cboe)','Yahoo Finance':'야후 파이낸스','Federal Reserve Bank of St. Louis':'세인트루이스 연방준비은행(FRED)','FRED':'세인트루이스 연방준비은행(FRED)','U.S. Department of the Treasury':'미국 재무부','U.S. Treasury':'미국 재무부','Daum Finance':'다음 금융','Twelve Data':'Twelve Data'};
 /** Price providers actually used by the index series and the 10-year yield (never a fixed list). */
 function usProviders(view:USMarketDailyViewModel):string[] {
   const names=[...view.marketHistory.series.map(item=>item.sourceLabel),...view.sources.filter(item=>/10Y|10년물/.test(item.label)).map(item=>item.publisher??'')].map(name=>PROVIDER[name]??'').filter(Boolean);

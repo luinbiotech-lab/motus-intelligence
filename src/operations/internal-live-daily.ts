@@ -74,6 +74,7 @@ export class InternalLiveDailyAdapter implements LiveDailyAdapter {
 }
 
 const FRED='https://fred.stlouisfed.org/graph/fredgraph.csv';
+const CBOE_VIX_HISTORY='https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv';
 const AI_CORROBORATION={veraRubinGoogleCloud:'https://cloud.google.com/blog/topics/ai-infrastructure/google-cloud-infrastructure-at-nvidia-gtc-berlin-2026'} as const;
 const NAVER={kospi:'https://m.stock.naver.com/api/index/KOSPI/basic',kosdaq:'https://m.stock.naver.com/api/index/KOSDAQ/basic',kospiHistory:'https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1',kosdaqHistory:'https://m.stock.naver.com/api/index/KOSDAQ/price?pageSize=10&page=1',fx:'https://api.stock.naver.com/marketindex/exchange/FX_USDKRW',flow:'https://m.stock.naver.com/api/index/KOSPI/trend',kosdaqFlow:'https://m.stock.naver.com/api/index/KOSDAQ/trend',sector:'https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100',sectorClock:'https://m.stock.naver.com/api/index/KOSPI/basic',movers:'https://m.stock.naver.com/api/stocks/up/KOSPI?page=1&pageSize=20'} as const;
 
@@ -116,7 +117,10 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
    let vix=optionalMetricResults[0]?.status==='fulfilled'?optionalMetricResults[0].value:null;
    // MOT-067: FRED posts VIXCLS a day late, so the session's own close comes from Yahoo ^VIX (Cboe VIX, same index). Brent stays
    // FRED-only: the spot series (DCOILBRENTEU) has no exact Yahoo equivalent and BZ=F futures would be a proxy.
-   if(vix?.points.at(-1)?.date!==expectedSession.date){try{vix=await this.yahooUsIndex('^VIX','VIX (변동성지수)','vix',at,audit,expectedSession.date)}catch{/* keep FRED, the stale guard below still applies */}}
+   if(vix?.points.at(-1)?.date!==expectedSession.date){try{vix=await this.yahooUsIndex('^VIX','VIX (변동성지수)','vix',at,audit,expectedSession.date)}catch{/* try the exchange's own file next */}}
+   // MOT-184: on 12/29~1/1 Yahoo ^VIX failed (date mismatch, then HTTP 500) and FRED was still a day behind. Cboe publishes the
+   // index and its daily history file; it is used only when its last row is the session's own date.
+   if(vix?.points.at(-1)?.date!==expectedSession.date){try{vix=await this.cboeVix(at,audit,expectedSession.date)}catch{/* keep what we have; the stale guard below still applies */}}
    const brent=optionalMetricResults[1]?.status==='fulfilled'?optionalMetricResults[1].value:null;
    if(histories.some(item=>item.points.length<63))throw new Error('US_63_SESSION_HISTORY_INCOMPLETE');
    const latestDates=histories.slice(0,3).map(item=>item.points.at(-1)!.date);if(new Set(latestDates).size!==1)throw new Error('US_INDEX_SESSION_DATE_MISMATCH');const observedDate=latestDates[0]!;if(observedDate!==expectedSession.date)throw new Error(`US_COMPLETED_SESSION_MISMATCH:${observedDate}:${expectedSession.date}`);audit.push({sourceId:'calendar:nyse',category:'US_MARKET',url:expectedSession.sourceUrl,status:'PASS',recordCount:1,collectedAt:at,error:null,observedDate:expectedSession.date,referenceDate:observedDate});if(histories[3]?.points.at(-1)?.date!==observedDate)histories.splice(3,1);
@@ -298,6 +302,12 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
   }catch(error){return hold(audit,error,crossVerification)} }
  private async usIndexSeries(input:{id:string;yahooSymbol:string;key:string;label:string;at:string;audit:InternalSourceAuditEntry[];expectedDate:string}){const from=input.audit.length;const fallback=await this.usIndexSeriesInner(input);supersede(input.audit,from,id=>id==='fred:'+input.key,fallback.url);return fallback}
  private async usIndexSeriesInner(input:{id:string;yahooSymbol:string;key:string;label:string;at:string;audit:InternalSourceAuditEntry[];expectedDate:string}){try{const primary=await this.fred(input.id,'US_MARKET',input.at,input.audit,input.key,input.label,90),latest=primary.points.at(-1)?.date;if(primary.points.length>=63&&latest===input.expectedDate)return primary;const entry=[...input.audit].reverse().find(item=>item.sourceId==='fred:'+input.key);if(entry){entry.status='FAILED';entry.error='FRED_STALE_OR_INCOMPLETE';entry.referenceDate=input.expectedDate}}catch(error){const entry=[...input.audit].reverse().find(item=>item.sourceId==='fred:'+input.key);if(entry){entry.status='FAILED';entry.error=entry.error??message(error);entry.referenceDate=input.expectedDate}}return this.yahooUsIndex(input.yahooSymbol,input.label,input.key,input.at,input.audit,input.expectedDate)}
+ private async cboeVix(at:string,audit:InternalSourceAuditEntry[],expectedDate:string){
+  const auditId='cboe:vix',csv=await this.text(CBOE_VIX_HISTORY,'US_MARKET',auditId,at,audit),points=parseCboeVixCsv(csv,CBOE_VIX_HISTORY).filter(point=>point.date<=expectedDate),latest=points.at(-1)?.date,entry=[...audit].reverse().find(item=>item.sourceId===auditId);
+  if(entry){entry.recordCount=points.length;if(latest)entry.observedDate=latest;entry.referenceDate=expectedDate}
+  if(points.length<2||latest!==expectedDate){if(entry){entry.status='FAILED';entry.error='CBOE_VIX_SESSION_MISMATCH'}throw new Error('CBOE_VIX_SESSION_MISMATCH')}
+  return {label:'VIX (변동성지수)',url:CBOE_VIX_HISTORY,points};
+ }
  private async yahooUsIndex(symbol:string,label:string,sourceId:string,at:string,audit:InternalSourceAuditEntry[],expectedDate:string){
   // Same provider on its second public host: a query1 rate limit or outage must not HOLD the day. Validation is identical on both hosts.
   const end=Math.floor((Date.parse(at)+86400000)/1000),start=end-300*86400,from=audit.length;let lastError:unknown=null;
@@ -416,6 +426,13 @@ function skip(audit:InternalSourceAuditEntry[],error:unknown):InternalBuildResul
 function source(label:string,url:string,publisher:string):NewsletterSourceLink{return {label,url,publisher}}
 function dedupe<T extends {url:string}>(items:T[]):T[]{return [...new Map(items.map(item=>[canonical(item.url),item])).values()]}
 function fredUrl(id:string,months:number){const start=new Date(Date.now()-months*31*86400000).toISOString().slice(0,10);return `${FRED}?id=${encodeURIComponent(id)}&cosd=${start}`}
+/** Cboe's daily history file: DATE,OPEN,HIGH,LOW,CLOSE with MM/DD/YYYY dates. Anything else yields no points. */
+export function parseCboeVixCsv(csv:string,url:string):Point[]{
+  const lines=csv.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+  if(lines[0]?.replace(/\s/g,'').toUpperCase()!=='DATE,OPEN,HIGH,LOW,CLOSE')return [];
+  return lines.slice(1).flatMap(line=>{const fields=line.split(','),date=fields[0]?.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/),value=Number(fields[4]);
+    return date&&Number.isFinite(value)&&value>0?[{date:`${date[3]}-${date[1]}-${date[2]}`,value,sourceId:'CBOE:VIX',sourceUrl:url}]:[]}).sort((a,b)=>a.date.localeCompare(b.date));
+}
 export function parseFredCsv(csv:string,id:string,url:string):Point[]{const lines=csv.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)return [];const header=parseCsvRow(lines[0]!),dateIndex=header.findIndex(value=>/^(?:observation_date|date)$/i.test(value.trim())),valueIndex=header.findIndex(value=>value.trim().toUpperCase()===id.toUpperCase());if(dateIndex<0||valueIndex<0)return [];const points:Point[]=[];for(const line of lines.slice(1)){const fields=parseCsvRow(line),date=fields[dateIndex]?.trim()??'',raw=fields[valueIndex]?.trim().replaceAll(',','')??'';if(!raw||raw==='.')continue;const value=Number(raw);if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(value))points.push({date,value,sourceId:'FRED:'+id,sourceUrl:url})}return points}
 function parseCsvRow(row:string):string[]{const fields:string[]=[];let current='',quoted=false;const push=()=>{fields.push(current);current=''};for(let index=0;index<row.length;index++){const char=row[index]!;if(char==='"'){if(quoted&&row[index+1]==='"'){current+='"';index++}else quoted=!quoted;continue}if(char===','&&!quoted){push();continue}current+=char}push();return fields}
 // Clark M10 12/19: a 24-hour symbol (DX-Y.NYB) reopens at 20:00 ET; from then Yahoo's last daily bar is the expected
@@ -427,7 +444,7 @@ export function parseTreasuryTenYearXml(xml:string,url:string):Point[]{const ent
 const DAUM_US_SYMBOL:Record<string,string>={'^GSPC':'US.SP500','^IXIC':'US.COMP','^DJI':'US.DJI'};
 /** Source line for an optional U.S. series, credited to the provider that actually served it (Yahoo fallback ≠ Twelve Data). */
 export function usProviderSource(name:string,url:string){const provider=usProvider(url);return source(provider.label+' '+name,url,provider.publisher)}
-export function usProvider(url:string){if(url.includes('finance.daum.net'))return {label:'Daum Finance',publisher:'Daum Finance'};if(url.includes('query1.finance.yahoo.com')||url.includes('query2.finance.yahoo.com'))return {label:'Yahoo Finance',publisher:'Yahoo Finance'};if(url.includes('home.treasury.gov'))return {label:'U.S. Treasury',publisher:'U.S. Department of the Treasury'};if(url.includes('twelvedata.com'))return {label:'Twelve Data',publisher:'Twelve Data'};return {label:'FRED',publisher:'Federal Reserve Bank of St. Louis'}}
+export function usProvider(url:string){if(url.includes('cdn.cboe.com'))return {label:'Cboe',publisher:'Cboe Global Markets'};if(url.includes('finance.daum.net'))return {label:'Daum Finance',publisher:'Daum Finance'};if(url.includes('query1.finance.yahoo.com')||url.includes('query2.finance.yahoo.com'))return {label:'Yahoo Finance',publisher:'Yahoo Finance'};if(url.includes('home.treasury.gov'))return {label:'U.S. Treasury',publisher:'U.S. Department of the Treasury'};if(url.includes('twelvedata.com'))return {label:'Twelve Data',publisher:'Twelve Data'};return {label:'FRED',publisher:'Federal Reserve Bank of St. Louis'}}
 function recentObservation(observed:string,sessionDate:string){const days=(Date.parse(sessionDate+'T00:00:00Z')-Date.parse(observed+'T00:00:00Z'))/86400000;return days>=0&&days<=4}
 export function buildUSEditorialTitleCandidates(history:USMarketDailyViewModel['marketHistory'],metrics:NewsletterMarketMetric[]):string[]{
  const core=history.series.filter(item=>['sp500','nasdaq','dow-jones'].includes(item.key)&&Number.isFinite(item.latestChangePct));
