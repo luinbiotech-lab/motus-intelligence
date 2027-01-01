@@ -63,6 +63,40 @@ export function articleKeywordFallbacks(title:string,labels:string[]):string[] {
 }
 export interface DatalabSeries {keyword:string;series:Array<[string,number]>;fallbackFor?:string;emptyFallback?:string|null}
 /**
+ * MO-110 (12/24, 12/31): DataLab sometimes answers HTTP 400 for keywords that worked minutes earlier, and the
+ * collector kept only "HTTP 400", so the cause stayed unknown. A failed reply now keeps the status, the first 200
+ * characters of the response body (credential values masked, whitespace collapsed) and how many attempts were made.
+ * The request is tried once more after a short wait; a second failure is reported, never turned into a series.
+ */
+export interface DatalabFailure {error:string;status:number;detail:string|null;attempts:number}
+export type DatalabReply={ok:true;results:DatalabSeries[]}|{ok:false;status:number;body:string};
+export function datalabErrorDetail(body:string,secrets:string[]):string|null {
+  let text=String(body??'');
+  for(const secret of secrets)if(secret&&secret.length>=4)text=text.split(secret).join('***');
+  text=text.replace(/\s+/g,' ').trim();
+  return text?text.slice(0,200):null;
+}
+/** MO-110: the run-level DataLab state is PARTIAL when any article's reply is an error, so the summary line shows it. */
+export function datalabRunState(replies:unknown[]):{state:'PASS'|'PARTIAL';failed:number} {
+  const failed=replies.filter(reply=>!!reply&&!Array.isArray(reply)&&typeof (reply as {error?:unknown}).error==='string').length;
+  return {state:failed?'PARTIAL':'PASS',failed};
+}
+export async function datalabWithRetry(call:()=>Promise<DatalabReply>,secrets:string[],wait:()=>Promise<void>=async()=>{await new Promise(resolve=>setTimeout(resolve,2000))}):Promise<DatalabSeries[]|DatalabFailure> {
+  // A thrown call (timeout, network, bad JSON) is a failure of that attempt, never an abort of the whole collection.
+  // When an HTTP error was seen, it is the one reported; a throw alone reports status 0 with its message.
+  let http:{status:number;body:string}|null=null;let thrown:string|null=null;
+  for(let attempt=1;attempt<=2;attempt++){
+    try{
+      const reply=await call();
+      if(reply.ok)return reply.results;
+      http=reply;
+    }catch(error){thrown=error instanceof Error?`${error.name}: ${error.message}`:String(error)}
+    if(attempt===1)await wait();
+  }
+  if(http)return {error:`HTTP ${http.status}`,status:http.status,detail:datalabErrorDetail(http.body,secrets),attempts:2};
+  return {error:'REQUEST_FAILED',status:0,detail:datalabErrorDetail(thrown??'',secrets),attempts:2};
+}
+/**
  * Replace empty DataLab series with fallback keywords. `query` gets the replacement keywords in one call (≤5 groups).
  * Empty entries stay in the result (so the report can say which keyword had no signal) and name their replacement.
  */
