@@ -71,3 +71,28 @@ test('12/21 follow-up: 밀렸 is a down close; 꺾였·벗어났 depend on what 
     assert.equal(at(text,idx(1,1.5,0.5)),null,text);assert.equal(at(text,idx(-1,-1.5,-0.5)),null,text);
   }
 });
+
+// MOT-180: the 2027-01-01 article had two wire reasons collected and printed neither, because neither sentence named the index.
+test('MOT-180: a cause sentence from a New York close report is carried when all three indexes moved its way', () => {
+  const label='연합인포맥스 「[뉴욕증시] 트럼프 머리에 들어간 이란 공격…3대 지수 나흘째↓」 (1월 1일)';
+  const text='연합인포맥스는 “이란 긴장과 구리 관세가 물가 우려를 키웠고 인공지능(AI) 악재까지 겹쳤다”고 전했다.';
+  const at=(moves:number[],line=text,source:string|undefined=label)=>{const v=withCauses([line]);
+    const keys=['sp500','nasdaq','dow-jones'];
+    return usWireQuote({...v,deepSections:v.deepSections!.map(s=>s.key==='us-causes'?{...s,paragraphs:[{text:line,...(source?{source:{label:source}}:{})}]}:s),
+      marketHistory:{...v.marketHistory,series:v.marketHistory.series.map(item=>keys.includes(item.key)?{...item,latestChangePct:moves[keys.indexOf(item.key)]!}:item)}} as USMarketDailyViewModel)};
+  assert.equal(at([-0.9,-0.96,-0.88]),'연합인포맥스는 "이란 긴장과 구리 관세가 물가 우려를 키웠고 인공지능(AI) 악재까지 겹쳤다"고 전했다.');
+  assert.equal(at([0.9,0.96,0.88]),null);
+  assert.equal(at([-0.9,0.96,-0.88]),null);
+  assert.equal(at([-0.9,-0.96,-0.88],text,'연합뉴스 「테슬라 리콜」 (1월 1일)'),null);
+  assert.equal(at([-0.9,-0.96,-0.88],text,''),null);
+  for(const bad of [
+    '반도체주를 비롯한 기술주에 강한 반발 매수세가 유입되면서 매도세는 일단 진정됐다',
+    '금리 인하 기대가 커지면서 경기 침체 우려를 눌렀다','관세 유예 소식이 물가 우려를 짓눌렀다',
+    '수요 둔화 우려가 국제유가를 끌어내렸다','안전자산 선호가 강해지며 미국 국채금리를 끌어내렸다','규제 우려가 비트코인 가격을 끌어내렸다',
+    '미국발 긴장 우려가 아시아 증시를 덮쳤다','엔화 강세 부담이 도쿄 증시를 끌어내렸다',
+    '테슬라는 리콜에 중국 판매 부진 악재까지 겹쳤다','엔비디아는 수출 규제 우려에 소송 악재까지 겹쳤다',
+    '장 초반에는 이란 긴장이 투자심리를 위축시켰다','장중 한때 관세 우려가 지수를 끌어내렸다','지난달 고용 부진이 경기 침체 우려를 키웠다',
+    '엔비디아가 소송에 휘말린 데 이어 수출 규제 악재까지 겹쳤다','애플이 리콜 부담에 관세 악재까지 겹쳤다','반도체 업종에 수출 규제 악재까지 겹쳤다',
+    '업황 둔화 우려가 필라델피아 반도체 지수를 끌어내렸다','전 거래일 이란 긴장이 투자심리를 위축시켰다','저가 매수세가 유입됐으나 경계감이 지수를 눌렀다',
+  ])assert.equal(at([-0.9,-0.96,-0.88],'연합인포맥스는 “'+bad+'”고 전했다.'),null,bad);
+});

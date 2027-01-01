@@ -819,19 +819,34 @@ function usQuotes(view:USMarketDailyViewModel):string[] {
 const US_WIRE_REJECT=/코스피|코스닥|국내 ?증시|한국 ?증시|유럽|DAX|유로스톡스|항셍|닛케이|상해|상하이|대만|가권|전망|예상|오늘 ?밤|금일|가능성|할 것/;
 export function usWireQuote(view:USMarketDailyViewModel):string|null {
   const day=Number(usSessionDate(view).slice(8,10));
+  let fallback:string|null=null;
   for(const section of (view.deepSections??[]).filter(item=>/causes/.test(item.key)))for(const p of section.paragraphs){
     const m=p.text.match(/^(\S+?)(?:은|는) “([^”]{20,})”(?:이라고|라고|고) 전했다\.?$/);if(!m||/증권|투자|리서치|자산/.test(m[1]!))continue;
     // A wire lead starts with its dateline and byline ('(뉴욕=연합뉴스) 김연숙 특파원 = '); the quote is the sentence after it.
     const body=m[2]!.replace(/^\([^)]*=[^)]*\)\s*(?:\S+\s+){0,2}(?:특파원|기자)\s*=\s*/,'').replace(/\.$/,'').trim();
     if(body.length<20||body.length>200||/\.\.|…/.test(body)||truncatedClause(body)||!/다$/.test(body))continue;
-    if(US_WIRE_REJECT.test(body)||!/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body))continue;
+    const namesMarket=/^(?:\S+\s+)?(?:\d{1,2}일\s*\(현지\s*시[각간]\)\s*)?(?:미국\s*)?(?:뉴욕\s*증시|미국\s*증시|미\s*증시|美\s*증시|3대\s*지수)/.test(body);
+    if(US_WIRE_REJECT.test(body)||!(namesMarket||wireCloseCause(view,body,p.source?.label)))continue;
     const dated=body.match(/(\d{1,2})일\s*\(현지\s*시[각간]\)/);if(dated&&Number(dated[1])!==day)continue;
     // Review fe7d36e: a recap of an earlier session ('전날 미국 증시는…', '지난주…') or an opening ('하락 출발') is not this close.
     if(/^(?:전날|전일|지난주|지난\s|어제)|출발했다$|출발하/.test(body))continue;
-    if(!usWireDirectionAgrees(view,body))continue;
-    return `${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
+    if(namesMarket&&!usWireDirectionAgrees(view,body))continue;
+    const line=`${josa(m[1]!,'은','는')} "${body}"${quotative(body)} 전했다.`;
+    if(namesMarket)return line;
+    fallback??=line;
   }
-  return null;
+  return fallback;
+}
+// MOT-180 (1/1): the close reports gave the reasons without naming the index ('이란 긴장과 구리 관세가 물가 우려를 키웠고 …
+// 악재까지 겹쳤다'), so the article printed none. Such a sentence is carried only from a New York close report, only when all
+// three indexes fell, and only when it ends in one of the listed cause forms. Review 2c5d4b2: a loose cause-word+verb test
+// also took good news, oil, Asian markets, single companies and intraday moves, so each of those is refused. Down days only.
+const CLOSE_CAUSE_END=/(?:(?:물가|경기|침체|인플레이션) ?(?:우려|부담)(?:을|를) (?:키웠다|키웠고 .*악재까지 겹쳤다)|(?:투자 ?심리|증시|(?<!반도체 ?|변동성 ?)지수)(?:을|를) ?(?:끌어내렸다|위축시켰다|짓눌렀다|눌렀다|덮쳤다))$/;
+const CLOSE_CAUSE_REJECT=/^\S+(?:은|는)\s|주가|종목|실적|유가|원유|금리|국채|비트코인|가상|금값|금 ?가격|달러|환율|아시아|도쿄|일본|중국|홍콩|장 ?초반|장중|개장|한때|지난|전날|전 ?거래일|으나\s|지만|기대|유예|완화/;
+function wireCloseCause(view:USMarketDailyViewModel,body:string,label:string|undefined):boolean {
+  if(!label||!/\[뉴욕\s*증시|뉴욕\s*증시…/.test(label)||CLOSE_CAUSE_REJECT.test(body)||!CLOSE_CAUSE_END.test(body))return false;
+  const main=usIndexes(view).filter(item=>item.key!=='russell-2000');
+  return main.length===3&&main.every(item=>item.change<0);
 }
 // Review fe7d36e: the wire line's final move must match the measured indexes. '혼조' needs a mixed day, '일제히'/'3대 지수' needs
 // all three the same way, and an up (down) close needs at least one index up (down). No measured indexes means no line.
