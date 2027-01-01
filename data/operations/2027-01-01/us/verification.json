@@ -4,11 +4,9 @@
   "operationDate": "2027-01-01",
   "observedDate": "2026-12-31",
   "sourceMode": "internal",
-  "verification": "REVIEW_REQUIRED",
-  "unresolvedConflicts": [
-    "production provenance audit failed"
-  ],
-  "provenancePass": false,
+  "verification": "VERIFIED",
+  "unresolvedConflicts": [],
+  "provenancePass": true,
   "sourceDiversityPass": true,
   "sourceLinksPass": true,
   "mobilePass": true,
@@ -16,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:49bc5e2435f62dae9330c6db83709a2bbcfa5bfafbd085b9cd27438824e5d3dc",
+  "articleFingerprint": "sha256:383832e5c8595187518e6b287fec8c06d452cc482cce7d597fcb6c3a8ebb619d",
   "commerceEnabled": false,
-  "verifiedAt": "2027-01-01T01:41:55.009Z",
-  "expiresAt": "2027-01-01T03:11:55.009Z",
+  "verifiedAt": "2027-01-01T01:52:02.830Z",
+  "expiresAt": "2027-01-01T03:22:02.830Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -59,7 +57,7 @@
     "yahoo-us:sox",
     "yahoo-us:sp500"
   ],
-  "sourceAuditFingerprint": "sha256:4ea7cab32c5168e3d1747e956d6a38a1bd31b63a355a5c0925e5dbd28edb4dbf",
+  "sourceAuditFingerprint": "sha256:3896d00a8c1e1ccabbf6b963e4c256e6ead0db529f7d009e4c10e60404c5fe65",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }

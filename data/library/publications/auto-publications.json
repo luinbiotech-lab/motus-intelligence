@@ -784,5 +784,11 @@
     "publicationId": "motus-live-2026-12-30:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2026/12/12-30-3-34.html",
     "publishedAt": "2026-12-31T08:42:21+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2026-12-31:us|https://motusnova.blogspot.com/2027/01/12-31-3-06.html",
+    "publicationId": "motus-live-2026-12-31:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2027/01/12-31-3-06.html",
+    "publishedAt": "2027-01-01T10:52:23+09:00"
   }
 ]

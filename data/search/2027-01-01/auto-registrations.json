@@ -1,0 +1,29 @@
+[
+  {
+    "publicationId": "motus-live-2026-12-31:us",
+    "publicPostUrl": "https://motusnova.blogspot.com/2027/01/12-31-3-06.html",
+    "registeredAt": "2027-01-01T10:52:23+09:00",
+    "trigger": "PUBLICATION_PUBLISHED",
+    "googleInspectionState": "QUEUED",
+    "naverDiscoveryState": "PENDING",
+    "visibility": {
+      "publicationId": "motus-live-2026-12-31:us",
+      "publicPostUrl": "https://motusnova.blogspot.com/2027/01/12-31-3-06.html",
+      "google": {
+        "discovered": null,
+        "indexed": null,
+        "lastCrawl": null,
+        "coverageState": null,
+        "inspectionAt": null
+      },
+      "naver": {
+        "discovered": null,
+        "indexed": null,
+        "collectionState": null,
+        "inspectionAt": null
+      },
+      "sitemapIncluded": null,
+      "rssIncluded": null
+    }
+  }
+]
