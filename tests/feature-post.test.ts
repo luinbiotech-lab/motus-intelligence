@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {featureHeroUrl,featureProblems,loadFeature,FEATURE_LABEL,type FeaturePost} from '../src/operations/feature-post.js';
+import {featureHeroUrl,featureProblems,loadFeature,withRevisionNote,FEATURE_LABEL,type FeaturePost} from '../src/operations/feature-post.js';
 
 const base=(over:Partial<FeaturePost>={}):FeaturePost=>({slug:'sample-feature',title:'2026 증시 폐장일 12월 30일…새해 첫 거래일 1월 4일',labels:[FEATURE_LABEL],notBefore:null,html:`<article data-product="motus-feature" data-feature="sample-feature"><img src="${featureHeroUrl('sample-feature')}"><p>본문이다.</p></article>`,...over});
 
@@ -35,3 +35,10 @@ test('backfill leaves feature articles alone', async()=>{
   const state=eligibility('<article data-product="motus-feature" data-feature="x"><p>본문</p></article>');
   assert.equal(state.eligible,false);
 });
+
+test('a revision note sits under the representative image and is escaped', () => {
+  const html=withRevisionNote('<article><figure><img></figure>\n<p>본문</p></article>','수정(1월 1일): <확정> 종가');
+  assert.match(html,/<\/figure>\n<p data-revision-note="true"[^>]*>수정\(1월 1일\): &lt;확정&gt; 종가<\/p>\n<p>본문/);
+  assert.throws(()=>withRevisionNote('<article></article>','x'));
+});
+test('the annual scorecard carries its revision note', async () => {assert.match((await loadFeature('2026-annual-market-scorecard')).revisionNote??'',/12월 31일/)});

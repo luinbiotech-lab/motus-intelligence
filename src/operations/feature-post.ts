@@ -14,7 +14,7 @@ export const FEATURE_ROOT='content/features';
 export const FEATURE_LABEL='증시 특집';
 /** The representative image is rendered once (motus-feature-cli --render-hero) and kept next to the manuscript. */
 export const featureHeroUrl=(slug:string)=>`https://raw.githubusercontent.com/luinbiotech-lab/motus-intelligence/main/${FEATURE_ROOT}/${slug}/hero.png`;
-export interface FeaturePost {slug:string;title:string;labels:string[];html:string;notBefore:string|null;notAfter?:string|null;builder?:string|null}
+export interface FeaturePost {slug:string;title:string;labels:string[];html:string;notBefore:string|null;notAfter?:string|null;builder?:string|null;revisionNote?:string|null}
 
 // Raw data endpoints were removed from every post (#315); a manuscript must not bring them back.
 const RAW_ENDPOINT=/query[12]\.finance\.yahoo\.com|m\.stock\.naver\.com\/api|\/api\/|\.json\b/i;
@@ -41,10 +41,17 @@ export function featureProblems(post:FeaturePost,options:{heroRequired?:boolean;
 export async function loadFeature(slug:string,root=FEATURE_ROOT):Promise<FeaturePost> {
   const dir=join(root,slug);
   if(!/^[a-z0-9-]{3,60}$/.test(slug)||!existsSync(join(dir,'post.json')))throw new Error(`feature ${slug} not found`);
-  const meta=JSON.parse(await readFile(join(dir,'post.json'),'utf8')) as {title?:unknown;labels?:unknown;notBefore?:unknown;notAfter?:unknown;builder?:unknown};
+  const meta=JSON.parse(await readFile(join(dir,'post.json'),'utf8')) as {title?:unknown;labels?:unknown;notBefore?:unknown;notAfter?:unknown;builder?:unknown;revisionNote?:unknown};
   if(typeof meta.title!=='string'||!Array.isArray(meta.labels)||!meta.labels.every(item=>typeof item==='string'))throw new Error('post.json needs title and labels');
   const builder=typeof meta.builder==='string'?meta.builder:null;
   if(!builder&&!existsSync(join(dir,'body.html')))throw new Error(`feature ${slug} not found`);
   // A built feature never falls back to a stale manuscript: its html stays empty until the builder fills it.
-  return {slug,title:meta.title,labels:meta.labels as string[],html:builder?'':await readFile(join(dir,'body.html'),'utf8'),notBefore:typeof meta.notBefore==='string'?meta.notBefore:null,notAfter:typeof meta.notAfter==='string'?meta.notAfter:null,builder};
+  return {slug,title:meta.title,labels:meta.labels as string[],html:builder?'':await readFile(join(dir,'body.html'),'utf8'),notBefore:typeof meta.notBefore==='string'?meta.notBefore:null,notAfter:typeof meta.notAfter==='string'?meta.notAfter:null,builder,revisionNote:typeof meta.revisionNote==='string'?meta.revisionNote:null};
+}
+
+/** A correction of a live article says so under the representative image (owner request 2027-01-01 to republish). */
+export function withRevisionNote(html:string,note:string):string {
+  const text=note.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(!html.includes('</figure>'))throw new Error('revision note needs the article figure');
+  return html.replace('</figure>',`</figure>\n<p data-revision-note="true" style="font-size:14px;line-height:1.7;color:#555;background:#f5f6f8;padding:10px 12px;margin:0 0 1.4em;word-break:keep-all">${text}</p>`);
 }
