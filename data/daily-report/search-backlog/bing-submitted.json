@@ -154,7 +154,10 @@
   "https://motusnova.blogspot.com/2026/12/12-5500-501019.html",
   "https://motusnova.blogspot.com/2026/12/12-30-116-517780-2.html",
   "https://motusnova.blogspot.com/2026/12/12-30-3-34.html",
-  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html"
+  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html",
+  "https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html",
+  "https://motusnova.blogspot.com/2027/01/17-1-4.html",
+  "https://motusnova.blogspot.com/2027/01/12-31-3-06.html"
  ],
  "runs": [
   {
@@ -382,6 +385,18 @@
    "resubmitted": 0,
    "quota": 100,
    "submitted": 1
+  },
+  {
+   "state": "SUBMITTED",
+   "site": "https://motusnova.blogspot.com/",
+   "status": 200,
+   "at": "2027-01-01T20:42:15.395Z",
+   "posts": 158,
+   "pending": 0,
+   "changed": 1,
+   "resubmitted": 1,
+   "quota": 97,
+   "submitted": 4
   }
  ],
  "sentAt": {
@@ -481,7 +496,7 @@
   "https://motusnova.blogspot.com/2026/11/11-10-439-523913-1-50.html": "2026-12-30T01:34:44.445Z",
   "https://motusnova.blogspot.com/2026/11/ai_01456032107.html": "2026-12-30T01:34:44.445Z",
   "https://motusnova.blogspot.com/2026/11/11-9-081-501885-1-09.html": "2026-12-30T01:34:44.445Z",
-  "https://motusnova.blogspot.com/2026/12/2026.html": "2026-12-30T20:42:13.356Z",
+  "https://motusnova.blogspot.com/2026/12/2026.html": "2027-01-01T20:42:15.395Z",
   "https://motusnova.blogspot.com/2026/12/12-ai_0562419936.html": "2026-12-30T20:42:13.356Z",
   "https://motusnova.blogspot.com/2026/12/12-28-15-3.html": "2026-12-30T20:42:13.356Z",
   "https://motusnova.blogspot.com/2026/12/12-5500-501019.html": "2026-12-30T20:42:13.356Z",
@@ -495,6 +510,9 @@
   "https://motusnova.blogspot.com/2026/12/12-30-3-34.html": "2026-12-31T01:18:45.132Z",
   "https://motusnova.blogspot.com/2026/11/3-70.html": "2026-12-31T01:18:45.132Z",
   "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html": "2026-12-31T01:18:45.132Z",
-  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html": "2027-01-01T01:38:26.595Z"
+  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html": "2027-01-01T01:38:26.595Z",
+  "https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html": "2027-01-01T20:42:15.395Z",
+  "https://motusnova.blogspot.com/2027/01/17-1-4.html": "2027-01-01T20:42:15.395Z",
+  "https://motusnova.blogspot.com/2027/01/12-31-3-06.html": "2027-01-01T20:42:15.395Z"
  }
 }

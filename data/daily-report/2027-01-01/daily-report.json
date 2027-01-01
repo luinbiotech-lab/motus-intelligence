@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-01",
+  "at": "2027-01-01T20:41:39.385Z",
+  "state": "PDF_ONLY",
+  "title": "[데일리 리포트] 2027년 1월 1일 미국 증시·AI 핵심 정리",
+  "pdf": "https://drive.google.com/file/d/1kfrqLqmWvHCWLXqV03YoHqzhEzaYUPL5/view?usp=drivesdk",
+  "fileName": "MOTUS_Daily_Report_2027-01-01.pdf",
+  "pages": 5,
+  "missing": [
+    "korea"
+  ],
+  "noData": [],
+  "verification": {
+    "us": "VERIFIED_SNAPSHOT",
+    "ai": "VERIFIED_SNAPSHOT"
+  },
+  "publishCallCount": 0
+}
