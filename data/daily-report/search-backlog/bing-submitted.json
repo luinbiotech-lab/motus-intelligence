@@ -153,7 +153,8 @@
   "https://motusnova.blogspot.com/2026/12/12-28-15-3.html",
   "https://motusnova.blogspot.com/2026/12/12-5500-501019.html",
   "https://motusnova.blogspot.com/2026/12/12-30-116-517780-2.html",
-  "https://motusnova.blogspot.com/2026/12/12-30-3-34.html"
+  "https://motusnova.blogspot.com/2026/12/12-30-3-34.html",
+  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html"
  ],
  "runs": [
   {
@@ -369,6 +370,18 @@
    "changed": 0,
    "quota": 97,
    "submitted": 0
+  },
+  {
+   "state": "SUBMITTED",
+   "site": "https://motusnova.blogspot.com/",
+   "status": 200,
+   "at": "2027-01-01T01:38:26.595Z",
+   "posts": 155,
+   "pending": 0,
+   "changed": 0,
+   "resubmitted": 0,
+   "quota": 100,
+   "submitted": 1
   }
  ],
  "sentAt": {
@@ -481,6 +494,7 @@
   "https://motusnova.blogspot.com/2026/11/3-amd-17.html": "2026-12-30T20:42:13.356Z",
   "https://motusnova.blogspot.com/2026/12/12-30-3-34.html": "2026-12-31T01:18:45.132Z",
   "https://motusnova.blogspot.com/2026/11/3-70.html": "2026-12-31T01:18:45.132Z",
-  "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html": "2026-12-31T01:18:45.132Z"
+  "https://motusnova.blogspot.com/2026/11/062-5683-1-09.html": "2026-12-31T01:18:45.132Z",
+  "https://motusnova.blogspot.com/2027/01/2027-1-1-4-10-14-28-fomc.html": "2027-01-01T01:38:26.595Z"
  }
 }
