@@ -1,10 +1,21 @@
 {
   "state": "HOLD",
-  "reasonCode": "YAHOO_US_HTTP_429",
+  "gate": {
+    "state": "HOLD",
+    "reasons": [
+      "verification is not VERIFIED",
+      "unresolved verification conflict",
+      "provenance validation failed"
+    ],
+    "approval": null,
+    "checkedAt": "2027-01-01T01:42:11.625Z"
+  },
   "reasonCodes": [
-    "YAHOO_US_HTTP_429"
+    "verification is not VERIFIED",
+    "unresolved verification conflict",
+    "provenance validation failed"
   ],
-  "reason": "YAHOO_US_HTTP_429",
+  "reason": "verification is not VERIFIED; unresolved verification conflict; provenance validation failed",
   "insertCallCount": 0,
   "publishCallCount": 0
 }
