@@ -27,7 +27,7 @@ import {BOK_BASE_RATE_SOURCE,bokRateDecisionSentence,fetchBokBaseRateDecision} f
 import {FF_CALENDAR_PAGE} from './weekly-review.js';
 import {buildAIEditorialDecision,synthesizeKoreanAIEvent} from './ai-editorial-synthesis.js';
 import {OFFICIAL_AI_SOURCES,datesAgree,isAIHeadline,isAIRelevant,isAnnouncementHeadline,isNewsLike,isOfficialLink,pageBodyText,pageDateDiagnostics,pagePublishedDateDetail,type PageDateDiagnostics,pageTitle,parseAnthropicIndex,parseFeed,type AIEvidenceBasis,type FeedItem,type OfficialAISource} from './ai-sources.js';
-import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
+import {classifyAIEvent,josa,synthesizeEvidenceBoundAIEvent,isRecap,evidenceBoundMinimumChars,evidenceBoundNullReason,type AIEventType} from './ai-generic-synthesis.js';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {findPublishedTitle} from '../production/publication-operation.js';
@@ -169,6 +169,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
     if(alreadyCovered.has(link)){note(publisher,'ALREADY_PUBLISHED');return false}
     if(seenLinks.has(link)){note(publisher,'DUPLICATE_LINK');return false}
     seenLinks.add(link);
+    if(isRecap(item.title,item.link)){reject(publisher,'RECAP',item);return false}
     if(item.title){const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seenTitles.has(key)){note(publisher,'DUPLICATE_TITLE');return false}if(!isNewsLike(item.title)){reject(publisher,'NOT_NEWS_LIKE',item);return false}if(source.announcementsOnly&&!isAnnouncementHeadline(item.title)){reject(publisher,'NOT_ANNOUNCEMENT',item);return false}if(source.aiFilter&&!isAIHeadline(item.title)){reject(publisher,'NOT_AI_HEADLINE',item);return false}seenTitles.add(key)}
     if(item.publishedAt&&!withinWindow(item.publishedAt)){note(publisher,'OUTSIDE_WINDOW');return false}
     note(publisher,'KEPT');return true;
@@ -208,7 +209,7 @@ export class RepositoryInternalDailyBuilder implements InternalDailyBuilder {
      evidence=fallback.text;basis=fallback.basis;
      audit.push({sourceId:'ai:rss-evidence:'+(index+1),category:'AI_INTELLIGENCE',url:item.link,status:'PASS',recordCount:1,collectedAt:at,error:null,observedDate:publishedAt.slice(0,10),sourceTimestamp:publishedAt,dateField:'rss.pubDate'});
     }
-    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':!isAIRelevant(title,evidence,{publisher:source.publisher,link:item.link})?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':source.announcementsOnly&&!isAnnouncementHeadline(title)?'NOT_ANNOUNCEMENT':null;
+    const drop=!title?'NO_TITLE':!publishedAt?'NO_DATE':!withinWindow(publishedAt)?'OUTSIDE_WINDOW':isRecap(title,item.link)?'RECAP':!isAIRelevant(title,evidence,{publisher:source.publisher,link:item.link})?'NOT_AI_RELEVANT':!isNewsLike(title)?'NOT_NEWS_LIKE':source.announcementsOnly&&!isAnnouncementHeadline(title)?'NOT_ANNOUNCEMENT':null;
     if(drop){candidateLog.push({page:pageId,publisher:source.publisher,url:item.link,publishedAt,basis,result:drop,...(title?{title}:{}),evidenceChars:evidence.length});continue}
     const topicId=`ai:${index}`,legacy=synthesizeKoreanAIEvent({topicId,publisher:source.publisher,title,pageEvidence:evidence,link:item.link,publishedAt});
     const event=legacy?{...legacy,basis,eventType:'launch' as const,evidenceBound:false,richness:2}:evidence.length>=evidenceBoundMinimumChars(basis)?synthesizeEvidenceBoundAIEvent({topicId,publisher:source.publisher,sourceId:source.id,title,link:item.link,publishedAt,evidence,basis,...(basis==='OFFICIAL_PAGE'||basis==='OFFICIAL_PAGE_SUMMARY'?{}:{fallbackReason})}):null;

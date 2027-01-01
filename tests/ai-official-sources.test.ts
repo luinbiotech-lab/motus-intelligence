@@ -277,3 +277,13 @@ test('headlines the rules reject inside the window are logged by name; older one
   assert.deepEqual(rejected.map(entry=>entry.title),['A quiet week at the office']);
   assert.equal(rejected[0]!.reason,'NOT_AI_HEADLINE');
 });
+
+// MOT-183: the known-event (Gemini access) path has no recap rule, so the builder screens recaps before either synthesis.
+test('a recap post is screened out before either synthesis and does not count as a publisher',async()=>{
+  const body='Google launched the Gemini frontier model and expanded access for developers this month. '.repeat(6);
+  const fetcher=(async(input:RequestInfo|URL)=>{const url=String(input);
+    if(url.includes('blog.google'))return url.includes('ai-updates')?new Response(`<article><p>${body}</p></article>`):new Response(`<rss>${item('The latest AI news we announced in December 2026','https://blog.google/technology/ai/google-ai-updates-december-2026/','Sun, 25 Oct 2026 02:00:00 GMT',body)}</rss>`);
+    return new Response('<rss></rss>');}) as typeof fetch;
+  const result=await new RepositoryInternalDailyBuilder(fetcher,{},undefined,undefined,undefined,join(tmpdir(),'motus-none-'+Date.now())).build('AI_INTELLIGENCE',at);
+  assert.equal(result.state,'SKIP');assert.equal(result.reason,'AI_VERIFIED_EVENTS_INSUFFICIENT');
+});

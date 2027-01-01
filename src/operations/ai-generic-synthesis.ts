@@ -411,21 +411,30 @@ export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisN
  * MO-101 / MOT-183: a year-end or monthly recap lists things already announced. The 12/21 article led with Meta's
  * '2026 Highlights' and the 1/1 article with Google's '60 of our biggest announcements in 2026', both as new features.
  * A recap is not a new event, so it never becomes an article item and never counts toward the two-publisher gate.
+ * The builder applies this before either synthesis: the known-event path has no recap rule of its own.
  */
-const MONTH='(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+const MONTH='(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\\.|Feb\\.|Aug\\.|Sept?\\.|Oct\\.|Nov\\.|Dec\\.)';
+const EVENT_NAME='(?:re:Invent|I\\/O|GTC|CES|Next|Ignite|Build|WWDC|Connect|MWC|Summit)';
+// A title that announces something in the present tense is news even when it also says 'highlights' or 'best'.
+const ANNOUNCES=/\b(?:introducing|announces|announcing|unveils|unveiling|rolls\s+out|now\s+available|is\s+available)\b/i;
 const RECAP_TITLES:RegExp[]=[
-  /\b20\d{2}(?:['’]s)?\s+(?:year\s+in\s+review|in\s+review|highlights|recap|wrapped|year[- ]end\s+(?:review|recap))\b/i,
-  /\b20\d{2}\s*[:,—–-]\s*(?:(?:a|the|our)\s+)?year\s+in\s+review\b|\byear\s+in\s+review\s+20\d{2}\b/i,
-  /\b(?:year\s+in\s+review|look(?:ing)?\s+back)\s+(?:on|at)\s+(?:the\s+year\s+)?20\d{2}\b/i,
-  /\b(?:biggest|top|best|favou?rite)\b[^:]*\b(?:announcements|launches|moments|stories|updates|breakthroughs)\b[^:]*\b(?:in|of|from)\s+20\d{2}\b/i,
-  new RegExp(`\\b(?:news|updates|announcements)\\s+(?:that\\s+)?we\\s+(?:announced|shared|launched|made)\\s+in\\s+${MONTH}\\b`,'i'),
+  new RegExp(`(?<!${EVENT_NAME}\\s)\\b20\\d{2}(?:['’]s)?\\s+(?:highlights|recap|wrapped|year[- ]end\\s+(?:review|recap))(?=\\s*(?::|$))`,'i'),
+  /\byear\s+in\s+review\b|\b20\d{2}\s+in\s+review\b|\bthe\s+year\s+in\s+AI\b|\blook(?:ing)?\s+back\s+(?:on|at)\s+(?:a\s+year\b|(?:the\s+year\s+)?20\d{2}\b)/i,
+  /(?:\b\d{2,3}\s+of\s+our\b|\bour\s+(?:biggest|top|best|favou?rite|most\s+\w+)\b)[^:]*\b(?:announcements|launches|moments|stories|updates|breakthroughs|tips)\b[^:]*\b(?:(?:in|of|from)\s+20\d{2}|of\s+the\s+year)\b/i,
+  new RegExp(`\\b(?:news|updates|announcements)\\s+(?:that\\s+)?we\\s+(?:announced|shared)\\s+in\\s+(?:${MONTH}|20\\d{2})|^what\\s+we\\s+announced\\s+in\\s+${MONTH}|\\bAI\\s+(?:announcements|news|updates)\\s+from\\s+${MONTH}|\\b${MONTH}(?:\\s+20\\d{2})?\\s+AI\\s+(?:news\\s+)?recap\\b`,'i'),
 ];
-export function isRecapTitle(title:string):boolean {return RECAP_TITLES.some(pattern=>pattern.test(asciiDashes(title)))}
+// The official blog slugs of recap posts ('…-announcements-recap-2026', 'google-ai-updates-december-2026').
+const RECAP_LINK=/(?:recap-20\d{2}|20\d{2}-recap|year-in-review|-(?:news|updates)-(?:january|february|march|april|may|june|july|august|september|october|november|december)-20\d{2})(?:[/?#]|$)/i;
+export function isRecap(title:string,link=''):boolean {
+  if(RECAP_LINK.test(link))return true;
+  const text=asciiDashes(title);
+  return !ANNOUNCES.test(text)&&RECAP_TITLES.some(pattern=>pattern.test(text));
+}
 
 export function synthesizeEvidenceBoundAIEvent(original:EvidenceBoundAIInput):(KoreanAIEvent&{basis:AIEvidenceBasis;eventType:AIEventType;evidenceBound:true;richness:number})|null {
   // 12/12: 'GPT‑6.3' (U+2011) did not match 'GPT-\d', so a body product (Gemini 4) stood in for OpenAI's own model.
   const input={...original,title:asciiDashes(original.title),evidence:asciiDashes(original.evidence)};
-  if(isRecapTitle(input.title))return null;
+  if(isRecap(input.title,input.link))return null;
   // Entities and figures are read from the title and the opening of the official body only, so page
   // chrome (related posts, footers, region lists) cannot be presented as part of the announcement.
   const text=`${input.title}. ${input.evidence.slice(0,1500)}`,classified=classifyAIEvent(input.title,input.evidence,input.link)??productTitleFallback(input);
