@@ -1,0 +1,99 @@
+{
+ "agent": "MED",
+ "version": "1.0",
+ "started": "2027-01-01T11:22:35.012746+09:00",
+ "plan_only": false,
+ "observe": {
+  "youtube": {
+   "gaps": [
+    [
+     "briefing",
+     "01/04 08:30",
+     "2027-01-03T23:30:00+00:00"
+    ]
+   ],
+   "ready": 0
+  },
+  "buffer": {
+   "scheduled": 15,
+   "error": null
+  },
+  "site": {
+   "/articles/": {
+    "status": 200,
+    "bytes": 13849
+   },
+   "/articles/all/": {
+    "status": 200,
+    "bytes": 20500
+   },
+   "/challenge/": {
+    "status": 200,
+    "bytes": 10551
+   },
+   "collect": {
+    "status": 200,
+    "collected_h": 6.6,
+    "ok": true,
+    "bad": [
+     "opus45"
+    ],
+    "n": 9
+   }
+  },
+  "fb_story_rejected": {
+   "yearend-sunset": "릴스 직후 자동으로 스토리가 나감",
+   "42-motus-scorecard-2026": "릴스 직후 자동으로 스토리가 나감",
+   "25-goose-down-v3": "릴스 직후 자동으로 스토리가 나감",
+   "24-hamheung-v2": "이미 스토리로 올림",
+   "23-tosagupaeng-v3": "릴스 직후 자동으로 스토리가 나감",
+   "21-tosagupaeng-v2": "대체된 옛 판",
+   "30-kimchi-fridge-v2": "릴스 직후 자동으로 스토리가 나감",
+   "26-clothes-care-v2": "릴스 직후 자동으로 스토리가 나감",
+   "33-dagimangyang-v2": "릴스 직후 자동으로 스토리가 나감",
+   "29-fabric-deodorizer-v2": "릴스 직후 자동으로 스토리가 나감",
+   "28-dish-detergent-v3": "릴스 직후 자동으로 스토리가 나감",
+   "09-baesujijin": "릴스 직후 자동으로 스토리가 나감",
+   "03-dehumidifier": "릴스 직후 자동으로 스토리가 나감",
+   "07-tosagupaeng": "대체된 옛 판",
+   "06-wasinsangdam": "릴스 직후 자동으로 스토리가 나감",
+   "05-jirokwima": "릴스 직후 자동으로 스토리가 나감",
+   "04-samyeonchoga": "릴스 직후 자동으로 스토리가 나감"
+  },
+  "fb_story": "페북 스토리 이번 주 10/8, 오늘 0/2, 마지막 후 12.8시간, 후보 0, 페북 예약 8/10 → 조건 미달(간격·하루 한도·시간대·후보)",
+  "reels_scheduled_days": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06"
+  ]
+ },
+ "candidates": [],
+ "pick": null,
+ "steps": [
+  {
+   "yt_gaps": 1,
+   "yt_ready": 0,
+   "buffer_scheduled": 15,
+   "site": {
+    "/articles/": 200,
+    "/articles/all/": 200,
+    "/challenge/": 200,
+    "collect": 200
+   },
+   "name": "관측",
+   "at": "11:23:08"
+  },
+  {
+   "pick": null,
+   "manual_flags": [],
+   "name": "고르기",
+   "at": "11:23:08"
+  }
+ ],
+ "verdict": "NO_WORK",
+ "why": "자동으로 할 수 있는 급한 일 없음",
+ "ended": "2027-01-01T11:23:08.303693+09:00"
+}
