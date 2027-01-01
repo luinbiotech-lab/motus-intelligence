@@ -790,5 +790,11 @@
     "publicationId": "motus-live-2026-12-31:us",
     "publicPostUrl": "https://motusnova.blogspot.com/2027/01/12-31-3-06.html",
     "publishedAt": "2027-01-01T10:52:23+09:00"
+  },
+  {
+    "idempotencyKey": "library:motus-live-2027-01-01:ai|https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html",
+    "publicationId": "motus-live-2027-01-01:ai",
+    "publicPostUrl": "https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html",
+    "publishedAt": "2027-01-01T12:34:33+09:00"
   }
 ]

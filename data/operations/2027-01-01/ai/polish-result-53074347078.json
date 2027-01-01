@@ -1,0 +1,35 @@
+{
+  "trial": "ai-rewrite-20261228",
+  "date": "2027-01-01",
+  "category": "AI_INTELLIGENCE",
+  "state": "APPLIED",
+  "minutes": 3,
+  "at": "2027-01-01T03:34:26.606Z",
+  "runId": "53074347078",
+  "changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "guard": {
+    "verdict": "PASS",
+    "problems": [],
+    "sentencesTouched": 0.68,
+    "contentKept": 0.95,
+    "counts": {
+      "number": 37,
+      "quote": 5,
+      "latin": 59,
+      "link": 8,
+      "cell": 4,
+      "name": 6
+    }
+  },
+  "previousFingerprint": "sha256:39eaaecab2ce40cc5e703036debd7ee0e52bb161adc51da990d00aa6cd513f24",
+  "fingerprint": "sha256:7ccf334345ce1f5810ee35e736071c92b7c6975f7949edb7fc8645224e8322c9"
+}
