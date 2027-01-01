@@ -416,7 +416,7 @@ export function evidenceBoundNullReason(input:EvidenceBoundAIInput):AISynthesisN
 const MONTH='(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\b|Jan\\.|Feb\\.|Aug\\.|Sept?\\.|Oct\\.|Nov\\.|Dec\\.)';
 const EVENT_NAME='(?:re:Invent|I\\/O|GTC|CES|Next|Ignite|Build|WWDC|Connect|MWC|Summit)';
 // A title that announces something in the present tense is news even when it also says 'highlights' or 'best'.
-const ANNOUNCES=/\b(?:introducing|announces|announcing|unveils|unveiling|rolls\s+out|now\s+available|is\s+available|launches(?!\s+(?:of|in|from)\b))\b/i;
+const ANNOUNCES=/\b(?:introducing|announces|announcing|unveils|unveiling|rolls\s+out|now\s+available|is\s+available|launches(?!\s*(?:,|(?:of|in|from|and|this)\b)))\b/i;
 const RECAP_TITLES:RegExp[]=[
   new RegExp(`(?<!${EVENT_NAME}\\s)\\b20\\d{2}(?:['’]s)?\\s+(?:highlights|recap|wrapped|year[- ]end\\s+(?:review|recap))(?=\\s*(?::|$))`,'i'),
   /\byear\s+in\s+review\b|\b20\d{2}\s+in\s+review\b|\bthe\s+year\s+in\s+AI\b|\blook(?:ing)?\s+back\s+(?:on|at)\s+(?:a\s+year\b|(?:the\s+year\s+)?20\d{2}\b)/i,
