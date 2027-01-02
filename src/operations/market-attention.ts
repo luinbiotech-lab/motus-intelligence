@@ -139,6 +139,11 @@ export async function collectKoreaIndexSessions(sessionDate:string,fetcher:typeo
 interface SparkResponse {spark?:{result?:Array<{symbol:string;response?:Array<{meta?:{shortName?:string;longName?:string;instrumentType?:string;exchangeTimezoneName?:string;regularMarketPrice?:number;regularMarketTime?:number};timestamp?:number[];indicators?:{quote?:Array<{close?:Array<number|null>}>}}>}>}}
 function nyDate(seconds:number,zone='America/New_York'){return new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000))}
 
+/** MOT-187: Yahoo cuts shortName mid-word ('Meiwu Technology Company Limite'); a cut name gives way to longName. */
+export function yahooName(short?:string,long?:string):string|undefined {
+  return short&&long&&short.length>=30&&long.length>short.length&&long.startsWith(short)?long:short??long;
+}
+
 /** `instrumentType` is Yahoo's own class for the symbol (EQUITY, ETF, MUTUALFUND, …); null when Yahoo did not say. */
 export interface SessionChange {name:string;close:number;changePct:number;instrumentType:string|null}
 /** Session change for each symbol from daily closes: the bar dated `sessionDate` against the bar before it. */
@@ -154,7 +159,7 @@ export async function sessionChanges(symbols:string[],sessionDate:string,fetcher
       const meta=response?.meta,closedAt=meta?.regularMarketTime,afterClose=typeof closedAt==='number'&&nyDate(closedAt,zone)===sessionDate&&Number(new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',hourCycle:'h23'}).format(new Date(closedAt*1000)))>=16;
       const close=index>0?(typeof closes[index]==='number'?closes[index]:afterClose&&typeof meta?.regularMarketPrice==='number'?meta.regularMarketPrice:null):null;
       if(typeof close!=='number'||typeof previous!=='number'||!(close>0)||!(previous>0))continue;
-      result.set(item.symbol,{name:response?.meta?.shortName??response?.meta?.longName??item.symbol,close,changePct:(close-previous)/previous*100,instrumentType:response?.meta?.instrumentType??null});
+      result.set(item.symbol,{name:yahooName(response?.meta?.shortName,response?.meta?.longName)??item.symbol,close,changePct:(close-previous)/previous*100,instrumentType:response?.meta?.instrumentType??null});
     }
   }
   return result;
