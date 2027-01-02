@@ -14,10 +14,10 @@
   "leakagePass": true,
   "duplicateCheck": "PENDING_REMOTE",
   "duplicateUncertainty": true,
-  "articleFingerprint": "sha256:eebcce85d589efdfeff799eac5bc98b50c81aa6bf3a530dffd516c41d98fefec",
+  "articleFingerprint": "sha256:c3ca0a8d2765874d0fb0a810cedab98037a41829ee1e0be562feb02149b15eab",
   "commerceEnabled": false,
-  "verifiedAt": "2027-01-02T03:42:04.328Z",
-  "expiresAt": "2027-01-02T05:12:04.328Z",
+  "verifiedAt": "2027-01-02T08:28:25.735Z",
+  "expiresAt": "2027-01-02T09:58:25.735Z",
   "sourceAuditIds": [
     "calendar:nyse",
     "deep:consensus:list:company",
@@ -38,7 +38,7 @@
     "deep:yahoo:spark:sectors",
     "deep:yahoo:spark:stocks",
     "deep:yahoo:trending",
-    "deep:yahoo:trending:excluded-non-equity:USO=ETF",
+    "deep:yahoo:trending:excluded-non-equity:USO=ETF,SCHD=ETF",
     "fred:DCOILBRENTEU",
     "fred:DGS10",
     "fred:VIXCLS",
@@ -47,7 +47,7 @@
     "market-research:Bloomberg Markets",
     "market-research:CNBC Investing",
     "market-research:Goldman Sachs",
-    "market-research:article:https://www.bloomberg.com/news/articles/2027-01-01/wall-street-2027-risks-span-ai-oil-debt-bonds-trump",
+    "market-research:article:https://www.bloomberg.com/news/articles/2027-01-02/asian-stocks-to-face-pressure-dollar-may-gain-on-iran-analysts",
     "treasury:10y:2026",
     "yahoo-us:dxy",
     "yahoo-us:russell-2000",
@@ -55,7 +55,7 @@
     "yahoo-us:sp500",
     "yahoo-us:vix"
   ],
-  "sourceAuditFingerprint": "sha256:7f08da6c8094df811db9f46e3a925e230dc0ad193d14484f991a9e573d85ad47",
+  "sourceAuditFingerprint": "sha256:f09e6e19d340a1d54424627f1f08484db4591aed0c13e5b2517262a0dbc86d81",
   "crossVerificationFingerprint": null,
   "crossVerification": null
 }
