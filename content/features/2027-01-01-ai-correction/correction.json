@@ -1,0 +1,19 @@
+{
+ "postId": "6995176505289745720",
+ "url": "https://motusnova.blogspot.com/2027/01/aws-amazon-bedrock-ai.html",
+ "title": {
+  "from": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개…구글은 신규 AI 제품·기능",
+  "to": "아마존웹서비스(AWS), Amazon Bedrock 신규 기능 공개…구글은 2026년 결산 발표"
+ },
+ "note": "정정(2027.01.02): 처음 기사는 구글의 2026년 결산 글과 12월 월간 정리 글을 새 발표처럼 썼습니다. 제목과 해당 문단을 바로잡았습니다.",
+ "replacements": [
+  {
+   "from": "<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글도 30일(한국 시간) 「60 of our biggest announcements in 2026」이라는 제목의 글을 공식 블로그에 실었다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">신규 기능 공개의 의미 역시 기술 사양보다는 실사용 고객이 늘어나는 속도와 과금 구조에 좌우되는 것으로 해석된다.</p>",
+   "to": "<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글도 30일(한국 시간) 공식 블로그에 「60 of our biggest announcements in 2026」이라는 제목의 글을 실었다. 새 기능 발표가 아니라 올해 발표를 월별로 모은 연말 결산 글이다.</p>"
+  },
+  {
+   "from": "<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">구글은 공식 발표에서 Gemini Helium model을 최신 프런티어 모델로 소개하고, 개발자·기업·과학자와 일반 사용자에게 이용 기회를 제공했다. 공개 범위에는 연구와 기업 활용이 함께 포함됐다. 공식 원문으로 확인된 사실은 Gemini Helium model의 공개와 이용 확대에 관한 발표다.</p><p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">이 발표가 산업에 주는 의미는 기술 공개 자체보다 실제 고객 채택과 운영 성과로 이어지느냐에 달린 것으로 보인다.</p>",
+   "to": "<p style=\"font-size:17px;line-height:1.85;margin:0 0 1.25em;word-break:keep-all;letter-spacing:-.2px\">같은 날 함께 올라온 12월 월간 정리 글에는 Gemini Helium 출시가 담겼다. 이날 새로 나온 발표가 아니라 12월에 이미 내놓은 소식을 모은 것이다. 구글은 이 글에서 Gemini Helium을 성능과 속도·효율을 함께 갖춘 새 모델로 소개하고, Gemini API와 Google AI Studio, 기업용 Gemini, Gemini 앱 등에 순차 적용한다고 설명했다.</p>"
+  }
+ ]
+}
