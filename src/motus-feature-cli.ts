@@ -18,6 +18,7 @@ import {buildFeatureHtml} from './operations/feature-builders.js';
 import {lastSessionOfYear,SCORECARD_2026} from './operations/annual-scorecard.js';
 import {mkdir} from 'node:fs/promises';
 import {heroCardHtml,renderHeroPng,validHeroPng} from './publishers/hero-card.js';
+import {applyCorrection,type PostCorrection} from './operations/post-correction.js';
 import {GoogleBloggerApiAdapter,isPublicBloggerPostUrl,type BloggerPublishingConfig} from './services/blogger.js';
 
 const args=process.argv.slice(2),slug=args[args.indexOf('--slug')+1]??'';
@@ -26,6 +27,29 @@ const execute=args.includes('--execute')&&process.env.MOTUS_LIVE_PUBLISH_ENABLED
 // revisionNote, skips the publish window, and writes the replaced body to data/features/<slug>/previous.html.
 const revise=args.includes('--revise');
 const done=(result:Record<string,unknown>,code=0):never=>{console.log(JSON.stringify({slug,...result}));process.exit(code)};
+// content/features/<slug>/correction.json: fix one published post in place instead of publishing a feature.
+const correctionFile=join(FEATURE_ROOT,slug,'correction.json');
+if(/^[a-z0-9-]{3,60}$/.test(slug)&&existsSync(correctionFile)){
+  const correction=JSON.parse(await readFile(correctionFile,'utf8')) as PostCorrection;
+  const raw=JSON.parse(await readFile(resolve('config/publishing.json'),'utf8')) as {blogger:BloggerPublishingConfig};
+  const config={...raw.blogger,blogId:(process.env.BLOGGER_BLOG_ID??'').trim(),credentialAvailable:true,publishAsDraft:true};
+  const google=new GoogleBloggerApiAdapter();
+  try{
+    const before=await google.readPost(correction.postId,config);
+    if(before.status!=='PUBLISHED'||before.url!==correction.url||before.title!==correction.title.from)done({state:'HOLD',reasons:['LIVE_POST_DOES_NOT_MATCH'],status:before.status,url:before.url,title:before.title,publishCallCount:0},1);
+    const fixed=applyCorrection(before.content,correction);
+    const dir=join('data','features',slug);await mkdir(dir,{recursive:true});
+    await writeFile(join(dir,'previous.html'),before.content,'utf8');
+    if(fixed.problems.length)done({state:'HOLD',reasons:fixed.problems,publishCallCount:0},1);
+    const html=withRevisionNote(fixed.html,correction.note);
+    await writeFile(join(dir,'body.built.html'),html,'utf8');
+    if(!execute)done({state:'SIMULATED',title:correction.title.to,chars:html.length,publishCallCount:0});
+    await google.patchPostContent(before.postId,{title:correction.title.to,content:html,labels:before.labels},config);
+    const after=await google.readPost(before.postId,config);
+    if(after.status!=='PUBLISHED'||after.url!==before.url||after.title!==correction.title.to||!after.content.includes('data-revision-note'))throw new Error('readback after correction does not match');
+    done({state:'REVISED',postId:after.postId,publicPostUrl:after.url,publishCallCount:1});
+  }catch(error){done({state:'FAILED',reason:error instanceof Error?error.message:String(error)},1)}
+}
 const post=await loadFeature(slug).catch((error:unknown)=>done({state:'FAILED',reason:error instanceof Error?error.message:String(error)},1));
 // --render-hero (run once by the author, the PNG is committed): the newspaper-style card of the other formats.
 if(args.includes('--render-hero')){
