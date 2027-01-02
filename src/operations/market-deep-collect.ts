@@ -7,7 +7,7 @@ import {KR_SHARP,koreaCauseShape,koreaPctFits,printedKoreaCauseQuote,printedKore
 import type {USMarketDailyViewModel} from '../intelligence/daily-masters.js';
 import {composeAIDeepSections,composeKoreaDeepSections,composeUSDeepSections,composeKoreaFxFlowComment,composeKoreaMoverComment,composeRatesComment,hasBrokerCause,sessionDriver,type RatePoint,indexMove,type DeepComposition} from './market-deep-sections.js';
 
-interface AuditSink {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED'|'SUPERSEDED'|'NOT_USED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string}
+interface AuditSink {sourceId:string;category:DailyCategory;url:string;status:'PASS'|'FAILED'|'SUPERSEDED'|'NOT_USED';recordCount:number;collectedAt:string;error:string|null;observedDate?:string;bars?:string[]}
 export interface DeepCollection {composition:DeepComposition;title:string|null;sources:Array<{label:string;url:string;publisher:string}>;driver?:{publisher:string;text:string}|null;usTitleParts?:USTitleParts|null}
 /** What the US title is built from; the cause is read from the finished view (usCloseTitle). */
 export interface USTitleParts {prefix:string;indexPhrase:string;focus:string;changes:number[];names:string[]}
@@ -24,7 +24,7 @@ function recordListed(audit:AuditSink[],sources:Array<{url:string;date?:string}>
 
 /** Broker entries carry their report date; market data entries carry the covered session; list pages carry none. */
 function record(audit:AuditSink[],items:Array<BrokerAudit|AttentionAudit>,category:DailyCategory,at:string,sessionDate:string|null){
-  for(const item of items){const date=(item as BrokerAudit).date??sessionDate;audit.push({sourceId:'deep:'+item.sourceId,category,url:item.url,status:item.status,recordCount:item.count,collectedAt:at,error:item.error,...(item.status==='PASS'&&date?{observedDate:date}:{})})}
+  for(const item of items){const date=(item as BrokerAudit).date??sessionDate;audit.push({sourceId:'deep:'+item.sourceId,category,url:item.url,status:item.status,recordCount:item.count,collectedAt:at,error:item.error,...(item.status==='PASS'&&date?{observedDate:date}:{}),...((item as AttentionAudit).bars?.length?{bars:(item as AttentionAudit).bars}:{})})}
 }
 
 /**

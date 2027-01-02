@@ -13,7 +13,7 @@
 export interface KoreaSearchStock {rank:number;name:string;code:string;close:number;changePct:number;date:string;url:string;basis?:'KRX_REGULAR_CLOSE'|'INTEGRATED_DAILY';exchange?:'KRX'|'KRX+NXT';observedAt?:string;sourceName?:string;nxtPrice?:number|null}
 export interface USAttentionStock {symbol:string;name:string;koreanName:string|null;changePct:number;close:number;date:string;trendingRank:number|null;mostActiveRank:number|null;marketCap:number|null;bigMover?:boolean;inNews?:boolean}
 export interface SectorMove {symbol:string;label:string;changePct:number;date:string}
-export interface AttentionAudit {sourceId:string;url:string;status:'PASS'|'FAILED';count:number;error:string|null}
+export interface AttentionAudit {sourceId:string;url:string;status:'PASS'|'FAILED';count:number;error:string|null;/** MO-113: per-symbol daily bars behind each printed change, so two runs' numbers for one session can be compared. */bars?:string[]}
 
 const UA='Mozilla/5.0 (compatible; MOTUS-MarketCollector/1.0; +https://motusnova.blogspot.com)';
 export const NAVER_SEARCH_TOP='https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=20';
@@ -140,7 +140,7 @@ interface SparkResponse {spark?:{result?:Array<{symbol:string;response?:Array<{m
 function nyDate(seconds:number,zone='America/New_York'){return new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000))}
 
 /** `instrumentType` is Yahoo's own class for the symbol (EQUITY, ETF, MUTUALFUND, …); null when Yahoo did not say. */
-export interface SessionChange {name:string;close:number;changePct:number;instrumentType:string|null}
+export interface SessionChange {name:string;close:number;changePct:number;instrumentType:string|null;/** MO-113: the bar the change is measured against, and where the close came from. */previousDate?:string;previousClose?:number;closeSource?:'bar'|'regular-market'}
 /** Session change for each symbol from daily closes: the bar dated `sessionDate` against the bar before it. */
 export async function sessionChanges(symbols:string[],sessionDate:string,fetcher:typeof fetch=fetch,fetched:string[]=[]):Promise<Map<string,SessionChange>>{
   const result=new Map<string,SessionChange>();
@@ -154,7 +154,7 @@ export async function sessionChanges(symbols:string[],sessionDate:string,fetcher
       const meta=response?.meta,closedAt=meta?.regularMarketTime,afterClose=typeof closedAt==='number'&&nyDate(closedAt,zone)===sessionDate&&Number(new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',hourCycle:'h23'}).format(new Date(closedAt*1000)))>=16;
       const close=index>0?(typeof closes[index]==='number'?closes[index]:afterClose&&typeof meta?.regularMarketPrice==='number'?meta.regularMarketPrice:null):null;
       if(typeof close!=='number'||typeof previous!=='number'||!(close>0)||!(previous>0))continue;
-      result.set(item.symbol,{name:response?.meta?.shortName??response?.meta?.longName??item.symbol,close,changePct:(close-previous)/previous*100,instrumentType:response?.meta?.instrumentType??null});
+      result.set(item.symbol,{name:response?.meta?.shortName??response?.meta?.longName??item.symbol,close,changePct:(close-previous)/previous*100,instrumentType:response?.meta?.instrumentType??null,previousDate:nyDate(stamps[index-1]!,zone),previousClose:previous,closeSource:typeof closes[index]==='number'?'bar':'regular-market'});
     }
   }
   return result;
@@ -193,6 +193,13 @@ export function absPct(value:number):string {return `${Math.abs(value).toFixed(2
 export function moveWord(value:number):string {const size=Math.abs(value);if(size<0.005)return '보합';if(value>0)return size>=5?'급등':'상승';return size>=5?'급락':'하락'}
 export function displayName(stock:USAttentionStock):string {return stock.koreanName??stock.name}
 
+/**
+ * MO-113: one line per symbol — session bar, the bar it is compared with, and the change — e.g.
+ * 'AMD 2026-12-23 487.62(bar) / 2026-12-22 504.95 = -3.43%'. Observation only: nothing printed changes.
+ */
+export function sparkBarEvidence(changes:Map<string,SessionChange>,sessionDate:string):string[] {
+  return [...changes.entries()].map(([symbol,change])=>`${symbol} ${sessionDate} ${change.close.toFixed(2)}(${change.closeSource??'bar'}) / ${change.previousDate??'?'} ${typeof change.previousClose==='number'?change.previousClose.toFixed(2):'?'} = ${signedPct(change.changePct)}`);
+}
 export const AI_BELLWETHERS=['NVDA','MSFT','GOOGL','AMZN','META','AVGO','AMD','TSM','ORCL','PLTR'];
 /** Latest completed U.S. session close-to-close change for AI bellwethers (the session is taken from the data itself). */
 /** The largest U.S. companies: a big move in one of them is market news whether or not it trends. */
@@ -204,7 +211,8 @@ export async function collectAIBellwethers(candidateSessions:string[],fetcher:ty
     try{
       const fetched:string[]=[];const changes=await sessionChanges(AI_BELLWETHERS_LIST,sessionDate,fetcher,fetched);
       if(changes.size<AI_BELLWETHERS_LIST.length-2)continue;
-      for(const url of fetched){audit.push({sourceId:'yahoo:spark:ai-bellwethers',url,status:'PASS',count:changes.size,error:null});urls.push(url)}
+      const bars=sparkBarEvidence(changes,sessionDate);
+      fetched.forEach((url,i)=>{audit.push({sourceId:'yahoo:spark:ai-bellwethers',url,status:'PASS',count:changes.size,error:null,...(i===0&&bars.length?{bars}:{})});urls.push(url)});
       return {stocks:AI_BELLWETHERS_LIST.flatMap(symbol=>{const change=changes.get(symbol);return change?[{symbol,name:change.name,koreanName:US_KOREAN_NAMES[symbol]??null,changePct:change.changePct,close:change.close,date:sessionDate,trendingRank:null,mostActiveRank:null,marketCap:null}]:[]}),sessionDate,audit,urls};
     }catch(error){audit.push({sourceId:'yahoo:spark:ai-bellwethers',url:yahooSparkUrl(AI_BELLWETHERS_LIST),status:'FAILED',count:0,error:errorCode(error)});break}
   }
