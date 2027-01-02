@@ -971,6 +971,24 @@ function usPolicyClause(event:NonNullable<ReturnType<typeof usPolicyEvent>>):str
   return `미국 연방준비제도(Fed)가 기준금리를 ${level?`${level}로 `:''}${size}${event.direction}한 가운데`;
 }
 const usPct=(value:number)=>pct2(value);
+// M5 (1/1): one template sentence per searched ticker read as machine writing ('…급등했다. …급등했다. …'). Three or more
+// searched stocks with a 5%+ move in one direction become a single ranked sentence. No count is stated: this list leaves
+// out searched large caps. A stock without a search rank is never labelled as searched.
+export function usSearchMoverSentences(items:Array<{name:string;ticker:string;change:number;tags:string}>):string {
+  const label=(item:{name:string;ticker:string})=>`${item.name}(${item.ticker})`,searched=(item:{tags:string})=>/검색 \d+위/.test(item.tags);
+  const single=(item:{name:string;ticker:string;change:number})=>`${josa(label(item),'은','는')} ${usPct(item.change)}% ${Math.abs(item.change)>=5?(item.change>=0?'급등했다':'급락했다'):item.change>=0?'올랐다':'내렸다'}`;
+  const lines:string[]=[],grouped=new Set<object>();
+  for(const up of [true,false]){
+    const list=items.filter(item=>searched(item)&&Math.abs(item.change)>=5&&(item.change>=0)===up).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
+    if(list.length<3)continue;
+    for(const item of list)grouped.add(item);
+    lines.push(`${lines.length?'반대로 ':'야후 파이낸스 검색 상위 종목 가운데서는 '}${list.map(item=>`${label(item)} ${usPct(item.change)}%`).join(', ')} 순으로 크게 ${up?'올랐다':'내렸다'}.`);
+  }
+  const rest=items.filter(item=>!grouped.has(item)),named=rest.filter(searched),other=rest.filter(item=>!searched(item));
+  if(named.length)lines.push(`${lines.length?'검색 상위 종목 중 ':'야후 파이낸스 검색 상위 종목인 '}${named.map(single).join('. ')}.`);
+  if(other.length)lines.push(`${other.map(single).join('. ')}.`);
+  return lines.join(' ');
+}
 const usUpDown=(value:number,form:'오른'|'올라'|'상승'|'올랐다')=>value>=0?form:({오른:'내린',올라:'내려',상승:'하락',올랐다:'내렸다'} as const)[form];
 const sinceStreak=(view:USMarketDailyViewModel)=>{const m=(view.narrative?.analysis??[]).join(' ').match(/S&P 500은 (\d+)거래일 연속 (상승|하락)/);return m?{days:Number(m[1]),up:m[2]==='상승'}:null};
 const fromPeak=(view:USMarketDailyViewModel)=>{const m=((view.narrative?.facts??[]).find(item=>item.startsWith('S&P 500'))??'').match(/최근 (\d+)거래일 종가 고점\(([\d,.]+), \d{4}-(\d{2})-(\d{2})\)보다 ([\d.]+)% 낮다/);return m?{days:Number(m[1]),level:m[2]!,month:Number(m[3]),day:Number(m[4]),gap:Number(m[5])}:null};
@@ -1192,7 +1210,7 @@ export function usPressText(view:USMarketDailyViewModel):{dek:string[];paragraph
       // before 12/7 and then dropped when it was neither a large cap nor a 5% mover. Its close is carried, at most two.
       const mentioned=movers.filter(item=>/리포트·기사 언급/.test(item.tags)&&!/시가총액 상위/.test(item.tags)&&Math.abs(item.change)<5).slice(0,2);
       if(mentioned.length)lines.push(`보고서·기사에 언급된 종목 가운데 ${mentioned.map((item,i)=>`${said(item)}${i<mentioned.length-1?'에,':'에 마감했다.'}`).join(' ')}`);
-      if(others.length)lines.push(`야후 파이낸스 검색 상위 종목인 ${others.map(item=>`${josa(`${item.name}(${item.ticker})`,'은','는')} ${usPct(item.change)}% ${Math.abs(item.change)>=5?(item.change>=0?'급등했다':'급락했다'):item.change>=0?'올랐다':'내렸다'}`).join('. ')}.`);
+      if(others.length)lines.push(usSearchMoverSentences(others));
       // Clark M6 (12/8): a mover's attributed reason is printed with it (a complete quote only, max 2).
       const shown=[...first,...second,...mentioned,...others].filter(item=>item.note&&/“[^”]{8,}”(?:이라고|라고|고) \S+했다\.$/.test(item.note)&&!(item.note.match(/“([^”]+)”/g)??[]).some(q=>truncatedClause(q.slice(1,-1))));
       for(const item of shown.slice(0,2))lines.push(item.note.replace(/“([^”]+)”/g,'"$1"'));
